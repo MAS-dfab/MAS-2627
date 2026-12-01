@@ -1,11 +1,14 @@
 {
-  "_note": "PLACEHOLDER: set robot_ip and measure the three work object points on the TOP edge of the sand box (inner corner = origin), in robot base coordinates, in mm. z = 0 is the top of the box, the sand is below.",
-  "group": "group_zero",
-  "robot_ip": "192.168.10.10",
+  "_note": 
+  """set robot_ip and measure the three work object points on the TOP edge of the sand box (inner corner = origin), 
+  in robot base coordinates, in mm. 
+  z = 0 is the top of the box, the sand is below.""",
+  "group": "group_06",
+  "robot_ip": "169.254.10.10",
   "wobj": {
-    "origin": [0.0, 0.0, 0.0],
-    "xaxis": [100.0, 0.0, 0.0],
-    "xypoint": [0.0, 100.0, 0.0]
+    "origin": [581.47, -1046.06, 85.72],
+    "xaxis": [589.22, -448.10, 82.43],
+    "xypoint": [181.28, -1045.00, 82.41]
   },
   "tcp": {
     "_note": "TCP frame of each operation, in flange coordinates (mm), for the shovel in tools/shovel_tool.obj. TODO: measure z on the real tool (2024/25 used 94.1, the model gives 126.1).",
