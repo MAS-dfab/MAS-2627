@@ -1,0 +1,80 @@
+{
+  "_note": "Work-object points transcribed from pendant photos, robot-base mm. z=0 is box top. Rotation values in point photos are not work-object axes.",
+  "group": "group_3_Haerin",
+  "robot_ip": "192.168.10.10",
+  "wobj": {
+    "origin": [
+      502.5,
+      -771.91,
+      76.26
+    ],
+    "xaxis": [
+      501.88,
+      -372.19,
+      78.97
+    ],
+    "xypoint": [
+      -96.94,
+      -772.59,
+      78.43
+    ]
+  },
+  "tcp": {
+    "_note": "Different custom end-effector. Same measured TCP_3 point used for both operation previews. Identity orientation is provisional, not measured. Sender is blocked until confirmed.",
+    "Compaction": {
+      "point": [
+        -0.06,
+        -2.06,
+        79.19
+      ],
+      "xaxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "yaxis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "Excavation": {
+      "point": [
+        -0.06,
+        -2.06,
+        79.19
+      ],
+      "xaxis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "yaxis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  "workspace": {
+    "x_mm": 400.0,
+    "y_mm": 600.0,
+    "depth_mm": 73.0,
+    "split_y_mm": 300.0,
+    "divider_mm": 27.0,
+    "lower_material": "LS",
+    "upper_material": "OS",
+    "_note": "Nominal dimensions based on teaching box and measured point distances. Divider thickness is provisional; verify on site."
+  },
+  "measured_tcp3": {
+    "point": [
+      -0.06,
+      -2.06,
+      79.19
+    ],
+    "orientation": null,
+    "contact_point": null,
+    "_note": "Pendant TCP_3 translation only. Do not combine with teacher orientations without confirming actual contact point."
+  },
+  "tcp_confirmation_required": true
+}

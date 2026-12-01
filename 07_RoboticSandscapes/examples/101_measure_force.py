@@ -1,7 +1,7 @@
 import time
 import compas_urc as urc
 
-IP_ADDRESS = "169.254.10.10"
+IP_ADDRESS = "192.168.10.10"
 
 MEASURE_TIME = 10.0  # s
 INTERVAL = 0.1       # s between readings
