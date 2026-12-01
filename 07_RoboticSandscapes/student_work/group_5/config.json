@@ -15,8 +15,14 @@
       "xaxis": [0.707, -0.707, 0.0],
       "yaxis": [0.707, 0.707, 0.0]
     },
+    "Insertion": {
+      "_note": "centre of the flat bottom of the bucket, z-axis = flange z-axis (head flat)",
+      "point": [11.314, -11.314, 126.1],
+      "xaxis": [0.707, -0.707, 0.0],
+      "yaxis": [0.707, 0.707, 0.0]
+    },
     "Excavation": {
-      "_note": "tips of the teeth, z-axis tilted 30 degrees toward the teeth",
+      "_note": "tips of the teeth, z-axis tilted 90 degrees toward the teeth",
       "point": [28.991, -28.991, 126.1],
       "xaxis": [0.612, -0.612, -0.5],
       "yaxis": [0.707, 0.707, 0.0]
