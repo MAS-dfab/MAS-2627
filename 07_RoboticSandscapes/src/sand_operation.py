@@ -6,7 +6,8 @@ from compas.geometry import Point
 from compas.geometry import Transformation
 from compas.geometry import Vector
 
-
+# Parent Class for all robot operations on sand
+# Subclasses inherit attributes and methods from parent class, able to implement their own methods
 class SandOperation:
     """One robot action on the sand. Subclasses set their TCP and build their own frames in get_frames().
         Attributes:
@@ -28,6 +29,7 @@ class SandOperation:
 
     def get_frames(self):
         # list of TCP frames the robot moves through, in the sand-box frame
+        # we set this to NotImplementedError so that subclasses have to implement their own get_frames() method
         raise NotImplementedError
 
     def params(self):
@@ -68,6 +70,10 @@ class Compaction(SandOperation):
     """Presses the flat head of the shovel straight down into the sand and lifts it out again."""
 
     def __init__(self, frame, depth=20.0, **kwargs):
+        # inherits the __init__ from SandOperation
+        # super() required for us to create subclasses of SandOperation that do need to be a part of the parent class
+        # kwargs allows the subclasses to pass in extra parameters (depth) without breaking the parent class
+        # frame required to be defined because it was not defined in the parent class with a default value
         super().__init__(frame, **kwargs)
         self.depth = depth  # mm, how far the head presses below the frame
 
@@ -84,6 +90,7 @@ class Excavation(SandOperation):
 
     def __init__(self, frame, depth=20.0, length=60.0, scoop_angle=30.0, **kwargs):
         super().__init__(frame, **kwargs)
+        # adds depth, length and scoop angle to the attributes of the Excavation subclass
         self.depth = depth              # mm, how deep the tip goes below the frame
         self.length = length            # mm, how far it drags along the frame x-axis
         self.scoop_angle = scoop_angle  # degrees, how far the tool tilts back at the end to hold the sand
@@ -112,7 +119,6 @@ class Sequence:
     """
     def __init__(self):
         self.operations =  []
-
 
     def __str__(self):
         return f"SandSequence with {len(self.operations)} operations, {len(self.get_frames())} frames"
