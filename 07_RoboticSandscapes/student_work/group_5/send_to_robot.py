@@ -9,7 +9,7 @@ from compas.geometry import Transformation
 import compas_urc as urc
 
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
 
 from sand_operation import Sequence, load_tcps
 
