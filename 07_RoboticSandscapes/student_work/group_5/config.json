@@ -4,8 +4,8 @@
   "robot_ip": "192.168.10.10",
   "wobj": {
     "origin": [664.28, -409.30, 74.02],
-    "xaxis": [1052.48, -403.36, 77.53],
-    "xypoint": [720.02, 189.96, 73.68]
+    "xaxis": [720.02, 189.96, 73.68],
+    "xypoint": [1052.48, -403.36, 77.53]
   },
   "tcp": {
     "_note": "TCP frame of each operation, in flange coordinates (mm), for the shovel in tools/shovel_tool.obj. TODO: measure z on the real tool (2024/25 used 94.1, the model gives 126.1).",
