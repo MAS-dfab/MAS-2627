@@ -1,3 +1,4 @@
+# region ===== IMPORTS =====
 import time
 
 from compas.geometry import Frame
@@ -5,6 +6,9 @@ from compas.geometry import Point
 
 import compas_urc as urc
 
+# endregion
+
+# region ===== PARAMETERS =====
 IP_ADDRESS = "169.254.10.10"  
 
 START = Point(400.0, -400.0, 0.0)  # Example location
@@ -17,7 +21,9 @@ ACCEL = 100.0        # mm/s2
 PROBE_THRESHOLD = 0.8   # stop when Fz reaches this share of FORCE (force mode slows down close to FORCE): 20 N
 MAX_PROBE_TIME = 3.0    # s, stop probing after this time even without contact
 
+# endregion
 
+# region ===== MAIN =====
 if __name__ == "__main__":
     ur = urc.URClient(IP_ADDRESS)
     ur.connect()
@@ -63,3 +69,5 @@ if __name__ == "__main__":
     except KeyboardInterrupt:
         ur.abort()
         print("aborted")
+
+# endregion

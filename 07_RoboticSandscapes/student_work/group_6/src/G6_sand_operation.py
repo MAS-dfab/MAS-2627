@@ -18,7 +18,7 @@ class SandOperation:
             force_limit: float or None, N; None = position only, no force feedback
             safe_height: float, mm, how far above the frame the tool approaches and leaves
     """
-    TCP = None  # the tool centre point, a frame in flange coordinates; each subclass gets its own from config.json (load_tcps)
+    TCP = None  # the tcp, a frame in flange coordinates; each subclass gets its own from config.json (load_tcps)
 
     def __init__(self, frame, speed=20.0, force_limit=None, safe_height=50.0):
         self.frame = frame              # where the operation happens, in the sand-box frame

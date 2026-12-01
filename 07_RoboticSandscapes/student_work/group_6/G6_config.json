@@ -1,8 +1,9 @@
 {
-  "_note": 
-  """set robot_ip and measure the three work object points on the TOP edge of the sand box (inner corner = origin), 
-  in robot base coordinates, in mm. 
-  z = 0 is the top of the box, the sand is below.""",
+  "_note": [
+    "set robot_ip and measure the three work object points on the TOP edge of the sand box (inner corner = origin),",
+    "in robot base coordinates, in mm.",
+    "z = 0 is the top of the box, the sand is below."
+  ],
   "group": "group_06",
   "robot_ip": "169.254.10.10",
   "wobj": {
@@ -11,7 +12,10 @@
     "xypoint": [181.28, -1045.00, 82.41]
   },
   "tcp": {
-    "_note": "TCP frame of each operation, in flange coordinates (mm), for the shovel in tools/shovel_tool.obj. TODO: measure z on the real tool (2024/25 used 94.1, the model gives 126.1).",
+    "_note": [
+      "TCP frame of each operation, in flange coordinates (mm), for the shovel in tools/shovel_tool.obj.",
+      "TODO: measure z on the real tool (2024/25 used 94.1, the model gives 126.1)."
+    ],
     "Compaction": {
       "_note": "centre of the flat bottom of the bucket, z-axis = flange z-axis (head flat)",
       "point": [11.314, -11.314, 126.1],

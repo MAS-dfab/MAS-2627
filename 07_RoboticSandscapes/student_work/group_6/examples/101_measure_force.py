@@ -1,12 +1,18 @@
+# region ===== IMPORTS =====
 import time
 import compas_urc as urc
 
+# endregion
+
+# region ===== PARAMETERS =====
 IP_ADDRESS = "169.254.10.10"
 
 MEASURE_TIME = 10.0  # s
 INTERVAL = 0.1       # s between readings
 
+# endregion
 
+# region ===== MAIN =====
 if __name__ == "__main__":
     ur = urc.URClient(IP_ADDRESS)
     ur.connect()
@@ -32,3 +38,5 @@ if __name__ == "__main__":
     except KeyboardInterrupt:
         ur.abort()
         print("aborted")
+
+# endregion
