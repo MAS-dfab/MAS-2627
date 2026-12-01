@@ -80,7 +80,7 @@ MODULE RRC_Base_DataTask_Rob (SYSMODULE)
     !************************************************
     !
     CONST speeddata v_RRC_Default:=[25,500,5000,1000];
-    TASK PERS speeddata v_RRC_Act:=[50,500,5000,1000];
+    TASK PERS speeddata v_RRC_Act:=[100,500,5000,1000];
 
     !************************************************
     ! Declaration :     zonedata
@@ -92,7 +92,7 @@ MODULE RRC_Base_DataTask_Rob (SYSMODULE)
     ! Declaration :     jointtarget
     !************************************************
     !  
-    TASK PERS jointtarget jp_RRC_Act:=[[-47.7966,31.2233,20.1747,0.815632,38.0799,130.882],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    TASK PERS jointtarget jp_RRC_Act:=[[0,0,0,0,0,0],[0,0,0,0,0,0]];
 
     !************************************************
     ! Declaration :     robtarget

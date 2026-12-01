@@ -42,7 +42,7 @@ MODULE RRC_DataTask_Rx(SYSMODULE)
     TASK PERS bool b_RRC_PrintPrio2:=FALSE;
     !
     TASK PERS bool b_RRC_BufFullMa{n_RRC_NumOfCha}:=[FALSE,FALSE,FALSE,FALSE];
-    TASK PERS bool b_RRC_BufFullRob{n_RRC_NumOfCha}:=[TRUE,FALSE,FALSE,FALSE];
+    TASK PERS bool b_RRC_BufFullRob{n_RRC_NumOfCha}:=[FALSE,FALSE,FALSE,FALSE];
     TASK PERS bool b_RRC_LogHelper{n_RRC_NumOfCha}:=[FALSE,FALSE,FALSE,FALSE];
     !
     TASK PERS bool b_RRC_FirstProtocolAfterPPMain:=FALSE;
@@ -57,8 +57,8 @@ MODULE RRC_DataTask_Rx(SYSMODULE)
     CONST num n_RRC_TimeOutRecRobSocRec:=10;
     !
     TASK PERS num n_RRC_WritePtrBufCtrl{n_RRC_NumOfCha}:=[0,0,0,0];
-    TASK PERS num n_RRC_WritePtrBufRob{n_RRC_NumOfCha}:=[5,0,0,0];
-    TASK PERS num n_RRC_SIDExpected{n_RRC_NumOfCha}:=[15,0,0,0];
+    TASK PERS num n_RRC_WritePtrBufRob{n_RRC_NumOfCha}:=[1,0,0,0];
+    TASK PERS num n_RRC_SIDExpected{n_RRC_NumOfCha}:=[1,0,0,0];
     TASK PERS num n_RRC_SIDIs{n_RRC_NumOfCha}:=[70001,0,0,0];
     !
     VAR num n_RRC_MsgLenRob{n_RRC_NumOfCha};
@@ -104,7 +104,7 @@ MODULE RRC_DataTask_Rx(SYSMODULE)
     TASK PERS RRC_Protocol pro_RRC_ActMsgTemp:=[[0,0,0,0],[0,0,0,"",0,0,"",0,0,0,"",0,"",0,"",0,"",0,"",0,"",0,"",0,"",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]];
     !
     TASK PERS RRC_Protocol pro_RRC_ActMsgRec{n_RRC_NumOfCha}:=[
-    [[130,2,1.79614E+09,825],[15,0,12,"r_RRC_MoveTo",0,0,"",0,1,6,"FrameL",0,"",0,"",0,"",0,"",0,"",0,"",0,"",15,100,300,-15,6.12323E-17,1,0,0,0,0,0,0,0,0,50,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],
+    [[122,2,1.79614E+09,581],[1,0,18,"r_RRC_MoveToJoints",1,0,"",0,0,0,"",0,"",0,"",0,"",0,"",0,"",0,"",0,"",14,0,0,0,0,0,0,0,0,0,0,0,0,100,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],
     [[67,4,1.58281E+09,242],[4,0,15,"r_RRC_WaitTime",1,0,"",0,0,24,"E-Level Channel 2 Controller",0,"",0,"",0,"",0,"",0,"",0,"",0,"",1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],
     [[120,4,1.55775E+09,695],[11,0,12,"r_RRC_MoveL",1,0,"",0,0,0,"",0,"",0,"",0,"",0,"",0,"",0,"",0,"",15,542.04,-200,237.57,0,0,1,0,28000,-3400,-3138,0,0,0,230,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],
     [[120,4,1.55775E+09,695],[11,0,12,"r_RRC_MoveL",1,0,"",0,0,0,"",0,"",0,"",0,"",0,"",0,"",0,"",0,"",15,542.04,-200,237.57,0,0,1,0,28000,-3400,-3138,0,0,0,230,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]];

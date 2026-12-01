@@ -53,16 +53,16 @@ MODULE RRC_DataTask_Tx(SYSMODULE)
     CONST num n_RRC_ProtocolRob:=2;
     CONST num n_RRC_SendProtocolPerChannel:=2;
     !
-    TASK PERS num n_RRC_ReadPtrSenBufRob{n_RRC_NumOfCha}:=[4,1,1,1];
+    TASK PERS num n_RRC_ReadPtrSenBufRob{n_RRC_NumOfCha}:=[2,1,1,1];
     TASK PERS num n_RRC_ReadPtrSenBufCtrl{n_RRC_NumOfCha}:=[1,1,1,1];
     !
-    TASK PERS num n_RRC_SenHeaderSqzNr{n_RRC_NumOfCha}:=[3,0,0,0];
+    TASK PERS num n_RRC_SenHeaderSqzNr{n_RRC_NumOfCha}:=[1,0,0,0];
     !
     TASK PERS num n_RRC_SenMsgLenRob:=66;
     !
-    TASK PERS num n_RRC_TimeStamp:=13.879;
-    TASK PERS num n_RRC_TimeStampSec:=13;
-    TASK PERS num n_RRC_TimeStampNanoSec:=878;
+    TASK PERS num n_RRC_TimeStamp:=93.892;
+    TASK PERS num n_RRC_TimeStampSec:=93;
+    TASK PERS num n_RRC_TimeStampNanoSec:=891;
 
     !************************************************
     ! Declaration :     string
@@ -100,7 +100,7 @@ MODULE RRC_DataTask_Tx(SYSMODULE)
     [[0,0,0,0],[0,0,0,"",0,0,"",0,0,0,"",0,"",0,"",0,"",0,"",0,"",0,"",0,"",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],
     [[0,0,0,0],[0,0,0,"",0,0,"",0,0,0,"",0,"",0,"",0,"",0,"",0,"",0,"",0,"",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]],
 
-    [[[70,2,13,878],[3,0,18,"r_RRC_MoveToJoints",0,4,"Done",3,0,0,"",0,"",0,"",0,"",0,"",0,"",0,"",0,"",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],
+    [[[70,2,93,891],[1,0,18,"r_RRC_MoveToJoints",0,4,"Done",1,0,0,"",0,"",0,"",0,"",0,"",0,"",0,"",0,"",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],
     [[0,0,0,0],[0,0,0,"",0,0,"",0,0,0,"",0,"",0,"",0,"",0,"",0,"",0,"",0,"",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],
     [[0,0,0,0],[0,0,0,"",0,0,"",0,0,0,"",0,"",0,"",0,"",0,"",0,"",0,"",0,"",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],
     [[0,0,0,0],[0,0,0,"",0,0,"",0,0,0,"",0,"",0,"",0,"",0,"",0,"",0,"",0,"",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]]];
