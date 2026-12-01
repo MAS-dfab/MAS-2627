@@ -68,7 +68,7 @@ class SandOperation:
 
 # endregion
 
-# region ===== OPERATIONS / HELPERS =====
+# region ===== OPERATIONS / FUNCTIONS =====
 class Compaction(SandOperation):
     """Presses the flat head of the shovel straight down into the sand and lifts it out again."""
 
@@ -82,7 +82,6 @@ class Compaction(SandOperation):
     def get_frames(self):
         press_frame = self.frame.translated(self.frame.zaxis * self.depth)
         return [self.above(self.frame), press_frame, self.above(self.frame)]
-
 
 class Excavation(SandOperation):
     """Pushes the teeth in, drags the bucket along the frame x-axis, then scoops (tilts back) and lifts out."""
