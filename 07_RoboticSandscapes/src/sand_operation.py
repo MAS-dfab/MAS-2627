@@ -138,6 +138,8 @@ class Sequence:
         return {"operations": [operation.to_dict() for operation in self.operations]}
 
     @classmethod
+    # role of classmethod allows classes to be called by method and return an instance of the class
+    # converts a dictionary representation of a sequence back into a Sequence object with the correct subclasses of SandOperation
     def from_dict(cls, data):
         sequence = cls()
         for item in data["operations"]:
