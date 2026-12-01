@@ -1,0 +1,39 @@
+MODULE FD2026_27
+    !***********************************************************************************
+    !
+    ! ETH Zurich / Robotic Fabrication Lab
+    ! HIB C 13 / Stefano-Franscini-Platz 1
+    ! CH-8093 Zurich
+    !
+    !***********************************************************************************
+    !
+    ! PROJECT     :  MAS26_27 - COMPAS_RRC_Drawing
+    !
+    ! FUNCTION    :  User specific modul for the drawing project add here your
+    !                tools, work objects  
+    !
+    ! AUTHOR      :  Philippe Fleischmann
+    !
+    ! EMAIL       :  fleischmann@arch.ethz.ch
+    !
+    ! HISTORY     :  2026.10.21
+    !
+    ! Copyright   :  ETH Zurich (CH) 2026
+    !
+    !***********************************************************************************
+
+    !************************************************
+    ! Declaration :     tooldata
+    !************************************************
+    !
+    TASK PERS tooldata t_FD_Tip:=[TRUE,[[0,0,116],[1,0,0,0]],[0.5,[0,0,50],[1,0,0,0],0,0,0]];
+
+    !************************************************
+    ! Declaration :     wobjdata
+    !************************************************
+    !
+    TASK PERS wobjdata ob_FD_Paper := [FALSE,TRUE,"",[[570,-350,0],[0.707106781,0,0,0.707106781]],[[0,0,0],[1,0,0,0]]];
+    PERS tooldata toolCalibrate := [TRUE,[[-0.910183,-0.379998,111.854],[1,0,0,0]],[0.2,[0,0,100],[1,0,0,0],0,0,0]];
+    PERS wobjdata wobjConfiguration := [FALSE,TRUE,"",[[0376.88,-0572.02,0107.68],[-0.999965,0.000292,0.006318,-0.005414]],[[0,0,0],[1,0,0,0]]];
+
+ENDMODULE

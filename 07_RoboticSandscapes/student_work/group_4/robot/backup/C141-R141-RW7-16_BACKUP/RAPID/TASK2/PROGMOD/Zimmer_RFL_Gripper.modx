@@ -1,0 +1,180 @@
+MODULE Zimmer_RFL_Gripper
+    !***********************************************************************************
+    !
+    ! ETH Zurich / Robotic Fabrication Lab
+    ! HIB C 13 / Stefano-Franscini-Platz 1
+    ! CH-8093 Zurich
+    !
+    !***********************************************************************************
+    !
+    ! PROJECT     :  COMPAS_RRC Training TowerStacking
+    !
+    ! FUNCTION    :  Modul for Zimmer tools
+    !
+    ! AUTHOR      :  Philippe Fleischmann
+    !
+    ! EMAIL       :  rrc@arch.ethz.ch
+    !
+    ! Date        :  2025.09.05
+    !
+    ! Copyright   :  ETH Zurich (CH) 2025
+    !                - Philippe Fleischmann (RFL)
+    !                - Michael Lyrenmann (RFL)
+    !
+    !***********************************************************************************
+
+    !************************************************
+    ! Declaration :     tooldata
+    !************************************************
+    !
+    TASK PERS tooldata t_Zimmer_RFL_Teach_Tip:=[TRUE,[[0,0,152],[1,0,0,0]],[0.5,[0,0,76.5],[1,0,0,0],0,0,0]];
+    TASK PERS tooldata t_Zimmer_RFL_Gripper:=[TRUE,[[0,0,171.9],[1,0,0,0]],[0.8,[0,0,0.001],[1,0,0,0],0,0,0]];
+    ! TASK PERS tooldata t_Zimmer_RFL_Sensor_Cal:=[TRUE,[[-2.5,0,203.07],[1,0,0,0]],[0.001,[0,0,0.001],[1,0,0,0],0,0,0]];
+    ! +1.3
+    TASK PERS tooldata t_Zimmer_RFL_Sensor_Cal:=[TRUE,[[-2.5,0,205.37],[1,0,0,0]],[0.001,[0,0,0.001],[1,0,0,0],0,0,0]];
+
+    ! Virtual sensor 
+    !* TASK PERS tooldata t_Zimmer_RFL_Sensor_Cal:=[TRUE,[[0,0,269.105],[1,0,0,0]],[0.8,[0,0,0.001],[1,0,0,0],0,0,0]];
+    
+    !************************************************
+    ! Declaration :     signaldo
+    !************************************************
+    !
+    VAR signaldo do_Zimmer_RFL_GripperClose;
+    VAR signaldo do_Zimmer_RFL_GripperOpen;
+
+    !************************************************
+    ! Function    :     Zimmer Gripper initialization
+    ! Programmer  :     Philippe Fleischmann
+    ! Date        :     2025.09.05
+    !***************** ETH Zurich *******************
+    !
+    PROC r_Zimmer_RFL_GrInit(\switch NoRRC)
+        !
+        ! Set signals
+        AliasIO doUnitC141Out10,do_Zimmer_RFL_GripperClose;
+        AliasIO doUnitC141Out9,do_Zimmer_RFL_GripperOpen;
+        !
+        ! If no _rrc call finish routine here
+        IF Present(NoRRC) RETURN ;
+        !
+        ! Feedback
+        IF bm_RRC_RecBufferRob{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf}.Data.F_Lev>0 THEN
+            !
+            ! Cenerate feedback
+            TEST bm_RRC_RecBufferRob{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf}.Data.F_Lev
+            CASE 1:
+                !
+                ! Instruction done
+                r_RRC_FDone;
+            DEFAULT:
+                !
+                ! Feedback not supported
+                r_RRC_FError;
+            ENDTEST
+            !
+            ! Move message in send buffer
+            r_RRC_MovMsgToSenBufRob n_RRC_ChaNr;
+        ENDIF
+        RETURN ;
+    ERROR
+        ! Placeholder for Error Code...
+    ENDPROC
+
+    !************************************************
+    ! Function    :     Zimmer Gripper Open (move to outsite)
+    ! Programmer  :     Philippe Fleischmann
+    ! Date        :     2025.09.05
+    !***************** ETH Zurich *******************
+    !
+    PROC r_Zimmer_RFL_Gr1Open()
+        !
+        ! Set signals
+        SetDO do_Zimmer_RFL_GripperClose,0;
+        WaitTime 0.3;
+        SetDO do_Zimmer_RFL_GripperOpen,1;
+        !
+        ! Time for action
+        WaitTime 0.5;
+        !
+        ! Feedback
+        IF bm_RRC_RecBufferRob{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf}.Data.F_Lev>0 THEN
+            !
+            ! Cenerate feedback
+            TEST bm_RRC_RecBufferRob{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf}.Data.F_Lev
+            CASE 1:
+                !
+                ! Instruction done
+                r_RRC_FDone;
+            DEFAULT:
+                !
+                ! Feedback not supported
+                r_RRC_FError;
+            ENDTEST
+            !
+            ! Move message in send buffer
+            r_RRC_MovMsgToSenBufRob n_RRC_ChaNr;
+        ENDIF
+        RETURN ;
+    ERROR
+        !
+        ! Handle missing IO connection error
+        IF ERRNO=ERR_NO_ALIASIO_DEF THEN
+            !
+            ! Re-initialize gripper
+            r_Zimmer_RFL_GrInit\NoRRC;
+            !
+            ! Retry the failed instruction
+            RETRY;
+        ENDIF
+    ENDPROC
+
+    !************************************************
+    ! Function    :     Zimmer Gripper Close (move to insite)
+    ! Programmer  :     Philippe Fleischmann
+    ! Date        :     2025.09.05
+    !***************** ETH Zurich *******************
+    !
+    PROC r_Zimmer_RFL_Gr1Close()
+        !
+        ! Activate closing (not tested)
+        SetDO do_Zimmer_RFL_GripperOpen,0;
+        WaitTime 0.3;
+        SetDO do_Zimmer_RFL_GripperClose,1;
+        !
+        ! Time for action
+        WaitTime 0.5;
+        !
+        ! Feedback
+        IF bm_RRC_RecBufferRob{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf}.Data.F_Lev>0 THEN
+            !
+            ! Cenerate feedback
+            TEST bm_RRC_RecBufferRob{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf}.Data.F_Lev
+            CASE 1:
+                !
+                ! Instruction done
+                r_RRC_FDone;
+            DEFAULT:
+                !
+                ! Feedback not supported
+                r_RRC_FError;
+            ENDTEST
+            !
+            ! Move message in send buffer
+            r_RRC_MovMsgToSenBufRob n_RRC_ChaNr;
+        ENDIF
+        RETURN ;
+    ERROR
+        !
+        ! Handle missing IO connection error
+        IF ERRNO=ERR_NO_ALIASIO_DEF THEN
+            !
+            ! Re-initialize gripper
+            r_Zimmer_RFL_GrInit\NoRRC;
+            !
+            ! Retry the failed instruction
+            RETRY;
+        ENDIF
+    ENDPROC
+
+ENDMODULE

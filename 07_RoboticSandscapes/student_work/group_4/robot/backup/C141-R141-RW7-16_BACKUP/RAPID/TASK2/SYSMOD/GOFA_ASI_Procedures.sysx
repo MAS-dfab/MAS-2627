@@ -1,0 +1,21 @@
+MODULE GOFA_ASI_Procedures(SYSMODULE)
+	TASK PERS tooldata ottoshand := [TRUE,[[-148.194,-12.1426,258.25],[0,-0.382683,0,0.92388]],[0.001,[0,0,0.001],[1,0,0,0],0,0,0]];
+	VAR signaldo toolSand;
+	PERS tooldata TestEndEff_45 := [TRUE,[[-174.266,0.0929639,294.76],[0.274342,0.306309,-0.0838409,-0.90768]],[0.1,[0,0,0],[1,0,0,0],0,0,0]];
+	TASK PERS tooldata BioPrint901 := [TRUE,[[354.043,3.89882,70.7134],[0.508978,-0.612188,0.369424,-0.479264]],[1,[0,0,0.01],[1,0,0,0],0,0,0]];
+	TASK PERS tooldata BioPrintDefT901 := [TRUE,[[282.916,-2.29077,56.1441],[0.144195,0.778906,0.0749766,0.605716]],[1,[0,0,0.01],[1,0,0,0],0,0,0]];
+	TASK PERS tooldata BioPrintDefT451 := [TRUE,[[175.642,0.181019,293.699],[0.254227,0.458838,0.107939,0.844503]],[1,[0,0,0.01],[1,0,0,0],0,0,0]];
+	PERS tooldata lilli902 := [TRUE,[[376.456,1.00693,122.267],[0.56827,-0.52605,0.464881,0.429215]],[1,[0,0,0.01],[1,0,0,0],0,0,0]];
+	
+    PROC ASI_Routine1()
+        !Example of Customized routine that can be connected with ASI buttons
+        !MoveJ [[0,0,0],[1,0,0,0],[0,0,0,0],[9E9,9E9,9E9,9E9,9E9,9E9]],v100,z0,tool0;
+        TPWrite "Example 1";
+    ENDPROC
+
+    PROC ASI_Routine2()
+        !Example of Customized routine that can be connected with ASI buttons
+        !MoveJ [[0,0,0],[1,0,0,0],[0,0,0,0],[9E9,9E9,9E9,9E9,9E9,9E9]],v100,z0,tool0;
+        TPWrite "Example 2";
+    ENDPROC
+ENDMODULE

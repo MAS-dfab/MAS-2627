@@ -1,0 +1,40 @@
+MODULE RRC_WS_TowerStacking
+    !***********************************************************************************
+    !
+    ! ETH Zurich / Robotic Fabrication Lab
+    ! HIB C 13 / Stefano-Franscini-Platz 1
+    ! CH-8093 Zurich
+    !
+    !***********************************************************************************
+    !
+    ! PROJECT     :  Rapid Robot Communication - Workshop (RRC_WS)TowerStacking 
+    !
+    ! FUNCTION    :  Modul for tower stacking work objects 
+    !
+    ! AUTHOR      :  Philippe Fleischmann
+    !
+    ! EMAIL       :  rrc@arch.ethz.ch
+    !
+    ! Date        :  2025.09.05
+    !
+    ! Copyright   :  ETH Zurich (CH) and Carleton University (CA) 2025
+    !                - Philippe Fleischmann (RFL)
+    !                - Michael Lyrenmann (RFL)
+    !                - Sheryl Boyle (CSALT)     
+    !                - Adonis Lau (CSALT)
+    !
+    !***********************************************************************************
+
+    !************************************************
+    ! Declaration :     wobjdata
+    !************************************************
+    !
+    ! Virtual work objects 
+    !* TASK PERS wobjdata ob_WS_TowerStacking_Buildspace:=[FALSE,TRUE,"",[[500,100,0],[1,0,0,0]],[[0,0,0],[1,0,0,0]]];
+    !* TASK PERS wobjdata ob_WS_TowerStacking_Feeder:=[FALSE,TRUE,"",[[386.376420851,-234.677899389,39.166485556],[0.487299011,0.371939766,0.083656356,0.785622109]],[[0,0,0],[1,0,0,0]]];
+    !
+    ! Real setup (DBT-GoFa-5kg C141)
+    TASK PERS wobjdata ob_WS_TowerStacking_Buildspace := [FALSE,TRUE,"",[[500,-250,0],[1,0,0,0]],[[0,0,2],[1,0,0,0]]];
+    TASK PERS wobjdata ob_WS_TowerStacking_Feeder := [FALSE,TRUE,"",[[124.4834,-496.7432,43.24675],[0.7066348,0.3857328,-0.032842,0.5922828]],[[2,1.5,0],[1,0,0,0]]];
+    
+ENDMODULE

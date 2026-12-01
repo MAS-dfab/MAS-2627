@@ -1,0 +1,38 @@
+MODULE MAS26_25_WS_Drawing
+    !***********************************************************************************
+    !
+    ! ETH Zurich / Robotic Fabrication Lab
+    ! HIB C 13 / Stefano-Franscini-Platz 1
+    ! CH-8093 Zurich
+    !
+    !***********************************************************************************
+    !
+    ! PROJECT     :  MAS26_27 - COMPAS_RRC_Drawing
+    !
+    ! FUNCTION    :  User specific modul for the drawing project add here your
+    !                tools, work objects  
+    !
+    ! AUTHOR      :  Philippe Fleischmann
+    !
+    ! EMAIL       :  fleischmann@arch.ethz.ch
+    !
+    ! HISTORY     :  2026.10.21
+    !
+    ! Copyright   :  ETH Zurich (CH) 2026
+    !
+    !***********************************************************************************
+
+    !************************************************
+    ! Declaration :     tooldata
+    !************************************************
+    !
+    TASK PERS tooldata t_MAS_Tip := [TRUE,[[10.90397,-40.58237,151.8344],[1,0,0,0]],[0.5,[0,0,50],[1,0,0,0],0,0,0]];
+    TASK PERS tooldata t_MAS_Pen:=[TRUE,[[0,1,136.905670179],[1,0,0,0]],[0.5,[23,0,102],[1,0,0,0],0,0,0]];
+
+    !************************************************
+    ! Declaration :     wobjdata
+    !************************************************
+    !
+    TASK PERS wobjdata ob_MAS_Paper:=[FALSE,TRUE,"",[[805,-498.5,0.2],[-1,0,0,0]],[[0,0,0],[1,0,0,0]]];
+
+ENDMODULE

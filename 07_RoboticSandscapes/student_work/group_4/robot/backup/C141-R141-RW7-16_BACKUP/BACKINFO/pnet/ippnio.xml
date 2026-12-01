@@ -1,0 +1,372 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<IPPNIO xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Version>
+    <IOSS Version="1.5.2-1158"></IOSS>
+  </Version>
+  <ARs>
+    <AR BlVers="256" ARTyp="IO_AR_SINGLE" ARUID="1" MulWrt="true" PRL="NO">
+      <ARUUID d1="3119305029" d2="3080" d3="17121" d4="148" d5="213" d6="72" d7="34" d8="82" d9="164" d10="243" d11="162"></ARUUID>
+      <ARProp State="PRIMARY" SVTO="NOT_ALLOWED" PSrv="CM_INITIATOR" DRate="DR_AT_LEAST_100_MBIT" CRTr="SRT_TRANSPORT" CfgDiff="NOT_ALLOWED" LogConStat="YES" IgnFS="NO" Safety="NO" StartAR="YES" AdvStUpMd="ADVANCED"></ARProp>
+      <CRs CRCnt="2">
+        <CRPara BlVers="256" CRID="1" RTCls="RT_CLASS2_RTC" MdRedn="false" CRTyp="INPUT_CR" DatLn="60" FrID="36864" SndClc="32" RedRat="8" Phs="8" Seq="0" FrOffst="BEST_EFFORT" WtchD="24" DatHld="24">
+          <CRHdr VLID="NO_VLANID" CRPrio="IOCR_PRIORITY"></CRHdr>
+          <MCAddr d1="0" d2="0" d3="0" d4="0" d5="0" d6="0"></MCAddr>
+          <RelAPICRs APICnt="1">
+            <APICR API="0">
+              <RelDatas RelDatCnt="12">
+                <RelDat SlNr="0" SSlNr="1"></RelDat>
+                <RelDat SlNr="0" SSlNr="32768"></RelDat>
+                <RelDat SlNr="0" SSlNr="32769"></RelDat>
+                <RelDat SlNr="0" SSlNr="32770"></RelDat>
+                <RelDat SlNr="1" SSlNr="1"></RelDat>
+                <RelDat SlNr="3" SSlNr="1"></RelDat>
+                <RelDat SlNr="3" SSlNr="2"></RelDat>
+                <RelDat SlNr="4" SSlNr="1"></RelDat>
+                <RelDat SlNr="4" SSlNr="2"></RelDat>
+                <RelDat SlNr="5" SSlNr="1"></RelDat>
+                <RelDat SlNr="6" SSlNr="1"></RelDat>
+                <RelDat SlNr="6" SSlNr="2"></RelDat>
+              </RelDatas>
+              <RelIOCSs RelIOCSCnt="3">
+                <RelIOCS SlNr="2" SSlNr="1"></RelIOCS>
+                <RelIOCS SlNr="7" SSlNr="1"></RelIOCS>
+                <RelIOCS SlNr="8" SSlNr="1"></RelIOCS>
+              </RelIOCSs>
+            </APICR>
+          </RelAPICRs>
+        </CRPara>
+        <CRPara BlVers="256" CRID="1" RTCls="RT_CLASS2_RTC" MdRedn="false" CRTyp="OUTPUT_CR" DatLn="24" FrID="65535" SndClc="32" RedRat="8" Phs="8" Seq="0" FrOffst="BEST_EFFORT" WtchD="24" DatHld="24">
+          <CRHdr VLID="NO_VLANID" CRPrio="IOCR_PRIORITY"></CRHdr>
+          <MCAddr d1="0" d2="0" d3="0" d4="0" d5="0" d6="0"></MCAddr>
+          <RelAPICRs APICnt="1">
+            <APICR API="0">
+              <RelDatas RelDatCnt="3">
+                <RelDat SlNr="2" SSlNr="1"></RelDat>
+                <RelDat SlNr="7" SSlNr="1"></RelDat>
+                <RelDat SlNr="8" SSlNr="1"></RelDat>
+              </RelDatas>
+              <RelIOCSs RelIOCSCnt="12">
+                <RelIOCS SlNr="0" SSlNr="1"></RelIOCS>
+                <RelIOCS SlNr="0" SSlNr="32768"></RelIOCS>
+                <RelIOCS SlNr="0" SSlNr="32769"></RelIOCS>
+                <RelIOCS SlNr="0" SSlNr="32770"></RelIOCS>
+                <RelIOCS SlNr="1" SSlNr="1"></RelIOCS>
+                <RelIOCS SlNr="3" SSlNr="1"></RelIOCS>
+                <RelIOCS SlNr="3" SSlNr="2"></RelIOCS>
+                <RelIOCS SlNr="4" SSlNr="1"></RelIOCS>
+                <RelIOCS SlNr="4" SSlNr="2"></RelIOCS>
+                <RelIOCS SlNr="5" SSlNr="1"></RelIOCS>
+                <RelIOCS SlNr="6" SSlNr="1"></RelIOCS>
+                <RelIOCS SlNr="6" SSlNr="2"></RelIOCS>
+              </RelIOCSs>
+            </APICR>
+          </RelAPICRs>
+        </CRPara>
+      </CRs>
+      <ModParas ModParCnt="9">
+        <ModPara SlNr="0" ModuleTargetID="DAP 9"></ModPara>
+        <ModPara SlNr="1" ModuleTargetID="EL1008" Name="EL1008"></ModPara>
+        <ModPara SlNr="2" ModuleTargetID="EL2008" Name="EL2008"></ModPara>
+        <ModPara SlNr="3" ModuleTargetID="EL3002" Name="EL3002"></ModPara>
+        <ModPara SlNr="4" ModuleTargetID="EL3022" Name="EL3022"></ModPara>
+        <ModPara SlNr="5" ModuleTargetID="EL3202" Name="EL3202"></ModPara>
+        <ModPara SlNr="6" ModuleTargetID="EL3314" Name="EL3314"></ModPara>
+        <ModPara SlNr="7" ModuleTargetID="EL4002" Name="EL4002"></ModPara>
+        <ModPara SlNr="8" ModuleTargetID="EL4022" Name="EL4022"></ModPara>
+      </ModParas>
+      <SMParas SMCnt="9">
+        <SMPara>
+          <RelAPISMs BlVers="256" RelAPICnt="1">
+            <APISM API="0" SlNr="0" ModID="12" ModProp="0">
+              <SMs SMCnt="4">
+                <SMDes SSlNr="32768" SMID="32768" NdID="1" SubmoduleItemTarget="IDS_IF_2_EK9300_V2.43">
+                  <SMProp Shar="INVALID" SMTyp="NO_IO"></SMProp>
+                  <SMElDess ElCnt="2">
+                    <SMElDes Intpret="IOPS" Descr="DATA_INPUT" Len="1" Offst="54"></SMElDes>
+                    <SMElDes Intpret="IOCS" Descr="DATA_OUTPUT" Len="1" Offst="0"></SMElDes>
+                  </SMElDess>
+                </SMDes>
+                <SMDes SSlNr="32769" SMID="32769" NdID="2" SubmoduleItemTarget="IDS_P1_2_V243">
+                  <SMProp Shar="INVALID" SMTyp="NO_IO"></SMProp>
+                  <SMElDess ElCnt="2">
+                    <SMElDes Intpret="IOPS" Descr="DATA_INPUT" Len="1" Offst="55"></SMElDes>
+                    <SMElDes Intpret="IOCS" Descr="DATA_OUTPUT" Len="1" Offst="1"></SMElDes>
+                  </SMElDess>
+                </SMDes>
+                <SMDes SSlNr="32770" SMID="32770" NdID="3" SubmoduleItemTarget="IDS_P2_2_V243">
+                  <SMProp Shar="INVALID" SMTyp="NO_IO"></SMProp>
+                  <SMElDess ElCnt="2">
+                    <SMElDes Intpret="IOPS" Descr="DATA_INPUT" Len="1" Offst="56"></SMElDes>
+                    <SMElDes Intpret="IOCS" Descr="DATA_OUTPUT" Len="1" Offst="2"></SMElDes>
+                  </SMElDess>
+                </SMDes>
+                <SMDes SSlNr="1" SMID="1" NdID="4" SubmoduleItemTarget="DAP 9">
+                  <SMProp Shar="NO_SHARED_INPUT" SMTyp="INPUT"></SMProp>
+                  <SMElDess ElCnt="3">
+                    <SMElDes Intpret="DATA" Descr="DATA_INPUT" Len="4" Offst="3"></SMElDes>
+                    <SMElDes Intpret="IOPS" Descr="DATA_INPUT" Len="1" Offst="7"></SMElDes>
+                    <SMElDes Intpret="IOCS" Descr="DATA_OUTPUT" Len="1" Offst="3"></SMElDes>
+                  </SMElDess>
+                </SMDes>
+              </SMs>
+            </APISM>
+          </RelAPISMs>
+        </SMPara>
+        <SMPara>
+          <RelAPISMs BlVers="256" RelAPICnt="1">
+            <APISM API="0" SlNr="1" ModID="66060288" ModProp="0">
+              <SMs SMCnt="1">
+                <SMDes SSlNr="1" SMID="810680321" NdID="5" SubmoduleItemTarget="EL1008">
+                  <SMProp Shar="NO_SHARED_INPUT" SMTyp="INPUT"></SMProp>
+                  <SMElDess ElCnt="3">
+                    <SMElDes Intpret="DATA" Descr="DATA_INPUT" Len="1" Offst="8"></SMElDes>
+                    <SMElDes Intpret="IOPS" Descr="DATA_INPUT" Len="1" Offst="9"></SMElDes>
+                    <SMElDes Intpret="IOCS" Descr="DATA_OUTPUT" Len="1" Offst="4"></SMElDes>
+                  </SMElDess>
+                </SMDes>
+              </SMs>
+            </APISM>
+          </RelAPISMs>
+        </SMPara>
+        <SMPara>
+          <RelAPISMs BlVers="256" RelAPICnt="1">
+            <APISM API="0" SlNr="2" ModID="131596288" ModProp="0">
+              <SMs SMCnt="1">
+                <SMDes SSlNr="1" SMID="810680321" NdID="6" SubmoduleItemTarget="EL2008">
+                  <SMProp Shar="INVALID" SMTyp="OUTPUT"></SMProp>
+                  <SMElDess ElCnt="3">
+                    <SMElDes Intpret="IOCS" Descr="DATA_INPUT" Len="1" Offst="0"></SMElDes>
+                    <SMElDes Intpret="DATA" Descr="DATA_OUTPUT" Len="1" Offst="12"></SMElDes>
+                    <SMElDes Intpret="IOPS" Descr="DATA_OUTPUT" Len="1" Offst="13"></SMElDes>
+                  </SMElDess>
+                </SMDes>
+              </SMs>
+            </APISM>
+          </RelAPISMs>
+        </SMPara>
+        <SMPara>
+          <RelAPISMs BlVers="256" RelAPICnt="1">
+            <APISM API="0" SlNr="3" ModID="196739072" ModProp="0">
+              <SMs SMCnt="2">
+                <SMDes SSlNr="1" SMID="810680321" NdID="7" SubmoduleItemTarget="EL3002">
+                  <SMProp Shar="INVALID" SMTyp="NO_IO"></SMProp>
+                  <SMElDess ElCnt="2">
+                    <SMElDes Intpret="IOPS" Descr="DATA_INPUT" Len="1" Offst="57"></SMElDes>
+                    <SMElDes Intpret="IOCS" Descr="DATA_OUTPUT" Len="1" Offst="5"></SMElDes>
+                  </SMElDess>
+                </SMDes>
+                <SMDes SSlNr="2" SMID="810713105" NdID="8" SubmoduleItemTarget="RealSubMod_17">
+                  <SMProp Shar="NO_SHARED_INPUT" SMTyp="INPUT"></SMProp>
+                  <SMElDess ElCnt="3">
+                    <SMElDes Intpret="DATA" Descr="DATA_INPUT" Len="8" Offst="10"></SMElDes>
+                    <SMElDes Intpret="IOPS" Descr="DATA_INPUT" Len="1" Offst="18"></SMElDes>
+                    <SMElDes Intpret="IOCS" Descr="DATA_OUTPUT" Len="1" Offst="6"></SMElDes>
+                  </SMElDess>
+                </SMDes>
+              </SMs>
+            </APISM>
+          </RelAPISMs>
+        </SMPara>
+        <SMPara>
+          <RelAPISMs BlVers="256" RelAPICnt="1">
+            <APISM API="0" SlNr="4" ModID="198049792" ModProp="0">
+              <SMs SMCnt="2">
+                <SMDes SSlNr="1" SMID="810680321" NdID="9" SubmoduleItemTarget="EL3022">
+                  <SMProp Shar="INVALID" SMTyp="NO_IO"></SMProp>
+                  <SMElDess ElCnt="2">
+                    <SMElDes Intpret="IOPS" Descr="DATA_INPUT" Len="1" Offst="58"></SMElDes>
+                    <SMElDes Intpret="IOCS" Descr="DATA_OUTPUT" Len="1" Offst="7"></SMElDes>
+                  </SMElDess>
+                </SMDes>
+                <SMDes SSlNr="2" SMID="810713105" NdID="10" SubmoduleItemTarget="RealSubMod_17">
+                  <SMProp Shar="NO_SHARED_INPUT" SMTyp="INPUT"></SMProp>
+                  <SMElDess ElCnt="3">
+                    <SMElDes Intpret="DATA" Descr="DATA_INPUT" Len="8" Offst="19"></SMElDes>
+                    <SMElDes Intpret="IOPS" Descr="DATA_INPUT" Len="1" Offst="27"></SMElDes>
+                    <SMElDes Intpret="IOCS" Descr="DATA_OUTPUT" Len="1" Offst="8"></SMElDes>
+                  </SMElDess>
+                </SMDes>
+              </SMs>
+            </APISM>
+          </RelAPISMs>
+        </SMPara>
+        <SMPara>
+          <RelAPISMs BlVers="256" RelAPICnt="1">
+            <APISM API="0" SlNr="5" ModID="209846272" ModProp="0">
+              <SMs SMCnt="1">
+                <SMDes SSlNr="1" SMID="810680321" NdID="11" SubmoduleItemTarget="EL3202">
+                  <SMProp Shar="NO_SHARED_INPUT" SMTyp="INPUT"></SMProp>
+                  <SMElDess ElCnt="3">
+                    <SMElDes Intpret="DATA" Descr="DATA_INPUT" Len="8" Offst="28"></SMElDes>
+                    <SMElDes Intpret="IOPS" Descr="DATA_INPUT" Len="1" Offst="36"></SMElDes>
+                    <SMElDes Intpret="IOCS" Descr="DATA_OUTPUT" Len="1" Offst="9"></SMElDes>
+                  </SMElDess>
+                </SMDes>
+              </SMs>
+            </APISM>
+          </RelAPISMs>
+        </SMPara>
+        <SMPara>
+          <RelAPISMs BlVers="256" RelAPICnt="1">
+            <APISM API="0" SlNr="6" ModID="217186304" ModProp="0">
+              <SMs SMCnt="2">
+                <SMDes SSlNr="1" SMID="810680321" NdID="12" SubmoduleItemTarget="EL3314">
+                  <SMProp Shar="INVALID" SMTyp="NO_IO"></SMProp>
+                  <SMElDess ElCnt="2">
+                    <SMElDes Intpret="IOPS" Descr="DATA_INPUT" Len="1" Offst="59"></SMElDes>
+                    <SMElDes Intpret="IOCS" Descr="DATA_OUTPUT" Len="1" Offst="10"></SMElDes>
+                  </SMElDess>
+                </SMDes>
+                <SMDes SSlNr="2" SMID="810713131" NdID="13" SubmoduleItemTarget="RealSubMod_43">
+                  <SMProp Shar="NO_SHARED_INPUT" SMTyp="INPUT"></SMProp>
+                  <SMElDess ElCnt="3">
+                    <SMElDes Intpret="DATA" Descr="DATA_INPUT" Len="16" Offst="37"></SMElDes>
+                    <SMElDes Intpret="IOPS" Descr="DATA_INPUT" Len="1" Offst="53"></SMElDes>
+                    <SMElDes Intpret="IOCS" Descr="DATA_OUTPUT" Len="1" Offst="11"></SMElDes>
+                  </SMElDess>
+                </SMDes>
+              </SMs>
+            </APISM>
+          </RelAPISMs>
+        </SMPara>
+        <SMPara>
+          <RelAPISMs BlVers="256" RelAPICnt="1">
+            <APISM API="0" SlNr="7" ModID="262275072" ModProp="0">
+              <SMs SMCnt="1">
+                <SMDes SSlNr="1" SMID="810680321" NdID="14" SubmoduleItemTarget="EL4002">
+                  <SMProp Shar="INVALID" SMTyp="OUTPUT"></SMProp>
+                  <SMElDess ElCnt="3">
+                    <SMElDes Intpret="IOCS" Descr="DATA_INPUT" Len="1" Offst="1"></SMElDes>
+                    <SMElDes Intpret="DATA" Descr="DATA_OUTPUT" Len="4" Offst="14"></SMElDes>
+                    <SMElDes Intpret="IOPS" Descr="DATA_OUTPUT" Len="1" Offst="18"></SMElDes>
+                  </SMElDess>
+                </SMDes>
+              </SMs>
+            </APISM>
+          </RelAPISMs>
+        </SMPara>
+        <SMPara>
+          <RelAPISMs BlVers="256" RelAPICnt="1">
+            <APISM API="0" SlNr="8" ModID="263585792" ModProp="0">
+              <SMs SMCnt="1">
+                <SMDes SSlNr="1" SMID="810680321" NdID="15" SubmoduleItemTarget="EL4022">
+                  <SMProp Shar="INVALID" SMTyp="OUTPUT"></SMProp>
+                  <SMElDess ElCnt="3">
+                    <SMElDes Intpret="IOCS" Descr="DATA_INPUT" Len="1" Offst="2"></SMElDes>
+                    <SMElDes Intpret="DATA" Descr="DATA_OUTPUT" Len="4" Offst="19"></SMElDes>
+                    <SMElDes Intpret="IOPS" Descr="DATA_OUTPUT" Len="1" Offst="23"></SMElDes>
+                  </SMElDess>
+                </SMDes>
+              </SMs>
+            </APISM>
+          </RelAPISMs>
+        </SMPara>
+      </SMParas>
+      <AlCRParas AlCRCnt="1">
+        <AlCRPara BlVers="256" AlCRPrTp="DATA_RTA_PDU" Prio="USER_PRIORITY" RTATmout="500" Retr="3" LocAlRef="0" MaxAlLen="200"></AlCRPara>
+      </AlCRParas>
+      <DevParas>
+        <DevPara DevID="9153" VndID="288" DevIns="0" StatNLen="13" StatN="pnet-dev-c141" IPovDNS="false" GsdFile="GSDML-V2.43-beckhoff-EK9300-20250128.xml" UseIODevIpAdr="NO" CfgName="pnet_dev_c141">
+          <IP d1="192" d2="168" d3="10" d4="11"></IP>
+          <Mask d1="255" d2="255" d3="255" d4="0"></Mask>
+          <Gate d1="192" d2="168" d3="10" d4="1"></Gate>
+        </DevPara>
+      </DevParas>
+      <ARParas ARParCnt="31">
+        <ARPara SlNr="0" SSlNr="1" Idx="8193" ParaLen="4">
+          <Para>0A010000</Para>
+        </ARPara>
+        <ARPara SlNr="0" SSlNr="1" Idx="8208" ParaLen="64">
+          <Para>00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000</Para>
+        </ARPara>
+        <ARPara SlNr="0" SSlNr="32768" Idx="32881" ParaLen="12">
+          <Para>025000080100000000000001</Para>
+        </ARPara>
+        <ARPara SlNr="0" SSlNr="32768" Idx="32850" ParaLen="40">
+          <Para>0211002401000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000000009696F63646F6D61696E0000</Para>
+        </ARPara>
+        <ARPara SlNr="2" SSlNr="1" Idx="8192" ParaLen="4">
+          <Para>00000000</Para>
+        </ARPara>
+        <ARPara SlNr="3" SSlNr="2" Idx="8194" ParaLen="8">
+          <Para>0200010006000100</Para>
+        </ARPara>
+        <ARPara SlNr="3" SSlNr="2" Idx="8200" ParaLen="6">
+          <Para>0200001A021A</Para>
+        </ARPara>
+        <ARPara SlNr="3" SSlNr="2" Idx="12288" ParaLen="52">
+          <Para>AFFE1E0004000100060003000A0001000C0001000E00020010000100120001001800200400000001000000000000000000004000</Para>
+        </ARPara>
+        <ARPara SlNr="3" SSlNr="2" Idx="12304" ParaLen="52">
+          <Para>AFFE1E0004000100060003000A0001000C0001000E00020010000100120001001800200400000001000000000000000000004000</Para>
+        </ARPara>
+        <ARPara SlNr="4" SSlNr="2" Idx="8194" ParaLen="8">
+          <Para>0200010006000100</Para>
+        </ARPara>
+        <ARPara SlNr="4" SSlNr="2" Idx="8200" ParaLen="6">
+          <Para>0200001A021A</Para>
+        </ARPara>
+        <ARPara SlNr="4" SSlNr="2" Idx="12288" ParaLen="52">
+          <Para>AFFE1E0004000100060003000A0001000C0001000E00020010000100120001001800200400000001000000000000000000004000</Para>
+        </ARPara>
+        <ARPara SlNr="4" SSlNr="2" Idx="12304" ParaLen="52">
+          <Para>AFFE1E0004000100060003000A0001000C0001000E00020010000100120001001800200400000001000000000000000000004000</Para>
+        </ARPara>
+        <ARPara SlNr="5" SSlNr="1" Idx="8194" ParaLen="8">
+          <Para>0200010006000100</Para>
+        </ARPara>
+        <ARPara SlNr="5" SSlNr="1" Idx="12288" ParaLen="76">
+          <Para>AFFE2E0004000100060003000A0001000C0001000E00020010000200120001001400020016000200180002001A0001001B00000400000001000000000000000000000000FFFF000000000000</Para>
+        </ARPara>
+        <ARPara SlNr="5" SSlNr="1" Idx="12304" ParaLen="76">
+          <Para>AFFE2E0004000100060003000A0001000C0001000E00020010000200120001001400020016000200180002001A0001001B00000400000001000000000000000000000000FFFF000000000000</Para>
+        </ARPara>
+        <ARPara SlNr="6" SSlNr="2" Idx="8194" ParaLen="16">
+          <Para>02000100060001000A0001000E000100</Para>
+        </ARPara>
+        <ARPara SlNr="6" SSlNr="2" Idx="8199" ParaLen="2">
+          <Para>0000</Para>
+        </ARPara>
+        <ARPara SlNr="6" SSlNr="2" Idx="8200" ParaLen="10">
+          <Para>0400001A011A021A031A</Para>
+        </ARPara>
+        <ARPara SlNr="6" SSlNr="2" Idx="12288" ParaLen="58">
+          <Para>AFFE220004000100060003000A0001000C0001000E000200100001001200020014000200190000040000000100000000000000000000FFFF0000</Para>
+        </ARPara>
+        <ARPara SlNr="6" SSlNr="2" Idx="12304" ParaLen="58">
+          <Para>AFFE220004000100060003000A0001000C0001000E000200100001001200020014000200190000040000000100000000000000000000FFFF0000</Para>
+        </ARPara>
+        <ARPara SlNr="6" SSlNr="2" Idx="12320" ParaLen="58">
+          <Para>AFFE220004000100060003000A0001000C0001000E000200100001001200020014000200190000040000000100000000000000000000FFFF0000</Para>
+        </ARPara>
+        <ARPara SlNr="6" SSlNr="2" Idx="12336" ParaLen="58">
+          <Para>AFFE220004000100060003000A0001000C0001000E000200100001001200020014000200190000040000000100000000000000000000FFFF0000</Para>
+        </ARPara>
+        <ARPara SlNr="7" SSlNr="1" Idx="8195" ParaLen="8">
+          <Para>0000010002000100</Para>
+        </ARPara>
+        <ARPara SlNr="7" SSlNr="1" Idx="8201" ParaLen="6">
+          <Para>010000000000</Para>
+        </ARPara>
+        <ARPara SlNr="7" SSlNr="1" Idx="12288" ParaLen="46">
+          <Para>AFFE1A0004000100060003000A0001000C0002000E00010010000200160080000000000100000000FFFF0000FFFF</Para>
+        </ARPara>
+        <ARPara SlNr="7" SSlNr="1" Idx="12304" ParaLen="46">
+          <Para>AFFE1A0004000100060003000A0001000C0002000E00010010000200160080000000000100000000FFFF0000FFFF</Para>
+        </ARPara>
+        <ARPara SlNr="8" SSlNr="1" Idx="8195" ParaLen="8">
+          <Para>0000010002000100</Para>
+        </ARPara>
+        <ARPara SlNr="8" SSlNr="1" Idx="8201" ParaLen="6">
+          <Para>010000000000</Para>
+        </ARPara>
+        <ARPara SlNr="8" SSlNr="1" Idx="12288" ParaLen="46">
+          <Para>AFFE1A0004000100060003000A0001000C0002000E00010010000200160080000000000100000000FFFF0000FFFF</Para>
+        </ARPara>
+        <ARPara SlNr="8" SSlNr="1" Idx="12304" ParaLen="46">
+          <Para>AFFE1A0004000100060003000A0001000C0002000E00010010000200160080000000000100000000FFFF0000FFFF</Para>
+        </ARPara>
+      </ARParas>
+    </AR>
+  </ARs>
+</IPPNIO>

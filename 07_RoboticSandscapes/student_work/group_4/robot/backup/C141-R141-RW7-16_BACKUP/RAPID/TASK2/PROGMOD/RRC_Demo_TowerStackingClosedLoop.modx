@@ -1,0 +1,166 @@
+MODULE RRC_Demo_TowerStackingClosedLoop
+    !***********************************************************************************
+    !
+    ! ETH Zurich / Robotic Fabrication Lab
+    ! HIB C 13 / Stefano-Franscini-Platz 1
+    ! CH-8093 Zurich
+    !
+    !***********************************************************************************
+    !
+    ! PROJECT     :  Rob|Arch 2024
+    !
+    ! FUNCTION    :  Rob|Arch specific modul to demonstrat custom instructions move_search
+    !
+    ! AUTHOR      :  Philippe Fleischmann
+    !
+    ! EMAIL       :  rrc@arch.ethz.ch
+    !
+    ! HISTORY     :  2024.05.22
+    !
+    ! Copyright   :  ETH Zurich (CH) and Carleton University (CA) 2024
+    !                - Sheryl Boyle (CSALT)
+    !                - Philippe Fleischmann (RFL)
+    !                - Adonis Lau (CSALT)
+    !                - Michael Lyrenmann (RFL)
+    !
+    !***********************************************************************************
+
+    !************************************************
+    ! Declaration :     string
+    !************************************************
+    !
+    CONST string st_Demo_Header:="Demo";
+
+    !************************************************
+    ! Declaration :     tooldata
+    !************************************************
+    !
+    TASK PERS tooldata t_ZIM_Gripper_1_Sensor_:=[TRUE,[[-4.5,1.5,152],[1,0,0,0]],[0.001,[0,0,0.001],[1,0,0,0],0,0,0]];
+    ! 120mm working distance
+    ! TASK PERS tooldata t_ZIM_Gripper_1_SearchPoint:=[TRUE,[[-4.5,1.5,285],[1,0,0,0]],[0.001,[0,0,0.001],[1,0,0,0],0,0,0]];
+    TASK PERS tooldata t_ZIM_Gripper_1_SearchLine:=[TRUE,[[-4.5,1.5,250],[1,0,0,0]],[0.001,[0,0,0.001],[1,0,0,0],0,0,0]];
+    TASK PERS tooldata t_ZIM_Gripper_1_SearchPoint:=[TRUE,[[-2.5,0,199],[1,0,0,0]],[0.001,[0,0,0.001],[1,0,0,0],0,0,0]];
+    !
+    ! Calibration error =   0.88 
+    ! TASK PERS wobjdata ob_Demo_SensorCalibration:=[FALSE,TRUE,"",[[500,-250,0],[1,0,0,0]],[[0,0,0],[1,0,0,0]]];
+    !* TASK PERS tooldata t_ZIM_Gripper_1_SearchPointCal:=[TRUE,[[-4.5,1.5,285.88],[1,0,0,0]],[0.001,[0,0,0.001],[1,0,0,0],0,0,0]];
+    !
+    ! Calibration error =   -2.57
+    ! TASK PERS wobjdata ob_Demo_Buildspace := [FALSE,TRUE,"",[[500,-250,0],[1,0,0,0]],[[0,0,3],[1,0,0,0]]];
+    !* TASK PERS tooldata t_ZIM_Gripper_1_SearchPointCal:=[TRUE,[[-4.5,1.5,282.43],[1,0,0,0]],[0.001,[0,0,0.001],[1,0,0,0],0,0,0]];
+
+    !
+    ! Calibration error =   4.07
+    ! TASK PERS wobjdata ob_Demo_Buildspace := [FALSE,TRUE,"",[[500,-250,0],[1,0,0,0]],[[0,0,3],[1,0,0,0]]];
+    !* TASK PERS tooldata t_ZIM_Gripper_1_SearchPointCal:=[TRUE,[[-2.5,0,203.07],[1,0,0,0]],[0.001,[0,0,0.001],[1,0,0,0],0,0,0]];
+
+    ! Calibration error = 0.68
+    ! TASK PERS wobjdata ob_Demo_Buildspace := [FALSE,TRUE,"",[[500,-250,0],[1,0,0,0]],[[0,0,3],[1,0,0,0]]];
+    TASK PERS tooldata t_ZIM_Gripper_1_SearchLineCal:=[TRUE,[[-4.5,1.5,250.68],[1,0,0,0]],[0.001,[0,0,0.001],[1,0,0,0],0,0,0]];
+
+    !************************************************
+    ! Declaration :     wobjdata
+    !************************************************
+    !
+    TASK PERS wobjdata ob_Demo_SensorCalibration:=[FALSE,TRUE,"",[[500,-250,0],[1,0,0,0]],[[0,0,0],[1,0,0,0]]];
+
+    !************************************************
+    ! Function    :     Move to (MoveL or MoveJ)
+    ! Programmer  :     Philippe Fleischmann
+    ! Date        :     2019.02.22
+    !***************** ETH Zurich *******************
+    !
+    PROC r_Demo_MoveSearch()
+        VAR robtarget pFastSearchPoint;
+        VAR robtarget pFineSearchPoint;
+        VAR num nSearchOffset;
+        VAR num nSearchDistance;
+        VAR num nFastSearch;
+        VAR num nFineSearch;
+        VAR speeddata vFastSearch;
+        VAR speeddata vFineSearch;
+        !
+        ! Set search speed
+        vFastSearch:=v5;
+        vFastSearch.v_tcp:=10;
+        vFineSearch:=v5;
+        vFineSearch.v_tcp:=1;
+        !
+        ! Read and set robtarget
+        r_RRC_RASRobtarget\stMoveType:=bm_RRC_RecBufferRob{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf}.Data.st1;
+        !
+        ! Read and set tcp speed
+        r_RRC_RasTCPSpeed bm_RRC_RecBufferRob{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf}.Data.V14;
+        !
+        ! Read and set zone
+        r_RRC_RasZone bm_RRC_RecBufferRob{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf}.Data.V15;
+        !
+        ! Read search distance
+        nSearchOffset:=bm_RRC_RecBufferRob{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf}.Data.V16;
+        !
+        ! Read search distance
+        nSearchDistance:=bm_RRC_RecBufferRob{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf}.Data.V17;
+        !
+        ! Write user information to event log
+        ErrWrite\I,st_Demo_Header+" "+"Search offset = "+NumToStr(nSearchOffset,1)+"mm","Add here your description.";
+        ErrWrite\I,st_Demo_Header+" "+"Search distance = "+NumToStr(nSearchDistance,1)+"mm","Add here your description.";
+        !
+        ! Deactivate configuration check
+        ConfL\Off;
+        !
+        ! Move start point robot
+        MoveL RelTool(p_RRC_Act,0,0,-nSearchOffset),v_RRC_Act,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        !
+        ! Fast Search
+        SearchL\Stop,diUnitC141In9\PosFlank,pFastSearchPoint,RelTool(p_RRC_Act,0,0,-nSearchOffset+nSearchDistance),vFastSearch,t_RRC_Act\WObj:=ob_RRC_Act;
+        !
+        ! Fine search
+        SearchL\Stop,diUnitC141In9\NegFlank,pFineSearchPoint,RelTool(p_RRC_Act,0,0,-nSearchOffset),vFineSearch,t_RRC_Act\WObj:=ob_RRC_Act;
+        !
+        ! Activate configuration check
+        ConfL\On;
+        !
+        ! Feed search points back
+        nFastSearch:=Round(pFastSearchPoint.trans.z\Dec:=2);
+        r_RRC_FAddString "Fast search = ";
+        r_RRC_FAddValue nFastSearch;
+        ErrWrite\I,st_Demo_Header+" "+"Fast search = "+NumToStr(nFastSearch,2)+"mm","Add here your description.";
+        !
+        nFineSearch:=Round(pFineSearchPoint.trans.z\Dec:=2);
+        r_RRC_FAddString "Fine search = ";
+        r_RRC_FAddValue nFineSearch;
+        ErrWrite\I,st_Demo_Header+" "+"Fine search = "+NumToStr(nFineSearch,2)+"mm","Add here your description.";
+        !
+        ! Feedback
+        IF bm_RRC_RecBufferRob{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf}.Data.F_Lev>0 THEN
+            !
+            ! Instruction done
+            r_RRC_FDone;
+            !
+            ! Check additional feedback
+            IF bm_RRC_RecBufferRob{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf}.Data.F_Lev>1 THEN
+                !
+                ! Cenerate feedback
+                TEST bm_RRC_RecBufferRob{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf}.Data.F_Lev
+                DEFAULT:
+                    !
+                    ! Not defined
+                    !
+                    ! Feedback not supported
+                    r_RRC_FError;
+                ENDTEST
+            ENDIF
+            !
+            ! Move message in send buffer
+            r_RRC_MovMsgToSenBufRob n_RRC_ChaNr;
+        ENDIF
+        RETURN ;
+    ERROR
+
+        IF ERRNO=ERR_WHLSEARCH ErrWrite\I,st_Demo_Header+" "+"Search error!","Add here your description.";
+
+        TRYNEXT;
+
+    ENDPROC
+
+ENDMODULE

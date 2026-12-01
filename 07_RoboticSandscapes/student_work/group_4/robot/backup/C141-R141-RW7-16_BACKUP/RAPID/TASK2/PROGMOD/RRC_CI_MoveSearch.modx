@@ -1,0 +1,193 @@
+MODULE RRC_CI_MoveSearch
+    !***********************************************************************************
+    !
+    ! ETH Zurich / Robotic Fabrication Lab
+    ! HIB C 13 / Stefano-Franscini-Platz 1
+    ! CH-8093 Zurich
+    !
+    !***********************************************************************************
+    !
+    ! PROJECT     :  Rapid Robot Communication - Custom Instruction (RRC_CI)
+    !
+    ! FUNCTION    :  Custom instructions move search
+    !
+    ! AUTHOR      :  Philippe Fleischmann
+    !
+    ! EMAIL       :  rrc@arch.ethz.ch
+    !
+    ! Date        :  2025.09.05
+    !
+    ! Copyright   :  ETH Zurich (CH) and Carleton University (CA) 2025
+    !                - Philippe Fleischmann (RFL)
+    !                - Michael Lyrenmann (RFL)
+    !                - Sheryl Boyle (CSALT)
+    !                - Adonis Lau (CSALT)
+    !
+    !***********************************************************************************
+
+    !************************************************
+    ! Declaration :     string
+    !************************************************
+    !
+    CONST string st_RRC_CI_Header:="RRC_CI_MoveSearch";
+
+    !************************************************
+    ! Declaration :     signaldo
+    !************************************************
+    !
+    VAR signaldi di_RRC_CI_SearchSensor;
+
+    !************************************************
+    ! Function    :     Zimmer Gripper initialization
+    ! Programmer  :     Philippe Fleischmann
+    ! Date        :     2025.09.05
+    !***************** ETH Zurich *******************
+    !
+    PROC r_RRC_CI_MoveSearchInit(\switch NoRRC)
+        !
+        ! Set signals
+        AliasIO diUnitC141In9,di_RRC_CI_SearchSensor;
+        !
+        ! If no _rrc call finish routine here
+        IF Present(NoRRC) RETURN ;
+        !
+        ! Feedback
+        IF bm_RRC_RecBufferRob{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf}.Data.F_Lev>0 THEN
+            !
+            ! Cenerate feedback
+            TEST bm_RRC_RecBufferRob{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf}.Data.F_Lev
+            CASE 1:
+                !
+                ! Instruction done
+                r_RRC_FDone;
+            DEFAULT:
+                !
+                ! Feedback not supported
+                r_RRC_FError;
+            ENDTEST
+            !
+            ! Move message in send buffer
+            r_RRC_MovMsgToSenBufRob n_RRC_ChaNr;
+        ENDIF
+        RETURN ;
+    ERROR
+        ! Placeholder for Error Code...
+    ENDPROC
+
+    !************************************************
+    ! Function    :     RRC_CI MoveSearch (SearchL or SearchJ)
+    ! Programmer  :     Philippe Fleischmann
+    ! Date        :     2025.09.05
+    !***************** ETH Zurich *******************
+    !
+    PROC r_RRC_CI_MoveSearch()
+        VAR robtarget pFastSearchPoint;
+        VAR robtarget pFineSearchPoint;
+        VAR num nSearchOffset;
+        VAR num nSearchDistance;
+        VAR num nFastSearch;
+        VAR num nFineSearch;
+        VAR speeddata vFastSearch;
+        VAR speeddata vFineSearch;
+        !
+        ! Set search speed
+        vFastSearch:=v5;
+        vFastSearch.v_tcp:=10;
+        vFineSearch:=v5;
+        vFineSearch.v_tcp:=1;
+        !
+        ! Read and set robtarget
+        r_RRC_RASRobtarget\stMoveType:=bm_RRC_RecBufferRob{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf}.Data.st1;
+        !
+        ! Read and set tcp speed
+        r_RRC_RasTCPSpeed bm_RRC_RecBufferRob{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf}.Data.V14;
+        !
+        ! Read and set zone
+        r_RRC_RasZone bm_RRC_RecBufferRob{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf}.Data.V15;
+        !
+        ! Read search distance
+        nSearchOffset:=bm_RRC_RecBufferRob{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf}.Data.V16;
+        !
+        ! Read search distance
+        nSearchDistance:=bm_RRC_RecBufferRob{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf}.Data.V17;
+        !
+        ! Write user information to event log
+        ErrWrite\I,st_RRC_CI_Header+" "+"Search offset = "+NumToStr(nSearchOffset,1)+"mm","Add here your description.";
+        ErrWrite\I,st_RRC_CI_Header+" "+"Search distance = "+NumToStr(nSearchDistance,1)+"mm","Add here your description.";
+        !
+        ! Deactivate configuration check
+        ConfL\Off;
+        !
+        ! Move start point robot
+        MoveL RelTool(p_RRC_Act,0,0,-nSearchOffset),v_RRC_Act,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        !
+        ! Fast Search
+        !* SearchL\Stop,diUnitC141In9\PosFlank,pFastSearchPoint,RelTool(p_RRC_Act,0,0,-nSearchOffset+nSearchDistance),vFastSearch,t_RRC_Act\WObj:=ob_RRC_Act;
+        SearchL\Stop,di_RRC_CI_SearchSensor\PosFlank,pFastSearchPoint,RelTool(p_RRC_Act,0,0,-nSearchOffset+nSearchDistance),vFastSearch,t_RRC_Act\WObj:=ob_RRC_Act;
+        !
+        ! Fine search
+        !* SearchL\Stop,diUnitC141In9\NegFlank,pFineSearchPoint,RelTool(p_RRC_Act,0,0,-nSearchOffset),vFineSearch,t_RRC_Act\WObj:=ob_RRC_Act;
+        SearchL\Stop,di_RRC_CI_SearchSensor\NegFlank,pFineSearchPoint,RelTool(p_RRC_Act,0,0,-nSearchOffset),vFineSearch,t_RRC_Act\WObj:=ob_RRC_Act;
+        !
+        ! Activate configuration check
+        ConfL\On;
+        !
+        ! Feed search points back
+        nFastSearch:=Round(pFastSearchPoint.trans.z\Dec:=2);
+        r_RRC_FAddString "Fast search = ";
+        r_RRC_FAddValue nFastSearch;
+        ErrWrite\I,st_RRC_CI_Header+" "+"Fast search = "+NumToStr(nFastSearch,2)+"mm","Add here your description.";
+        !
+        nFineSearch:=Round(pFineSearchPoint.trans.z\Dec:=2);
+        r_RRC_FAddString "Fine search = ";
+        r_RRC_FAddValue nFineSearch;
+        ErrWrite\I,st_RRC_CI_Header+" "+"Fine search = "+NumToStr(nFineSearch,2)+"mm","Add here your description.";
+        !
+        ! Feedback
+        IF bm_RRC_RecBufferRob{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf}.Data.F_Lev>0 THEN
+            !
+            ! Instruction done
+            r_RRC_FDone;
+            !
+            ! Check additional feedback
+            IF bm_RRC_RecBufferRob{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf}.Data.F_Lev>1 THEN
+                !
+                ! Cenerate feedback
+                TEST bm_RRC_RecBufferRob{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf}.Data.F_Lev
+                DEFAULT:
+                    !
+                    ! Not defined
+                    !
+                    ! Feedback not supported
+                    r_RRC_FError;
+                ENDTEST
+            ENDIF
+            !
+            ! Move message in send buffer
+            r_RRC_MovMsgToSenBufRob n_RRC_ChaNr;
+        ENDIF
+        RETURN ;
+    ERROR
+        !
+        ! Handel error codes 
+        IF ERRNO=ERR_NO_ALIASIO_DEF THEN
+            !
+            ! Missing IO connection error
+            !
+            ! Re-initialize gripper
+            r_RRC_CI_MoveSearchInit\NoRRC;
+            !
+            ! Retry the failed instruction
+            RETRY;
+        ELSEIF ERRNO=ERR_WHLSEARCH THEN
+            !
+            ! Search error
+            ! 
+            ! Write event message (event logs on FlexPendant and output window in RobotStudio
+            ErrWrite\I,st_RRC_CI_Header+" "+"Search error!","Add here your description.";
+            !
+            TRYNEXT;
+        ENDIF
+    ENDPROC
+
+ENDMODULE
