@@ -1,3 +1,4 @@
+# region ===== IMPORTS =====
 import os
 import sys
 
@@ -8,7 +9,9 @@ from compas.geometry import Transformation
 
 import compas_urc as urc
 
+# endregion
 
+# region ===== PATH SAND_OPERATION =====
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 
 from sand_operation import Sequence, load_tcps
@@ -17,13 +20,18 @@ from sand_operation import Sequence, load_tcps
 # https://github.com/MAS-dfab/compas_urc  (pip install git+https://github.com/MAS-dfab/compas_urc.git)
 # Units: mm, mm/s
 
+# endregion
+
+# region ===== PARAMETERS =====
 HERE = os.path.dirname(__file__)
 CONFIG_FILE = os.path.join(HERE, "config.json")
 OPERATIONS_FILE = os.path.join(HERE, "data", "out_operations.json")
 
 ACCEL = 100.0   # mm/s2
 
+# endregion
 
+# region ===== DEFINITIONS / HELPERS =====
 def load_config():
     return json_load(CONFIG_FILE)
 
@@ -35,6 +43,9 @@ def wobj_to_robot_base(frame, wobj):
     transformation = Transformation.from_frame_to_frame(Frame.worldXY(), wobj)
     return frame.transformed(transformation)
 
+# endregion
+
+# region ===== MAIN =====
 def main():
     config = load_config()
     wobj = Frame.from_points(Point(*config["wobj"]["origin"]), Point(*config["wobj"]["xaxis"]), Point(*config["wobj"]["xypoint"]))
@@ -71,6 +82,10 @@ def main():
         ur.abort()
         print("aborted")
 
+# endregion
 
+# region ===== CALL MAIN =====
 if __name__ == "__main__":
     main()
+
+# endregion

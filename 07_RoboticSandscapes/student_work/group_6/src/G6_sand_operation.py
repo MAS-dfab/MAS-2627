@@ -1,3 +1,4 @@
+# region ===== IMPORTS =====
 import math
 
 from compas.data import json_load
@@ -6,7 +7,9 @@ from compas.geometry import Point
 from compas.geometry import Transformation
 from compas.geometry import Vector
 
+# endregion
 
+# region ===== BASE CLASS / SAND =====
 class SandOperation:
     """One robot action on the sand. Subclasses set their TCP and build their own frames in get_frames().
         Attributes:
@@ -63,7 +66,9 @@ class SandOperation:
         operation_class = OPERATIONS[data["type"]]
         return operation_class(frame, speed=data["speed"], force_limit=data["force_limit"], safe_height=data["safe_height"], **data["params"])
 
+# endregion
 
+# region ===== OPERATIONS / FUNCTIONS =====
 class Compaction(SandOperation):
     """Presses the flat head of the shovel straight down into the sand and lifts it out again."""
 
@@ -77,7 +82,6 @@ class Compaction(SandOperation):
     def get_frames(self):
         press_frame = self.frame.translated(self.frame.zaxis * self.depth)
         return [self.above(self.frame), press_frame, self.above(self.frame)]
-
 
 class Excavation(SandOperation):
     """Pushes the teeth in, drags the bucket along the frame x-axis, then scoops (tilts back) and lifts out."""
@@ -97,14 +101,18 @@ class Excavation(SandOperation):
         scoop_frame = drag_frame.rotated(math.radians(self.scoop_angle), drag_frame.yaxis, drag_frame.point)
         return [self.above(self.frame), enter_frame, drag_frame, scoop_frame, self.above(scoop_frame)]
 
+# endregion
 
+# region ===== FROM_DICT =====
 # every operation type that from_dict can rebuild; add new subclasses here
 OPERATIONS = {
     "Compaction": Compaction,
     "Excavation": Excavation,
 }
 
+# endregion
 
+# region ===== SEQUENCE / "PRINTPATH" =====
 class Sequence:
     """An ordered list of SandOperations: the whole job for the robot, in the order it runs.
         Attributes:
@@ -138,7 +146,9 @@ class Sequence:
             sequence.add_operation(SandOperation.from_dict(item))
         return sequence
 
+# endregion
 
+# region ===== OPERATIONS ASSIGNMENT TO FRAMES =====
 def load_tcps(config_path):
     # reads the TCP frames from config.json and gives each operation class its own TCP
     # config.json: "tcp": {"Compaction": {"point": [...], "xaxis": [...], "yaxis": [...]}, "Excavation": {...}}
@@ -146,3 +156,5 @@ def load_tcps(config_path):
     for name, operation_class in OPERATIONS.items():
         tcp = tcps[name]
         operation_class.TCP = Frame(Point(*tcp["point"]), Vector(*tcp["xaxis"]), Vector(*tcp["yaxis"]))
+
+# endregion
