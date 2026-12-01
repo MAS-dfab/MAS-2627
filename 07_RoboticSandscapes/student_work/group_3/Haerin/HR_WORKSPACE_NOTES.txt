@@ -1,0 +1,35 @@
+Group 3 Haerin / workspace update
+
+Based on the user's current design_HR.gh, not the earlier standalone demo.
+Shared src/sand_operation.py is unchanged.
+
+Work object, robot-base mm:
+  origin   502.50, -771.91, 76.26
+  X point  501.88, -372.19, 78.97
+  XY point -96.94, -772.59, 78.43
+Robot IP: 192.168.10.10
+
+Local box X=400 mm, Y=600 mm. Measured X/Y spans approximately 400/600 mm.
+Origin lower-left, +X right, +Y up in the user's workspace photo.
+LS is lower Y, OS upper Y; centre divider runs along X at Y=300.
+Divider thickness 27 mm is provisional; edit config.json workspace.divider_mm after measuring.
+
+Material dropdown selects the compartment used by SandGrid and exported sequence.
+Point List labels are zero-based (0..23 for 6 x 4 points), matching Python pattern order.
+Within each row +X advances first, then the next +Y row. Point label size is adjustable.
+Margin applies to the selected compartment, including clearance from the divider.
+Scoop angle defaults to zero for the user's different custom end-effector.
+
+Teacher shovel meshes removed; TCP/path/frame previews remain.
+Selected-step preview now uses the actual selected frame.
+TCP_3 translation: -0.06, -2.06, 79.19 mm, entered for both operation previews.
+TCP_3 orientation is UNKNOWN. Identity axes are preview placeholders, not measured axes.
+send_to_robot.py rejects execution BEFORE network connection while tcp_confirmation_required is true.
+Confirm the actual TCP_3 orientation and contact point before configuring live execution.
+
+Python import path fixed for the extra Haerin folder level.
+Save writes data/out_operations.json with material/point-order/workspace metadata.
+TCP-centre bounds/floor checks run on save and in sender. They are not full tool or robot collision checks.
+
+Offline tests use the actual COMPAS and teacher operation classes. No robot connection attempted.
+The GH archive and scripts are checked offline; Rhino UI/solver/preview is not verified in this session.

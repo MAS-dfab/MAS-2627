@@ -5,9 +5,9 @@ from compas.geometry import Point
 
 import compas_urc as urc
 
-IP_ADDRESS = "169.254.10.10"  
+IP_ADDRESS = "192.168.10.10"  
 
-START = Point(400.0, -400.0, 0.0)  # Example location
+START = Point(100.0, -627.0, 50.0)  # Example location
 
 FORCE = 10.0         # N, how hard force mode pushes down
 SPEED_LIMIT = 10.0   # mm/s, how fast it may move down to reach the force
