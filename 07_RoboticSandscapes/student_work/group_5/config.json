@@ -12,14 +12,14 @@
     "Compaction": {
       "_note": "centre of the flat bottom of the bucket, z-axis = flange z-axis (head flat)",
       "point": [0.0, 59,95, 119.76],
-      "xaxis": [0.0, 0.0, 0.0],
-      "yaxis": [0.0, 0.0, 0.0]
+      "xaxis": [1.0, 0, 0],
+      "yaxis": [0, 0.707, 0.707]
     },
     "Insertion": {
       "_note": "centre of the flat bottom of the bucket, z-axis = flange z-axis (head flat)",
       "point": [-2.23, -75.77, 139.79],
-      "xaxis": [0.0, 0.0, 0.0],
-      "yaxis": [0.0, 0.0, 0.0]
+      "xaxis": [1.0, 0.0, 0.0],
+      "yaxis": [0, 0.707, -0.707]
     },
     "Excavation": {
       "_note": "tips of the teeth, z-axis tilted 90 degrees toward the teeth",
