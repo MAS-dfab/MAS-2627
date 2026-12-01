@@ -98,10 +98,79 @@ class Excavation(SandOperation):
         return [self.above(self.frame), enter_frame, drag_frame, scoop_frame, self.above(scoop_frame)]
 
 
+class Drawing(SandOperation):
+    """Follows a continuous toolpath generated in Grasshopper."""
+
+    def __init__(self, frame, path_frames, **kwargs):
+        super().__init__(frame, **kwargs)
+
+        self.path_frames = []
+
+        for item in path_frames:
+
+            if isinstance(item, Frame):
+                self.path_frames.append(item)
+
+            else:
+                point, xaxis, yaxis = item
+
+                self.path_frames.append(
+                    Frame(
+                        Point(*point),
+                        Vector(*xaxis),
+                        Vector(*yaxis)
+                    )
+                )
+
+        if not self.path_frames:
+            raise ValueError("Drawing path is empty")
+
+    def params(self):
+
+        return {
+            "path_frames": [
+                [
+                    list(f.point),
+                    list(f.xaxis),
+                    list(f.yaxis)
+                ]
+                for f in self.path_frames
+            ]
+        }
+
+    def get_frames(self):
+
+        first = self.path_frames[0]
+        last = self.path_frames[-1]
+
+        # Approach above the sand surface
+        approach = first.translated(
+            Vector(
+                0, 0,
+                self.safe_height - first.point.z
+            )
+        )
+
+        # Retract above the sand surface
+        retract = last.translated(
+            Vector(
+                0, 0,
+                self.safe_height - last.point.z
+            )
+        )
+
+        return [
+            approach,
+            *self.path_frames,
+            retract
+        ]
+
+
 # every operation type that from_dict can rebuild; add new subclasses here
 OPERATIONS = {
     "Compaction": Compaction,
     "Excavation": Excavation,
+    "Drawing": Drawing,
 }
 
 
