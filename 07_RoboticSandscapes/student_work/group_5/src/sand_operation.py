@@ -79,6 +79,21 @@ class Compaction(SandOperation):
         return [self.above(self.frame), press_frame, self.above(self.frame)]
 
 
+class Insertion(SandOperation):
+    """Inserts the head of the tool into the sand."""
+
+    def __init__(self, frame, depth=20.0, **kwargs):
+        super().__init__(frame, **kwargs)
+        self.depth = depth  # mm, how far the head inserts into the sand
+
+    def params(self):
+        return {"depth": self.depth}
+
+    def get_frames(self):
+        insert_frame = self.frame.translated(self.frame.zaxis * self.depth)
+        return [self.above(self.frame), insert_frame, self.above(self.frame)]
+
+
 class Excavation(SandOperation):
     """Pushes the teeth in, drags the bucket along the frame x-axis, then scoops (tilts back) and lifts out."""
 
@@ -102,6 +117,7 @@ class Excavation(SandOperation):
 OPERATIONS = {
     "Compaction": Compaction,
     "Excavation": Excavation,
+    "Insertion": Insertion,
 }
 
 
