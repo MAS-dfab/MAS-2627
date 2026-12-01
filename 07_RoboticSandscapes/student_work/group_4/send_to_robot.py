@@ -51,18 +51,22 @@ def main():
     abb = rrc.AbbClient(ros, '/rob1')
     print('Connected.')
 
-    abb.send_and_wait(rrc.SetTool(TOOL_DIGGER))
-    abb.send_and_wait(rrc.SetWorkObject(W_OBJ_SANDBOX_1))
+    abb.send_and_wait(rrc.SetTool("t_MAS_Tip"))
+    print("tooled")
+    abb.send_and_wait(rrc.SetWorkObject("wobjConfiguration"))
+    print("worked")
 
     try:
-        tool = None
+        # tool = None
         last_ids = []  # sequence id of the last instruction of each operation, to show progress
+        abb.send_and_wait(rrc.MoveToJoints([0, -20, 45, 0, 25, 0], [], 50, rrc.Zone.Z50))
         for operation in sequence.operations:
-            if operation.TCP != tool:   # the tool changes between compaction and excavation: set its TCP first
-                tool = operation.TCP
-                abb.send_and_wait(rrc.SetTool(rrc.Tool(tool, name=operation.__class__.__name__)))
+            # if operation.TCP != tool:   # the tool changes between compaction and excavation: set its TCP first
+            #     tool = operation.TCP
+            #     abb.send_and_wait(rrc.SetTool(rrc.Tool(tool, name=operation.__class__.__name__)))
             for frame in operation.get_frames():
-                abb.send(rrc.MoveToFrame(frame, operation.speed, ACCEL, rrc.Zone.FINE, rrc.Motion.LINEAR))
+                abb.send(rrc.MoveToFrame(frame, 50, rrc.Zone.FINE, rrc.Motion.LINEAR))
+                print(frame)
             last_ids.append(abb.counter)
 
         # while True:
@@ -77,7 +81,7 @@ def main():
         # print("all {} operations done".format(len(sequence)))
         # ur.close()
     except KeyboardInterrupt:
-        rrc.abort()
+        abb.send_and_wait(rrc.Stop())
         print("aborted")
 
 
