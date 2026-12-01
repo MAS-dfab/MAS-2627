@@ -11,7 +11,7 @@
     "_note": "TCP frame of each operation, in flange coordinates (mm), for the shovel in tools/shovel_tool.obj. TODO: measure z on the real tool (2024/25 used 94.1, the model gives 126.1).",
     "Compaction": {
       "_note": "centre of the flat bottom of the bucket, z-axis = flange z-axis (head flat)",
-      "point": [0.0, 59,95, 119.76],
+      "point": [0.0, 59.95, 119.76],
       "xaxis": [1.0, 0, 0],
       "yaxis": [0, 0.707, 0.707]
     },
