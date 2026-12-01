@@ -1,0 +1,2 @@
+UR10e URDF + visual meshes (OBJ) copied 2026-11-30 from compas_fab 1.1.4 package data
+(compas_fab/data/universal_robot/ur_description), originally from Universal Robots ur_description (BSD-3-Clause).
