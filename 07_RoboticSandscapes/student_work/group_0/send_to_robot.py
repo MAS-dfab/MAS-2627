@@ -57,6 +57,7 @@ def main():
             last_ids.append(ur.counter)
 
         while True:
+            # print feedack on what percentage of the sequence is done, and which operation is currently executing
             try:
                 ur.wait_all(timeout=1.0)
                 break
