@@ -40,6 +40,7 @@ def get_tcp(operation):
     return entry["tcp"], entry["tool"]
 
 def print_stored(abb, instruction, name):
+    # 'float_values' is a shared list of floats present within SetTool, SetWorkObject 
     values = abb.send_and_wait(rrc.Debug(instruction(name, feedback_level = 10001)), timeout = 10)["float_values"]
     frames = [
         Frame.from_quaternion(values[i+3: i+7], point = values[i:i+3])
