@@ -93,9 +93,10 @@ class Excavation(SandOperation):
 
     def get_frames(self):
         enter_frame = self.frame.translated(self.frame.zaxis * self.depth)
+        first_scoop_frame = enter_frame.rotated(math.radians(self.scoop_angle), enter_frame.yaxis, enter_frame.point)
         drag_frame = enter_frame.translated(self.frame.xaxis * self.length)
         scoop_frame = drag_frame.rotated(math.radians(self.scoop_angle), drag_frame.yaxis, drag_frame.point)
-        return [self.above(self.frame), enter_frame, drag_frame, scoop_frame, self.above(scoop_frame)]
+        return [self.above(self.frame), enter_frame, first_scoop_frame, drag_frame, scoop_frame, self.above(scoop_frame)]
 
 
 # every operation type that from_dict can rebuild; add new subclasses here

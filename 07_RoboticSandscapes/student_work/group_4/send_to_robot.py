@@ -51,15 +51,15 @@ def main():
     abb = rrc.AbbClient(ros, '/rob1')
     print('Connected.')
 
-    abb.send_and_wait(rrc.SetTool("t_MAS_Tip"))
+    abb.send_and_wait(rrc.SetTool("t_MAS_Shovel_4_1"))
     print("tooled")
-    abb.send_and_wait(rrc.SetWorkObject("wobjConfiguration"))
+    abb.send_and_wait(rrc.SetWorkObject("ob_MAS_sandbox"))
     print("worked")
 
     try:
         # tool = None
         last_ids = []  # sequence id of the last instruction of each operation, to show progress
-        abb.send_and_wait(rrc.MoveToJoints([0, -20, 45, 0, 25, 0], [], 50, rrc.Zone.Z50))
+        abb.send_and_wait(rrc.MoveToJoints([0, 0, 0, 0, 0, 0], [], 100, rrc.Zone.Z200))
         for operation in sequence.operations:
             # if operation.TCP != tool:   # the tool changes between compaction and excavation: set its TCP first
             #     tool = operation.TCP
