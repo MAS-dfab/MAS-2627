@@ -79,6 +79,24 @@ class Compaction(SandOperation):
         return [self.above(self.frame), press_frame, self.above(self.frame)]
 
 
+class Traction(SandOperation):
+    """Presses the shovel straight on to the sand and drags it along the x-axis."""
+
+    def __init__(self, frame, depth=20.0, length=60.0, **kwargs):
+        super().__init__(frame, **kwargs)
+        self.depth = depth  # mm, how far the head presses below the frame
+        self.length = length  # mm, how far it drags along the frame x-axis
+
+    def params(self):
+        return {"depth": self.depth, "length": self.length}
+
+    def get_frames(self):
+        press_frame = self.frame.translated(self.frame.zaxis * self.depth)
+        drag_frame = press_frame.translated(self.frame.xaxis * self.length)
+        end_frame = self.frame.translated(self.frame.xaxis * self.length)
+        return [self.above(self.frame), press_frame, drag_frame, self.above(end_frame)]
+
+
 class Insertion(SandOperation):
     """Inserts the head of the tool into the sand."""
 
@@ -116,6 +134,7 @@ class Excavation(SandOperation):
 # every operation type that from_dict can rebuild; add new subclasses here
 OPERATIONS = {
     "Compaction": Compaction,
+    "Traction": Traction,
     "Excavation": Excavation,
     "Insertion": Insertion,
 }
