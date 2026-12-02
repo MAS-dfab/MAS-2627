@@ -1,0 +1,84 @@
+{
+  "_note": "ILLUSTRATIVE OFFLINE CONFIGURATION. Not commissioned. TCP values copied from the tutor model; measure TCPs, payload and named tooldata/workobject on the actual cell before execution.",
+  "schema_version": 1,
+  "connection": {
+    "rosbridge_host": "127.0.0.1",
+    "rosbridge_port": 9090,
+    "robot_namespace": "/rob1",
+    "controller_ip": "REPLACE_WITH_CONTROLLER_IP",
+    "timeout_s": 10,
+    "robot_streaming_port": 30101,
+    "robot_state_port": 30201
+  },
+  "execution": {
+    "enabled": false,
+    "commissioned": false,
+    "workobject": "wobj_sand",
+    "tools": {
+      "Compaction": "t_sand_flat",
+      "Excavation": "t_sand_teeth"
+    },
+    "command_timeout_s": 60
+  },
+  "coordinates": {
+    "units": "mm",
+    "frame_mode": "workobject",
+    "tcps": {
+      "Compaction": {
+        "point": [
+          11.314,
+          -11.314,
+          126.1
+        ],
+        "xaxis": [
+          0.707,
+          -0.707,
+          0.0
+        ],
+        "yaxis": [
+          0.707,
+          0.707,
+          0.0
+        ]
+      },
+      "Excavation": {
+        "point": [
+          28.991,
+          -28.991,
+          126.1
+        ],
+        "xaxis": [
+          0.612,
+          -0.612,
+          -0.5
+        ],
+        "yaxis": [
+          0.707,
+          0.707,
+          0.0
+        ]
+      }
+    }
+  },
+  "limits": {
+    "_note": "Illustrative process validation bounds only; not robot safety functions, collision envelopes or manufacturer operating limits.",
+    "max_speed_mm_s": 20,
+    "max_depth_mm": 50,
+    "max_length_mm": 100,
+    "max_scoop_angle_deg": 60,
+    "max_safe_height_mm": 100,
+    "min_safe_height_mm": 10,
+    "max_operations": 1000,
+    "max_step_mm": 500,
+    "workspace_min_mm": [
+      -500,
+      -500,
+      -100
+    ],
+    "workspace_max_mm": [
+      500,
+      500,
+      500
+    ]
+  }
+}

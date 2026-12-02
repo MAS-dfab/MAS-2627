@@ -1,0 +1,31 @@
+{
+  "_note": "ABB settings. Units: mm, kg. The TCPs stay in ../config.json, because design.gh reads them there.",
+  "measured": false,
+  "_measured": "Set to true once the wobj points, the TCPs in ../config.json and the tool load below are measured on the real robot. The real robot will not move before that.",
+
+  "namespace": "/rob1",
+  "robots": {
+    "virtual": "host.docker.internal",
+    "real": "192.168.125.1"
+  },
+
+  "home_joints": [0.0, 0.0, 0.0, 0.0, 90.0, 0.0],
+  "_home_joints": "Six angles in degrees, for example [0, 0, 0, 0, 90, 0] (NOT checked). Pick a pose above the sand box with the shovel pointing down.",
+  "home_speed": 50,
+
+  "wobj": {
+    "_note": "PLACEHOLDER, copied from the template backup. Measure three points on the top edge of the box, in robot base coordinates: inner corner, a point along x, a point on the y side.",
+    "name": "ob_MAS_Sandbox",
+    "origin": [979.3, -298.5, 699.7],
+    "xaxis": [979.3, -198.5, 699.7],
+    "xypoint": [879.3, -298.5, 699.7]
+  },
+
+  "tool": {
+    "_note": "One ABB tool for both operations. Its TCP is the one named here, from ../config.json. Keep Compaction: it is away from the teeth, which lets the script limit the scoop speed. Mass and cog (centre of gravity) are template values.",
+    "name": "t_MAS_Shovel",
+    "tcp": "Compaction",
+    "mass": 0.5,
+    "cog": [0, 0, 50]
+  }
+}
