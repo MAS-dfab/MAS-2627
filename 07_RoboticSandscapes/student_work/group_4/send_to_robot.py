@@ -8,8 +8,8 @@ from compas.geometry import Transformation
 
 import compas_rrc as rrc
 
-
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
+DRY_RUN = False  # if True, don't actually send to robot, just print the frames
+sys.path.insert(0, os.path.dirname(__file__))
 
 from sand_operation import Sequence, load_tcps
 
@@ -43,31 +43,38 @@ def main():
     sequence = load_sequence()    # safe heights are already in the frames (above() in each operation)
     print(config["group"], sequence)
 
-    # Create Ros Client
-    ros = rrc.RosClient()
-    ros.run()
+    if not DRY_RUN:
+        # Create Ros Client
+        ros = rrc.RosClient()
+        ros.run()
 
-    # Create ABB Client
-    abb = rrc.AbbClient(ros, '/rob1')
-    print('Connected.')
+        # Create ABB Client
+        abb = rrc.AbbClient(ros, '/rob1')
+        print('Connected.')
 
-    abb.send_and_wait(rrc.SetTool("t_MAS_Shovel_4_1"))
-    print("tooled")
-    abb.send_and_wait(rrc.SetWorkObject("ob_MAS_sandbox"))
-    print("worked")
+        abb.send_and_wait(rrc.SetTool("t_MAS_Shovel_4_1"))
+        print("tooled")
+        abb.send_and_wait(rrc.SetWorkObject("ob_MAS_sandbox"))
+        print("worked")
 
     try:
         # tool = None
         last_ids = []  # sequence id of the last instruction of each operation, to show progress
-        abb.send_and_wait(rrc.MoveToJoints([0, 0, 0, 0, 0, 0], [], 100, rrc.Zone.Z200))
+        if not DRY_RUN:
+            abb.send_and_wait(rrc.MoveToJoints([0, 0, 0, 0, 0, 0], [], 100, rrc.Zone.Z200))
         for operation in sequence.operations:
             # if operation.TCP != tool:   # the tool changes between compaction and excavation: set its TCP first
             #     tool = operation.TCP
             #     abb.send_and_wait(rrc.SetTool(rrc.Tool(tool, name=operation.__class__.__name__)))
+            print(len(operation.get_frames()), "frames for", operation)
             for frame in operation.get_frames():
-                abb.send(rrc.MoveToFrame(frame, 50, rrc.Zone.FINE, rrc.Motion.LINEAR))
                 print(frame)
-            last_ids.append(abb.counter)
+                if not DRY_RUN:
+                    abb.send(rrc.MoveToFrame(frame, 50, rrc.Zone.FINE, rrc.Motion.LINEAR))
+                    last_ids.append(abb.counter)
+        if not DRY_RUN:
+            abb.send_and_wait(rrc.MoveToJoints([0, 0, 0, 0, 0, 0], [], 100, rrc.Zone.Z200))
+
 
         # while True:
         #     # print feedack on what percentage of the sequence is done, and which operation is currently executing
@@ -81,7 +88,8 @@ def main():
         # print("all {} operations done".format(len(sequence)))
         # ur.close()
     except KeyboardInterrupt:
-        abb.send_and_wait(rrc.Stop())
+        if not DRY_RUN:
+            abb.send_and_wait(rrc.Stop())
         print("aborted")
 
 

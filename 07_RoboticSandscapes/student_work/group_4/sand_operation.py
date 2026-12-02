@@ -76,7 +76,9 @@ class Compaction(SandOperation):
 
     def get_frames(self):
         press_frame = self.frame.translated(self.frame.zaxis * self.depth)
-        return [self.above(self.frame), press_frame, self.above(self.frame)]
+        press_frame = press_frame.rotated(math.radians(-30), press_frame.xaxis, press_frame.point)  # tilt a little to compact more sand
+        drag_frame = press_frame.translated(self.frame.xaxis * 10.0)  # drag a little along the frame x-axis to compact more sand
+        return [self.above(self.frame), press_frame, drag_frame, self.above(self.frame)]
 
 
 class Excavation(SandOperation):
@@ -92,11 +94,16 @@ class Excavation(SandOperation):
         return {"depth": self.depth, "length": self.length, "scoop_angle": self.scoop_angle}
 
     def get_frames(self):
-        enter_frame = self.frame.translated(self.frame.zaxis * self.depth)
-        first_scoop_frame = enter_frame.rotated(math.radians(self.scoop_angle), enter_frame.yaxis, enter_frame.point)
+        enter_frame = self.frame.translated(self.frame.zaxis * self.depth + self.frame.xaxis * 50)
+        enter_frame = enter_frame.rotated(math.radians(self.scoop_angle), enter_frame.yaxis, enter_frame.point)
         drag_frame = enter_frame.translated(self.frame.xaxis * self.length)
-        scoop_frame = drag_frame.rotated(math.radians(self.scoop_angle), drag_frame.yaxis, drag_frame.point)
-        return [self.above(self.frame), enter_frame, first_scoop_frame, drag_frame, scoop_frame, self.above(scoop_frame)]
+        drag_frame = drag_frame.translated([0, 0 , 15])
+        drag_frame = drag_frame.rotated(math.radians(-self.scoop_angle*1.5), drag_frame.yaxis, drag_frame.point)
+        scoop_frame = drag_frame.translated([0, 0, 30])  # drag a little along the frame x-axis to hold more sand
+        dump_frame = scoop_frame.translated([100, 0, 30])
+        dump_frame_1 = dump_frame.rotated(math.radians(-55), dump_frame.yaxis, dump_frame.point)  # drag a little along the frame x-axis to hold more sand
+        return [self.above(self.frame), enter_frame, drag_frame, scoop_frame, dump_frame, dump_frame_1, self.above(self.frame)]
+        #return [self.above(self.frame), first_scoop_frame, self.above(self.frame)]
 
 
 # every operation type that from_dict can rebuild; add new subclasses here
