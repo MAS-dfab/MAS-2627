@@ -15,6 +15,12 @@
       "xaxis": [1.0, 0, 0],
       "yaxis": [0, 0.707, -0.707]
     },
+    "Traction": {
+      "_note": "centre of the flat bottom of the bucket, z-axis = flange z-axis (head flat)",
+      "point": [-2.54, 60.12, 119.31],
+      "xaxis": [1.0, 0, 0],
+      "yaxis": [0, 0.707, -0.707]
+    },
     "Insertion": {
       "_note": "centre of the flat bottom of the bucket, z-axis = flange z-axis (head flat)",
       "point": [-1.14, -76.09, 138.71],
