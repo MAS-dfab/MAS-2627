@@ -67,12 +67,13 @@ class SandOperation:
 class Compaction(SandOperation):
     """Presses the flat head of the shovel straight down into the sand and lifts it out again."""
 
-    def __init__(self, frame, depth=20.0, **kwargs):
+    def __init__(self, frame, depth=20.0, pause=10.0, **kwargs):
         super().__init__(frame, **kwargs)
         self.depth = depth  # mm, how far the head presses below the frame
+        self.pause = pause  # seconds, how long to pause at the compaction point
 
     def params(self):
-        return {"depth": self.depth}
+        return {"depth": self.depth, "pause": self.pause}
 
     def get_frames(self):
         press_frame = self.frame.translated(self.frame.zaxis * self.depth)
@@ -100,12 +101,13 @@ class Traction(SandOperation):
 class Insertion(SandOperation):
     """Inserts the head of the tool into the sand."""
 
-    def __init__(self, frame, depth=20.0, **kwargs):
+    def __init__(self, frame, depth=20.0, pause=10.0, **kwargs):
         super().__init__(frame, **kwargs)
         self.depth = depth  # mm, how far the head inserts into the sand
+        self.pause = pause  # seconds, how long to pause at the insertion point
 
     def params(self):
-        return {"depth": self.depth}
+        return {"depth": self.depth, "pause": self.pause}
 
     def get_frames(self):
         insert_frame = self.frame.translated(self.frame.zaxis * self.depth)
