@@ -1,87 +1,128 @@
+import math
 import os
 import sys
 
 from compas.data import json_load
-from compas.geometry import Frame
-from compas.geometry import Point
-from compas.geometry import Transformation
+from compas.geometry import Frame, Point, Transformation
 
-import compas_urc as urc
 import compas_rrc as rrc
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "src"))
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
+from sand_operation import Sequence
 
-from sand_operation import Sequence, load_tcps
+SETTINGS = json_load(os.path.join(HERE, "settings.json"))
+WOBJ = SETTINGS["wobj"]
+TCPS = SETTINGS["tcps"]
+ONE_MOVE = SETTINGS["one_move"] # if set at False, sends whole operation
+JOINT_FIRST = SETTINGS["joint_first"] # if set at False, first move is straight line
 
-# Reads data/out_operations.json (made by design.gh) and sends it to the robot with compas_urc
-# https://github.com/MAS-dfab/compas_urc  (pip install git+https://github.com/MAS-dfab/compas_urc.git)
-# Units: mm, mm/s
+ACCEL = SETTINGS["accel"] # % of the robot's maximum (RRC uses %, not mm/s2)
+MAX_SPEED = SETTINGS["max_speed"] # mm/s
+TURN_SPEED = SETTINGS["turn_speed"] # degrees/s, the tool never turns faster than this
+RRC_TURN_SPEED = 500 # degrees/s, fixed in RRC on robot
 
-HERE = os.path.dirname(__file__)
-# CONFIG_FILE = os.path.join(HERE, "config.json")
-OPERATIONS_FILE = os.path.join(HERE, "data", "out_operations.json")
 
-ACCEL = 100.0   # mm/s2
+def load_operations():
+    operations = Sequence.from_dict(json_load(os.path.join(HERE, "data", "out_operations.json"))).operations
+    if not operations:
+        raise SystemExit("out_operations.json has no operations")
+    for operation in operations:
+        if operation.force_limit is not None:
+            raise SystemExit("force_limit is set, but this script cannot control force")
+        if operation.__class__.__name__ not in TCPS:
+            raise SystemExit(f"{operation.__class__.__name__} has no TCP: add it to settings.json")
+    return operations
 
-# def load_config():
-#     return json_load(CONFIG_FILE)
-def load_sequence():
-    return Sequence.from_dict(json_load(OPERATIONS_FILE))
+def get_tcp(operation):
+    entry = TCPS[operation.__class__.__name__]
+    return entry["tcp"], entry["tool"]
 
-def wobj_to_robot_base(frame, wobj):
-    # same idea as rhino_to_robotbase in 04_RoboticBricks: from the sand-box frame to the robot base frame
-    transformation = Transformation.from_frame_to_frame(Frame.worldXY(), wobj)
-    return frame.transformed(transformation)
+def print_stored(abb, instruction, name):
+    values = abb.send_and_wait(rrc.Debug(instruction(name, feedback_level = 10001)), timeout = 10)["float_values"]
+    frames = [
+        Frame.from_quaternion(values[i+3: i+7], point = values[i:i+3])
+        for i in range(0, len(values) - 6, 7)
+    ]
+    print(name, Frame.from_transformation(math.prod(map(Transformation.from_frame, frames), start = Transformation())))
+
+def get_speed(start, end, speed):
+    distance = start.point.distance_to_point(end.point)
+    dot = abs(sum(a * b for a, b in zip(start.quaternion, end.quaternion)))
+    turn_time = 2 * math.degrees(math.acos(min(1.0, dot))) / TURN_SPEED
+    if turn_time < 0.01 or distance / speed >= turn_time:
+        return speed, 100
+    if distance < 0.1:
+        return speed, 100.0 * TURN_SPEED / RRC_TURN_SPEED
+    return max(0.1, distance / turn_time), 100
+
+def wait(future, show):
+    while True:
+        try:
+            future.result(timeout = 1.0)
+            return show()
+        except rrc.TimeoutException:
+            show()
+
+def run(abb, operations):
+    tcp, (_, mounted) = None, get_tcp(operations[0])
+    motion = rrc.Motion.JOINT if JOINT_FIRST else rrc.Motion.LINEAR
+    done, total, futures = 0, sum(len(operation.get_frames()) for operation in operations), []
+    def show():
+        finished = done + sum(future.done for future in futures)
+        bar = "#" * (20 * finished // total)
+        print(f"\r[{bar:<20}] {100 * finished // total}%  operation {number} of {len(operations)}: {operation.__class__.__name__}   ", end="", flush=True)
+
+    for number, operation in enumerate(operations, start = 1):
+        new_tcp, tool = get_tcp(operation)
+        if tool != mounted:
+            input(f"\nSwap the {mounted} for the {tool}, step away, then press Enter: ")
+            mounted = tool
+        if new_tcp != tcp:
+            tcp = new_tcp
+            abb.send(rrc.SetTool(tcp))
+            previous = abb.send_and_wait(rrc.GetFrame(), timeout = 10)
+            print(f"\nTCP:{tcp}")
+
+        futures = []
+        for frame in operation.get_frames():
+            speed, override = get_speed(previous, frame, operation.speed)
+            abb.send(rrc.SetMaxSpeed(override, MAX_SPEED))
+            futures.append(abb.send(rrc.MoveToFrame(frame, speed, rrc.Zone.FINE, motion, rrc.FeedbackLevel.DONE)))
+            if ONE_MOVE:
+                wait(futures[-1], show)
+            previous, motion = frame, rrc.Motion.LINEAR
+        for future in futures:
+            wait(future, show)
+        done += len(futures)
+    print(f"\nall {len(operations)} operations done")
+
 
 def main():
-    # config = load_config()
-    # wobj = Frame.from_points(Point(*config["wobj"]["origin"]), Point(*config["wobj"]["xaxis"]), Point(*config["wobj"]["xypoint"]))
-    # load_tcps(CONFIG_FILE)        # each operation class gets its TCP from config.json
-    sequence = load_sequence()    # safe heights are already in the frames (above() in each operation)
+    operations = load_operations()    # safe heights are already in the frames (above() in each operation)
     ros = rrc.RosClient()
-    ros.run()
-    abb = rrc.AbbClient(ros, '/rob1')
-    print('Connected.')
-    abb.send(rrc.SetWorkObject('ob_MAS_Sandbox'))
-    frame = abb.send_and_wait(rrc.GetFrame())
-    # ur = urc.URClient(config["robot_ip"], frequency=125)
-    # ur.connect()
     try:
-        tool = None
-        executed = 0
-        total = len(sequence.get_frames())
-        # last_ids = []  # sequence id of the last instruction of each operation, to show progress
-        for number, operation in enumerate(sequence.operations, start = 1):
-            # ensure that the first frame of the operation is numbered as 1
-            futures = []
-            if operation.TCP != tool:   # the tool changes between compaction and excavation: set its TCP first
-                # tool = operation.TCP
-                tool = 't_MAS_Shovel'
-                abb.send(rrc.SetTool(tool))
-                # ur.send(urc.SetTool(urc.Tool(tool, name=operation.__class__.__name__)))
-            for frame in operation.get_frames():
-                future =abb.send(rrc.MoveToFrame(frame, operation.speed, rrc.Zone.FINE, rrc.Motion.LINEAR))
-                # does 2 things; executes send function of MoveToFrame and stores return value to be used in appending to list
-                futures.append(future)
-                # ur.send(urc.MoveToFrame(wobj_to_robot_base(frame, wobj), operation.speed, ACCEL, 0.0, urc.Motion.LINEAR))
-            # last_ids.append(executed)
-            for future in futures:
-                    while True:
-                        try:
-                            future.result(timeout=1.0)
-                            break
-                        except rrc.TimeoutException:
-                            done = executed + sum(1 for f in futures if f.done)  # operations finished
-                            print(f"{100.0 * done / total:.1f}%  operation {number} of {len(sequence.operations)}: {operation.__class__.__name__}")
-            executed += len(futures)
-        print(f"all {len(sequence.operations)} operations done")
-        # ur.close()
+        ros.run()
+        abb = rrc.AbbClient(ros, '/rob1')
+        print('Connected.')
+        for name in sorted({get_tcp(op)[0] for op in operations}):
+            print_stored(abb, rrc.SetTool, name)
+        print_stored(abb, rrc.SetWorkObject, WOBJ)
+        if input(f"Mount the {get_tcp(operations[0])[1]}. The robot will move. Check the values above, then type go:").strip() != "go":
+            raise SystemExit("cancelled")
+        abb.send(rrc.SetWorkObject(WOBJ))
+        # sets the work object to the sandbox frame
+        abb.send(rrc.SetAcceleration(ACCEL, ACCEL))
+        # sets the acceleration for linear and joint moves
+        run(abb, operations)
     except KeyboardInterrupt:
-        print("aborted")
+        print("stopped sending: the robot still finishes the moves it already has. Use the emergency stop for an immediate stop")
+    except rrc.TimeoutException:
+        print("no reply from the robot: is RRC running, and do all the names exist on the pendant?")
     finally:
         ros.close()
-
-
+        ros.terminate()
+        
 if __name__ == "__main__":
     main()
