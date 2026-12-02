@@ -3,21 +3,21 @@
   "group": "group_five",
   "robot_ip": "169.168.10.10",
   "wobj": {
-    "origin": [828.80, 270.40, 149.62],
-    "xaxis": [794.77, -419.85, 155.74],
-    "xypoint": [1225.09, 234.59, 161.63]
+    "origin": [713.10, 244.84, 82.55],
+    "xaxis": [697.68, -354.31, 84.62],
+    "xypoint": [1110.59, 235.31, 84.94]
   },
   "tcp": {
     "_note": "TCP frame of each operation, in flange coordinates (mm), for the shovel in tools/shovel_tool.obj. TODO: measure z on the real tool (2024/25 used 94.1, the model gives 126.1).",
     "Compaction": {
       "_note": "centre of the flat bottom of the bucket, z-axis = flange z-axis (head flat)",
-      "point": [-2.54, 60.12, 119.31],
+      "point": [1.55, 57.17, 121.51],
       "xaxis": [1.0, 0, 0],
       "yaxis": [0, 0.707, -0.707]
     },
     "Insertion": {
       "_note": "centre of the flat bottom of the bucket, z-axis = flange z-axis (head flat)",
-      "point": [-1.14, -76.09, 138.71],
+      "point": [0.13, -71.71, 128.44],
       "xaxis": [1.0, 0.0, 0.0],
       "yaxis": [0, 0.707, 0.707]
     },
