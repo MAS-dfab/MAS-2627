@@ -1,0 +1,5 @@
+MODULE MAS_Sand_Scoop
+    ! Made by make_rapid.py from config.json. Do not edit by hand.
+    TASK PERS tooldata t_MAS_Shovel:=[TRUE,[[11.314,-11.314,126.1],[0.923879533,0,0,-0.382683432]],[0.5,[0,0,50],[1,0,0,0],0,0,0]];
+    TASK PERS wobjdata ob_MAS_Sandbox:=[FALSE,TRUE,"",[[979.3,-298.5,699.7],[0.707106781,0,0,0.707106781]],[[0,0,0],[1,0,0,0]]];
+ENDMODULE
