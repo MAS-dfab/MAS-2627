@@ -72,7 +72,7 @@ def main():
                             future.result(timeout=1.0)
                             break
                         except rrc.TimeoutException:
-                            done = sum(1 for f in futures if f.done)  # operations finished
+                            done = executed + sum(1 for f in futures if f.done)  # operations finished
                             print(f"{100.0 * done / total:.1f}%  operation {number} of {len(sequence.operations)}: {operation.__class__.__name__}")
             executed += len(futures)
         print(f"all {len(sequence.operations)} operations done")
