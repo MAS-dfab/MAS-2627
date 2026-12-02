@@ -1,7 +1,7 @@
 {
   "_note": "PLACEHOLDER: set robot_ip and measure the three work object points on the TOP edge of the sand box (inner corner = origin), in robot base coordinates, in mm. z = 0 is the top of the box, the sand is below.",
   "group": "group_five",
-  "robot_ip": "192.168.10.10",
+  "robot_ip": "169.168.10.10",
   "wobj": {
     "origin": [664.28, -409.30, 74.02],
     "xaxis": [720.02, 189.96, 73.68],
