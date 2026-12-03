@@ -5,14 +5,14 @@ from compas.geometry import Point
 
 import compas_urc as urc
 
-IP_ADDRESS = "169.254.10.10"  
+IP_ADDRESS = "169.168.10.10"  
 
-START = Point(400.0, -400.0, 0.0)  # Example location
+START = Point(822, -39, -334)  # Example location
 
-FORCE = 10.0         # N, how hard force mode pushes down
-SPEED_LIMIT = 10.0   # mm/s, how fast it may move down to reach the force
+FORCE = 1.0         # N, how hard force mode pushes down
+SPEED_LIMIT = 3.0   # mm/s, how fast it may move down to reach the force
 SPEED = 20.0         # mm/s, for the moves to and back up to START
-ACCEL = 100.0        # mm/s2
+ACCEL = 20.0        # mm/s2
 
 PROBE_THRESHOLD = 0.8   # stop when Fz reaches this share of FORCE (force mode slows down close to FORCE): 20 N
 MAX_PROBE_TIME = 3.0    # s, stop probing after this time even without contact
@@ -30,6 +30,8 @@ if __name__ == "__main__":
         # probe: force mode until the tool touches. The robot waits at WaitForResume
         # with force mode on; the PC calls resume() as soon as Fz is high enough (or too much time passed)
         print("Probing until Fz reaches {:.0f} N".format(PROBE_THRESHOLD * FORCE))
+        TCP = Frame(Point(1.55, 57.17, 121.51), [1, 0, 0], [0, 0.707, -0.707])  # Compaction/Traction from config.json
+        ur.send(urc.SetTool(urc.Tool(TCP, name="Compaction")))
         ur.send(urc.MoveToFrame(probe_start, SPEED, ACCEL))
         ur.send(urc.ZeroForceSensor())      # standing still, touching nothing
         ur.send(urc.ForceMode(Frame(probe_start.point, [1, 0, 0], [0, 1, 0]), "z", -FORCE, SPEED_LIMIT))
