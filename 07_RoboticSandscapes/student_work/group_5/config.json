@@ -17,7 +17,7 @@
     },
     "Traction": {
       "_note": "centre of the flat bottom of the bucket, z-axis = flange z-axis (head flat)",
-      "point": [-2.54, 60.12, 119.31],
+      "point": [1.55, 57.17, 121.51],
       "xaxis": [1.0, 0, 0],
       "yaxis": [0, 0.707, -0.707]
     },
