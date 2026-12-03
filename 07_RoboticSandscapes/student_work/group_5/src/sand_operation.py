@@ -132,6 +132,28 @@ class Excavation(SandOperation):
         scoop_frame = drag_frame.rotated(math.radians(self.scoop_angle), drag_frame.yaxis, drag_frame.point)
         return [self.above(self.frame), enter_frame, drag_frame, scoop_frame, self.above(scoop_frame)]
 
+class PathFollow(SandOperation):
+    """Follows a list of points from Grasshopper without lifting to the safe plane between them.
+    Goes up to the safe height once above the first point, moves through every point, then lifts once after the last.
+    Every point uses the orientation of self.frame; put self.frame on the first point.
+    """
+
+    def __init__(self, frame, points=None, depth=0.0, **kwargs):
+        super().__init__(frame, **kwargs)
+        # [[x, y, z], ...] in the sand-box frame; plain lists so they can be saved to JSON
+        self.points = [list(point) for point in (points or [list(frame.point)])]
+        self.depth = depth  # mm, extra push along the frame z-axis (down into the sand) at every point
+
+    def params(self):
+        return {"points": self.points, "depth": self.depth}
+
+    def get_frames(self):
+        path_frames = []
+        for point in self.points:
+            frame = Frame(Point(*point), self.frame.xaxis, self.frame.yaxis)
+            path_frames.append(frame.translated(self.frame.zaxis * self.depth))
+        return [self.above(path_frames[0])] + path_frames + [self.above(path_frames[-1])]
+
 
 # every operation type that from_dict can rebuild; add new subclasses here
 OPERATIONS = {
@@ -139,6 +161,7 @@ OPERATIONS = {
     "Traction": Traction,
     "Excavation": Excavation,
     "Insertion": Insertion,
+    "PathFollow": PathFollow,
 }
 
 
