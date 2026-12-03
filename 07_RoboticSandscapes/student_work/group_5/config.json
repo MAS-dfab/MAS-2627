@@ -32,6 +32,12 @@
       "point": [28.991, -28.991, 126.1],
       "xaxis": [0.612, -0.612, -0.5],
       "yaxis": [0.707, 0.707, 0.0]
+    },
+    "PathFollow": {
+      "_note": "same as Compaction for now (centre of the flat bottom of the bucket)",
+      "point": [1.55, 57.17, 121.51],
+      "xaxis": [1.0, 0, 0],
+      "yaxis": [0, 0.707, -0.707]
     }
   }
 }
