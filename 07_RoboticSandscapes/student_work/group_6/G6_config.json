@@ -27,6 +27,30 @@
       "point": [28.991, -28.991, 126.1],
       "xaxis": [0.612, -0.612, -0.5],
       "yaxis": [0.707, 0.707, 0.0]
+    },
+    "Entry": {
+      "_note": "tips of the teeth, z-axis tilted 30 degrees toward the teeth",
+      "point": [11.314, -11.314, 126.1],
+      "xaxis": [-0.707, 0.707, 0.0],
+      "yaxis": [-0.707, -0.707, 0.0]
+    },
+    "Exit": {
+      "_note": "tips of the teeth, z-axis tilted 30 degrees toward the teeth",
+      "point": [11.314, -11.314, 126.1],
+      "xaxis": [-0.707, 0.707, 0.0],
+      "yaxis": [-0.707, -0.707, 0.0]
+    },
+    "Stamp": {
+      "_note": "tips of the teeth, z-axis tilted 30 degrees toward the teeth",
+      "point": [11.314, -11.314, 126.1],
+      "xaxis": [-0.707, 0.707, 0.0],
+      "yaxis": [-0.707, -0.707, 0.0]
+    },
+    "Tunnel": {
+      "_note": "tip of the 120 deg drill S115_A70",
+      "point": [42.87, -42.87, 172.0],
+      "xaxis": [0.707, -0.707, 0.0],
+      "yaxis": [0.707, 0.707, 0.0]
     }
   }
 }
