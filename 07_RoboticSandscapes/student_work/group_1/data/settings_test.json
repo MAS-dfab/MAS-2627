@@ -7,9 +7,9 @@
         "Excavation": {"tcp": "t_Excavation", "tool": "shovel"}
     },
 
-    "lift": 20,
-    "tilt": 10,
-    "speed": 10,
+    "lift": 50,
+    "tilt": -10,
+    "speed": 20,
     "accel": 10,
     "max_speed": 50,
     "turn_speed": 5

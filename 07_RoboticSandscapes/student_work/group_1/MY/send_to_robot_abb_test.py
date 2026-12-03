@@ -7,13 +7,14 @@ from compas.geometry import Frame, Transformation, Vector
 import compas_rrc as rrc
 
 # Simple move in the air, from wherever the robot is now: lift, tilt around the tip, tilt back, go back down.
-# Runs once for each tcp in settings_test.json. The tool values come from ../robot_config.json.
+# Runs once for each tcp in ../data/settings_test.json. The tool values come from ../data/robot_config.json.
 # The robot itself only uses tool0 and wobj0.
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GROUP = os.path.dirname(HERE)
-SETTINGS = json_load(os.path.join(HERE, "settings_test.json"))
-CONFIG = json_load(os.path.join(GROUP, "robot_config.json"))
+DATA = os.path.join(GROUP, "data")
+SETTINGS = json_load(os.path.join(DATA, "settings_test.json"))
+CONFIG = json_load(os.path.join(DATA, "robot_config.json"))
 TCPS = SETTINGS["tcps"]
 
 RRC_TURN_SPEED = 500    # degrees/s, fixed in RRC on robot
