@@ -4,7 +4,7 @@ import compas_rrc as rrc
 
 # Prints the force the robot feels. The robot does not move.
 
-MEASURE_TIME = 10.0     # s
+MEASURE_TIME = 30.0     # s
 INTERVAL = 0.1          # s between readings
 CONTROLLER = rrc.ExecutionLevel.CONTROLLER
 
@@ -12,11 +12,11 @@ latest = {}             # the newest reading, and when it arrived
 
 
 
-MEASURE_TIME = 10.0     # s
-INTERVAL = 0.1          # s between readings
-CONTROLLER = rrc.ExecutionLevel.CONTROLLER
+# MEASURE_TIME = 10.0     # s
+# INTERVAL = 0.1          # s between readings
+# CONTROLLER = rrc.ExecutionLevel.CONTROLLER
 
-latest = {}             # the newest reading, and when it arrived
+# latest = {}             # the newest reading, and when it arrived
 
 
 def on_force(reply):

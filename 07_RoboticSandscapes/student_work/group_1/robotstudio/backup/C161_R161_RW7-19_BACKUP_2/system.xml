@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SystemProperties>
+  <SystemName>vC161_R161_RW7-19</SystemName>
+  <SerialNo>VIRTUAL_CONTROLLER</SerialNo>
+  <UsedMedia>
+    <Media path="C:/Users/micha/AppData/Local/ABB/RobotWare/RobotOS_17.1.0" name="RobotOS" version="17.1.0+360" versionName="17.1.0"/>
+    <Media path="C:/Users/micha/AppData/Local/ABB/RobotWare/RobotControl_7.19.1" name="RobotControl" version="7.19.1+874" versionName="7.19.1"/>
+    <Media path="C:/Users/micha/AppData/Local/ABB/RobotWare/FlexPendant/Apps_1.20.0" name="FlexPendantSoftwareUpdate" version="1.20.0+1407" versionName="1.20.0"/>
+    <Media path="C:/Users/micha/AppData/Local/ABB/RobotWare/Robots_1.19.0" name="Robots" version="1.19.0+113" versionName="1.19.0"/>
+    <Media path="C:/Users/micha/AppData/Local/ABB/RobotWare/ASI_1.0.10" name="ASI" version="1.0.10" versionName="1.0.10"/>
+  </UsedMedia>
+  <ControlModule>
+    <Option descr="RobotControl Base"/>
+    <Option descr="English"/>
+    <Option descr="3020-1 PROFINET Controller"/>
+    <Option descr="3020-2 PROFINET Device"/>
+    <Option descr="3024-1 EtherNet/IP Scanner"/>
+    <Option descr="3024-2 EtherNet/IP Adapter"/>
+    <Option descr="UDPUC Driver"/>
+    <Option descr="3100-1 Advanced Robot Motion"/>
+    <Option descr="3106-1 World Zones"/>
+    <Option descr="3113-1 Path Recovery"/>
+    <Option descr="3123-1 Path Corrections"/>
+    <Option descr="3108-1 SoftMove"/>
+    <Option descr="3107-1 Collision Detection"/>
+    <Option descr="3150-1 Collision Avoidance"/>
+    <Option descr="3116-1 FTP and SFTP client"/>
+    <Option descr="3119-1 RobotStudio Connect"/>
+    <Option descr="3154-1 IoT Data Gateway"/>
+    <Option descr="3013-99 No Connected Services"/>
+    <Option descr="3120-2 FlexPendant Essential App Package"/>
+    <Option descr="3151-1 FlexPendant Program Package"/>
+    <Option descr="3121-1 RW Add-In Prepared"/>
+    <Option descr="3114-1 Multitasking"/>
+    <Option descr="3043-3 SafeMove Collaborative"/>
+    <Option descr="3044-2 Keyless Mode Switch, 2 modes"/>
+    <Option descr="3018-1 Hot Swappable FlexPendant"/>
+    <Option descr="3415-1 Force Control"/>
+    <Option descr="Leadthrough"/>
+    <Option descr="No Category 0"/>
+    <Option descr="3023-2 PROFIsafe Device"/>
+    <Option descr="3023-1 PROFIsafe Controller"/>
+    <Option descr="3124-1 Externally Guided Motion (EGM)"/>
+    <Option descr="Safe Move Plug and Play"/>
+  </ControlModule>
+  <DriveModule>
+    <Name>Robot1</Name>
+    <Option descr="C30"/>
+    <Option descr="System without axis computer"/>
+    <Option descr="Main computer M28.01"/>
+    <Option descr="Motor Commutation"/>
+    <Option descr="Service Info System"/>
+    <Option descr="C30 Type A"/>
+    <Option descr="D10 (for CRB 15000)"/>
+  </DriveModule>
+  <AdditionalOption>
+    <Name>FlexPendantSoftwareUpdate</Name>
+    <Option descr="FlexPendant App Package"/>
+  </AdditionalOption>
+  <AdditionalOption>
+    <Name>Robots</Name>
+    <Option descr="Robots Base"/>
+    <Option descr="CRB 15000-10/1.52"/>
+  </AdditionalOption>
+  <AdditionalOption>
+    <Name>ASI</Name>
+    <Option descr="ASI"/>
+  </AdditionalOption>
+</SystemProperties>

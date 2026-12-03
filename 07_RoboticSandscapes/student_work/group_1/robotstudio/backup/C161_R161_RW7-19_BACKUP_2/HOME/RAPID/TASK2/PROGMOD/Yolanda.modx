@@ -1,0 +1,131 @@
+MODULE Yolanda
+    !***********************************************************
+    !
+    ! Module:  Module1
+    !
+    ! Description:
+    !   <Insert description here>
+    !
+    ! Author: yziltener
+    !
+    ! Version: 1.0
+    !
+    !***********************************************************
+
+    ! yTools
+    TASK PERS tooldata toolspitz:=[TRUE,[[0.8774204,1.588073,150.3677],[1,0,0,0]],[0.25,[0,0,39],[1,0,0,0],0,0,0]];
+    TASK PERS tooldata MyTool:=[TRUE,[[31.792631019,0,229.638935148],[0.945518576,0,0.325568154,0]],[1,[0,0,1],[1,0,0,0],0,0,0]];
+    TASK PERS tooldata t_RRC_Act:=[TRUE,[[0.87742,1.58807,175],[1,0,0,0]],[0.25,[0,0,39],[1,0,0,0],0,0,0]];
+
+    TASK PERS tooldata t_A101_spizte := [TRUE,[[0,0,155],[1,0,0,0]],[0.25,[0,0,39],[1,0,0,0],0,0,0]];
+    
+    ! yWorkobjects
+    TASK PERS wobjdata wobjtisch:=[FALSE,TRUE,"",[[-779.6974,464.6514,535.6915],[0.00318745,-0.7081069,0.7060896,-0.003453122]],[[0,0,0],[1,0,0,0]]];
+    TASK PERS wobjdata Workobject_1:=[FALSE,TRUE,"",[[0,0,0],[1,0,0,0]],[[0,0,0],[1,0,0,0]]];
+    TASK PERS wobjdata ob_RRC_Act:=[FALSE,TRUE,"",[[-779.697,464.651,535.692],[0.00318745,-0.708107,0.70609,-0.00345312]],[[0,0,0],[1,0,0,0]]];
+
+    TASK PERS wobjdata ob_A101_Tisch:=[FALSE,TRUE,"",[[-779.6974,464.6514,535.6915],[0.00318745,-0.7081069,0.7060896,-0.003453122]],[[-10,-10,0],[1,0,0,0]]];
+
+    ! yRobtargets virtual table
+    CONST robtarget home1:=[[888,0,1297],[0,0,1,0],[0,0,0,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget Target_10:=[[730.964,194.537992111,322.851823468],[0,-0.000000001,1,0],[0,0,-1,1],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget Target_40:=[[930.964,193.468,323],[0,-0.000000001,1,0],[0,0,-1,1],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget Target_30:=[[930.964,-56.532,323],[0,-0.000000001,1,0],[-1,-1,0,1],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget Target_20:=[[730.964,-56.532,323],[0,-0.000000001,1,0],[-1,-1,0,1],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+
+    ! yRobtargets real table
+    CONST robtarget p_Yolanda_Home:=[[465.629,262.359,-376.446],[0.707890022,0,0,-0.706322672],[1,0,0,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_Yolanda_10:=[[0,0,0],[0.707890022,0,0,-0.706322672],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_Yolanda_30:=[[480,406,0],[0.707890022,0,0,-0.706322672],[2,-1,0,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_Yolanda_20:=[[480,0,0],[0.707890022,0,0,-0.706322672],[2,-1,0,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_Yolanda_40:=[[0,406,0],[0.707890022,0,0,-0.706322672],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+
+    !***********************************************************
+    !
+    ! Procedure main
+    !
+    !   This is the entry point of your program
+    !
+    !***********************************************************
+    PROC ymain()
+
+        ! Virtual table
+        ! Path_10;
+
+        ! Real table
+        !Path_20;
+
+        ! Yolanda (with first rrc inputs)
+        r_A101_Yolanda;
+        
+    ENDPROC
+
+
+    !***********************************************************
+    !
+    ! Procedure virtual table
+    !
+    !   This is the entry point of your program
+    !
+    !***********************************************************
+    PROC Path_10()
+        MoveJ home1,v500,fine,MyTool\WObj:=wobj0;
+        MoveJ Target_10,v500,fine,MyTool\WObj:=Workobject_1;
+        MoveL Target_40,v500,fine,MyTool\WObj:=Workobject_1;
+        MoveL Target_30,v500,fine,MyTool\WObj:=Workobject_1;
+        MoveL Target_20,v500,fine,MyTool\WObj:=Workobject_1;
+        MoveL Target_10,v500,fine,MyTool\WObj:=Workobject_1;
+        MoveJ home1,v500,fine,MyTool\WObj:=wobj0;
+    ENDPROC
+
+    !***********************************************************
+    !
+    ! Procedure real table
+    !
+    !   This is the entry point of your program
+    !
+    !***********************************************************
+    PROC Path_20()
+        MoveJ p_Yolanda_Home,v500,fine,toolspitz\WObj:=wobjtisch;
+        MoveL p_Yolanda_10,v500,fine,toolspitz\WObj:=wobjtisch;
+        MoveL p_Yolanda_20,v500,fine,toolspitz\WObj:=wobjtisch;
+        MoveL p_Yolanda_30,v500,fine,toolspitz\WObj:=wobjtisch;
+        MoveL p_Yolanda_40,v500,fine,toolspitz\WObj:=wobjtisch;
+        MoveL p_Yolanda_10,v500,fine,toolspitz\WObj:=wobjtisch;
+        MoveJ p_Yolanda_Home,v500,fine,toolspitz\WObj:=wobjtisch;
+    ENDPROC
+
+
+    !***********************************************************
+    !
+    ! Procedure real table
+    !
+    !   This is the entry point of your program
+    !
+    !***********************************************************
+    PROC r_A101_Yolanda()
+        
+        ! Set tool
+        t_RRC_Act:=t_A101_spizte;
+        
+        ! Set work object
+        ob_RRC_Act:=ob_A101_Tisch;
+        
+        ! Set acceleration 
+        AccSet 25,25;
+
+        ! Start at home 
+        MoveJ p_Yolanda_Home,v500,fine,t_RRC_Act\WObj:=ob_RRC_Act;
+        
+        ! Path
+        MoveL p_Yolanda_10,v500,fine,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_Yolanda_20,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_Yolanda_30,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_Yolanda_40,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_Yolanda_10,v500,fine,t_RRC_Act\WObj:=ob_RRC_Act;
+        
+        ! Back to home 
+        MoveJ p_Yolanda_Home,v500,fine,t_RRC_Act\WObj:=ob_RRC_Act;
+        
+    ENDPROC
+ENDMODULE

@@ -1,0 +1,15 @@
+MODULE LED_Switch
+    
+    PROC mainL()
+    WHILE TRUE DO
+        IF ABB_Scalable_IO_0_DI8 = 1 THEN
+            SetDO ABB_Scalable_IO_0_DO8, 1;
+        ELSE
+            SetDO ABB_Scalable_IO_0_DO8, 0;
+        ENDIF
+        WaitTime 0.1;
+    ENDWHILE
+ENDPROC
+
+
+ENDMODULE

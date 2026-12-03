@@ -1,0 +1,89 @@
+MODULE Template
+    !*******************************************************
+    !
+    ! Module: Heart
+    !
+    ! Descritption:
+    !  <Insert description here>
+    !
+    ! Author: yziltener
+    !
+    ! Version: 1.0
+    !
+    !***********************************************************
+    
+    ! Tools
+    TASK PERS tooldata t_A101_heart := [TRUE,[[0.8774204,1.588073,175],[1,0,0,0]],[0.25,[0,0,39],[1,0,0,0],0,0,0]];
+
+
+    ! Workobjects
+    TASK PERS wobjdata ob_A101_heart := [FALSE,TRUE,"",[[-779.6974,464.6514,535.6915],[0.00318745,-0.7081069,0.7060896,-0.003453122]],[[0,0,0],[1,0,0,0]]];
+    
+    
+    ! Robtargets 
+    CONST robtarget p_heart_Home:=[[465.629,262.359,-376.446],[0.707890022,0,0,-0.706322672],[1,0,0,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_heart_10 := [[240,20,0],[0.707890022,0,0,-0.706322672],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_heart_20 :=[[465,203,0],[0.707890022,0,0,-0.706322672],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_heart_30 :=[[465,325,0],[0.707890022,0,0,-0.706322672],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_heart_40 := [[408.75,386,0],[0.707890022,0,0,-0.706322672],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_heart_50 :=[[296.25,386,0],[0.707890022,0,0,-0.706322672],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_heart_60 :=[[240,325,0],[0.707890022,0,0,-0.706322672],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_heart_70 :=[[183.75,386,0],[0.707890022,0,0,-0.706322672],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_heart_80 :=[[71.25,386,0],[0.707890022,0,0,-0.706322672],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_heart_90 :=[[15,325,0],[0.707890022,0,0,-0.706322672],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_heart_100 :=[[15,203,0],[0.707890022,0,0,-0.706322672],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+
+    
+    !***********************************************************
+    !
+    ! Procedure main
+    !
+    !   This is the entry point of your program
+    !
+    !***********************************************************
+    
+  PROC main()
+        
+      r_A101_heart;
+
+    ENDPROC  
+    
+    !***********************************************************
+    !
+    ! Procedure r_A101_heart
+    !
+    !   This is the entry point of your program
+    !
+    !***********************************************************
+    PROC r_A101_heart()
+        
+        ! Set tool
+        t_RRC_Act:=t_A101_heart ;
+        
+        ! Set workobject
+        ob_RRC_Act:=ob_A101_heart ;
+        
+        ! Set acceleration
+        AccSet 25,25 ;
+        
+        ! Start at home
+        MoveJ p_heart_home,v500,z0,t_RRC_Act\Wobj:=ob_RRC_Act;
+        
+      ! Path
+        MoveL p_heart_10,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_heart_20,v500,z200,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_heart_30,v500,z200,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_heart_40,v500,z200,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_heart_50,v500,z200,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_heart_60,v500,z200,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_heart_70,v500,z200,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_heart_80,v500,z200,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_heart_90,v500,z200,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_heart_100,v500,z200,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_heart_10,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        
+        ! Back to home 
+        MoveJ p_heart_home,v500,fine,t_RRC_Act\WObj:=ob_RRC_Act;
+    
+    ENDPROC    
+ENDMODULE

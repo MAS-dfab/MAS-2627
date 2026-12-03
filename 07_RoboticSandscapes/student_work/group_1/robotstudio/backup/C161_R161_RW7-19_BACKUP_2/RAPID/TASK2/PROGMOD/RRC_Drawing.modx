@@ -1,0 +1,51 @@
+MODULE RRC_Drawing
+    !***********************************************************************************
+    !
+    ! ETH Zurich / Robotic Fabrication Lab
+    ! HIB C 13 / Stefano-Franscini-Platz 1
+    ! CH-8093 Zurich
+    !
+    !***********************************************************************************
+    !
+    ! PROJECT     :  RRC - Rapid Robot Communication
+    !
+    ! FUNCTION    :  User specific modul for the project add here your
+    !                tools, worko objects and custom instructions  
+    !
+    ! AUTHOR      :  Philippe Fleischmann
+    !
+    ! EMAIL       :  rrc@arch.ethz.ch
+    !
+    ! HISTORY     :  2026.03.02
+    !
+    ! Copyright   :  ETH Zurich (CH) 2026
+    !                - Philippe Fleischmann
+    !                - Michael Lyrenmann
+    !                - Gonzalo Casas
+    !
+    ! License     :  This code base is governed by an EULA (End-User License Agreement)
+    !                which you have received together with the software.
+    !                You are not allowed to use the software on a real robots
+    !                without a signed EULA.
+    !
+    !                A copy of the EULA content is in the controller task (T_CTRL).
+    !
+    !***********************************************************************************
+
+    !************************************************
+    ! Declaration :     tooldata
+    !************************************************
+    !
+    TASK PERS tooldata t_Pen:=[TRUE,[[-31.225976748,-0.050455594,133.845603216],[0.952099491,-0.000010161,0.305788421,0.000008202]],[1,[0,0,50],[1,0,0,0],0,0,0]];
+ 
+    TASK PERS tooldata t_A101_Pen := [TRUE,[[-17.04923,-0.3023548,151.5244],[0.952119,-0.01243843,0.3054484,0.003990378]],[0.5,[0,0,150],[1,0,0,0],0,0,0]];
+  
+    !************************************************
+    ! Declaration :     wobjdata
+    !************************************************
+    !
+    TASK PERS wobjdata ob_A3_Paper:=[FALSE,TRUE,"",[[882,27.999,600],[0.707106781,0,0,0.707106781]],[[0,0,0],[1,0,0,0]]];
+	TASK PERS wobjdata ob_A101_GoFa_10 := [FALSE,TRUE,"",[[395.9191,393.3944,591.0934],[0.7031431,0.003443096,-0.003676136,-0.7110305]],[[87.72023,71.25616,1.204346],[0.9999611,-0.007552672,0.0005864935,-0.004523229]]];
+    TASK PERS wobjdata ob_A101_A3_Paper := [FALSE,TRUE,"",[[881.0133,3.484488,595.9511],[0.7125793,-0.00323643,-0.003654185,0.7015746]],[[0,0,0],[1,0,0,0]]];
+    
+ENDMODULE

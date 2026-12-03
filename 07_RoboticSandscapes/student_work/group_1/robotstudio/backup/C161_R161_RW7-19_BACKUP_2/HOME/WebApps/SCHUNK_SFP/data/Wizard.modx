@@ -1,0 +1,4 @@
+MODULE Wizard
+    PROC main()
+    ENDPROC
+ENDMODULE
