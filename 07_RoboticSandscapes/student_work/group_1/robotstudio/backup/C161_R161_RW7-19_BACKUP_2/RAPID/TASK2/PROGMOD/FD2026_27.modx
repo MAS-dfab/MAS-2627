@@ -1,0 +1,37 @@
+MODULE FD2026_27
+    !***********************************************************************************
+    !
+    ! ETH Zurich / Robotic Fabrication Lab
+    ! HIB C 13 / Stefano-Franscini-Platz 1
+    ! CH-8093 Zurich
+    !
+    !***********************************************************************************
+    !
+    ! PROJECT     :  Future Day 2026
+    !
+    ! FUNCTION    :  User specific modul for the drawing project add here your
+    !                tools, work objects  
+    !
+    ! AUTHOR      :  Philippe Fleischmann
+    !
+    ! EMAIL       :  fleischmann@arch.ethz.ch
+    !
+    ! HISTORY     :  2026.11.10
+    !
+    ! Copyright   :  ETH Zurich (CH) 2026
+    !
+    !***********************************************************************************
+
+    !************************************************
+    ! Declaration :     tooldata
+    !************************************************
+    !
+    TASK PERS tooldata t_FD_Tip:=[TRUE,[[0,0,151],[1,0,0,0]],[0.5,[0,0,50],[1,0,0,0],0,0,0]];
+
+    !************************************************
+    ! Declaration :     wobjdata
+    !************************************************
+    !
+    TASK PERS wobjdata ob_FD_Paper := [FALSE,TRUE,"",[[879.3,1.5,599.7],[0.707106781,0,0,0.707106781]],[[0,0,0],[1,0,0,0]]];
+
+ENDMODULE

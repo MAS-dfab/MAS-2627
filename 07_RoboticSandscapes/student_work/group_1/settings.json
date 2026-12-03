@@ -1,0 +1,19 @@
+{
+    "_units": "mm, mm/s, degrees/s; accel in % of the robot's maximum",
+
+    "wobj": "ob_MAS_Sandbox",
+
+    "_tcps": "tcp = name on the pendant. Another tcp on the same tool: switch and carry on. Another tool: pause for a swap.",
+    "tcps": {
+        "Compaction": {"tcp": "t_Compaction", "tool": "shovel"},
+        "Excavation": {"tcp": "t_Excavation", "tool": "shovel"},
+        "Dragging":  {"tcp": "t_Dragging", "tool": "stump"}
+    },
+
+    "one_move": true,
+    "joint_first": true,
+
+    "accel": 30,
+    "max_speed": 100,
+    "turn_speed": 20
+}

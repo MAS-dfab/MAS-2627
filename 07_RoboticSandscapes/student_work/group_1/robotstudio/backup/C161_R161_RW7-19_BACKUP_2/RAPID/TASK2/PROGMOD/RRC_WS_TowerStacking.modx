@@ -1,0 +1,35 @@
+MODULE RRC_WS_TowerStacking
+    !***********************************************************************************
+    !
+    ! ETH Zurich / Robotic Fabrication Lab
+    ! HIB C 13 / Stefano-Franscini-Platz 1
+    ! CH-8093 Zurich
+    !
+    !***********************************************************************************
+    !
+    ! PROJECT     :  Rapid Robot Communication - Workshop (RRC_WS)TowerStacking
+    !
+    ! FUNCTION    :  Modul for tower stacking work objects
+    !
+    ! AUTHOR      :  Philippe Fleischmann
+    !
+    ! EMAIL       :  rrc@arch.ethz.ch
+    !
+    ! Date        :  2025.09.05
+    !
+    ! Copyright   :  ETH Zurich (CH) and Carleton University (CA) 2025
+    !                - Philippe Fleischmann (RFL)
+    !                - Michael Lyrenmann (RFL)
+    !                - Sheryl Boyle (CSALT)
+    !                - Adonis Lau (CSALT)
+    !
+    !***********************************************************************************
+
+    !************************************************
+    ! Declaration :     wobjdata
+    !************************************************
+    !
+    TASK PERS wobjdata ob_WS_TowerStacking_Buildspace:=[FALSE,TRUE,"",[[119.1151,626.1396,616.3763],[0.9997473,0.0003410889,-0.000407464,0.02247437]],[[0,0,0],[1,0,0,0]]];
+    TASK PERS wobjdata ob_WS_TowerStacking_Feeder:=[FALSE,TRUE,"",[[453.7192,628.3981,662.1397],[0.09028544,0.2856309,0.2365842,0.9242789]],[[0,0,0],[1,0,0,0]]];
+
+ENDMODULE

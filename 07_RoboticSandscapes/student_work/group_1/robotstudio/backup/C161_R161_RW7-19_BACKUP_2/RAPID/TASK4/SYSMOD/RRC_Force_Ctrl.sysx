@@ -1,0 +1,171 @@
+MODULE RRC_Force_Ctrl(SYSMODULE)
+    !***********************************************************************************
+    !
+    ! ETH Zurich / Robotic Fabrication Lab
+    ! HIB C 13 / Stefano-Franscini-Platz 1
+    ! CH-8093 Zurich
+    !
+    !***********************************************************************************
+    !
+    ! PROJECT     :  RRC - Rapid Robot Communication
+    !
+    ! FUNCTION    :  Controller task force/torque feedback (cyclic job)
+    !
+    ! AUTHOR      :  CheWei
+    !
+    ! EMAIL       :  rrc@arch.ethz.ch
+    !
+    ! HISTORY     :  2026.12.01
+    !
+    ! Copyright   :  ETH Zurich (CH) 2026
+    !                - Philippe Fleischmann
+    !                - Michael Lyrenmann
+    !                - Gonzalo Casas
+    !
+    ! License     :  This code base is governed by an EULA (End-User License Agreement)
+    !                which you have received together with the software.
+    !                You are not allowed to use the software on a real robots
+    !                without a signed EULA.
+    !
+    !                A copy of the EULA content is in the controller task (T_CTRL).
+    !
+    !***********************************************************************************
+
+    !************************************************
+    ! Declaration :     num
+    !************************************************
+    !
+    ! Force frame selection per channel
+    CONST num n_RRC_ForceFrameWorld:=0;
+    CONST num n_RRC_ForceFrameTool:=1;
+    TASK PERS num n_RRC_ForceFrame{n_RRC_NumOfCha}:=[0,0,0,0];
+
+    !************************************************
+    ! Declaration :     tooldata
+    !************************************************
+    !
+    ! Tool used for the tool frame. The active tool of T_ROB1 (t_RRC_Act) is a
+    ! TASK PERS and not visible from T_CTRL, so keep this in sync with the tool
+    ! mounted on the robot.
+    TASK PERS tooldata t_RRC_ForceTool:=[TRUE,[[0,0,152],[1,0,0,0]],[0.5,[0,0,50],[1,0,0,0],0,0,0]];
+
+    !************************************************
+    ! Function    :     Start force/torque cyclic job
+    ! Programmer  :     CheWei
+    ! Date        :     2026.12.01
+    !***************** ETH Zurich *******************
+    !
+    ! Usage: send from the client as a controller-level instruction
+    !        r_RRC_GetForceStart  V1:=<min cycle time [s]>  V2:=<frame>
+    !          V2 = 0 : world frame (wobj0)
+    !          V2 = 1 : tool frame  (t_RRC_ForceTool)
+    !        Stop with r_RRC_CyJobEnd.
+    !
+    PROC r_RRC_GetForceStart()
+        !
+        ! Read force frame
+        TEST bm_RRC_RecBufferCtrl{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf{n_RRC_ChaNr}}.Data.V2
+        CASE n_RRC_ForceFrameTool:
+            n_RRC_ForceFrame{n_RRC_ChaNr}:=n_RRC_ForceFrameTool;
+        DEFAULT:
+            n_RRC_ForceFrame{n_RRC_ChaNr}:=n_RRC_ForceFrameWorld;
+        ENDTEST
+        !
+        ! Read cyclic job Sqz_ID
+        n_RRC_CyJobStart_S_ID{n_RRC_ChaNr}:=bm_RRC_RecBufferCtrl{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf{n_RRC_ChaNr}}.Data.S_ID;
+        !
+        ! Set cyclic job
+        st_RRC_CyclicJob{n_RRC_ChaNr}:="r_RRC_GetForce";
+        !
+        ! Read cycle minimal time
+        n_RRC_MinCycleTime{n_RRC_ChaNr}:=bm_RRC_RecBufferCtrl{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf{n_RRC_ChaNr}}.Data.V1;
+        !
+        ! Activate cyclic job
+        b_RRC_CyclicJob{n_RRC_ChaNr}:=TRUE;
+        !
+        ! Start cycle clock
+        ClkReset ck_RRC_CycleJob{n_RRC_ChaNr};
+        ClkStart ck_RRC_CycleJob{n_RRC_ChaNr};
+        !
+        ! Feedback
+        IF bm_RRC_RecBufferCtrl{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf{n_RRC_ChaNr}}.Data.F_Lev>0 THEN
+            !
+            ! Generate feedback
+            TEST bm_RRC_RecBufferCtrl{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf{n_RRC_ChaNr}}.Data.F_Lev
+            CASE 1:
+                !
+                ! Instruction done
+                r_RRC_FDone;
+            DEFAULT:
+                !
+                ! Feedback not supported
+                r_RRC_FError;
+            ENDTEST
+            !
+            ! Move message in send buffer
+            r_RRC_MovMsgToSenBufCtrl n_RRC_ChaNr;
+        ENDIF
+        !
+        ! Event log message
+        r_RRC_EvLogMsg st_RRC_EvLogMsgHeader,"Cyclic job ch "+NumToStr(n_RRC_ChaNr,0)+" started: r_RRC_GetForce frame "+NumToStr(n_RRC_ForceFrame{n_RRC_ChaNr},0);
+        RETURN ;
+    ERROR
+        ! Placeholder for Error Code...
+    ENDPROC
+
+    !************************************************
+    ! Function    :     Get force/torque (cyclic job)
+    ! Programmer  :     CheWei
+    ! Date        :     2026.12.01
+    !***************** ETH Zurich *******************
+    !
+    ! Called cyclically after r_RRC_GetForceStart.
+    !
+    ! Feedback values per cycle (V1..V6):
+    !        Fx, Fy, Fz [N], Tx, Ty, Tz [Nm]
+    !        in the frame selected with r_RRC_GetForceStart V2
+    !
+    PROC r_RRC_GetForce()
+        !
+        ! Force/torque reading
+        VAR fcforcevector fv_RRC_Force;
+        !
+        ! Read current force/torque in the selected frame
+        IF n_RRC_ForceFrame{n_RRC_ChaNr}=n_RRC_ForceFrameTool THEN
+            !
+            ! Tool frame
+            fv_RRC_Force:=FCGetForce(\Tool:=t_RRC_ForceTool);
+        ELSE
+            !
+            ! World frame
+            fv_RRC_Force:=FCGetForce(\WObj:=wobj0);
+        ENDIF
+        !
+        ! Add force components (N), rounded to keep the message string short
+        r_RRC_FAddValue fv_RRC_Force.xforce;
+        r_RRC_FAddValue fv_RRC_Force.yforce;
+        r_RRC_FAddValue fv_RRC_Force.zforce;
+        !
+        ! Add torque components (Nm), rounded to keep the message string short
+        r_RRC_FAddValue fv_RRC_Force.xtorque;
+        r_RRC_FAddValue fv_RRC_Force.ytorque;
+        r_RRC_FAddValue fv_RRC_Force.ztorque;
+        !
+        ! Add cyclic feedback instruction done (F_ID = S_ID of r_RRC_GetForceStart)
+        r_RRC_CyFDone;
+        !
+        ! Move message in send buffer
+        r_RRC_MovMsgToSenBufCtrl n_RRC_ChaNr;
+        RETURN ;
+    ERROR
+        !
+        ! FCGetForce failed (e.g. not allowed in this task, sensor not calibrated
+        ! for the tool frame, or force control not available)
+        ! Log the reason and stop the cyclic job instead of stopping the controller task
+        r_RRC_EvLogMsg st_RRC_EvLogMsgHeader,"GetForce failed ERRNO "+NumToStr(ERRNO,0)+" ch "+NumToStr(n_RRC_ChaNr,0)+" job stopped";
+        ClkStop ck_RRC_CycleJob{n_RRC_ChaNr};
+        ClkReset ck_RRC_CycleJob{n_RRC_ChaNr};
+        b_RRC_CyclicJob{n_RRC_ChaNr}:=FALSE;
+        RETURN ;
+    ENDPROC
+ENDMODULE

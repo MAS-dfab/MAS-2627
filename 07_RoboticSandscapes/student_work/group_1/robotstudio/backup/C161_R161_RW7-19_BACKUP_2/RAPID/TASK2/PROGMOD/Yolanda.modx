@@ -1,0 +1,128 @@
+MODULE Yolanda
+    !***********************************************************
+    !
+    ! Module:  Module1
+    !
+    ! Description:
+    !   <Insert description here>
+    !
+    ! Author: yziltener
+    !
+    ! Version: 1.0
+    !
+    !***********************************************************
+
+    ! Robtargets Smiley
+    CONST robtarget p_sharpie_home:=[[325.3013548,306.661388704,163.785821716],[0.018075885,-0.706875694,0.706162273,0.036535744],[1,0,1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_10:=[[107.5,137.125,0],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_20:=[[212.5,137.125,0],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_30:=[[265,174.25,0],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_40:=[[265,248.5,0],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_50:=[[212.5,322.75,0],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_60:=[[107.5,322.75,0],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_70:=[[55,248.5,0],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_80:=[[55,174.25,0],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_90:=[[107.5,137.125,0],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_100:=[[107.5,137.125,10],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_110:=[[107.5,192.8125,10],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_120:=[[107.5,192.8125,0],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_130:=[[107.5,174.25,0],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_140:=[[133.75,155.6875,0],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_150:=[[186.25,155.6875,0],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_160:=[[212.5,174.25,0],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_170:=[[212.5,192.8125,0],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_180:=[[212.5,192.8125,10],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_190:=[[186.25,267.0625,10],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_200:=[[186.25,267.0625,0],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_210:=[[212.5,267.0625,0],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_220:=[[212.5,229.9375,0],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_230:=[[186.25,229.9375,0],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_240:=[[186.25,267.0625,0],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_250:=[[186.25,267.0625,10],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_260:=[[107.5,267.0625,10],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_270:=[[107.5,267.0625,0],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_280:=[[133.75,248.5,0],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_290:=[[107.5,248.5,0],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_300:=[[133.75,248.5,0],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+    CONST robtarget p_smiley_310:=[[107.5,229.9375,0],[0,-0.707106781,0.707106781,0],[1,0,-1,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+
+    !************************************************
+    ! Function    :     Smiley Drawing
+    ! Programmer  :     Yolanda Ziltener
+    ! Date        :     2026.06.22
+    !***************** ETH Zurich *******************
+    !
+    PROC r_A101_Smiley()
+
+        ! Set tool
+        t_RRC_Act:=t_A101_Pen;
+
+        ! Set work object
+        ob_RRC_Act:=ob_A101_GoFa_10;
+
+        ! Set acceleration
+        AccSet 25,25;
+
+        ! Start at home
+        MoveJ p_sharpie_home,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+
+        ! Pathob_RRC_Act
+        MoveL p_smiley_10,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_20,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_30,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_40,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_50,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_60,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_70,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_80,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_90,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_100,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_110,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_120,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_130,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_140,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_150,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_160,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_170,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_180,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_190,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_200,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_210,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_220,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_230,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_240,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_250,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_260,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_270,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_280,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_290,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_300,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+        MoveL p_smiley_310,v500,z0,t_RRC_Act\WObj:=ob_RRC_Act;
+
+        ! Back to home
+        MoveJ p_sharpie_home,v500,fine,t_RRC_Act\WObj:=ob_RRC_Act;
+        !
+        ! Feedback
+        IF bm_RRC_RecBufferRob{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf}.Data.F_Lev>0 THEN
+            !
+            ! Cenerate feedback
+            TEST bm_RRC_RecBufferRob{n_RRC_ChaNr,n_RRC_ReadPtrRecBuf}.Data.F_Lev
+            CASE 1:
+                !
+                ! Instruction done 
+                r_RRC_FDone;
+            DEFAULT:
+                !
+                ! Feedback not supported  
+                r_RRC_FError;
+            ENDTEST
+            !
+            ! Move message in send buffer
+            r_RRC_MovMsgToSenBufRob n_RRC_ChaNr;
+        ENDIF
+        RETURN ;
+    ERROR
+        ! Placeholder for Error Code...
+    ENDPROC
+    
+ENDMODULE

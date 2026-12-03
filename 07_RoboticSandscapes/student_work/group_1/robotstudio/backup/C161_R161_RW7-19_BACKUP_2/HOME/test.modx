@@ -1,0 +1,9 @@
+MODULE BAITest_T_ROB1
+
+PROC test04()
+ConfL \Off;
+MoveAbsJ [[-90,-0,-0,0,-0,0],extj],v200,z100,tool0;
+MoveL [[891.855,-217.276,621.015],[0,0,1,0],conf,extj],v200,z100,tool0 \WObj:=wobj0;
+MoveL [[891.855,432.91,621.015],[0,0,1,0],conf,extj],v200,z100,tool0 \WObj:=wobj0;
+ENDPROC
+ENDMODULE

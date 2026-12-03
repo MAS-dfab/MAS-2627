@@ -102,10 +102,50 @@ class Excavation(SandOperation):
         scoop_frame = drag_frame.rotated(math.radians(self.scoop_angle), drag_frame.yaxis, drag_frame.point)
         return [self.above(self.frame), enter_frame, drag_frame, scoop_frame, self.above(scoop_frame)]
 
+class Dragging(SandOperation):
+    """Drag continuously with a tilted shovel."""
+
+    def __init__(self, frame, path, scoop_angle=0.0, **kwargs):
+        super().__init__(frame, **kwargs)
+        self.path = path
+        self.scoop_angle = scoop_angle
+
+    def params(self):
+        return {
+            "path": self.path,
+            "scoop_angle": self.scoop_angle
+        }
+
+    def get_frames(self):
+        surface_frames = []
+        cut_frames = []
+        for point, xaxis, yaxis, depth in self.path:
+            frame = Frame(Point(*point), Vector(*xaxis), Vector(*yaxis))
+            # Move down into the sand
+            cut_frame = frame.translated(frame.zaxis * depth)
+            # Tilt the shovel at EVERY point
+            cut_frame = cut_frame.rotated(math.radians(self.scoop_angle), cut_frame.yaxis, cut_frame.point)
+            # Keep the same tilt above the sand
+            surface_frame = Frame(frame.point,cut_frame.xaxis,cut_frame.yaxis)
+            surface_frames.append(surface_frame)
+            cut_frames.append(cut_frame)
+
+        if len(cut_frames) < 2:
+            raise ValueError("CurveDrag needs at least 2 frames")
+
+        approach = self.above(surface_frames[0])
+        retract = self.above(surface_frames[-1])
+
+        return [approach] + cut_frames + [retract]
+
+
+
+
 # every operation type that from_dict can rebuild; add new subclasses here
 OPERATIONS = {
     "Compaction": Compaction,
     "Excavation": Excavation,
+    "Dragging": Dragging,
 }
 
 class Sequence:
@@ -142,10 +182,10 @@ class Sequence:
             sequence.add_operation(SandOperation.from_dict(item))
         return sequence
 
-def load_tcps(config_path):
-    # reads the TCP frames from config.json and gives each operation class its own TCP
-    # config.json: "tcp": {"Compaction": {"point": [...], "xaxis": [...], "yaxis": [...]}, "Excavation": {...}}
-    tcps = json_load(config_path)["tcp"]
-    for name, operation_class in OPERATIONS.items():
-        tcp = tcps[name]
-        operation_class.TCP = Frame(Point(*tcp["point"]), Vector(*tcp["xaxis"]), Vector(*tcp["yaxis"]))
+# def load_tcps(config_path):
+#     # reads the TCP frames from config.json and gives each operation class its own TCP
+#     # config.json: "tcp": {"Compaction": {"point": [...], "xaxis": [...], "yaxis": [...]}, "Excavation": {...}}
+#     tcps = json_load(config_path)["tcp"]
+#     for name, operation_class in OPERATIONS.items():
+#         tcp = tcps[name]
+#         operation_class.TCP = Frame(Point(*tcp["point"]), Vector(*tcp["xaxis"]), Vector(*tcp["yaxis"]))

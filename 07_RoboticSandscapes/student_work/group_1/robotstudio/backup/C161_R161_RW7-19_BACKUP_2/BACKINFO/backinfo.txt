@@ -1,0 +1,136 @@
+#
+# Generated backup file, do not edit.
+#
+# Originally at: C:/RobotStudio/Projects/Robotic_Sandscapes_01/Virtual Controllers/vC161_R161_RW7-19/TEMP/backup.695693
+# 2026-12-03  14:11:52
+#
+>>SYSTEM_ID:
+VIRTUAL_CONTROLLER
+
+>>PRODUCTS_ID:
+RobotOS Version: 17.1.0
+RobotControl Version: 7.19.1
+FlexPendantSoftwareUpdate Version: 1.20.0
+Robots Version: 1.19.0
+ASI Version: 1.0.10
+
+  RobotControl Base
+  English
+  3020-1 PROFINET Controller
+  3020-2 PROFINET Device
+  3024-1 EtherNet/IP Scanner
+  3024-2 EtherNet/IP Adapter
+  UDPUC Driver
+  3100-1 Advanced Robot Motion
+  3106-1 World Zones
+  3113-1 Path Recovery
+  3123-1 Path Corrections
+  3108-1 SoftMove
+  3107-1 Collision Detection
+  3150-1 Collision Avoidance
+  3116-1 FTP and SFTP client
+  3119-1 RobotStudio Connect
+  3154-1 IoT Data Gateway
+  3013-99 No Connected Services
+  3120-2 FlexPendant Essential App Package
+  3151-1 FlexPendant Program Package
+  3121-1 RW Add-In Prepared
+  3114-1 Multitasking
+  3043-3 SafeMove Collaborative
+  3044-2 Keyless Mode Switch, 2 modes
+  3018-1 Hot Swappable FlexPendant
+  3415-1 Force Control
+  Leadthrough
+  No Category 0
+  3023-2 PROFIsafe Device
+  3023-1 PROFIsafe Controller
+  3124-1 Externally Guided Motion (EGM)
+  Safe Move Plug and Play
+  C30
+  System without axis computer
+  Main computer M28.01
+  Motor Commutation
+  Service Info System
+  C30 Type A
+  D10 (for CRB 15000)
+  FlexPendant App Package
+  Robots Base
+  CRB 15000-10/1.52
+  ASI
+
+>>HOME:
+All public files and directories
+
+>>SYSPAR:
+SYS.cfg
+SIO.cfg
+PROC.cfg
+MMC.cfg
+MOC.cfg
+EIO.cfg
+
+
+
+>>TASK2: (T_ROB1,,)
+SYSMOD/GOFA_ASI_Procedures.sysx @ 
+SYSMOD/RRC_DataRecord.sysx @ 
+PROGMOD/Zimmer_RFL_Gripper.modx @ 
+PROGMOD/FD2026_27.modx @ 
+SYSMOD/RRC_Base_DataTask_Rob.sysx @ 
+SYSMOD/RRC_Base_Feedback_Rob.sysx @ 
+SYSMOD/RRC_Base_Instructions_Rob.sysx @ 
+SYSMOD/RRC_Base_Utilities_Rob.sysx @ 
+SYSMOD/RRC_Control_Rob.sysx @ 
+SYSMOD/RRC_DataTask_Rob.sysx @ 
+SYSMOD/RRC_Helper_Rob.sysx @ 
+SYSMOD/RRC_UserInteraction_Rob.sysx @ 
+PROGMOD/Calib_Def_ob2.modx @ 
+SYSMOD/RRC_DataGlobal.sysx @ 
+PROGMOD/MAS_Sand_Scoop.modx @ 
+PROGMOD/RRC_Main.modx @ 
+PROGMOD/RRC_Force.modx @ 
+PROGMOD/RRC_User.modx @ 
+PROGMOD/Yolanda.modx @ 
+PROGMOD/RRC_WS_TowerStacking.modx @ 
+PROGMOD/RRC_Drawing.modx @ 
+
+>>TASK3: (T_GOFA_LED,,)
+SYSMOD/GOFA_Main.sysx @ 
+
+>>TASK4: (T_CTRL,,)
+SYSMOD/RRC_DataRecord.sysx @ 
+SYSMOD/RRC_UserInteraction.sysx @ 
+PROGMOD/RRC_Main.modx @ 
+SYSMOD/RRC_Config_Ctrl.sysx @ 
+SYSMOD/RRC_Base_Feedback_Ctrl.sysx @ 
+SYSMOD/RRC_Base_Instructions_Ctrl.sysx @ 
+SYSMOD/RRC_Control_Ctrl.sysx @ 
+SYSMOD/RRC_DataGlobal_Ctrl.sysx @ 
+SYSMOD/RRC_DataTask_Ctrl.sysx @ 
+SYSMOD/RRC_EULA_Ctrl.sysx @ 
+SYSMOD/RRC_Helper_Ctrl.sysx @ 
+SYSMOD/RRC_Force_Ctrl.sysx @ 
+
+>>TASK5: (T_RX,,)
+SYSMOD/RRC_Control_Rx.sysx @ 
+SYSMOD/RRC_DataTask_Rx.sysx @ 
+SYSMOD/RRC_Log_Rx.sysx @ 
+SYSMOD/RRC_Receiver_Rx.sysx @ 
+SYSMOD/RRC_DataRecord.sysx @ 
+SYSMOD/RRC_DataGlobal.sysx @ 
+SYSMOD/RRC_UserInteraction.sysx @ 
+PROGMOD/RRC_Main.modx @ 
+SYSMOD/RRC_License_RW7.sysx @ 
+
+>>TASK6: (T_TX,,)
+SYSMOD/RRC_DataRecord.sysx @ 
+SYSMOD/RRC_Control_Tx.sysx @ 
+SYSMOD/RRC_DataTask_Tx.sysx @ 
+SYSMOD/RRC_Transmitter_Tx.sysx @ 
+SYSMOD/RRC_DataGlobal.sysx @ 
+SYSMOD/RRC_UserInteraction.sysx @ 
+PROGMOD/RRC_Main.modx @ 
+SYSMOD/RRC_License_RW7.sysx @ 
+
+
+>>EOF:
