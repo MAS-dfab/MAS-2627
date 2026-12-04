@@ -57,6 +57,8 @@ def main():
                 if i == operation.PAUSE_AT and operation.pause > 0:
                     ur.send(urc.WaitTime(operation.pause))
             last_ids.append(ur.counter)
+            last = wobj_to_robot_base(frame, wobj)
+        ur.send(urc.MoveToFrame(Frame(Point(409.33,-270.70, 186.40), last.xaxis, last.yaxis), 50, ACCEL, 0.0, urc.Motion.LINEAR))
 
         while True:
             # print feedack on what percentage of the sequence is done, and which operation is currently executing
