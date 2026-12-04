@@ -1,0 +1,31 @@
+{
+  "schema": "group03-workflow-v2",
+  "id": "3ac348ff8cd7415fb9d797e4e0a762a6",
+  "created_at": "2026-12-03T13:54:12+00:00",
+  "survey_key": "c5cfe4ec1762f463fc117ee6fc59a50c6d95bdfccf6079730f6b955386df3fd2",
+  "status": "test_complete",
+  "phase": "contact_test",
+  "points": [
+    {
+      "index": 1,
+      "status": "ok",
+      "world_xyz": [
+        354.39710626396345,
+        -571.9192925843229,
+        26.637198804888186
+      ],
+      "local_xyz": [
+        199.87916362497762,
+        147.60714940855718,
+        -51.513318434358254
+      ],
+      "normal_force": 5.264077471233812,
+      "travel_mm": 61.56936011667802,
+      "elapsed_s": 21.843000000000757,
+      "baseline_noise": 0.0954524670595362
+    }
+  ],
+  "simulated": false,
+  "finished_at": "2026-12-03T13:54:45+00:00",
+  "contact_key": "308a81da665e18cadb1b3881ebf9c8762b6adf06daab2996fb4a7accfb451e1e"
+}
