@@ -42,7 +42,7 @@ def main():
     load_tcps(CONFIG_FILE)        # each operation class gets its TCP from config.json
     sequence = load_sequence()    # safe heights are already in the frames (above() in each operation)
     print(config["group"], sequence)
-
+    
     ur = urc.URClient(config["robot_ip"], frequency=125)
     ur.connect()
     try:
