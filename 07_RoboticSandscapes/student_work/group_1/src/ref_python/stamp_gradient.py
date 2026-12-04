@@ -6,11 +6,12 @@ Coordinates and spacing/depth/shift are in mm. Angles are in degrees.
 import math
 
 SCHEMA = 'stamp_gradient_v1'
-MODES = ('press', 'rock', 'press_shift', 'twist')
+MODES = ('press', 'rock', 'press_shift', 'twist', 'plate_rock')
 DEFAULT_RANGES = {
     'spacing': (40.0, 25.0),
     'depth': (0.5, 2.0),
     'tilt': (0.0, 0.0),
+    'plate_angle': (5.0, 5.0),
     'rotation': (0.0, 45.0),
     'extra_depth': (0.0, 1.0),
     'shift': (0.0, 4.0),
@@ -68,6 +69,8 @@ def parse_range(value, name):
         raise ValueError('speed must be positive')
     if name == 'tilt' and max(abs(v) for v in values) > 30:
         raise ValueError('tilt design range is -30..30 degrees')
+    if name == 'plate_angle' and (min(values)<0 or max(values)>80):
+        raise ValueError('Plate / carving press angle must be 0..80 degrees')
     if name == 'twist' and max(abs(v) for v in values) > 45:
         raise ValueError('twist design range is -45..45 degrees')
     return values
@@ -77,7 +80,7 @@ def make_gradient(direction=0.0, reverse=False, exponent=1.0,
                   spacing_range=None, depth_range=None, tilt_range=None,
                   rotation_range=None, extra_depth_range=None, shift_range=None,
                   shift_direction_range=None, twist_range=None, speed_range=None,
-                  motion=0):
+                  motion=0, plate_angle_range=None):
     direction = _finite(direction, 'direction') % 360.0
     exponent = _finite(exponent, 'exponent')
     if not 0.25 <= exponent <= 4:
@@ -99,12 +102,12 @@ def make_gradient(direction=0.0, reverse=False, exponent=1.0,
     else:
         mode_index = _finite(motion, 'motion')
         if int(mode_index) != mode_index or not 0 <= mode_index < len(MODES):
-            raise ValueError('motion: 0=press, 1=rock, 2=press_shift, 3=twist')
+            raise ValueError('motion: 0=press, 1=rock, 2=press_shift, 3=twist, 4=plate_rock')
         mode = MODES[int(mode_index)]
     raw = dict(spacing=spacing_range, depth=depth_range, tilt=tilt_range,
                rotation=rotation_range, extra_depth=extra_depth_range,
                shift=shift_range, shift_direction=shift_direction_range,
-               twist=twist_range, speed=speed_range)
+               twist=twist_range, speed=speed_range,plate_angle=plate_angle_range)
     return dict(schema=SCHEMA, direction=direction, reverse=reverse,
                 exponent=exponent, motion=mode,
                 ranges={name: parse_range(value, name) for name, value in raw.items()})
@@ -149,7 +152,7 @@ def describe_gradient(config):
     rows = ['SPATIAL GRADIENT / ' + config['motion'],
             'Direction %.1f deg: 0=+X, 90=+Y; reverse=%s; exponent=%.2f' %
             (config['direction'], config['reverse'], config['exponent'])]
-    units = dict(spacing='mm', depth='mm', tilt='deg', rotation='deg',
+    units = dict(spacing='mm', depth='mm', tilt='deg', plate_angle='deg', rotation='deg',
                  extra_depth='mm', shift='mm', shift_direction='deg', twist='deg', speed='mm/s')
     for name, values in config['ranges'].items():
         rows.append('%s: %g -> %g %s' % (name, values[0], values[1], units[name]))
