@@ -18,11 +18,12 @@ class SandOperation:
     TCP = None  # the tool centre point, a frame in flange coordinates; each subclass gets its own from config.json (load_tcps)
     BL_R = 0.0
     
-    def __init__(self, frame, speed=20.0, force_limit=None, safe_height=50.0):
+    def __init__(self, frame, speed=20.0, force_limit=None, safe_height=50.0, pause=0.0):
         self.frame = frame              # where the operation happens, in the sand-box frame
         self.speed = speed              # mm/s
         self.force_limit = force_limit  # N; None = position only
         self.safe_height = safe_height  # mm above the frame, for approach and retract
+        self.pause = pause              # seconds, how long to pause at the operation point
 
     def __str__(self):
         return f"{self.__class__.__name__} ({self.params()}, speed: {self.speed}, force limit: {self.force_limit})"
@@ -54,6 +55,8 @@ class SandOperation:
             "safe_height": self.safe_height,
             "params": self.params(),
             "tcp": [list(self.TCP.point), list(self.TCP.xaxis), list(self.TCP.yaxis)],  # for send_to_robot.py
+            "pause": self.pause,
+
         }
 
     @classmethod
@@ -62,20 +65,22 @@ class SandOperation:
         point, xaxis, yaxis = data["frame"]
         frame = Frame(Point(*point), Vector(*xaxis), Vector(*yaxis))
         operation_class = OPERATIONS[data["type"]]
-        return operation_class(frame, speed=data["speed"], force_limit=data["force_limit"], safe_height=data["safe_height"], **data["params"])
+        return operation_class(frame, speed=data["speed"], force_limit=data["force_limit"], safe_height=data["safe_height"], **data["params"], pause=data.get("pause", 0.0))
 
 
 class Compaction(SandOperation):
     """Presses the flat head of the shovel straight down into the sand and lifts it out again."""
 
-    def __init__(self, frame, depth=20.0, pause=10.0, **kwargs):
+    def __init__(self, frame, depth=20.0, **kwargs):
         super().__init__(frame, **kwargs)
         self.depth = depth  # mm, how far the head presses below the frame
-        self.pause = pause  # seconds, how long to pause at the compaction point
+        
 
     def params(self):
         return {"depth": self.depth, "pause": self.pause}
 
+    PAUSE_AT = 1  # index of the frame where the robot pauses, if pause > 0
+    
     def get_frames(self):
         press_frame = self.frame.translated(self.frame.zaxis * self.depth)
         return [self.above(self.frame), press_frame, self.above(self.frame)]
@@ -92,6 +97,9 @@ class Traction(SandOperation):
     def params(self):
         return {"depth": self.depth, "length": self.length}
 
+    PAUSE_AT = 1  # index of the frame where the robot pauses, if pause > 0
+
+
     def get_frames(self):
         press_frame = self.frame.translated(self.frame.zaxis * self.depth)
         drag_frame = press_frame.translated(self.frame.xaxis * self.length)
@@ -102,13 +110,14 @@ class Traction(SandOperation):
 class Insertion(SandOperation):
     """Inserts the head of the tool into the sand."""
 
-    def __init__(self, frame, depth=20.0, pause=10.0, **kwargs):
+    def __init__(self, frame, depth=20.0, **kwargs):
         super().__init__(frame, **kwargs)
         self.depth = depth  # mm, how far the head inserts into the sand
-        self.pause = pause  # seconds, how long to pause at the insertion point
 
     def params(self):
         return {"depth": self.depth, "pause": self.pause}
+
+    PAUSE_AT = 1  # index of the frame where the robot pauses, if pause > 0
 
     def get_frames(self):
         insert_frame = self.frame.translated(self.frame.zaxis * self.depth)
@@ -149,6 +158,8 @@ class PathFollow(SandOperation):
 
     def params(self):
         return {"points": self.points, "depth": self.depth}
+
+    PAUSE_AT = 1  # index of the frame where the robot pauses, if pause > 0
 
     def get_frames(self):
         path_frames = []
