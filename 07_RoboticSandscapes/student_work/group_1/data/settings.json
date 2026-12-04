@@ -43,7 +43,9 @@
     "tcp_tolerance": 1.0,
 
     "_run": "send_to_robot_abb.py. one_move false = sends a whole operation at once. joint_first false = the first move is a straight line.",
-    "one_move": true,
+    "one_move": false,
+    "travel_speed": 50,
+    "travel_zone": "Z5",
     "joint_first": true,
     "accel": 30,
     "max_speed": 100,

@@ -1,0 +1,64 @@
+{
+    "_about": "The one reference file for the ABB setup. Read by send_to_robot_abb.py and MY/send_to_robot_abb_test.py. The robot is the master: copy numbers from MAS_Sand_Scoop on the robot into this file, never the other way round.",
+    "_units": "mm, mm/s, degrees, degrees/s, kg; accel in % of the robot's maximum; quaternion = [w, x, y, z], the same order as on the pendant",
+    "_source": "Robot numbers copied from robotstudio/backup/MAS_Sand_Scoop.modx (3 Dec 2026). Still to compare with the real robot (N2).",
+
+    "_wobj": "The sand box frame on the robot. Origin = near right top inside corner, seen from the robot. x away from the robot (short side), y to the left (long side), z up.",
+    "wobj": {
+        "name": "ob_MAS_Sandbox",
+        "point": [563.2, -376.11, 696.61],
+        "quaternion": [0.999977787, 0.00048732, -0.005371099, -0.003916418]
+    },
+
+    "_box": "The real sand box, in the wobj frame above. Measured outside 453 x 651 mm with 26 mm walls, so inside 401 x 599 mm. depth = top edge to floor.",
+    "box": {
+        "inside_x": 401.0,
+        "inside_y": 599.0,
+        "depth": 73.0,
+        "wall": 26.0,
+        "floor": 27.0
+    },
+
+    "_tcps": "key = TCP name on the pendant. tool = the physical tool on the flange: another TCP on the same tool switches and carries on, another tool pauses for a swap. operations = what this TCP may do. stamp_id = the head number (tool_id) of a MultiToolStamp in out_operations.json. point, quaternion = tool data on the robot, in flange coordinates; null = not on the robot yet. mass, cog = notes only (RRC cannot send them); all current values are guesses.",
+    "tcps": {
+        "t_Compaction": {"tool": "shovel", "operations": ["Compaction"], "point": [-11.326, 11.226, 165.106], "quaternion": [0.382683432, 0, 0, 0.923879533], "mass": 1, "cog": [0, 0, 50]},
+        "t_Excavation": {"tool": "shovel", "operations": ["Excavation"], "point": [-29.201, 29.014, 165.106], "quaternion": [0.382683432, 0, 0, 0.923879533], "mass": 1, "cog": [0, 0, 50]},
+        "t_Dragging":   {"tool": "stump",  "operations": ["Dragging"], "point": null, "quaternion": null, "mass": null, "cog": null},
+        "t_Stamp1":     {"tool": "quad", "operations": ["MultiToolStamp"], "stamp_id": 1, "point": null, "quaternion": null, "mass": null, "cog": null},
+        "t_Stamp2":     {"tool": "quad", "operations": ["MultiToolStamp"], "stamp_id": 2, "point": null, "quaternion": null, "mass": null, "cog": null},
+        "t_Stamp3":     {"tool": "quad", "operations": ["MultiToolStamp"], "stamp_id": 3, "point": null, "quaternion": null, "mass": null, "cog": null},
+        "t_Stamp4":     {"tool": "quad", "operations": ["MultiToolStamp"], "stamp_id": 4, "point": null, "quaternion": null, "mass": null, "cog": null}
+    },
+
+    "_default_tcp": "The TCP used for an operation type that names no TCP and no stamp_id.",
+    "default_tcp": {
+        "Compaction": "t_Compaction",
+        "Excavation": "t_Excavation",
+        "Dragging": "t_Dragging"
+    },
+
+    "_flange_to_mount": "Where the quad tool model's mount plane sits on the flange (adapter height, bolt angle). Needed to turn the model TCPs from the stamp GH into robot tool data. null = not measured yet.",
+    "flange_to_mount": {"point": null, "quaternion": null},
+    "_tcp_tolerance": "mm. A stamp's model TCP (through flange_to_mount) must be this close to its TCP above, or the script stops.",
+    "tcp_tolerance": 1.0,
+
+    "_run": "send_to_robot_abb.py. one_move false = sends a whole operation at once. joint_first false = the first move is a straight line.",
+    "one_move": false,
+    "travel_speed": 50,
+    "travel_zone": "Z5",
+    "joint_first": true,
+    "accel": 30,
+    "max_speed": 100,
+    "turn_speed": 20,
+
+    "_air_test": "MY/send_to_robot_abb_test.py. Runs once for each TCP in tcps, in this order. Tool numbers come from tcps above.",
+    "air_test": {
+        "tcps": ["t_Compaction", "t_Excavation"],
+        "lift": 50,
+        "tilt": -10,
+        "speed": 20,
+        "accel": 10,
+        "max_speed": 50,
+        "turn_speed": 5
+    }
+}
