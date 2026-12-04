@@ -57,12 +57,29 @@ class SandOperation:
 
     @classmethod
     def from_dict(cls, data):
-        # picks the right subclass by its name, e.g. SandOperation.from_dict(d) -> Compaction
+        # picks the right subclass by its name, e.g. SandOperation.from_dict(d) -> Zen
         point, xaxis, yaxis = data["frame"]
         frame = Frame(Point(*point), Vector(*xaxis), Vector(*yaxis))
         operation_class = OPERATIONS[data["type"]]
         return operation_class(frame, speed=data["speed"], force_limit=data["force_limit"], safe_height=data["safe_height"], **data["params"])
 
+class Zen(SandOperation):
+    """Makes a zen garden by dragging the teeth of the shovel along the world x and y axes."""
+
+    def __init__(self, frame, depth=20.0, **kwargs):
+        super().__init__(frame, **kwargs)
+        self.depth = depth  # mm, how far the head presses below the frame
+
+    def params(self):
+        return {"depth": self.depth}
+
+    def get_frames(self):
+        press_frame = self.frame.translated(self.frame.zaxis * self.depth)
+        press_frame = press_frame.rotated(math.radians(30), press_frame.xaxis, press_frame.point)  # tilt a little to compact more sand
+        press_frame = press_frame.rotated(math.radians(90), press_frame.zaxis, press_frame.point)        
+# drag_frame = press_frame.translated(self.frame.xaxis * 300)  # drag a little along the frame x-axis to compact more sand
+        drag_frame = press_frame.translated(self.frame.yaxis * 200)  # drag a little along the frame x-axis to compact more sand
+        return [self.above(self.frame), press_frame, drag_frame, self.above(self.frame)]
 
 class Compaction(SandOperation):
     """Presses the flat head of the shovel straight down into the sand and lifts it out again."""
@@ -105,11 +122,41 @@ class Excavation(SandOperation):
         return [self.above(self.frame), enter_frame, drag_frame, scoop_frame, dump_frame, dump_frame_1, self.above(self.frame)]
         #return [self.above(self.frame), first_scoop_frame, self.above(self.frame)]
 
+class Poke(SandOperation):
+    """Turns the shovel, backs off along its x-axis and up, then stabs the teeth in a straight diagonal line
+    through the point into the sand, and pulls them out the same way. The shovel itself does not tilt."""
+
+    def __init__(self, frame, depth=100.0, rotation=30, offset=100.0, lift=30.0, **kwargs):
+        super().__init__(frame, **kwargs)
+        self.depth = depth        # mm, how far the teeth go below the frame (vertical)
+        self.rotation = rotation  # degrees, turns the shovel around the TCP z-axis, sets the direction of the mark
+        self.offset = offset      # mm, how far the start point is behind the point, along the turned x-axis
+        self.lift = lift          # mm, how far the start point is above the point; offset/lift sets the angle of the stab
+
+    def params(self):
+        return {"depth": self.depth, "rotation": self.rotation, "offset": self.offset, "lift": self.lift}
+
+    def basic(self):
+        turned_frame = self.frame.rotated(math.radians(180), self.frame.zaxis, self.frame.point)  # turn in place around the TCP z-axis
+        tiled_frame = turned_frame.rotated(math.radians(self.rotation), turned_frame.yaxis, turned_frame.point)
+        start_frame = self.above(tiled_frame).translated(turned_frame.xaxis * -self.offset)
+        poke_frame = start_frame.translated(start_frame.xaxis.unitized() * self.depth)
+        return [self.above(turned_frame), start_frame, poke_frame, start_frame, self.above(turned_frame)]
+
+    def pattern(self):
+        basic_frames = self.basic()
+        return basic_frames
+
+    def get_frames(self):
+        return self.pattern()
+
 
 # every operation type that from_dict can rebuild; add new subclasses here
 OPERATIONS = {
     "Compaction": Compaction,
     "Excavation": Excavation,
+    "Zen": Zen,
+    "Poke": Poke,
 }
 
 
@@ -149,7 +196,7 @@ class Sequence:
 
 def load_tcps(config_path):
     # reads the TCP frames from config.json and gives each operation class its own TCP
-    # config.json: "tcp": {"Compaction": {"point": [...], "xaxis": [...], "yaxis": [...]}, "Excavation": {...}}
+    # config.json: "tcp": {"Zen": {"point": [...], "xaxis": [...], "yaxis": [...]}, "Excavation": {...}}
     tcps = json_load(config_path)["tcp"]
     for name, operation_class in OPERATIONS.items():
         tcp = tcps[name]
