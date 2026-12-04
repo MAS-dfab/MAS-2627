@@ -109,6 +109,9 @@ def make_block(imprint, depth_values, thickness=35.0, depth_gain=1.0,
     import Rhino.Geometry as rg
     from System.Drawing import Color
     imprint = _unwrap(imprint)
+    if getattr(imprint, 'GetUserString', lambda key: None)('CarvingPreview') == '1':
+        return make_carving_block(imprint, depth_values, thickness=thickness, depth_gain=depth_gain,
+                                  display_scale=display_scale, offset_x=offset_x, offset_y=offset_y, offset_z=offset_z)
     if imprint is None:
         return None, dict(status='No imprint: update the imprint preview first', display_only=True)
     if not isinstance(imprint, rg.Mesh) or not imprint.IsValid or imprint.Faces.Count == 0:
@@ -234,3 +237,101 @@ def make_block(imprint, depth_values, thickness=35.0, depth_gain=1.0,
         note='One sand colour; lighting still gives natural shading. No smoothing, depth clipping or '
              'invented top geometry. With gain=scale=1, only display translation changes the top. '
              'This geometry is not a material or force simulation.')
+
+
+# CARVING DISPLAY ADDITION: signed relief uses the existing side-block output.
+import numpy as _carving_np
+
+def carving_block_geometry(vertices, source_faces, baseline, thickness=35.0, depth_gain=1.0,
+                   display_scale=1.0, offset_x=650.0, offset_y=60.0, offset_z=0.0):
+    """Pure shared-index block. Signed relief preserves both grooves and ridges."""
+    p = _carving_np.asarray(vertices, dtype=float)
+    if p.ndim != 2 or p.shape[1] != 3 or len(p) < 3 or not _carving_np.isfinite(p).all():
+        raise ValueError('Carving block requires finite vertices')
+    level = _number(baseline, 'baseline')
+    thickness, gain, scale = [_number(v, n) for v, n in
+                             ((thickness, 'thickness'), (depth_gain, 'depth_gain'),
+                              (display_scale, 'display_scale'))]
+    ox, oy, oz = [_number(v, n) for v, n in
+                  ((offset_x, 'offset_x'), (offset_y, 'offset_y'), (offset_z, 'offset_z'))]
+    if not 1 <= thickness <= 300 or not 0.1 <= gain <= 10 or not 0.1 <= scale <= 10:
+        raise ValueError('Block thickness 1..300, gain and scale 0.1..10 are required')
+    faces, edges = [], {}
+    for original in source_faces:
+        ids = list(original)
+        if len(ids) not in (3, 4) or any(isinstance(i, bool) or int(i) != i or i < 0 or i >= len(p) for i in ids):
+            raise ValueError('Invalid carving top face')
+        ids = [int(i) for i in ids]
+        area = sum(p[a, 0]*p[b, 1] - p[b, 0]*p[a, 1]
+                   for a, b in zip(ids, ids[1:]+ids[:1]))
+        if abs(area) < 1e-9:
+            raise ValueError('Carving top has a degenerate projected face')
+        if area < 0:
+            ids = [ids[0]] + list(reversed(ids[1:]))
+        faces.append(ids)
+        for a, b in zip(ids, ids[1:]+ids[:1]):
+            key = (min(a, b), max(a, b))
+            if key not in edges:
+                edges[key] = [a, b, 1]
+            else:
+                old = edges[key]
+                if old[2] != 1 or old[0] != b or old[1] != a:
+                    raise ValueError('Carving top has non-manifold/inconsistent edges')
+                old[2] += 1
+    boundary = [(a, b) for a, b, n in edges.values() if n == 1]
+    if not boundary:
+        raise ValueError('Carving block requires an open heightfield top')
+    top = p.copy()
+    top[:, 0] = (p[:, 0]-float(p[:, 0].min()))*scale + ox
+    top[:, 1] = (p[:, 1]-float(p[:, 1].min()))*scale + oy
+    top[:, 2] = level + (p[:, 2]-level)*gain*scale + oz
+    bottom = top.copy()
+    bottom[:, 2] = float(top[:, 2].min()) - thickness*scale
+    count = len(p)
+    closed_faces = [face[:] for face in faces]
+    closed_faces.extend([[i+count for i in reversed(face)] for face in faces])
+    closed_faces.extend([[a, a+count, b+count, b] for a, b in boundary])
+    report = dict(status='Closed carving sand block / grooves and ridges', display_only=True,
+                  closed=True, top_vertices=count, top_faces=len(faces),
+                  vertices=2*count, faces=len(closed_faces),
+                  boundary_wall_faces=len(boundary), depth_gain=gain, display_scale=scale,
+                  minimum_base_thickness_model_mm=thickness,
+                  minimum_base_thickness_display_mm=thickness*scale,
+                  original_maximum_imprint_depth_mm=max(0.0, level-float(p[:, 2].min())),
+                  original_maximum_ridge_height_mm=max(0.0, float(p[:, 2].max())-level),
+                  displayed_min_xy=[ox, oy], offset_z=oz,
+                  measured_surface=False, suitable_for_robot_height_control=False)
+    return _carving_np.vstack((top, bottom)).tolist(), closed_faces, report
+
+
+def make_carving_block(imprint, depth_values, **settings):
+    """Carving branch of the existing side-block component; source is untouched."""
+    import Rhino.Geometry as rg
+    if not isinstance(imprint, rg.Mesh) or not imprint.IsValid or imprint.GetUserString('CarvingPreview') != '1':
+        raise ValueError('Expected a valid carving preview mesh')
+    points = [[float(p.X), float(p.Y), float(p.Z)] for p in imprint.Vertices]
+    faces = [[f.A, f.B, f.C] + ([f.D] if f.IsQuad else []) for f in imprint.Faces]
+    depths = [_number(v.Value if hasattr(v, 'Value') else v, 'depth_values') for v in depth_values]
+    if len(depths) != len(points):
+        raise ValueError('depth_values requires one signed value per carving vertex')
+    level = float(imprint.GetUserString('CarvingSandZ'))
+    if any(abs(level-p[2]-d) > 1e-4 for p, d in zip(points, depths)):
+        raise ValueError('Carving mesh and signed depth values disagree')
+    vertices, closed_faces, report = carving_block_geometry(points, faces, level, **settings)
+    mesh = rg.Mesh()
+    for point in vertices:
+        mesh.Vertices.Add(*point)
+    for face in closed_faces:
+        mesh.Faces.AddFace(*face)
+    mesh.Normals.ComputeNormals()
+    mesh.Compact()
+    if not mesh.IsValid or not mesh.IsClosed:
+        raise ValueError('Could not close carving preview block')
+    volume = rg.VolumeMassProperties.Compute(mesh)
+    if volume is None or not math.isfinite(volume.Volume) or volume.Volume <= 1e-6:
+        raise ValueError('Carving block has invalid enclosed volume')
+    report['volume_mm3'] = volume.Volume
+    bounds = mesh.GetBoundingBox(True)
+    report['bounds'] = [[bounds.Min.X, bounds.Min.Y, bounds.Min.Z],
+                        [bounds.Max.X, bounds.Max.Y, bounds.Max.Z]]
+    return mesh, report

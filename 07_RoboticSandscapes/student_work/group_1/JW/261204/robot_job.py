@@ -1,4 +1,4 @@
-"""Read ONE Single/Quad stamp job without any robot connection or file writes.
+"""Read ONE Stamp or Carving job without any robot connection or file writes.
 
 CLI: python robot_job.py [path/to/data/out_operations.json]
 API: job = load_job(path); job['tool_mode'], job['targets'], job['tool_references']
@@ -122,6 +122,70 @@ def _same_frame(a, b, label):
     return position, axis
 
 
+def _load_carving_job(path, root, document, job_bytes):
+    """Adapt the existing carving validator to the shared offline target API."""
+    modules = {}; sources = {}
+    for name in ('stamp_export', 'sand_operation'):
+        source_path = _relative_file(root, 'src/' + name + '.py', 'Local source')
+        body = source_path.read_bytes(); sources[source_path] = body
+        module = types.ModuleType('carving_job_local_' + name)
+        module.__file__ = str(source_path)
+        exec(compile(body, str(source_path), 'exec'), module.__dict__)
+        modules[name] = module
+    validated = modules['stamp_export'].read_carving_job(str(path))
+    _require(validated == document, 'Job changed during carving validation; export again')
+    handoff = validated['handoff']; model = handoff['model_reference']
+    model_path = None
+    if model.get('identity') != 'contact-local mesh':
+        model_path = _relative_file(root, model['source'])
+        _require(_sha(model_path.read_bytes()) == model['sha256'],
+                 'Referenced model changed; reload the tool and update paths before export')
+    sequence = modules['sand_operation'].Sequence.from_dict({'operations': validated['operations']})
+    targets = []; ranges = []; references = {}; maximum_position = 0.; maximum_axis = 0.
+    for index, (operation, stored) in enumerate(zip(sequence.operations, handoff['expanded_operations'])):
+        motion = operation.get_motion_data(); mounts = operation.get_mount_frames()
+        _require(len(motion['frames']) == len(mounts) == len(stored['targets']),
+                 'Expanded carving targets differ from local reconstruction')
+        _require(motion['contact_groups'] == stored['contact_groups'],
+                 'Carving contact groups differ from local reconstruction')
+        identifier = operation.tool_id
+        if identifier in references:
+            _same_frame(operation.TCP, references[identifier], 'Repeated carving tool reference')
+        else:
+            references[identifier] = operation.TCP.copy()
+        first = len(targets)
+        for local, (contact, mount, saved) in enumerate(zip(motion['frames'], mounts, stored['targets'])):
+            for reconstructed, field in ((contact, 'contact_frame_in_sandbox'),
+                                         (mount, 'model_mount_frame_in_sandbox')):
+                position, axis = _same_frame(_reference(saved[field], field), reconstructed, field)
+                maximum_position = max(maximum_position, position); maximum_axis = max(maximum_axis, axis)
+            _require(saved['stage'] == motion['stages'][local] and
+                     saved['station_id'] == motion['station_ids'][local] and
+                     saved['speed_mm_s'] == motion['frame_speeds'][local],
+                     'Carving target stage/station/speed differs from local reconstruction')
+            targets.append(dict(operation_index=index, local_frame_index=local, tool_id=identifier,
+                speed_mm_s=float(saved['speed_mm_s']), contact_frame=contact, model_mount_frame=mount,
+                stage=saved['stage'], station_id=saved['station_id'], curve_index=stored['curve_index']))
+        ranges.append(dict(operation_index=index, curve_index=stored['curve_index'], tool_id=identifier,
+            start=first, end_exclusive=len(targets)))
+    _require(len(targets) == handoff['frame_count'], 'Final carving target count mismatch')
+    _require(path.read_bytes() == job_bytes and all(p.read_bytes() == body for p, body in sources.items()),
+             'Job/class file changed during validation; export again')
+    if model_path is not None:
+        _require(_sha(model_path.read_bytes()) == model['sha256'], 'Model changed during validation')
+    summary = dict(status='OFFLINE_JOB_VALIDATED', tool_mode='carving',
+        operation_count=len(sequence.operations), frame_count=len(targets),
+        available_tool_ids=sorted(references), used_tool_ids=sorted(references),
+        speeds_mm_s=sorted({target['speed_mm_s'] for target in targets}),
+        maximum_reconstruction_position_error_mm=maximum_position, maximum_axis_vector_error=maximum_axis,
+        job_sha256=_sha(job_bytes), review_only=True, tcp_calibrated=False,
+        robot_execution_supported=False, robot_executed=False,
+        note='Validated full carving target data only. No robot connection, calibration or controller execution.')
+    return dict(tool_mode='carving', assembly_id=model['sha256'], targets=targets,
+        tool_references=references, operation_ranges=ranges, summary=summary,
+        source_file=str(path), reference_space='model_mount', robot_execution_supported=False)
+
+
 def load_job(path=None, project_root=None):
     """Validate and reconstruct one immutable export; returns review-only data.
 
@@ -140,8 +204,10 @@ def load_job(path=None, project_root=None):
                           parse_constant=_reject_constant)
     _require(isinstance(document, dict), 'Job must be a JSON object')
     handoff = document.get('handoff')
+    if isinstance(handoff, dict) and handoff.get('schema') == 'carving_job.v1':
+        return _load_carving_job(path, root, document, job_bytes)
     _require(isinstance(handoff, dict) and handoff.get('schema') == 'stamp_job.v1',
-             'Expected unified stamp_job.v1 export; press Export JSON in the unified GH')
+             'Expected stamp_job.v1 or carving_job.v1 export; press Export JSON in the unified GH')
     mode = handoff.get('tool_mode')
     _require(mode in ('single', 'quad'), 'tool_mode must be single or quad')
     available = [1] if mode == 'single' else [1, 2, 3, 4]
@@ -220,7 +286,7 @@ def load_job(path=None, project_root=None):
              'Expanded operation targets must be lists')
     _require(sum(len(row['targets']) for row in expanded) == frame_count,
              'Expanded target total differs from frame_count')
-    used = set()
+    used = set(); frame_modes = set(); pose_modes = set()
     for index, item in enumerate(items):
         label = 'operation%d' % index
         _require(isinstance(item, dict) and item.get('type') == 'MultiToolStamp',
@@ -232,6 +298,13 @@ def load_job(path=None, project_root=None):
         params = item.get('params')
         _require(isinstance(params, dict) and params.get('tcp_calibrated') is False and
                  params.get('assembly_id') == assembly_id, label + ' has mismatching assembly metadata')
+        frame_mode = params.get('frame_mode', 'sampled')
+        pose_mode = params.get('pose_mode', 'angled')
+        _require(frame_mode in ('sampled', 'keyframes', 'rotation'), label + ' has unsupported frame_mode')
+        _require(pose_mode in ('angled', 'fixed_pivot'), label + ' has unsupported pose_mode')
+        rotation_step = _number(params.get('rotation_step_deg', 5.0), label + '.rotation_step_deg')
+        _require(1.0 <= rotation_step <= 30.0, label + '.rotation_step_deg must be 1..30 degrees')
+        frame_modes.add(frame_mode); pose_modes.add(pose_mode)
         identifier = _integer(params.get('tool_id'), label + '.tool_id', 1, 4)
         _require(identifier in available, label + ' uses a head absent from the selected assembly')
         used.add(identifier)
@@ -243,6 +316,10 @@ def load_job(path=None, project_root=None):
     _require(handoff.get('used_tool_ids') == sorted(used) and
              all(type(i) is int for i in handoff['used_tool_ids']),
              'Used tool IDs differ from the operation recipes')
+    if 'frame_modes' in handoff:
+        _require(handoff['frame_modes'] == sorted(frame_modes), 'Handoff frame modes differ from recipes')
+    if 'pose_modes' in handoff:
+        _require(handoff['pose_modes'] == sorted(pose_modes), 'Handoff pose modes differ from recipes')
     # Execute only the hash-matched local geometry classes. No sender imports.
     module = types.ModuleType('stamp_job_local_operations')
     module.__file__ = str(source_path)
@@ -257,6 +334,14 @@ def load_job(path=None, project_root=None):
         _require(_number(stored.get('speed_mm_s'), 'expanded speed') == float(operation.speed) and
                  stored.get('force_limit_n') == operation.force_limit,
                  'Expanded operation speed/force mismatch')
+        frame_mode = getattr(operation, 'frame_mode', 'sampled')
+        pose_mode = getattr(operation, 'pose_mode', 'angled')
+        _require(stored.get('frame_mode', 'sampled') == frame_mode and
+                 stored.get('pose_mode', 'angled') == pose_mode,
+                 'Expanded operation frame/pose mode mismatch')
+        rotation_step = float(getattr(operation, 'rotation_step_deg', 5.0))
+        _require(_number(stored.get('rotation_step_deg', 5.0), 'expanded rotation step') == rotation_step,
+                 'Expanded operation rotation-step mismatch')
         contacts = operation.get_frames(); mounts = operation.get_mount_frames()
         _require(len(contacts) == len(mounts) == len(stored['targets']) == stored.get('frame_count'),
                  'Expanded frame count differs from exact local reconstruction')
@@ -275,7 +360,9 @@ def load_job(path=None, project_root=None):
             error, axis = _same_frame(recovered, contact, 'contact = mount * model reference')
             maximum_position = max(maximum_position, error); maximum_axis = max(maximum_axis, axis)
             targets.append(dict(operation_index=index, local_frame_index=local, tool_id=operation.tool_id,
-                speed_mm_s=float(operation.speed), contact_frame=contact, model_mount_frame=mount))
+                speed_mm_s=float(operation.speed), frame_mode=frame_mode, pose_mode=pose_mode,
+                rotation_step_deg=rotation_step,
+                contact_frame=contact, model_mount_frame=mount))
         ranges.append(dict(operation_index=index, tool_id=operation.tool_id, speed_mm_s=float(operation.speed),
             start=first, end_exclusive=len(targets)))
     _require(len(targets) == frame_count, 'Final target count mismatch')
@@ -287,6 +374,7 @@ def load_job(path=None, project_root=None):
         _require(_sha(loader_path.read_bytes()) == digest, 'Assembly loader changed during validation: ' + str(loader_path))
     summary = dict(status='OFFLINE_JOB_VALIDATED', tool_mode=mode, operation_count=operation_count,
         frame_count=frame_count, available_tool_ids=available, used_tool_ids=sorted(used),
+        frame_modes=sorted(frame_modes), pose_modes=sorted(pose_modes),
         speeds_mm_s=sorted({target['speed_mm_s'] for target in targets}), model_files_checked=len(models),
         loader_sources_checked=len(loader_hashes),
         maximum_reconstruction_position_error_mm=maximum_position, maximum_axis_vector_error=maximum_axis,

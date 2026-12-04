@@ -1,73 +1,56 @@
-STAMP STUDIO / 통합 스탬프 작업
+STAMP + CARVING / 기존 파일 구조의 통합본
 
-OPEN / 열 파일
-261204_Stamp_Studio.gh
+열 파일: 261204_Stamp.gh
+이 GH와 기존 src/, tools/, data/ 폴더를 함께 유지합니다.
+카빙 동작 클래스와 경로 계산은 src/sand_operation.py 안에 있습니다.
+별도 sand_terrain, carving_bridge, carving_preview, carving_export 실행 파일은 사용하지 않습니다.
 
-1. Select Single or Quad in the tool selector.
-   도구 선택에서 Single(헤드1개) / Quad(헤드4개)를 선택합니다.
-2. Set the grid and motion, then inspect the current path and preview.
-   그리드·동작을 조절하고 현재 경로와 미리보기를 확인합니다.
-   Single uses Stamp1 at every site. Quad uses the existing stamp assignment/attractors.
-   Single은 모든 점에1번을 사용합니다. Quad는 스탬프 배정·어트랙터를 사용합니다.
-3. Press Export JSON. The selected job replaces data/out_operations.json.
-   Export JSON을 누르면 선택한 도구의 작업이 같은 JSON 파일에 저장됩니다.
-   Changing the selector/sliders or saving the GH does NOT update the JSON by itself.
-   선택·슬라이더 변경이나 GH 저장만으로 JSON이 갱신되지는 않습니다.
+사용 순서
+1. 04 Carving 선택: 0=기존 스탬프, 1=한쪽, 2=양쪽, 3=지그재그, 4=드래그, 5=커브 스탬프.
+2. 카빙은 02 아래 Curve 파라미터에서 우클릭 > Set Multiple Curves로 입력합니다.
+3. 옆의 커브별 작업 플레인 개수 Panel에 5,6,5처럼 입력합니다.
+   한 값은 모든 커브 공통. 여러 값은 입력 커브마다 하나씩입니다.
+   열린 커브는 시작·끝 포함 N개 작업점, N-1개 구간입니다. 닫힌 커브는 이음점을 중복하지 않습니다.
+4. 04의 Depth / Press angle / Press shift / Speed를 설정합니다.
+   두 값은 시작값,끝값입니다. Motion Graph가 커브 길이 0→1을 따라 값을 변화시킵니다.
+   Press angle 허용 범위는 0..80도입니다. 도구·벽·바닥 충돌 검사는 계속 적용됩니다.
+5. 1·2번은 Drag=False일 때 작업점마다 상승, True일 때 접촉한 채 다음 지점으로 이동합니다.
+   3·4번은 연속 이동, 5번은 개별 스탬프입니다. 다른 커브로 넘어갈 때는 상승합니다.
+6. Update paths → Update imprint 순서로 눌러 도구와 옆 지형을 확인합니다.
+7. Export JSON으로 현재 작업을 저장합니다.
 
-SHARE / 팀원에게 전달
-Send this WHOLE folder: GH, src/, tools/, data/, robot_job.py, requirements.txt and this README.
-이 폴더 전체를 전달하세요. src/의 버전 번호가 붙은 파일도 실제로 사용하는 필수 모듈입니다.
-There is one exported job JSON. It contains the selected mode, operation recipes, tool IDs,
-model contact references, full contact/mount target poses, speed and model/source hashes.
-JSON 하나에 모드·동작·도구 번호·기준면·전체 경로·속도·파일 일치 정보가 함께 들어갑니다.
-Move or rename the outer folder freely; keep its internal structure together.
-최상위 폴더의 이름·위치를 바꿔도 내부 구조를 함께 유지하면 됩니다.
-Model path panels are relative to tools/: single/... or quad/....
-모델 경로 패널은 tools/ 기준 상대경로입니다. 사용자별 C:\... 경로를 넣을 필요가 없습니다.
+05 간소화
+직접 조절하는 것은 이동 여유(clearance), Update paths, Export JSON입니다.
+나머지 입력은 01/02/04에서 넘어오는 도구·커브·동작 정보입니다.
+회전 중간 자세 간격, 프레임 모드, 샘플 간격, 고급 회피 설정 UI는 제거했습니다.
+스탬프·카빙 모두 핵심 동작 자세를 출력하며 회전 중간 자세를 추가하지 않습니다.
+곡선을 접촉 이동할 때 필요한 추종점과 내부 충돌검사·프리뷰 샘플은 별도로 계산합니다.
 
-CHECK / 전달 JSON 확인
-Rhino8/Grasshopper is needed for the GH. A separate Python can run the offline reader:
-GH에는 Rhino8/Grasshopper가 필요합니다. 별도 Python에서는 아래 검증기를 실행할 수 있습니다.
-  python -m pip install -r requirements.txt
-  python robot_job.py
-Run from this folder, or give robot_job.py the full JSON path.
-The reader checks the selected mode, class/model files and reconstructed frames. It sends nothing.
-검증기는 모드·파일·좌표 일치만 확인하며 로봇에 연결하거나 명령을 보내지 않습니다.
+05 출력
+sequence: 기존 06 프리뷰에 연결하는 전체 작업 데이터.
+work_planes: 커브별 작업 기준 Plane 트리. 5,6,5이면 {0}:5개 / {1}:6개 / {2}:5개.
+work_counts: 위 작업 플레인의 실제 개수. 입력30,30,30이면 총90개 작업점입니다.
+motion_planes: 시작·접근·누름·복귀·후퇴·끝을 포함하는 전체 목표 자세. 기본 화면에 모두 표시합니다.
+info: 현재 경로·작업 개수·검사 상태.
+json_path: 저장 위치.
+작업점 수는 Work plane counts 패널로 확인합니다. work_planes의 별도 Plane 파라미터는 필요할 때 Preview On으로 켭니다.
+Motion planes 파라미터는 Preview On, 06의 Show paths는 True로 두어 목표 자세와 연결 경로를 함께 확인합니다.
+motion_planes의 좌표·방향·순서는 JSON의 expanded_operations.targets.contact_frame_in_sandbox와 일치합니다.
+현재 30,30,30 / 한쪽 개별 누름에서는 작업점90개, 실제 목표 자세452개가 저장됩니다.
 
-TEAM INTEGRATION / 팀원 코드 연결
-The SAME reader works for both modes:
-  from robot_job import load_job
-  job = load_job()  # defaults to this folder's data/out_operations.json
-  mode = job["tool_mode"]  # "single" or "quad"
-  for target in job["targets"]:
-      tool_key = (mode, target["tool_id"])
-      contact = target["contact_frame"]       # COMPAS Frame in sandbox coordinates
-      mount = target["model_mount_frame"]      # COMPAS Frame in sandbox coordinates
-      speed = target["speed_mm_s"]
+격자와 어트랙터
+Carving=0: 기존 02 격자와 03 어트랙터/헤드 배정을 사용합니다.
+Carving=1..5: 02의 Curve와 개수 입력만 사용합니다. 기존 02 격자 계산과 03 배정은 거치지 않습니다.
 
-Map the controller tool/calibration by (mode, tool_id), not just the class MultiToolStamp.
-컨트롤러 TCP 선택은 클래스 이름 하나가 아니라 (single/quad, 스탬프 번호)로 구분해야 합니다.
-The JSON is our job format, NOT a RobotStudio-native import format or executable RAPID.
-확인된 기존 팀 송신기는 MultiToolStamp와 이 매핑을 아직 지원하지 않아 연결 작업이 필요합니다.
-The teammate's newer afternoon code was unavailable; compare that version before execution.
+파일
+스탬핑·카빙 공통 출력: data/out_operations.json
+Export JSON을 누르면 현재 선택한 동작으로 이 파일을 갱신합니다. out_carving.json은 사용하지 않습니다.
+친구 전달용 변경분: carving_handoff.zip
+그룹별 추가/삭제/연결과 코드 변경 설명: CARVING_CHANGES.txt
+친구 코드에는 ZIP의 patches를 문맥에 맞게 합칩니다. reference는 비교용 전체 코드입니다.
+기존 robot_job.py는 같은 출력 파일의 스탬핑·카빙 형식을 자동 구분하여 전체 경로를 오프라인 검증합니다. 실제 로봇 전송·실행 기능은 없습니다.
+옆 지형은 순차 절삭·퇴적 근사이며 실제 모래의 측정 결과가 아닙니다.
 
-COORDINATES / 좌표 기준
-Positions:mm; speed:mm/s; serialized quaternion order:w,x,y,z.
-T_A_B expresses frameB in frameA; with column vectors p_A=T_A_B*p_B.
-B=robotbase, S=sandbox, F=physicalflange, M=modelmount, C=selectedcontact.
-Provided: T_S_C = T_S_M * T_M_C.
-After physical calibration: T_B_F = T_B_S * T_S_M * inverse(T_F_M).
-For a calibrated contact tool: T_F_C = T_F_M * T_M_C, then use T_S_C with workobjectS.
-The model mount is NOT the measured robot flange. Do not apply WOBJ/TCP offsets twice.
-모델 마운트는 실측 플랜지가 아닙니다. 작업좌표·TCP 오프셋을 중복 적용하지 마세요.
-
-BEFORE ROBOT EXECUTION / 실제 실행 전
-Use the physically mounted assembly's measured workobject, flange/mount/contact calibration
-and whole-tool load; verify start/home/return, IK, station collisions and controller interpolation.
-실제 장착 도구에 맞는 작업좌표·TCP·하중을 측정하고 시작/복귀·관절 해·전체 충돌을 확인하세요.
-Single's support/connector is provisional test CAD and must match actual hardware before commissioning.
-단일 헤드의 지지·연결부는 임시 테스트 형상입니다. 실제 제작 도구와 먼저 일치시켜야 합니다.
-Approach/press/retract and supplied inter-stamp targets are included; current-pose->first-target and
-final->home are not inferred. Model-mount interpolation may differ from contact-TCP interpolation.
-두 모드 모두 tcp_calibrated=false / robot_execution_supported=false를 유지합니다.
-No robot was connected or executed. / 로봇 연결·실행은 하지 않았습니다.
+백업
+기존 GH와 이번에 정리한 별도 terrain/carving 파일은 Codex 작업 폴더에 백업되어 있습니다.
+현재 작업 폴더에는 실행용 GH 하나와 기존 이름의 src 파일을 사용합니다.

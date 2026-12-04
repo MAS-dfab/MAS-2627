@@ -1,0 +1,75 @@
+STAMP + CARVING — CHANGES TO THE ORIGINAL STAMP VERSION
+
+Keep the existing 261204_Stamp.gh and src/tools/data structure.
+Carving is integrated into the existing 01–06 groups. No separate terrain group or new runtime Python file is required.
+Merge these changes into your current scripts without replacing unrelated edits.
+
+01 — TOOL ASSEMBLY
+Components/wiring: Keep the existing Stamp assembly. Add/reuse the carving model path, contact Plane and mount Plane, connected to 05.carve_model / carve_contact_model / carve_mount_model.
+Code: No changes to the 01 Python component. CurveCarvingPlanner in sand_operation.py handles the carving model references.
+
+02 — GRID / CURVE INPUT
+Components/wiring: Keep the existing Stamp grid. Add/reuse a Curve parameter -> 05.carve_curves (List access), and a count Panel -> 05.carve_counts.
+Code: No changes to the 02 grid script. CurveCarvingPlanner divides the input curves in their input order.
+Counts such as 5,6,5 mean exactly 5, 6 and 5 work sites. A single value applies to every curve. Open curves include both endpoints; closed curves do not duplicate the seam.
+Work-site counts are separate from full motion-target counts.
+
+03 — ATTRACTOR / ASSIGNMENT
+Components/wiring: Keep the existing components, toggles and connections.
+Code: No changes. Stamp uses the grid and attractor assignment; Carving uses the curves and bypasses that assignment.
+
+04 — MOTION SETTINGS
+Components/wiring: Reuse Depth, Plate/Carving angle, Press shift, Speed and Motion Graph.
+Add Carving selector -> 05.carve_mode:
+0 = original Stamp; 1 = one-side press; 2 = two-side press; 3 = zigzag; 4 = drag; 5 = stamping along curves.
+Add Drag/Individual toggle -> 05.carve_continuous: for modes 1/2, True = drag and False = lift between sites.
+Add first-side selector -> 05.carve_side: +1 left, -1 right relative to the curve tangent.
+Code: Only descriptive text changes in the 04 GH script. stamp_gradient.py increases the angle range from 0–30 to 0–80 degrees.
+Carving evaluates the shared parameter ranges along each curve from 0 to 1, restarting on each curve. Modes 1/2/3 use depth, side angle, side shift and speed; modes 4/5 use depth and speed.
+Existing geometry checks still apply; an accepted angle value does not guarantee a valid tool path.
+
+05 — PATH GENERATION / JSON
+Components/wiring: Keep the existing motion-generation Python component.
+Common inputs: stamp_settings, sand_z, clearance, save, stamp_sites, tool, update_paths.
+Carving inputs: carve_mode, carve_curves, carve_counts, carve_continuous, carve_side, carve_model, carve_contact_model, carve_mount_model.
+Use List access for carve_curves and Item access for the rest; all are Optional with generic/No Type Hint.
+Remove these old inputs and their dedicated controls:
+plane_step, auto_rotate, max_rotation, rotation_step, wall_top, live_update, show_all_planes, preserve_orientation, tool_mode, frame_mode, rotation_frame_step, carve_tool_id.
+Outputs: out, sequence, motion_planes, json_path, work_planes, info, work_counts.
+sequence -> existing 06 previews. motion_planes -> a Plane parameter with Preview ON. work_planes -> a separate optional Plane parameter. work_counts -> a count Panel.
+Code: Append the five carving operation classes and CurveCarvingPlanner to sand_operation.py; add the two-line carving-class skip in load_tcps.
+Add the carving dispatch and work-plane/count output bindings to the existing 05 GH script.
+stamp_export.py handles both export formats. Both save to data/out_operations.json; Export JSON replaces it with the currently selected job. out_carving.json is no longer used.
+robot_job.py now recognizes both formats through the same offline loading API. Existing Stamp validation is preserved.
+
+Motion sequences:
+1: centre press -> one side -> centre return.
+2: centre press -> one side -> opposite side -> centre return.
+1/2 individual: retract, move above the next site, descend and repeat.
+1/2 drag: remain in contact while moving to the next site.
+3: first centre press -> alternating side targets at successive sites -> final retract.
+4: descend -> follow the curve -> retract.
+5: descend/stamp -> retract at each site.
+Transfers between curves occur after retraction. Export includes approach, press, return, transfer and retract poses. Internal collision-check samples are not extra exported targets.
+
+06 — SHARED PREVIEW
+Components/wiring: Reuse the existing tool, path, imprint and solid previews. Keep the side offset and Update imprint button. Set Show paths=True and enable the tool/path/sand Custom Previews.
+Code: Extend the existing GH Preview/Imprint/Solid scripts for carving. Integrate the carving preview into stamp_imprint_v16.py and stamp_solid_preview_v12.py.
+Full target planes come from 05.motion_planes. Side-preview offsets do not change exported coordinates.
+
+EXISTING FILES WITH CODE CHANGES
+src/sand_operation.py
+src/stamp_gradient.py
+src/stamp_export.py
+src/stamp_imprint_v16.py
+src/stamp_solid_preview_v12.py
+robot_job.py
+GH scripts: 04 Motion; 05 Movements; 06 Preview, Imprint and Solid.
+The 01, 02 and 03 Python scripts are unchanged.
+
+VERIFIED
+Both modes save to and load from the same data/out_operations.json.
+Stamp: 180 operations / 1,079 targets. Current Carving: 30/30/30 work sites / 452 targets.
+Full coordinates, orientations, order and reconstructed motion passed validation.
+robot_job.py remains an offline validator. Physical robot transmission/execution is not implemented here.
+The carving imprint is an approximate geometric preview, not a measured sand simulation.
