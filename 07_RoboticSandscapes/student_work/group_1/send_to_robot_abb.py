@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.join(HERE, "src"))
 
 from sand_operation import Sequence
 
-SETTINGS = json_load(os.path.join(HERE, "settings.json"))
+SETTINGS = json_load(os.path.join(HERE, "data", "settings.json"))
 WOBJ = SETTINGS["wobj"]
 TCPS = SETTINGS["tcps"]
 ONE_MOVE = SETTINGS["one_move"] # if set at False, sends whole operation
@@ -32,7 +32,7 @@ def load_operations():
         if operation.force_limit is not None:
             raise SystemExit("force_limit is set, but this script cannot control force")
         if operation.__class__.__name__ not in TCPS:
-            raise SystemExit(f"{operation.__class__.__name__} has no TCP: add it to settings.json")
+            raise SystemExit(f"{operation.__class__.__name__} has no TCP: add it to data/settings.json")
     return operations
 
 def get_tcp(operation):
