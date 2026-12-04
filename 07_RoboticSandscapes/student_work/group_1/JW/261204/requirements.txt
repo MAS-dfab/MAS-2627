@@ -1,0 +1,2 @@
+# Offline job reader; Rhino8/Grasshopper supplies native geometry APIs.
+compas==2.15.1
