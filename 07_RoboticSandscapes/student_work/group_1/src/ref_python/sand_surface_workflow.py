@@ -1,6 +1,6 @@
 """Stamp-only surface reference and measured height correction. No robot I/O."""
 import math
-
+import sand_box
 
 def number(value, name):
     value=float(value)
@@ -177,7 +177,7 @@ class SurfaceField:
             bounds=min(xs),max(xs),min(ys),max(ys)
         elif self.base.bbox:
             b=self.base.bbox;bounds=b.Min.X,b.Max.X,b.Min.Y,b.Max.Y
-        else:bounds=0.,600.,0.,400.
+        else:bounds=0.,sand_box.INSIDE_X,0.,sand_box.INSIDE_Y
         mesh=rg.Mesh();index={};count=20
         for i in range(count+1):
             for j in range(count+1):

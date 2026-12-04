@@ -1,16 +1,17 @@
 """Conservative finite-height sandbox checks for rigid multi-stamp tools.
 
-Actual GH sandbox: inner 600 x 400, floor Z=-73, wall thickness=27,
+Actual GH sandbox: size from data/settings.json (box), via sand_box.py,
 wall top Z=0. Triangle swept AABBs deliberately permit false positives.
 This checks the supplied model path, not IK or an ABB interpolation program.
 """
 import math
 import numpy as np
+import sand_box
 
-BOX_XY=(0.0,600.0,0.0,400.0)
-FLOOR_Z=-73.0
+BOX_XY=(0.0,sand_box.INSIDE_X, 0.0, sand_box.INSIDE_Y)
+FLOOR_Z=sand_box.FLOOR_Z
 WALL_TOP=0.0
-WALL_THICKNESS=27.0
+WALL_THICKNESS=sand_box.WALL
 
 
 def unwrap(value):
@@ -160,15 +161,16 @@ def check_path(prepared,frames,wall_clearance=5.0,wall_top=0.0,
     if lo[2]<floor-1e-7:
         report['violations'].append('sandbox floor')
     # Most interior paths need no triangle-level query.
-    interior=(lo[0]>=margin and hi[0]<=600-margin and lo[1]>=margin and hi[1]<=400-margin)
+    interior=(lo[0]>=margin and hi[0]<=BOX_XY[1]-margin and lo[1]>=margin and hi[1]<=BOX_XY[3]-margin)
     above=lo[2]>top+margin+1e-7
     if not interior and not above:
         leaf_data=_leaf_bounds(prepared,frames,padding)
-        bottom=floor-27.0
-        boxes=[('left X wall',[-27,-27,bottom],[0,427,top]),
-               ('right X wall',[600,-27,bottom],[627,427,top]),
-               ('lower Y wall',[0,-27,bottom],[600,0,top]),
-               ('upper Y wall',[0,400,bottom],[600,427,top])]
+        bottom=floor-sand_box.FLOOR
+        x,y,t=BOX_XY[1],BOX_XY[3],WALL_THICKNESS
+        boxes=[('left X wall',[-t,-t,bottom],[0,y+t,top]),
+               ('right X wall',[x,-t,bottom],[x+t,y+t,top]),
+               ('lower Y wall',[0,-t,bottom],[x,0,top]),
+               ('upper Y wall',[0,y,bottom],[x,y+t,top])]
         triangles=prepared['triangles']
         for name,a,b in boxes:
             a=np.asarray(a)-margin;b=np.asarray(b)+margin

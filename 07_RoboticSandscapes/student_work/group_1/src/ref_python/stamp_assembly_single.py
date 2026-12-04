@@ -136,7 +136,7 @@ def load_assembly(folder,assembly_path=None,stamp1_path=None,mount_plane=None,co
     enabled=base.unwrap(auto_centres)
     if not isinstance(enabled,bool):raise ValueError('auto_centres must be Boolean')
     source_keys=[base._file_key(p) for p in fullpaths]
-    helper_keys=[['src/'+name+'.py',base._file_key(os.path.join(os.path.dirname(__file__),name+'.py'))] for name in HELPERS]
+    helper_keys=[['src/ref_python/'+name+'.py',base._file_key(os.path.join(os.path.dirname(__file__),name+'.py'))] for name in HELPERS]
     plane_rows=tuple(tuple(tuple(row) for row in base._plane_data(p)) for p in planes)
     cache_key=(tuple(source_keys),plane_rows,float(base.unwrap(scale)),enabled,tuple((name,key) for name,key in helper_keys))
     if cache_key in _ASSEMBLY_CACHE:return _ASSEMBLY_CACHE[cache_key]

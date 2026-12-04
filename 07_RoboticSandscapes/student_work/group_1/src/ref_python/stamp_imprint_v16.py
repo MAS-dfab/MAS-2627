@@ -5,6 +5,7 @@ The actual tool shape, complete approach/contact/retract path and nominal
 depths are retained. A higher-resolution mesh reduces grid-edge artifacts.
 """
 import math,time
+import sand_box
 
 SAND_RGB=(202,181,153)
 # NumPy poses contain coordinates only, rather than a separate Rhino mesh per
@@ -62,9 +63,9 @@ def rasterize_poses(poses,triangles,level,resolution,max_samples=60000,world_bou
         lower,upper=world_bounds
     margin=2.0*resolution
     xmin=max(0.0,math.floor((lower[0]-margin)/resolution)*resolution)
-    xmax=min(600.0,math.ceil((upper[0]+margin)/resolution)*resolution)
+    xmax=min(sand_box.INSIDE_X,math.ceil((upper[0]+margin)/resolution)*resolution)
     ymin=max(0.0,math.floor((lower[1]-margin)/resolution)*resolution)
-    ymax=min(400.0,math.ceil((upper[1]+margin)/resolution)*resolution)
+    ymax=min(sand_box.INSIDE_Y,math.ceil((upper[1]+margin)/resolution)*resolution)
     if xmax<=xmin or ymax<=ymin:raise ValueError('No nonzero imprint area remains inside the sandbox.')
     nx=int(math.ceil((xmax-xmin)/resolution))+1;ny=int(math.ceil((ymax-ymin)/resolution))+1
     if nx*ny>int(max_samples):
@@ -197,7 +198,7 @@ def sampled_world_poses_multi(operations,tool_profiles,motion_step,field_top):
             seen.add(key);unique_count+=1;stat['unique_path_poses']+=1
             vertices=local_vertices.dot(axes)+origin
             low=vertices.min(axis=0);high=vertices.max(axis=0)
-            if low[2]>field_top+1e-7 or high[0]<0 or low[0]>600 or high[1]<0 or low[1]>400:continue
+            if low[2]>field_top+1e-7 or high[0]<0 or low[0]>sand_box.INSIDE_X or high[1]<0 or low[1]>sand_box.INSIDE_Y:continue
             proposed=len(poses)+1
             if proposed>MAX_NEAR_SURFACE_POSES:
                 raise ValueError('Imprint preview exceeds %d near-surface poses. Increase preview resolution mm or reduce motion extent; no poses were silently skipped.'%MAX_NEAR_SURFACE_POSES)
@@ -247,7 +248,7 @@ def compact_world_poses_multi(operations,tool_profiles,motion_step,field_top):
             seen.add(key);unique_count+=1;stat['unique_path_poses']+=1
             vertices=local_vertices.dot(axes)+origin
             low=vertices.min(axis=0);high=vertices.max(axis=0)
-            if low[2]>field_top+1e-7 or high[0]<0 or low[0]>600 or high[1]<0 or low[1]>400:continue
+            if low[2]>field_top+1e-7 or high[0]<0 or low[0]>sand_box.INSIDE_X or high[1]<0 or low[1]>sand_box.INSIDE_Y:continue
             if len(records)>=MAX_NEAR_SURFACE_POSES:
                 raise ValueError('Imprint exceeds %d near-surface poses; increase preview resolution. No poses were silently skipped.'%MAX_NEAR_SURFACE_POSES)
             # Copy tiny arrays: interpolation may otherwise retain larger bases.

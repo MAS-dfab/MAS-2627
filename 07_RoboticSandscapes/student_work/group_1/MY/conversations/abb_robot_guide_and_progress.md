@@ -1,8 +1,8 @@
 # ABB robot: setup guide and project progress
 
-Last updated: 4 December 2026, morning
-Branch: `sand-group01`. Last commit at that time: `8409d06`
-Covers: session 1 (2 December) and session 2 (3 December).
+Last updated: 4 December 2026, session 3
+Branch: `sand-group01`. Last commit at that time: `3daa4f9`
+Covers: session 1 (2 December), session 2 (3 December) and session 3 (4 December).
 All file paths start from `07_RoboticSandscapes/student_work/group_1/`, unless they say otherwise.
 
 ## Which part do you need?
@@ -20,6 +20,7 @@ All file paths start from `07_RoboticSandscapes/student_work/group_1/`, unless t
 | **Real robot** | Happened on the real robot, seen in the robot log or reported by the user |
 | **RobotStudio** | Happened in the simulation |
 | **Fake robot** | Ran in a small test program that only records commands |
+| **GH check** | Read from the open Grasshopper file through the LAMCP bridge, without changing it |
 | **Calculated** | Worked out with numbers, not tried |
 
 Menu names in RobotStudio and on the pendant are partly from memory and may differ.
@@ -127,11 +128,12 @@ python MY/send_to_robot_abb_test.py
 ```
 - Starts **from wherever the robot is**. Leave 150 mm free all around, including cables.
 - Moves: lift, tilt around the tip, tilt back, return.
-- Asks for `go` **twice**, once per tool. This is intended. Anything else cancels.
+- Asks for `go` **once per TCP** in `air_test.tcps`. This is intended. Anything else cancels.
 - Refuses to move if the tool is more than about 25 degrees off straight down.
 - Compare the printed `flange, robot base` with the pendant (`tool0`, `wobj0`) **before** typing `go`.
-- Settings: `data/settings_test.json`. Tool numbers: `data/robot_config.json`.
+- Settings: `air_test` in `data/settings.json`. Tool numbers: `tcps` in the same file. (Since 4 December. Before that: `settings_test.json` and `robot_config.json`, now deleted.)
 - It uses `tool0`, so **the robot does not know the tool's weight**. It may stop with a collision warning.
+- A TCP with `point: null` (for example `t_Stamp1` today) stops the test with "has no tool data".
 
 | `tilt` | The wrist leans |
 |---|---|
@@ -164,19 +166,23 @@ python MY/send_to_robot_abb_test.py
 ## A9. Corner check
 
 1. Stop, Manual, emergency stop in hand.
-2. Choose `wobj0` and a tool. A pointed calibration tip is best, with its own tool data.
+2. Choose a tool and **`ob_MAS_Sandbox`** as the work object. A pointed calibration tip is best, with its own tool data.
 3. With the shovel, the tip is the **middle** of a 50 mm wide edge. Hover 1-2 mm above the corner. Do not enter the box.
 4. Use the **top inside** corners. Move between corners 100 mm or more above the box.
 5. Write down X, Y, Z and the gap.
 
-Expected numbers for our box, in `wobj0` (calculated for 400 x 600 mm inside):
+**In `ob_MAS_Sandbox` (best check, used on 3 December):** the readings should be about
 
-| Corner (seen from the robot) | X | Y | Z, new tilt | Z, old tilt |
-|---|---|---|---|---|
-| Near right (origin) | 563.2 | -376.1 | 696.6 | 696.6 |
-| Near left | 567.9 | 223.9 | 697.2 | 690.2 |
-| Far right | 963.2 | -379.2 | 700.9 | 697.0 |
-| Far left | 967.9 | 220.7 | 701.5 | 690.6 |
+| Corner (seen from the robot) | X | Y | Z |
+|---|---|---|---|
+| Near right (origin) | 0 | 0 | 0 |
+| Far right | 401 | 0 | 0 |
+| Near left | 0 | 599 | 0 |
+| Far left | 401 | 599 | 0 |
+
+The box inside is 401 x 599 mm (measured outside 453 x 651, walls 26). On 3 December all four corners were within 1-2 mm, **including Z**, so the stored frame (new tilt) matches the box.
+
+**In `wobj0`** (calculated, for a 400 x 600 box): near right 563.2, -376.1, 696.6. Near left 567.9, 223.9, 697.2. Far right 963.2, -379.2, 700.9. Far left 967.9, 220.7, 701.5.
 
 ## A10. Putting tools on the robot
 
@@ -189,6 +195,7 @@ Expected numbers for our box, in `wobj0` (calculated for 400 x 600 mm inside):
 5. Open `MAS_Sand_Scoop` in `T_ROB1`, edit it, click **Apply**.
 6. "You will lose the program pointer" is **normal**. Accept it.
 7. **Release Write Access**. Then PP to Main for all four tasks and start RRC.
+8. Copy the same numbers into `tcps` (or `wobj`) in `data/settings.json`. **The robot is the master**; the file follows it.
 
 | Type | Who can use it |
 |---|---|
@@ -197,6 +204,8 @@ Expected numbers for our box, in `wobj0` (calculated for 400 x 600 mm inside):
 | `LOCAL PERS` | Only the same module. RRC most likely cannot find it. |
 
 The comment lines in the module do not affect the robot. Keep them, they help people.
+
+**Reading the module without changing it (N2):** connect RobotStudio to the real controller, then **RAPID -> T_ROB1 -> MAS_Sand_Scoop**, right-click, **Save Module As...**, save as `robotstudio/backup/MAS_Sand_Scoop_real.modx`. No write access needed.
 
 ## A11. RobotStudio: keeping the model right
 
@@ -210,7 +219,7 @@ The comment lines in the module do not affect the robot. Keep them, they help pe
 - Changed the code: synchronize to **Station**.
 - Changed something in 3D: synchronize to **RAPID**, tick **only** that item, and check that the module is `MAS_Sand_Scoop` and the type is `TASK PERS`.
 - TCPs follow the flange by themselves. Do not attach them to anything.
-- The shovel part must be attached to the robot. The sand box and its frame must not be.
+- The tool part must be attached to the robot. The sand box and its frame must not be.
 - Detach `ob_MAS_Sandbox` from the box part. Otherwise moving the box changes the numbers.
 - Make a backup before each synchronize.
 
@@ -219,6 +228,8 @@ The comment lines in the module do not affect the robot. Keep them, they help pe
 2. Set its local origin to World 0, 0, 0, with no rotation.
 3. Check: the teeth tip is near X -29, Y 29, Z 165.
 4. Drag it onto the robot and choose **Yes**.
+
+**Place the quad stamp tool** (Stage 2, not done yet): the same way, using the measured `flange_to_mount` (adapter height and bolt angle) instead of 39 mm and 90 degrees. Check: each `t_StampN` frame sits on its head's contact point, tilted 30 degrees outward like the model.
 
 **Set the sand box frame with three points:** snap to the box's **inside corners** (snap mode End), not to frame axes. X1 = origin corner, X2 = a point along x, Y1 = a point along y. Z must point up.
 
@@ -233,73 +244,82 @@ The comment lines in the module do not affect the robot. Keep them, they help pe
 | Part | Status | Where |
 |---|---|---|
 | Connection: computer, Docker, RRC | **Works** | Real robot and RobotStudio |
-| Air test | **Passed** for both tools. One full real run is in the log (8 moves, back within 0.02 mm). The user says the other runs also work and behave as expected, and the tip stays still. | Real robot and RobotStudio |
-| Corner check | **Passed, within 1-2 mm**, says the user. The numbers were not recorded. | Real robot |
-| `send_to_robot_abb.py` | All 96 moves sent | **Fake robot only** |
-| The design | **Does not fit the current origin. Do not send it.** | - |
-| Force readings | **All exactly 0.0** (561 readings), also when pulling on the tool | Real robot |
-| Dragging | Works in code. No `t_Dragging` values. | Fake robot |
-| Changing TCP on one tool | **Works** without pausing, but **does not lift first**, and each operation type can have only **one** TCP. Plan in B9. | Fake robot |
+| Air test | **Passed** for both shovel TCPs (3 Dec). Script now reads `settings.json`. | Real robot and RobotStudio; new settings: fake robot |
+| Corner check | **Passed, within 1-2 mm, Z included**, checked in `ob_MAS_Sandbox`. Q1 closed. | Real robot |
+| **Stamp design** `sand_design.gh` | **Works.** Same targets as the JW original (0c). Box from `settings.json`, design follows the box (0d). 187 stamps, 3,977 targets, 0 blocked, heads 12 / 70 / 83 / 22. | GH check |
+| `send_to_robot_abb.py` | Reads the new `settings.json`. **Shovel operations only**: stamps come in Stage 3. | Fake robot |
+| `data/out_operations.json` | **Still the shovel design from 2 December.** The stamp design is not exported yet. | - |
+| Stamp TCPs `t_Stamp1-4` | **Not on the robot.** `null` in `settings.json`. Stage 2. | - |
+| Force readings | **All exactly 0.0**, paused | Real robot |
+| Docker | **Down** (checked 4 December) | - |
 
 ## B2. Current numbers
 
-**Tools** (from the 1 December backup; directions changed on 3 December):
+**Everything lives in `data/settings.json`** (since 4 December). The robot is the master: numbers are copied from the robot into the file, never the other way round.
+
+| Section | Contents |
+|---|---|
+| `wobj` | `ob_MAS_Sandbox`: 563.2, -376.11, 696.61 / 0.999977787, 0.00048732, -0.005371099, -0.003916418 (new tilt) |
+| `box` | inside 401 x 599, depth 73, wall 26, floor 27. Same frame as `wobj`. |
+| `tcps` | Keyed by pendant name. `t_Compaction`, `t_Excavation` (numbers below), `t_Dragging` and `t_Stamp1-4` = `null` |
+| `default_tcp` | Compaction, Excavation, Dragging -> their TCP |
+| `flange_to_mount` | `null`: not measured (Stage 2) |
+| `tcp_tolerance` | 1.0 mm |
+| run options | `one_move` true, `joint_first` **true** (N6: set to false), `accel` 30, `max_speed` 100, `turn_speed` 20 |
+| `air_test` | t_Compaction, t_Excavation; lift 50, tilt -10, speed 20, accel 10, max_speed 50, turn_speed 5 |
+
+**Shovel tools** (from `MAS_Sand_Scoop.modx`, 3 Dec):
 
 | | Position (mm) | Direction (w, x, y, z) |
 |---|---|---|
-| `t_Compaction` (flat base of the shovel) | -11.326, 11.226, 165.106 | 0.382683432, 0, 0, 0.923879533 |
-| `t_Excavation` (teeth) | -29.201, 29.014, 165.106 | 0.382683432, 0, 0, 0.923879533 |
+| `t_Compaction` | -11.326, 11.226, 165.106 | 0.382683432, 0, 0, 0.923879533 |
+| `t_Excavation` | -29.201, 29.014, 165.106 | 0.382683432, 0, 0, 0.923879533 |
 
-- Both are on the **same shovel**. No swap is needed.
-- The teeth point to -x, +y of the flange (confirmed by the user). **Tool x points along the teeth.** Z points out of the tool.
-- Weight 1 kg and balance point `[0,0,50]` are **guesses**.
+Weight 1 kg and balance point `[0,0,50]` are **guesses**.
 
-**Sand box** `ob_MAS_Sandbox`:
-- Origin: **near right** top inside corner, seen from the robot. The user's decision.
-- x: away from the robot, short side, about 400 mm. y: to the left, long side, about 600 mm. z: up.
-- Position 563.2, -376.11, 696.61.
-- Direction, new tilt: 0.999977787, 0.00048732, -0.005371099, -0.003916418
-- Direction, old tilt: 0.999977782, -0.005368813, -0.000487723, -0.003920928
+**Stamp heads (model only, not calibrated):** the quad tool model gives each head a contact point in the tool's mount coordinates: 53 mm from the centre, 104.3 mm out, tilted 30 degrees outward. Head 1 is at (53, 0, 104.3), head 2 at (0, 53, 104.3), head 3 at (-53, 0, 104.3), head 4 at (0, -53, 104.3). Robot TCP = `flange_to_mount` x model TCP (Stage 2).
+
+**Box:** the GH box and the robot box are now the **same frame**. Origin = near right top inside corner seen from the robot, x away from the robot (401, short side), y to the left (599, long side), z up, top edge z = 0, floor z = -73.
 
 | Where | State at the last check |
 |---|---|
-| `robotstudio/backup/MAS_Sand_Scoop.modx` (15:36) | New tools, box with new tilt. **Probably what is on the real robot, not confirmed.** `Test_Tip` and `t_Tip_test` are not in this file. The user added them and has put them back on the robot. |
-| RobotStudio controller | Same values, within 0.003 mm |
-| `robotstudio/Robotic_Sandscapes_01.rspag` | Saved again at **17:06 and committed, not checked since.** The 15:52 version was **checked: good**: All 51 RAPID files, RRC complete, tools and box as above, shovel attached to the robot, no `CalibData` in the controller. It is the RobotStudio controller, so it does not prove what is on the real robot. |
-| `data/robot_config.json` | Same values, but its notes still say "placeholder", and its weights differ (0.5 and 1) |
-| `docker-compose.yml` | Set to the **real robot**, and committed that way |
-| Docker | **Running and pointing at the real robot** (4 December, 08:51). Shut it down when not in use (A8). |
-| `data/settings.json` | `shovel` for both tools. `joint_first` is still `true`. |
-| `data/settings_test.json` | lift 20, tilt 10, speed 10 |
+| `robotstudio/backup/MAS_Sand_Scoop.modx` (3 Dec, 15:36) | Shovel tools and box as above. **Probably** what is on the real robot (N2). No stamp TCPs. |
+| `robotstudio/Robotic_Sandscapes_01.rspag` | 15:52 version checked: good. Saved again later, not checked. |
+| `docker-compose.yml` | Set to the **real robot** |
+| Git | Stage 0 committed up to `3daa4f9`. **Not committed yet:** air test edits, deleted `robot_config.json` / `settings_test.json`, `settings.json`, `send_to_robot_abb.py`, `sand_box.py`, the three helper edits, `sand_design.gh` |
 
-## B3. Next tasks, in order
+## B3. Stage plan
 
-- [x] **N1. Corner check.** Within 1-2 mm, says the user. **Still to confirm:** that it was compared with the new tilt (Q1).
-- [ ] **N2. Confirm `MAS_Sand_Scoop` on the real robot** matches B2.
-- [ ] **N3. Weigh the shovel** and find its balance point. Put them in the tool data.
-- [ ] **N4. Turn the design in Grasshopper:** new x = 400 - old y, new y = old x. Turn the plane directions too. The old design reaches x 555 on a 400 mm side: about **150 mm past the wall**.
-- [ ] **N5. Raise `safe_height` to 135** (slider named `safe_height`; the PS file has two). Now it is 50, and some moves stop only 15 mm above the box top. Part of the rim model is about 11 mm high.
-- [ ] **N6. Set `"joint_first": false`** in `data/settings.json`, so the first move is a straight line.
-- [ ] **N12. Lift before changing TCP** (B9, part 1). Do it before N8.
-- [ ] **N13. Several heads for one operation** (B9, part 2). Only if Q7 says yes.
-- [ ] **N7. Save a new `out_operations.json`** and let Claude check it.
-- [ ] **N8. Run the whole design in RobotStudio.**
-- [ ] **N9. Real robot:** main script, compare the values, type `no`.
-- [ ] **N10. Real robot:** one press and one dig, 150 mm above the sand.
-- [ ] **N11. Real robot:** one press, then one dig, in the sand. Then 3-4 operations. Then all.
+Rules: Claude shows code and line numbers, the user edits and commits. Tested on a fake robot after each stage, in RobotStudio where noted.
 
-`safe_height` gives this lowest stop above the box top: 50 -> 15 mm, 100 -> 65 mm, 135 -> 100 mm.
+- [x] **Stage 0. Stamp GH linked to the ABB backend**
+  - [x] 0a. Lift before a TCP change removed (not needed: the stamp path changes heads at about z = 280)
+  - [x] 0b. `sand_design.gh` linked to `src/sand_operation_abb.py` and `src/ref_python/` (16 path edits)
+  - [x] 0c. Same 180 stamps / 3,770 targets as the JW original, 0.0 mm apart (GH check)
+  - [x] 0d. GH box = robot box, size from `settings.json`; grid fits the box (`fit_to_box`); attractors as u/v fractions of the box. Follow test 380 x 560 passed, then set back to 401 x 599.
+- [ ] **Stage 1. Checkpoint.** Air test edits done and checked (fake robot). Left: line 10 comment still says `settings_test.json`; delete `src/sand_operation copy.py`; commit.
+- [ ] **Stage 2. Stamp TCPs.** Measure `flange_to_mount`, weigh the tool (N3). Claude calculates `t_Stamp1-4`. Put them in `MAS_Sand_Scoop` (instructor, A10), check N2 at the same time, sync to RobotStudio, place the quad tool (A11), fill `settings.json`.
+- [ ] **Stage 3. Sending stamps** (with placeholder TCPs until Stage 2). `send_to_robot_abb.py` imports `sand_operation_abb`; `MultiToolStamp` -> TCP by `stamp_id`; shovel -> `default_tcp`. Checks before connecting: Quad mode, each head has a TCP with numbers, model TCP within 1 mm of `settings.json`. Needs an exported stamp JSON.
+- [ ] **Stage 4. Run time.** Today: 127 m of path at 5 mm/s = **7.1 hours** (calculated). Add `travel_speed` above the box top and pass-through zones between targets that do not touch the sand.
+- [ ] **Stage 5. Log.** One CSV per run: stamp, head, target, planned and actual time.
+- [ ] **Stage 6. Runs.** RobotStudio whole design (N8). Real robot: values + `no` (N9), one stamp 150 mm above (N10), one stamp in sand, a few, all (N11).
+- [ ] **Stage 7. Guide** after each stage.
+
+**Old N-list, where it went:** N1 done. N2, N3 -> Stage 2. N4 done (route 1, the box turned in GH). N5 (`safe_height` 135) only for the old shovel `design.gh`. N6 (`joint_first` false) still open, do before Stage 6. N7 -> Stage 3. N8-N11 -> Stage 6. N12 dropped (no lift). N13 replaced by `stamp_id`.
 
 ## B4. Open questions
 
 | # | Question | Blocks |
 |---|---|---|
-| Q1 | Was the 1-2 mm corner check compared with the **new** tilt? | N1, N2 |
-| Q2 | Should the digs go left or toward the far edge? The teeth follow each plane's x axis. | N4 |
-| Q4 | One force limit for all presses (in `data/settings.json`), or one per press? | Force |
+| Q8 | `travel_speed` above the box, and zone size between non-contact targets? | Stage 4 |
+| Q9 | `flange_to_mount`: adapter height and bolt angle of the quad tool? | Stage 2 |
+| Q10 | Weight and balance point of the quad tool? | Stage 2 |
+| Q4 | One force limit for all presses, or one per press? | Force |
 | Q5 | Are small pauses while pressing okay? | Force |
 | Q6 | What are the values for `t_Dragging`? | Dragging |
-| Q7 | Will two heads ever do the **same** operation type, such as a big and a small presser? | N13 |
+| Q2 | Should digs go left or toward the far edge? | Shovel design only |
+
+Answered on 4 December: **Q1** (corner check had Z within 1-2 mm in `ob_MAS_Sandbox`), **Q7** (yes, several heads do the same operation: solved by `stamp_id`).
 
 ## B5. Tasks from session 1
 
@@ -307,141 +327,71 @@ The comment lines in the module do not affect the robot. Keep them, they help pe
 |---|---|
 | T1 run the force test | Done, but all readings are zero |
 | T2-T5 force | **Paused**, waiting for the instructor |
-| T6 tool values | Done for pressing and digging. Dragging is missing. |
-| T7 tool directions | Fixed (calculated), air test passed |
-| T8 sand box | Done, within 1-2 mm. Only Q1 remains. |
-| T9 weight | Open (N3) |
-| T10 swap position, T11 sort by tool | Not needed until dragging: one shovel does both |
-| T12 RobotStudio | Air test done. Design open (N8). |
-| T13, T14 real runs | Open (N10, N11) |
-| T15 rename `CurveDrag` in the shared `07_RoboticSandscapes/src/sand_operation.py` | Open. Ask before changing the shared file. |
-| T16 check that Grasshopper saves `Dragging`, T17 origin and swap planes, T18 error text | Open |
+| T6 tool values | Shovel done. Dragging missing. Stamps: Stage 2. |
+| T7 tool directions | Fixed, air test passed |
+| T8 sand box | Done |
+| T9 weight | Open (Stage 2) |
+| T12 RobotStudio | Air test done. Design: Stage 6. |
+| T13, T14 real runs | Stage 6 |
+| T15 rename `CurveDrag` in the shared file | Not needed for the stamp workflow (`sand_operation_abb.py` has `CurveDrag`) |
 
-## B6. Force: what we know
+## B6. Force, speed and sensing: what we know
 
-- ABB Force Control (3415-1) is installed, with a limit of 50 N as set now. `RRC_Force_Ctrl` (by CheWei, 1 December 2026) sends the readings.
-- **Two likely causes of the zeros, neither confirmed:** `FCCalib` is never called, or the force is read in `T_CTRL` instead of `T_ROB1`.
+**Force**
+- ABB Force Control (3415-1) is installed. `RRC_Force_Ctrl` (by CheWei, 1 Dec) sends the readings. All six values are exactly 0.0.
+- **Two likely causes, neither confirmed:** `FCCalib` is never called, or the force is read in `T_CTRL` instead of `T_ROB1`.
 - **Ask the instructor or CheWei:** "`r_RRC_GetForce` returns exactly 0.0 for all six values, even when we pull on the tool. It runs in `T_CTRL`. Has it worked on this robot? Do we need `FCCalib`, or to read it from `T_ROB1`?"
-- The test script takes a new zero each run. Nothing is saved.
-- Plan when it works (**option A, confirmed**): move 1 mm, read, repeat. Stop at the force limit or the depth. Only for pressing.
-- Option B (the robot presses by itself) uses the same force system, so it probably has the same problem.
-- Jogging by hand while reading force probably does not work: Manual mode stops RRC.
 - Until then: press to a set depth, with no force limit.
+
+**Speed as a load signal (calculated, not tested):** probably not useful. The robot controls position: it keeps its speed against the sand until its own collision detection stops it. Ways to measure: time per move in Python (free, no robot change), position during a move with `r_RRC_GetRobT` in `T_CTRL` (already on the robot; may report the planned position), joint torque (needs new RAPID). Stopping in the middle of a move is not possible with RRC as it is. Stepped pressing (stop before the next small step) is possible but **on hold**: stamp depths are only 0.5-1 mm.
+
+**Options on the controller** (from `system.xml` in the 1 Dec backup): 3124-1 Externally Guided Motion (EGM), 3114-1 Multitasking, 3123-1 Path Corrections, 3108-1 SoftMove, 3415-1 Force Control.
+
+**Laser scanning (background research, 4 Dec):** possible only with an added scanner (laser line or 3D camera). Simplest: a fixed camera above the box (no robot change), or stop-and-scan with RRC as it is. Continuous scanning needs EGM to stream positions (robot change). It would measure the sand before and after stamping; it does not replace force sensing.
 
 ## B7. Files
 
 | File | What it is for |
 |---|---|
-| `send_to_robot_abb.py` | Sends the design. Uses tools stored on the robot, by name. |
-| `data/settings.json` | Names, speeds and switches for the main script |
+| `send_to_robot_abb.py` | **The only sender.** Uses tools stored on the robot, by name. Shovel only until Stage 3. |
+| `data/settings.json` | **The one reference file**: wobj, box, TCPs, run options, air test |
 | `MY/send_to_robot_abb_test.py` | The air test |
-| `data/settings_test.json` | Air test settings |
-| `data/robot_config.json` | Tool and box numbers for running without stored data. Only the air test uses it now. |
-| `config.json` | Used by Grasshopper, `send_to_robot.py` and `MY/abb_send_trial`. **Keep it in `group_1`:** the Grasshopper files look for it there. Its shovel length (126.1) leaves out the 39 mm adapter. |
-| `src/sand_operation.py` | Turns operations into planes |
-| `data/out_operations.json` | The design (still the one from 2 December) |
+| `sand_design.gh` | **The stamp design.** Writes `data/out_operations.json` when Export JSON is pressed (replaces the shovel design). |
+| `src/sand_operation_abb.py` | **Master** operation classes for the ABB workflow (stamps, drags, shovel). Restyled from the JW file, same output. |
+| `src/ref_python/` | Helper modules that `sand_design.gh` **loads while running** (not copies of component code). Do not move or rename them. |
+| `src/ref_python/sand_box.py` | Reads `box` from `settings.json` for the helpers |
+| `src/sand_operation.py` | Shovel classes, used by `send_to_robot_abb.py` until Stage 3 and by the old `design.gh` |
+| `tools/quad/`, `tools/single/` | Stamp tool models used by `sand_design.gh` |
+| `config.json` | Only for the old shovel `design.gh` (its TCPs are the **old directions**, see C2). Keep it in `group_1`. |
+| `design.gh` | Old shovel design. Not changed. |
+| `JW/261204/` | The original stamp GH, its own `src/` and `robot_job.py`. Reference only. |
+| `data/out_operations.json` | The design to send. Still the shovel design from 2 December. |
 | `examples/rrc_measure_force.py` | Prints the force, does not move the robot |
 | `docker/docker-compose.yml` | Connects the computer to the robot |
-| `robotstudio/backup/C161_R161_RW7-19_BACKUP` | Real robot, 1 December. Has RRC (51 RAPID files). |
-| `robotstudio/backup/C161_R161_RW7-19_BACKUP_2` | RobotStudio, 3 December 14:11. Has RRC (51 files). Tool directions are the old ones. |
-| `robotstudio/backup/MAS_Sand_Scoop.modx` | The newest tool and box numbers |
-| `robotstudio/Robotic_Sandscapes_01.rspag` | RobotStudio pack, checked (15:52). Its `User Files` still hold the bad `BACKUP_2` (no RRC). |
+| `robotstudio/backup/C161_R161_RW7-19_BACKUP` | Real robot, 1 December. Has RRC. |
+| `robotstudio/backup/MAS_Sand_Scoop.modx` | Newest tool and box numbers (3 Dec) |
+| `robotstudio/Robotic_Sandscapes_01.rspag` | RobotStudio pack |
 
-**Committed** in `8409d06` (3 December, 16:49): the moved files, both script changes and this document. Changed since: this document, and the `.rspag` (17:06).
+**Not used anymore:** `data/robot_config.json` and `data/settings_test.json` (merged into `settings.json`, deleted). `JW/261204/robot_job.py` is an offline checker for the JW JSON; it sends nothing and is not needed.
 
 ## B8. Rules for Claude
 
-- **Show code. Do not change scripts** unless the user asks for that file. The user edits, saves and commits.
+- **Show code. Do not change scripts** unless the user asks for that file. The user edits, saves and commits. On request, Claude wrote `data/settings.json` and `src/sand_operation_abb.py`. Claude keeps this guide.
 - Test copies only on a fake robot. Never send anything to the real robot.
+- **Give edits as whole blocks or by their text, not only by line number.** Line numbers shift after the first edit (see C2).
+- Do not give a function the same name as a GH component input.
 - Read the newest saved files before giving line numbers.
-- Keep `sys.path` pointing at `src`.
-- Use plain, short language.
-- Say where each result comes from: real robot, RobotStudio, fake robot or calculated.
-- **Start a new session like this:** read this file, run `git status` and `git log`, re-read the files in B7, say where things stand, then ask Q1 and Q7, and the first open task in B3.
-- Check where Docker points before any test (`docker inspect`). At the end of session 2 it pointed at the **real robot**.
-- The JSON files moved to `data/` on 3 December. `conversation_01.md` still shows the old places.
+- Use plain, short language. Say where each result comes from.
+- Grasshopper: read components through the LAMCP bridge (serialising a script component needs the UI thread). **Never load a .gh file through the bridge**: ask the user to open it.
+- **Start a new session like this:** read this file, run `git status` and `git log`, check Docker (`docker ps`, `docker inspect`), say where things stand, then ask about the open questions in B4 and the next stage in B3.
 
-## B9. Changing TCP on one tool: plan (tested on a fake robot only)
+## B9. Stage 3-5 design notes
 
-**What works now:** `data/settings.json` gives each operation type a `tcp` and a `tool`. Same tool: it switches TCP without pausing. Different tool: it pauses for a swap.
-
-**What is missing:**
-1. It switches TCP **without lifting**. With the current design, some switches happen only 15 mm above the box top, and the arm may turn there.
-2. Each operation type has **one** TCP. Two heads for the same operation, such as a big and a small presser, are not possible.
-
-**The line numbers below are for `send_to_robot_abb.py` as committed in `8409d06`. Read the file again before editing, and edit from the bottom up.**
-
-### Part 1: lift before switching (N12)
-
-Add `"tcp_lift": 100,` to `data/settings.json`.
-
-After line 87:
-```python
-        if change:
-            previous = move_above(abb, previous, operation.get_frames()[0], operation.speed)
-```
-After line 79:
-```python
-        change = tcp is not None and new_tcp != tcp
-        if change:
-            move_above(abb, previous, previous, operation.speed)
-```
-Above line 61 (`def wait`):
-```python
-def move_above(abb, start, frame, speed):
-    target = frame.translated(Vector(0, 0, TCP_LIFT))
-    speed, override = get_speed(start, target, speed)
-    abb.send(rrc.SetMaxSpeed(override, MAX_SPEED))
-    abb.send_and_wait(rrc.MoveToFrame(target, speed, rrc.Zone.FINE, rrc.Motion.LINEAR, rrc.FeedbackLevel.DONE), timeout = 120)
-    return target
-
-```
-After line 24:
-```python
-TCP_LIFT = SETTINGS["tcp_lift"] # mm, extra height for changing the TCP
-```
-Line 6: add `, Vector` at the end.
-
-**Result:** lift, switch, move above the next spot, come down. A tool swap also waits up there. The current design gets 22 extra moves.
-
-### Part 2: several heads for one operation (N13)
-
-Each operation gets an optional `head` name. Without one, nothing changes, so old designs still load.
-
-| File | Change |
-|---|---|
-| `src/sand_operation.py` line 66 | Add `head=data.get("head"),` before `**data["params"]` |
-| Line 55 | Below it, add `"head": self.head,` |
-| Line 25 | Below it, add `self.head = head` |
-| Line 21 | Add `head=None` after `safe_height=50.0` |
-| `07_RoboticSandscapes/src/sand_operation.py` | The same four edits. Grasshopper uses this shared copy, so **ask first**. |
-| `data/settings.json`, in `tcps` | For example: `"SmallHead": {"tcp": "t_SmallHead", "tool": "shovel"},` |
-| Grasshopper | Add a `head` input and pass it on: `Compaction(..., head=head)` |
-| Robot, `MAS_Sand_Scoop` | Add `t_SmallHead`, with the **same weight and balance point** as the other shovel TCPs |
-
-In `send_to_robot_abb.py`, replace lines 34-40. Do this after Part 1's edits, except its edits to lines 24 and 6, so the line numbers still match:
-```python
-        if get_head(operation) not in TCPS:
-            raise SystemExit(f"{get_head(operation)} has no TCP: add it to data/settings.json")
-    return operations
-
-def get_head(operation):
-    return operation.head or operation.__class__.__name__
-
-def get_tcp(operation):
-    entry = TCPS[get_head(operation)]
-    return entry["tcp"], entry["tool"]
-```
-
-### Fake robot results (3 December)
-
-| Test | Result |
-|---|---|
-| Old design | 24 operations, 118 moves, 1 question (`go`) |
-| Two operations with `SmallHead` | Uses `t_SmallHead`, no pause |
-| A different tool | Still pauses |
-| A wrong head name | Stops before connecting |
-| Save and load | The head name is kept |
+- **Choosing a TCP:** a `MultiToolStamp` has `tool_id` 1-4. The script finds the entry in `tcps` with that `stamp_id`. Other operations use `default_tcp`. A different `tool` than the one mounted pauses for a swap; a different TCP on the same tool switches without pausing.
+- **Placeholder TCPs:** until Stage 2 the stamp TCPs are `null`. The script must refuse to connect while any used TCP is `null`; the fake robot test uses its own placeholder numbers.
+- **Model vs robot TCP:** each stamp in the JSON carries its model TCP (`tcp_frame`, in mount coordinates). Through `flange_to_mount` it must match the `settings.json` TCP within `tcp_tolerance`.
+- **No box transform:** frames in the JSON are already in `ob_MAS_Sandbox`.
+- **Export flags:** the stamp export always writes `robot_execution_supported: false` and `tcp_calibrated: false`. The script ignores these and uses its own checks instead.
 
 ---
 
@@ -452,18 +402,23 @@ def get_tcp(operation):
 | Topic | Decision |
 |---|---|
 | Tools and box for the main script | Stored on the robot, used by name |
-| Numbers without stored data | `data/robot_config.json`. The script works out the flange position itself and uses `tool0`. |
+| One reference file | `data/settings.json`. The robot is the master; the file copies it. |
+| Sender | `send_to_robot_abb.py` only. `robot_job.py` is not used. |
+| Stamp backend | `src/sand_operation_abb.py` (master) + helpers in `src/ref_python/` |
+| Box frame | **GH space = `ob_MAS_Sandbox`.** The GH box was turned to the robot's orientation (route 1). No transform anywhere. |
+| Box size | Only in `settings.json` (`box`). GH and helpers read it. |
+| Design and box | The grid fits the box (`fit_to_box`, keeps the gaps, centred). Attractors are u/v fractions of the box. |
+| Stamp heads | `tool_id` -> `stamp_id` in `settings.json` |
+| TCP change | **No lift.** The stamp path changes heads high above the box (about z = 280). |
 | Tool changes | Same physical tool: carry on. Different tool: pause for a person. |
-| Compaction | It is the flat base of the shovel, not a separate tool |
+| Compaction | The flat base of the shovel, not a separate tool |
 | Digging | Upright, not tilted 30 degrees |
-| Tool x | Along the teeth, for both tools, so the wrist does not turn 90 degrees between operations |
-| Box origin | Near right corner. The design must be turned to fit. |
-| Aiming a dig | Turn the plane in Grasshopper. Do not turn the box frame. |
+| Tool x | Along the teeth, for both shovel tools |
+| Box origin | Near right top inside corner |
 | First real move | The air test, before any design |
 | Force | Option A, for pressing only. Paused. |
-| Digging and dragging | Follow the planes exactly, with no force check |
-| JSON settings | In `data/`. `config.json` stays in `group_1` for Grasshopper. |
-| TCP changes on one tool | Lift first (planned, B9) |
+| Speed sensing, stepped pressing | Not a stop signal (calculated). Stepped pressing on hold. |
+| `load_tcps` | Kept for shovel classes only. Stamps carry their own TCP. |
 | Type `go` before moving | Keep |
 | Slow turns, one move at a time | Keep |
 
@@ -474,25 +429,42 @@ def get_tcp(operation):
 | Pitfall | What happened | How to avoid it |
 |---|---|---|
 | **Tool axes** | The design says down is z. `t_MAS_Shovel` says -y. | Check x, y and z of every tool |
-| **Tool x across the teeth** | Digging would go sideways, and the test tilted sideways | Point x along the teeth |
-| **Box x along the short side** | The design would hit the wall | Compare the design size with the box axes |
+| **Tool x across the teeth** | Digging would go sideways | Point x along the teeth |
+| **Box x along the short side** | Old designs had x along the 600 side | GH box now = robot box (route 1) |
 | **Same corner, different tilt** | Two box directions differ by up to 11 mm at the far corner | Measure all four corners |
 | **Two shovel lengths** | 126.1 and 165.1 mm looked like a conflict | The difference is the 39 mm adapter |
+| **`config.json` TCPs are the old directions** | x = (0.707, -0.707, 0), turned 180 degrees from the robot's `t_Compaction` | Only `design.gh` uses it. Do not trust its preview direction. |
 | **Guessed weight** | 1 kg, 0.5 kg, `[0,0,1]`, `[0,0,50]` are all guesses | Weigh it |
-| **All-zero data looks fine** | The no-load force test was first called good | Look at the raw numbers. A real sensor jumps a little. |
+| **All-zero data looks fine** | The no-load force test was first called good | Look at the raw numbers |
+
+### Grasshopper and Python
+
+| Pitfall | What happened | How to avoid it |
+|---|---|---|
+| **Helpers are loaded by path, with fingerprints** | Moving them to `src/ref_python` broke the GH until 16 paths were changed | Keep the folder layout. Change paths in components and helpers together. |
+| **Line numbers shift after an edit** | A 4-line block became 7 lines; the next "line 58" edit landed on a `raise` | Edit from the bottom up, or give whole blocks |
+| **Function named like a GH input** | `def fit_to_box` overwrote the `fit_to_box` toggle, so it was always on | Different names (`fit_grid_to_box`) |
+| **GH does not watch files** | Editing `settings.json` or a `.py` changes nothing on screen | Recompute (F5). Stamp Movements reloads the box helpers itself. |
+| **Python keeps modules in memory** | A changed box would stay old in the helpers | Handled in Stamp Movements `modules()` (checks the time stamp of `settings.json`) |
+| **Export replaces the shovel design** | `sand_design.gh` writes `data/out_operations.json` | Git keeps the old one |
+| **Two toggles named "Toggle"** | One is LAMCP `enable`, one is `fit_to_box` | Rename them |
+| **Value list: only the selected value counts** | Layout direction needed 135, which was not in the list | Add one item; do not shift all |
+| **Wiring copies** | All four Scale NU took the first point | Check each wire after copying components |
+| **Stale stamp JSON** | `robot_job.py` refused the JW JSON: "loader changed since export" | Export again after changing helpers |
+| **`assembly_id` includes file paths** | Changed when the tools moved folders, with the same model | Harmless |
+| **7.1 hours** | Stamp speed 5 mm/s is used for all travel too | Stage 4 |
 
 ### RobotStudio
 
 | Pitfall | What happened | How to avoid it |
 |---|---|---|
-| **`CalibData` is not a calibration** | RobotStudio makes it from the 3D model, by default, for new tools. Its balance point was 1.4 m off. | Delete it. Do not rename or copy it. |
-| **Create Tool with the part in the wrong place** | The shovel was about 0.9 m sideways and 1.3 m up from its tool, then not attached | Use a plain part (A11) |
-| **RRC disappeared from the controller** | Around 11:42 on 3 December. Cause not known. | Backup often. Check `T_CTRL`, `T_RX`, `T_TX` after restarts. |
-| **Two folders called BACKUP_2** | The one in `C:\RobotStudio\Projects\Robotic_Sandscapes_01\User Files` has **no RRC** (4 files) | Use only the one in the repo |
-| **`.rspag` packs** | Saved 11:46: RRC gone. Saved 12:08: RRC is back, but with the old tool and box. Saved 15:52 (in `robotstudio/`): good. | Check a pack before committing it |
+| **`CalibData` is not a calibration** | RobotStudio makes it from the 3D model for new tools | Delete it |
+| **Create Tool with the part in the wrong place** | The shovel ended up far from its tool | Use a plain part (A11) |
+| **RRC disappeared from the controller** | 3 Dec, 11:42. Cause unknown. | Backup often |
+| **Two folders called BACKUP_2** | The one in `C:\RobotStudio\Projects\...\User Files` has **no RRC** | Use only the one in the repo |
+| **`.rspag` packs** | Some saves lost RRC or had old tools | Check a pack before committing it |
 | **Restoring a backup resets settings** | `AutoIPAddress` and the tools go back | Set them again afterwards |
 | **Restoring a RobotStudio backup to the real robot** | Would copy the wrong address setting | **Never do it** |
-| **Locked RRC modules** | Not visible as text in the controller folder. This is normal. | Check the backup file list instead |
 
 ### Robot and script
 
@@ -501,54 +473,47 @@ def get_tcp(operation):
 | Ctrl+C does not stop the robot | Emergency stop |
 | Typing `go` about 2 seconds after the position appears | Compare with the pendant first |
 | Skipping the small first run | Start with lift 20, tilt 2, speed 10 |
-| Tool 14 degrees off straight down still passes the check | Jog closer to vertical |
-| The first joint move can swing widely | `"joint_first": false` |
-| A TCP switch close to the box: the arm may turn there | Lift first (B9) |
-| Docker left pointing at the real robot | Check with `docker inspect` before every test, and shut it down afterwards |
+| The first joint move can swing widely | `"joint_first": false` (N6) |
+| Docker left pointing at the real robot | Check with `docker inspect` before every test |
 | A move reports back only with `FeedbackLevel.DONE` | Always ask for it |
 | `speed` limits travel, not turning | Keep `turn_speed` |
 | Acceleration is in % of the maximum | Not mm/s2 |
 | Asking for stored tool numbers also switches that tool on | Remember it when checking |
-| Two copies of `sand_operation.py` | Change both together. Ask before changing the shared one. |
 | JSON: `"false"` in quotes counts as true | Write `true` and `false` without quotes |
 | `.gitignore` does not hide files that git already tracks | - |
 
 ### Corrections to Claude's own advice
+- Session 1: said the stored tool was probably wrong. Its axes only had other names.
 - Called the no-load force test valid without seeing the numbers.
 - Suggested jogging by hand while reading force. Manual mode stops RRC.
 - Said the box part would move with the frame. It was the other way round.
-- Suggested moving the origin to the far right corner. The user kept near right.
 - Said `safe_height` 100 was enough. 135 is needed for 100 mm clearance.
-- Session 1: said the stored tool was probably wrong. Its axes only had other names.
+- Session 3: gave `git checkout` to undo the lift after it had already been committed.
+- Session 3: line numbers in the 0b and 0d instructions shifted after the first edit.
+- Session 3: named a function `fit_to_box`, the same as the GH input.
+- Session 3: labelled the formula "robot x = 400 - GH y" as near left; it belongs to the far right corner.
+- Session 3: said the JW helper modules might be copies of component code. They are libraries the components load.
 
 ## C3. Log
 
 | When | What happened |
 |---|---|
 | **2 Dec** | Script, `settings.json` and dragging written. 96 moves sent on a fake robot. Force Control found in the robot backup. |
-| **3 Dec, morning** | Force test ran on the real robot: connection works, all readings zero. Force paused. |
-| 10:05 | RobotStudio pack committed. Air test and `robot_config.json` written. |
-| 10:22 | Air test moved to `MY`, for both tools on one shovel. |
-| 10:30 | `AutoIPAddress` set to `TRUE` in RobotStudio. |
-| 10:45 | Shovel not attached: the tool was made in the wrong place. |
-| 11:42 | RRC lost in RobotStudio. 11:46 pack checked: 4 RAPID files. |
-| 12:07 | 1 December backup restored. RRC back. |
-| 14:10 | New box frame at the near right corner. |
-| Afternoon | Air test passed in RobotStudio, with tilt 10 and -10, after turning the tools. |
-| 14:41 | **First moves on the real robot:** air test, 8 moves, back within 0.02 mm. |
-| Afternoon | Socket closed 65 s after the test, with no move running. User: all tests good. |
-| About 15:00-15:25 | Tools and box prepared for the real robot. Corner check, within 1-2 mm. |
-| 15:36 | `MAS_Sand_Scoop.modx` saved in the repo. |
-| 15:45 | Docker shut down. This document written. |
-| 15:52 | New RobotStudio pack saved and checked: good. |
-| About 15:55 | `settings.json`, `settings_test.json` and `robot_config.json` moved to `data/`. Both scripts updated and tested on a fake robot. |
-| Afternoon | Corner check within 1-2 mm. Other air test runs fine. `Test_Tip` and `t_Tip_test` put back by the user. |
-| 16:49 | Commit `8409d06`: housekeeping. |
-| Afternoon | TCP switching works but does not lift first. Plan for lifting and several heads tested on a fake robot (B9). |
-| 17:06 | `.rspag` saved again (not checked). |
-| **4 Dec, 08:51** | Session 2 closed. Docker was running and pointing at the real robot. |
+| **3 Dec, morning** | Force test on the real robot: connection works, all readings zero. Force paused. |
+| 3 Dec, 10:05-12:07 | RobotStudio pack, air test, `robot_config.json`. RRC lost and restored in RobotStudio. |
+| 3 Dec, 14:10 | New box frame at the near right corner |
+| 3 Dec, 14:41 | **First moves on the real robot:** air test, 8 moves, back within 0.02 mm |
+| 3 Dec, afternoon | Tools and box on the real robot. Corner check within 1-2 mm. JSON files moved to `data/`. Commit `8409d06`. |
+| **4 Dec, morning** | Session 3. Docker down. Lift before TCP change written (committed in `59008ae`), then dropped. |
+| 4 Dec | JW stamp GH (`JW/261204/261204_Stamp.gh`) read: own backend, `MultiToolStamp`, Quad, 180 stamps, 3,770 targets, 7 h at 5 mm/s |
+| 4 Dec | `sand_design.gh` made by the user. `sand_operation_abb.py` restyled (same output, fake data). 0b paths, 0c identical targets. Commits `ad503d5`, `3daa4f9`. |
+| 4 Dec | `settings.json` made the one reference file. Both scripts updated (fake robot). |
+| 4 Dec | Route 1: GH box = robot box (401 x 599), `sand_box.py`, `fit_to_box`, attractors u/v. Follow test passed. 187 stamps, 0 blocked. |
+| 4 Dec | Background research: laser scanning possible with an added scanner (B6) |
 
 ## C4. Sources
-- Session 1 log: `MY/conversations/conversation_01.md`
+- Session 1 log: `MY/conversations/conversation_01.md` (old file places)
 - ABB manual 3HAC083267, "Force control Standard for GoFa" (from session 1)
 - Robot backups in `robotstudio/backup/`
+- JW stamp project: `JW/261204/` (README, `robot_job.py`, original GH)
+- UR reference for plane transforms: `MY_FILES/03_WEEK_03/101_roboting_trials.gh` (outside the repo; not changed)

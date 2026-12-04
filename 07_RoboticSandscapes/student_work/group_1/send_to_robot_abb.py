@@ -13,8 +13,9 @@ sys.path.insert(0, os.path.join(HERE, "src"))
 from sand_operation import Sequence
 
 SETTINGS = json_load(os.path.join(HERE, "data", "settings.json"))
-WOBJ = SETTINGS["wobj"]
+WOBJ = SETTINGS["wobj"]["name"]
 TCPS = SETTINGS["tcps"]
+DEFAULT_TCP = SETTINGS["default_tcp"]
 ONE_MOVE = SETTINGS["one_move"] # if set at False, sends whole operation
 JOINT_FIRST = SETTINGS["joint_first"] # if set at False, first move is straight line
 
@@ -30,13 +31,17 @@ def load_operations():
     for operation in operations:
         if operation.force_limit is not None:
             raise SystemExit("force_limit is set, but this script cannot control force")
-        if operation.__class__.__name__ not in TCPS:
-            raise SystemExit(f"{operation.__class__.__name__} has no TCP: add it to data/settings.json")
+        kind = operation.__class__.__name__
+        name = DEFAULT_TCP.get(kind)
+        if name not in TCPS:
+            raise SystemExit(f"{kind} has no TCP: add it to default_tcp and tcps in data/settings.json")
+        if kind not in TCPS[name]["operations"]:
+            raise SystemExit(f"{name} cannot do {kind}: check its operations in data/settings.json")
     return operations
 
 def get_tcp(operation):
-    entry = TCPS[operation.__class__.__name__]
-    return entry["tcp"], entry["tool"]
+    name = DEFAULT_TCP[operation.__class__.__name__]
+    return name, TCPS[name]["tool"]
 
 def print_stored(abb, instruction, name):
     # 'float_values' is a shared list of floats present within SetTool, SetWorkObject 
