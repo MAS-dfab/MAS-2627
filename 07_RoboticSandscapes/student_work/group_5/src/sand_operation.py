@@ -16,7 +16,8 @@ class SandOperation:
             safe_height: float, mm, how far above the frame the tool approaches and leaves
     """
     TCP = None  # the tool centre point, a frame in flange coordinates; each subclass gets its own from config.json (load_tcps)
-
+    BL_R = 0.0
+    
     def __init__(self, frame, speed=20.0, force_limit=None, safe_height=50.0):
         self.frame = frame              # where the operation happens, in the sand-box frame
         self.speed = speed              # mm/s
@@ -137,6 +138,8 @@ class PathFollow(SandOperation):
     Goes up to the safe height once above the first point, moves through every point, then lifts once after the last.
     Every point uses the orientation of self.frame; put self.frame on the first point.
     """
+
+    BL_R = 1.0
 
     def __init__(self, frame, points=None, depth=0.0, **kwargs):
         super().__init__(frame, **kwargs)
