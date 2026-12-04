@@ -17,11 +17,14 @@ class SandOperation:
     """
     TCP = None  # the tool centre point, a frame in flange coordinates; each subclass gets its own from config.json (load_tcps)
 
-    def __init__(self, frame, speed=20.0, force_limit=None, safe_height=50.0):
+    def __init__(self, frame, speed=20.0, force_limit=None, safe_height=50.0, tool_yaw=0.0):
         self.frame = frame              # where the operation happens, in the sand-box frame
         self.speed = speed              # mm/s
         self.force_limit = force_limit  # N; None = position only
         self.safe_height = safe_height  # mm above the frame, for approach and retract
+        self.tool_yaw = float(tool_yaw)  # degrees, orientation only; never changes path points
+        if not math.isfinite(self.tool_yaw):
+            raise ValueError("tool_yaw must be finite")
 
     def __str__(self):
         return f"{self.__class__.__name__} ({self.params()}, speed: {self.speed}, force limit: {self.force_limit})"
@@ -29,6 +32,23 @@ class SandOperation:
     def get_frames(self):
         # list of TCP frames the robot moves through, in the sand-box frame
         raise NotImplementedError
+
+    def orient_frames(self, frames):
+        """Spin each target plane at its own TCP point, preserving target Z-axis.
+
+        Positive yaw is about -local-Z (up for the default downward TCP), so it
+        appears counter-clockwise in top view for flat targets. Path generation
+        always uses self.frame BEFORE this orientation-only adjustment.
+        """
+        if abs(self.tool_yaw) < 1e-12:
+            return frames
+        angle = math.radians(self.tool_yaw)
+        result = []
+        for frame in frames:
+            rotated = frame.rotated(angle, frame.zaxis * -1.0, frame.point)
+            rotated.point = frame.point.copy()  # preserve path coordinates exactly
+            result.append(rotated)
+        return result
 
     def params(self):
         # the parameters of this operation type, as a dict; subclasses return their own
@@ -51,6 +71,7 @@ class SandOperation:
             "speed": self.speed,
             "force_limit": self.force_limit,
             "safe_height": self.safe_height,
+            "tool_yaw": self.tool_yaw,
             "params": self.params(),
             "tcp": [list(self.TCP.point), list(self.TCP.xaxis), list(self.TCP.yaxis)],  # for send_to_robot.py
         }
@@ -61,7 +82,7 @@ class SandOperation:
         point, xaxis, yaxis = data["frame"]
         frame = Frame(Point(*point), Vector(*xaxis), Vector(*yaxis))
         operation_class = OPERATIONS[data["type"]]
-        return operation_class(frame, speed=data["speed"], force_limit=data["force_limit"], safe_height=data["safe_height"], **data["params"])
+        return operation_class(frame, speed=data["speed"], force_limit=data["force_limit"], safe_height=data["safe_height"], tool_yaw=data.get("tool_yaw", 0.0), **data["params"])
 
 
 class Compaction(SandOperation):
@@ -76,7 +97,7 @@ class Compaction(SandOperation):
 
     def get_frames(self):
         press_frame = self.frame.translated(self.frame.zaxis * self.depth)
-        return [self.above(self.frame), press_frame, self.above(self.frame)]
+        return self.orient_frames([self.above(self.frame), press_frame, self.above(self.frame)])
 
 
 class Excavation(SandOperation):
@@ -95,7 +116,7 @@ class Excavation(SandOperation):
         enter_frame = self.frame.translated(self.frame.zaxis * self.depth)
         drag_frame = enter_frame.translated(self.frame.xaxis * self.length)
         scoop_frame = drag_frame.rotated(math.radians(self.scoop_angle), drag_frame.yaxis, drag_frame.point)
-        return [self.above(self.frame), enter_frame, drag_frame, scoop_frame, self.above(scoop_frame)]
+        return self.orient_frames([self.above(self.frame), enter_frame, drag_frame, scoop_frame, self.above(scoop_frame)])
 
 
 # every operation type that from_dict can rebuild; add new subclasses here

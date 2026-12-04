@@ -1,0 +1,46 @@
+{
+  "id": "9ca5a78c0bfc4c79afebe3d3e1ef928f",
+  "status": "stopped",
+  "action": "flatten",
+  "message": "\uc791\uc5c5\uc774 \uc911\uc9c0\ub410\uc2b5\ub2c8\ub2e4.",
+  "pid": 34172,
+  "started_epoch": 1796306409.69106,
+  "created_at": "2026-12-03T14:00:09+00:00",
+  "log": "C:\\Users\\kokak\\Documents\\GitHub_HR\\MAS-2627\\07_RoboticSandscapes\\student_work\\group_3\\Haerin\\data\\flatten_v2\\run_9ca5a78c0bfc4c79afebe3d3e1ef928f.log",
+  "progress": {
+    "line": 12,
+    "total": 9,
+    "phase": "verification",
+    "point": 1
+  },
+  "robot_ip": "192.168.10.10",
+  "job_file": "C:\\Users\\kokak\\Documents\\GitHub_HR\\MAS-2627\\07_RoboticSandscapes\\student_work\\group_3\\Haerin\\data\\flatten_v2\\job_9ca5a78c0bfc4c79afebe3d3e1ef928f.json",
+  "plan_key": "406a4037be22d7a91ba498082a189a7f82f30dbdca1d442c0e3bafa1f46dde9a",
+  "updated_at": "2026-12-03T14:14:12+00:00",
+  "live_frame": [
+    [
+      370.2071911957842,
+      -595.7815092142919,
+      96.4980869815738
+    ],
+    [
+      -0.0015035575051105536,
+      0.9999760279908262,
+      0.006758902168202969
+    ],
+    [
+      0.9999923258389697,
+      0.0015279648944225522,
+      -0.0036074348850099755
+    ]
+  ],
+  "live_force": [
+    -0.1442331336318441,
+    0.9799278516827747,
+    -0.7641221456888654,
+    -0.028684282478963975,
+    -0.018611608572883142,
+    0.005467903606993207
+  ],
+  "error": "Robot program stopped"
+}
