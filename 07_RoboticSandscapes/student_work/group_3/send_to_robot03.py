@@ -19,7 +19,7 @@ from sand_operation03 import Sequence
 # Units: mm, mm/s
 
 CONFIG_FILE = os.path.join(HERE, "config03.json")
-OPERATIONS_FILE = os.path.join(HERE, "data", "out_operations_test03.json")
+OPERATIONS_FILE = os.path.join(HERE, "data", "operations_test03.json")
 
 ACCEL = 100.0   # mm/s2
 
