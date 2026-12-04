@@ -190,7 +190,7 @@ def build_document(json_path,sequence,summary):
     for entry in refs['model_files']:
         if sha256((root/entry['path']).read_bytes())!=entry['sha256']:
             raise ValueError('Model file changed while targets were expanded')
-    if sha256((root/'src'/'sand_operation_abb.py').read_bytes()):
+    if sha256((root/'src'/'sand_operation_abb.py').read_bytes())!=refs['source_class_sha256']:
         raise ValueError('Movement source changed while targets were expanded')
     for rel,digest in refs['loader_sources_sha256'].items():
         if sha256((root/rel).read_bytes())!=digest:raise ValueError('Assembly source changed while targets were expanded')
