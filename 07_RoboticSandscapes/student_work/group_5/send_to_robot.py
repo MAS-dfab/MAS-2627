@@ -21,7 +21,7 @@ HERE = os.path.dirname(__file__)
 CONFIG_FILE = os.path.join(HERE, "config.json")
 OPERATIONS_FILE = os.path.join(HERE, "data", "out_operations.json")
 
-ACCEL = 250.0   # mm/s2
+ACCEL = 100.0   # mm/s2
 
 
 def load_config():
@@ -53,7 +53,7 @@ def main():
                 tool = operation.TCP
                 ur.send(urc.SetTool(urc.Tool(tool, name=operation.__class__.__name__)))
             for frame in operation.get_frames():
-                ur.send(urc.MoveToFrame(wobj_to_robot_base(frame, wobj), operation.speed, ACCEL, 0.0, urc.Motion.LINEAR))
+                ur.send(urc.MoveToFrame(wobj_to_robot_base(frame, wobj), operation.speed, ACCEL, operation.BL_R, urc.Motion.LINEAR))
             last_ids.append(ur.counter)
 
         while True:
