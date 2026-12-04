@@ -3,7 +3,7 @@ import os
 import sys
 
 from compas.data import json_load
-from compas.geometry import Frame, Point, Transformation
+from compas.geometry import Frame, Point, Vector, Transformation
 
 import compas_rrc as rrc
 
@@ -22,7 +22,7 @@ ACCEL = SETTINGS["accel"] # % of the robot's maximum (RRC uses %, not mm/s2)
 MAX_SPEED = SETTINGS["max_speed"] # mm/s
 TURN_SPEED = SETTINGS["turn_speed"] # degrees/s, the tool never turns faster than this
 RRC_TURN_SPEED = 500 # degrees/s, fixed in RRC on robot
-
+TCP_LIFT = SETTINGS["tcp_lift"] # mm, extra height for changing the TCP
 
 def load_operations():
     operations = Sequence.from_dict(json_load(os.path.join(HERE, "data", "out_operations.json"))).operations
@@ -66,6 +66,13 @@ def wait(future, show):
         except rrc.TimeoutException:
             show()
 
+def move_above(abb, start, frame, speed):
+    target = frame.translated(Vector(0, 0, TCP_LIFT))
+    speed, override = get_speed(start, target, speed)
+    abb.send(rrc.SetMaxSpeed(override, MAX_SPEED))
+    abb.send_and_wait(rrc.MoveToFrame(target, speed, rrc.Zone.FINE, rrc.Motion.LINEAR, rrc.FeedbackLevel.DONE), timeout = 120)
+    return target
+
 def run(abb, operations):
     tcp, (_, mounted) = None, get_tcp(operations[0])
     motion = rrc.Motion.JOINT if JOINT_FIRST else rrc.Motion.LINEAR
@@ -77,6 +84,9 @@ def run(abb, operations):
 
     for number, operation in enumerate(operations, start = 1):
         new_tcp, tool = get_tcp(operation)
+        change = tcp is not None and new_tcp != tcp
+        if change:
+            move_above(abb, previous, previous, operation.speed)
         if tool != mounted:
             input(f"\nSwap the {mounted} for the {tool}, step away, then press Enter: ")
             mounted = tool
@@ -85,6 +95,8 @@ def run(abb, operations):
             abb.send(rrc.SetTool(tcp))
             previous = abb.send_and_wait(rrc.GetFrame(), timeout = 10)
             print(f"\nTCP:{tcp}")
+            if change:
+                previous = move_above(abb, previous, operation.get_frames()[0], operation.speed)
 
         futures = []
         for frame in operation.get_frames():

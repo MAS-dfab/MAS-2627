@@ -12,7 +12,7 @@
 
     "one_move": true,
     "joint_first": true,
-
+    "tcp_lift": 100,
     "accel": 30,
     "max_speed": 100,
     "turn_speed": 20

@@ -1,7 +1,7 @@
 # ABB robot: setup guide and project progress
 
-Last updated: 3 December 2026, afternoon
-Branch: `sand-group01`. Last commit at that time: `f885ef9`
+Last updated: 4 December 2026, morning
+Branch: `sand-group01`. Last commit at that time: `8409d06`
 Covers: session 1 (2 December) and session 2 (3 December).
 All file paths start from `07_RoboticSandscapes/student_work/group_1/`, unless they say otherwise.
 
@@ -233,12 +233,13 @@ The comment lines in the module do not affect the robot. Keep them, they help pe
 | Part | Status | Where |
 |---|---|---|
 | Connection: computer, Docker, RRC | **Works** | Real robot and RobotStudio |
-| Air test | **Passed** for both tools. One full real run is in the log (8 moves, back within 0.02 mm). The user's other real runs were not complete, but the tip was seen to stay still. | Real robot and RobotStudio |
-| Corner check | **Rough check only.** The user says it was fairly accurate. A careful check with recorded numbers is **still open** (N1). | Real robot |
+| Air test | **Passed** for both tools. One full real run is in the log (8 moves, back within 0.02 mm). The user says the other runs also work and behave as expected, and the tip stays still. | Real robot and RobotStudio |
+| Corner check | **Passed, within 1-2 mm**, says the user. The numbers were not recorded. | Real robot |
 | `send_to_robot_abb.py` | All 96 moves sent | **Fake robot only** |
 | The design | **Does not fit the current origin. Do not send it.** | - |
 | Force readings | **All exactly 0.0** (561 readings), also when pulling on the tool | Real robot |
 | Dragging | Works in code. No `t_Dragging` values. | Fake robot |
+| Changing TCP on one tool | **Works** without pausing, but **does not lift first**, and each operation type can have only **one** TCP. Plan in B9. | Fake robot |
 
 ## B2. Current numbers
 
@@ -262,23 +263,25 @@ The comment lines in the module do not affect the robot. Keep them, they help pe
 
 | Where | State at the last check |
 |---|---|
-| `robotstudio/backup/MAS_Sand_Scoop.modx` (15:36) | New tools, box with new tilt. **Probably what is on the real robot, not confirmed.** `Test_Tip` and `t_Tip_test` are gone from it. The user had added them. |
+| `robotstudio/backup/MAS_Sand_Scoop.modx` (15:36) | New tools, box with new tilt. **Probably what is on the real robot, not confirmed.** `Test_Tip` and `t_Tip_test` are not in this file. The user added them and has put them back on the robot. |
 | RobotStudio controller | Same values, within 0.003 mm |
-| `robotstudio/Robotic_Sandscapes_01.rspag` (15:52) | **Checked: good.** All 51 RAPID files, RRC complete, tools and box as above, shovel attached to the robot, no `CalibData` in the controller. It is the RobotStudio controller, so it does not prove what is on the real robot. |
+| `robotstudio/Robotic_Sandscapes_01.rspag` | Saved again at **17:06 and committed, not checked since.** The 15:52 version was **checked: good**: All 51 RAPID files, RRC complete, tools and box as above, shovel attached to the robot, no `CalibData` in the controller. It is the RobotStudio controller, so it does not prove what is on the real robot. |
 | `data/robot_config.json` | Same values, but its notes still say "placeholder", and its weights differ (0.5 and 1) |
-| `docker-compose.yml` | Set to **RobotStudio** |
-| Docker | **Shut down** (checked with `docker ps`) |
+| `docker-compose.yml` | Set to the **real robot**, and committed that way |
+| Docker | **Running and pointing at the real robot** (4 December, 08:51). Shut it down when not in use (A8). |
 | `data/settings.json` | `shovel` for both tools. `joint_first` is still `true`. |
 | `data/settings_test.json` | lift 20, tilt 10, speed 10 |
 
 ## B3. Next tasks, in order
 
-- [ ] **N1. Do a careful corner check.** Record all four corners and say which tilt matched. The two tilts differ by up to 11 mm at the far corner.
+- [x] **N1. Corner check.** Within 1-2 mm, says the user. **Still to confirm:** that it was compared with the new tilt (Q1).
 - [ ] **N2. Confirm `MAS_Sand_Scoop` on the real robot** matches B2.
 - [ ] **N3. Weigh the shovel** and find its balance point. Put them in the tool data.
 - [ ] **N4. Turn the design in Grasshopper:** new x = 400 - old y, new y = old x. Turn the plane directions too. The old design reaches x 555 on a 400 mm side: about **150 mm past the wall**.
 - [ ] **N5. Raise `safe_height` to 135** (slider named `safe_height`; the PS file has two). Now it is 50, and some moves stop only 15 mm above the box top. Part of the rim model is about 11 mm high.
 - [ ] **N6. Set `"joint_first": false`** in `data/settings.json`, so the first move is a straight line.
+- [ ] **N12. Lift before changing TCP** (B9, part 1). Do it before N8.
+- [ ] **N13. Several heads for one operation** (B9, part 2). Only if Q7 says yes.
 - [ ] **N7. Save a new `out_operations.json`** and let Claude check it.
 - [ ] **N8. Run the whole design in RobotStudio.**
 - [ ] **N9. Real robot:** main script, compare the values, type `no`.
@@ -291,11 +294,12 @@ The comment lines in the module do not affect the robot. Keep them, they help pe
 
 | # | Question | Blocks |
 |---|---|---|
-| Q1 | Which tilt matched the corners, new or old? | N1, N2 |
+| Q1 | Was the 1-2 mm corner check compared with the **new** tilt? | N1, N2 |
 | Q2 | Should the digs go left or toward the far edge? The teeth follow each plane's x axis. | N4 |
 | Q4 | One force limit for all presses (in `data/settings.json`), or one per press? | Force |
 | Q5 | Are small pauses while pressing okay? | Force |
 | Q6 | What are the values for `t_Dragging`? | Dragging |
+| Q7 | Will two heads ever do the **same** operation type, such as a big and a small presser? | N13 |
 
 ## B5. Tasks from session 1
 
@@ -305,7 +309,7 @@ The comment lines in the module do not affect the robot. Keep them, they help pe
 | T2-T5 force | **Paused**, waiting for the instructor |
 | T6 tool values | Done for pressing and digging. Dragging is missing. |
 | T7 tool directions | Fixed (calculated), air test passed |
-| T8 sand box | Rough check done. N1 remains. |
+| T8 sand box | Done, within 1-2 mm. Only Q1 remains. |
 | T9 weight | Open (N3) |
 | T10 swap position, T11 sort by tool | Not needed until dragging: one shovel does both |
 | T12 RobotStudio | Air test done. Design open (N8). |
@@ -343,7 +347,7 @@ The comment lines in the module do not affect the robot. Keep them, they help pe
 | `robotstudio/backup/MAS_Sand_Scoop.modx` | The newest tool and box numbers |
 | `robotstudio/Robotic_Sandscapes_01.rspag` | RobotStudio pack, checked (15:52). Its `User Files` still hold the bad `BACKUP_2` (no RRC). |
 
-**Not committed at the last check:** the JSON files moved to `data/`, the two changed scripts, this document, the new `.rspag`, and the files the user moved (README, todo, end effector).
+**Committed** in `8409d06` (3 December, 16:49): the moved files, both script changes and this document. Changed since: this document, and the `.rspag` (17:06).
 
 ## B8. Rules for Claude
 
@@ -353,8 +357,91 @@ The comment lines in the module do not affect the robot. Keep them, they help pe
 - Keep `sys.path` pointing at `src`.
 - Use plain, short language.
 - Say where each result comes from: real robot, RobotStudio, fake robot or calculated.
-- **Start a new session like this:** read this file, run `git status` and `git log`, re-read the files in B7, say where things stand, then ask Q1 and the first open task in B3.
+- **Start a new session like this:** read this file, run `git status` and `git log`, re-read the files in B7, say where things stand, then ask Q1 and Q7, and the first open task in B3.
+- Check where Docker points before any test (`docker inspect`). At the end of session 2 it pointed at the **real robot**.
 - The JSON files moved to `data/` on 3 December. `conversation_01.md` still shows the old places.
+
+## B9. Changing TCP on one tool: plan (tested on a fake robot only)
+
+**What works now:** `data/settings.json` gives each operation type a `tcp` and a `tool`. Same tool: it switches TCP without pausing. Different tool: it pauses for a swap.
+
+**What is missing:**
+1. It switches TCP **without lifting**. With the current design, some switches happen only 15 mm above the box top, and the arm may turn there.
+2. Each operation type has **one** TCP. Two heads for the same operation, such as a big and a small presser, are not possible.
+
+**The line numbers below are for `send_to_robot_abb.py` as committed in `8409d06`. Read the file again before editing, and edit from the bottom up.**
+
+### Part 1: lift before switching (N12)
+
+Add `"tcp_lift": 100,` to `data/settings.json`.
+
+After line 87:
+```python
+        if change:
+            previous = move_above(abb, previous, operation.get_frames()[0], operation.speed)
+```
+After line 79:
+```python
+        change = tcp is not None and new_tcp != tcp
+        if change:
+            move_above(abb, previous, previous, operation.speed)
+```
+Above line 61 (`def wait`):
+```python
+def move_above(abb, start, frame, speed):
+    target = frame.translated(Vector(0, 0, TCP_LIFT))
+    speed, override = get_speed(start, target, speed)
+    abb.send(rrc.SetMaxSpeed(override, MAX_SPEED))
+    abb.send_and_wait(rrc.MoveToFrame(target, speed, rrc.Zone.FINE, rrc.Motion.LINEAR, rrc.FeedbackLevel.DONE), timeout = 120)
+    return target
+
+```
+After line 24:
+```python
+TCP_LIFT = SETTINGS["tcp_lift"] # mm, extra height for changing the TCP
+```
+Line 6: add `, Vector` at the end.
+
+**Result:** lift, switch, move above the next spot, come down. A tool swap also waits up there. The current design gets 22 extra moves.
+
+### Part 2: several heads for one operation (N13)
+
+Each operation gets an optional `head` name. Without one, nothing changes, so old designs still load.
+
+| File | Change |
+|---|---|
+| `src/sand_operation.py` line 66 | Add `head=data.get("head"),` before `**data["params"]` |
+| Line 55 | Below it, add `"head": self.head,` |
+| Line 25 | Below it, add `self.head = head` |
+| Line 21 | Add `head=None` after `safe_height=50.0` |
+| `07_RoboticSandscapes/src/sand_operation.py` | The same four edits. Grasshopper uses this shared copy, so **ask first**. |
+| `data/settings.json`, in `tcps` | For example: `"SmallHead": {"tcp": "t_SmallHead", "tool": "shovel"},` |
+| Grasshopper | Add a `head` input and pass it on: `Compaction(..., head=head)` |
+| Robot, `MAS_Sand_Scoop` | Add `t_SmallHead`, with the **same weight and balance point** as the other shovel TCPs |
+
+In `send_to_robot_abb.py`, replace lines 34-40. Do this after Part 1's edits, except its edits to lines 24 and 6, so the line numbers still match:
+```python
+        if get_head(operation) not in TCPS:
+            raise SystemExit(f"{get_head(operation)} has no TCP: add it to data/settings.json")
+    return operations
+
+def get_head(operation):
+    return operation.head or operation.__class__.__name__
+
+def get_tcp(operation):
+    entry = TCPS[get_head(operation)]
+    return entry["tcp"], entry["tool"]
+```
+
+### Fake robot results (3 December)
+
+| Test | Result |
+|---|---|
+| Old design | 24 operations, 118 moves, 1 question (`go`) |
+| Two operations with `SmallHead` | Uses `t_SmallHead`, no pause |
+| A different tool | Still pauses |
+| A wrong head name | Stops before connecting |
+| Save and load | The head name is kept |
 
 ---
 
@@ -375,6 +462,8 @@ The comment lines in the module do not affect the robot. Keep them, they help pe
 | First real move | The air test, before any design |
 | Force | Option A, for pressing only. Paused. |
 | Digging and dragging | Follow the planes exactly, with no force check |
+| JSON settings | In `data/`. `config.json` stays in `group_1` for Grasshopper. |
+| TCP changes on one tool | Lift first (planned, B9) |
 | Type `go` before moving | Keep |
 | Slow turns, one move at a time | Keep |
 
@@ -414,6 +503,8 @@ The comment lines in the module do not affect the robot. Keep them, they help pe
 | Skipping the small first run | Start with lift 20, tilt 2, speed 10 |
 | Tool 14 degrees off straight down still passes the check | Jog closer to vertical |
 | The first joint move can swing widely | `"joint_first": false` |
+| A TCP switch close to the box: the arm may turn there | Lift first (B9) |
+| Docker left pointing at the real robot | Check with `docker inspect` before every test, and shut it down afterwards |
 | A move reports back only with `FeedbackLevel.DONE` | Always ask for it |
 | `speed` limits travel, not turning | Keep `turn_speed` |
 | Acceleration is in % of the maximum | Not mm/s2 |
@@ -446,11 +537,16 @@ The comment lines in the module do not affect the robot. Keep them, they help pe
 | Afternoon | Air test passed in RobotStudio, with tilt 10 and -10, after turning the tools. |
 | 14:41 | **First moves on the real robot:** air test, 8 moves, back within 0.02 mm. |
 | Afternoon | Socket closed 65 s after the test, with no move running. User: all tests good. |
-| About 15:00-15:25 | Tools and box prepared for the real robot. Rough corner check. |
+| About 15:00-15:25 | Tools and box prepared for the real robot. Corner check, within 1-2 mm. |
 | 15:36 | `MAS_Sand_Scoop.modx` saved in the repo. |
 | 15:45 | Docker shut down. This document written. |
 | 15:52 | New RobotStudio pack saved and checked: good. |
 | About 15:55 | `settings.json`, `settings_test.json` and `robot_config.json` moved to `data/`. Both scripts updated and tested on a fake robot. |
+| Afternoon | Corner check within 1-2 mm. Other air test runs fine. `Test_Tip` and `t_Tip_test` put back by the user. |
+| 16:49 | Commit `8409d06`: housekeeping. |
+| Afternoon | TCP switching works but does not lift first. Plan for lifting and several heads tested on a fake robot (B9). |
+| 17:06 | `.rspag` saved again (not checked). |
+| **4 Dec, 08:51** | Session 2 closed. Docker was running and pointing at the real robot. |
 
 ## C4. Sources
 - Session 1 log: `MY/conversations/conversation_01.md`
