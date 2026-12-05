@@ -1,0 +1,972 @@
+400 0 1 0        
+7 Unknown 13 ACIS 5.0.1 NT 24 Wed Dec  2 13:52:06 2026
+1 9.9999999999999995e-007 1e-010 
+-0 body $-1 $2 $-1 $1 #                                                                                            
+-1 transform $-1 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 #
+-2 lump $-1 $-1 $3 $0 #
+-3 shell $-1 $-1 $-1 $4 $-1 $2 #
+-4 face $-1 $15 $6 $3 $-1 $5 forward single #
+-5 spline-surface $-1 forward { exactsur nubs 1 1 open open none none 2 2
+        0 1 651 1 
+        0 1 100 1 
+        -25.999999999999993 -427 -100 
+        625 -427 -100 
+        -25.999999999999993 -427 0 
+        625 -427 0 
+        0
+        0
+        0
+        0
+        0
+        0
+        0
+        F 0 F 651 F 0 F 100 } F 0 F 651 F 0 F 100 #
+-6 loop $-1 $-1 $7 $4 #
+-7 coedge $-1 $9 $13 $57 $134 forward $6 $8 #
+-8 pcurve $-1 0 forward { exppc nubs 1 open 2
+        0 1 651 1 
+        0 0 
+        651 0 
+        0
+        spline 0 { ref 0 } F 0 F 651 F 0 F 100 
+        } 0 0 #
+-9 coedge $-1 $11 $7 $24 $136 forward $6 $10 #
+-10 pcurve $-1 0 forward { exppc nubs 1 open 2
+        0 1 100 1 
+        651 0 
+        651 100 
+        0
+        spline 0 { ref 0 } F 0 F 651 F 0 F 100 
+        } 0 0 #
+-11 coedge $-1 $13 $9 $62 $138 reversed $6 $12 #
+-12 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -651 1 0 1 
+        651 100 
+        0 100 
+        0
+        spline 0 { ref 0 } F 0 F 651 F 0 F 100 
+        } 0 0 #
+-13 coedge $-1 $7 $11 $42 $140 reversed $6 $14 #
+-14 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -100 1 0 1 
+        0 100 
+        0 0 
+        0
+        spline 0 { ref 0 } F 0 F 651 F 0 F 100 
+        } 0 0 #
+-15 face $-1 $26 $17 $3 $-1 $16 forward single #
+-16 spline-surface $-1 forward { exactsur nubs 1 1 open open none none 2 2
+        651 1 1104 1 
+        0 1 100 1 
+        625 -427 -100 
+        625 26 -100 
+        625 -427 0 
+        625 26 0 
+        0
+        0
+        0
+        0
+        0
+        0
+        0
+        F 651 F 1104 F 0 F 100 } F 651 F 1104 F 0 F 100 #
+-17 loop $-1 $-1 $18 $15 #
+-18 coedge $-1 $20 $24 $55 $142 forward $17 $19 #
+-19 pcurve $-1 0 forward { exppc nubs 1 open 2
+        651 1 1104 1 
+        651 0 
+        1104 0 
+        0
+        spline 0 { ref 5 } F 651 F 1104 F 0 F 100 
+        } 0 0 #
+-20 coedge $-1 $22 $18 $35 $144 forward $17 $21 #
+-21 pcurve $-1 0 forward { exppc nubs 1 open 2
+        0 1 100 1 
+        1104 0 
+        1104 100 
+        0
+        spline 0 { ref 5 } F 651 F 1104 F 0 F 100 
+        } 0 0 #
+-22 coedge $-1 $24 $20 $64 $146 reversed $17 $23 #
+-23 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -1104 1 -651 1 
+        1104 100 
+        651 100 
+        0
+        spline 0 { ref 5 } F 651 F 1104 F 0 F 100 
+        } 0 0 #
+-24 coedge $-1 $18 $22 $9 $136 reversed $17 $25 #
+-25 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -100 1 0 1 
+        651 100 
+        651 0 
+        0
+        spline 0 { ref 5 } F 651 F 1104 F 0 F 100 
+        } 0 0 #
+-26 face $-1 $37 $28 $3 $-1 $27 forward single #
+-27 spline-surface $-1 forward { exactsur nubs 1 1 open open none none 2 2
+        1104 1 1755 1 
+        0 1 100 1 
+        625 26 -100 
+        -25.999999999999993 26 -100 
+        625 26 0 
+        -25.999999999999993 26 0 
+        0
+        0
+        0
+        0
+        0
+        0
+        0
+        F 1104 F 1755 F 0 F 100 } F 1104 F 1755 F 0 F 100 #
+-28 loop $-1 $-1 $29 $26 #
+-29 coedge $-1 $31 $35 $53 $148 forward $28 $30 #
+-30 pcurve $-1 0 forward { exppc nubs 1 open 2
+        1104 1 1755 1 
+        1104 0 
+        1755 0 
+        0
+        spline 0 { ref 10 } F 1104 F 1755 F 0 F 100 
+        } 0 0 #
+-31 coedge $-1 $33 $29 $46 $150 forward $28 $32 #
+-32 pcurve $-1 0 forward { exppc nubs 1 open 2
+        0 1 100 1 
+        1755 0 
+        1755 100 
+        0
+        spline 0 { ref 10 } F 1104 F 1755 F 0 F 100 
+        } 0 0 #
+-33 coedge $-1 $35 $31 $66 $152 reversed $28 $34 #
+-34 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -1755 1 -1104 1 
+        1755 100 
+        1104 100 
+        0
+        spline 0 { ref 10 } F 1104 F 1755 F 0 F 100 
+        } 0 0 #
+-35 coedge $-1 $29 $33 $20 $144 reversed $28 $36 #
+-36 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -100 1 0 1 
+        1104 100 
+        1104 0 
+        0
+        spline 0 { ref 10 } F 1104 F 1755 F 0 F 100 
+        } 0 0 #
+-37 face $-1 $48 $39 $3 $-1 $38 forward single #
+-38 spline-surface $-1 forward { exactsur nubs 1 1 open open none none 2 2
+        1755 1 2208 1 
+        0 1 100 1 
+        -25.999999999999993 26 -100 
+        -25.999999999999993 -427 -100 
+        -25.999999999999993 26 0 
+        -25.999999999999993 -427 0 
+        0
+        0
+        0
+        0
+        0
+        0
+        0
+        F 1755 F 2208 F 0 F 100 } F 1755 F 2208 F 0 F 100 #
+-39 loop $-1 $-1 $40 $37 #
+-40 coedge $-1 $42 $46 $51 $154 forward $39 $41 #
+-41 pcurve $-1 0 forward { exppc nubs 1 open 2
+        1755 1 2208 1 
+        1755 0 
+        2208 0 
+        0
+        spline 0 { ref 15 } F 1755 F 2208 F 0 F 100 
+        } 0 0 #
+-42 coedge $-1 $44 $40 $13 $140 forward $39 $43 #
+-43 pcurve $-1 0 forward { exppc nubs 1 open 2
+        0 1 100 1 
+        2208 0 
+        2208 100 
+        0
+        spline 0 { ref 15 } F 1755 F 2208 F 0 F 100 
+        } 0 0 #
+-44 coedge $-1 $46 $42 $68 $156 reversed $39 $45 #
+-45 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -2208 1 -1755 1 
+        2208 100 
+        1755 100 
+        0
+        spline 0 { ref 15 } F 1755 F 2208 F 0 F 100 
+        } 0 0 #
+-46 coedge $-1 $40 $44 $31 $150 reversed $39 $47 #
+-47 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -100 1 0 1 
+        1755 100 
+        1755 0 
+        0
+        spline 0 { ref 15 } F 1755 F 2208 F 0 F 100 
+        } 0 0 #
+-48 face $-1 $59 $50 $3 $-1 $49 forward single #
+-49 spline-surface $-1 forward { exactsur nubs 1 1 open open none none 2 2
+        0 1 453 1 
+        0 1 651 1 
+        -25.999999999999993 -427 -100 
+        -25.999999999999993 26 -100 
+        625 -427 -100 
+        625 26 -100 
+        0
+        0
+        0
+        0
+        0
+        0
+        0
+        F 0 F 453 F 0 F 651 } F 0 F 453 F 0 F 651 #
+-50 loop $-1 $-1 $51 $48 #
+-51 coedge $-1 $53 $57 $40 $154 reversed $50 $52 #
+-52 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -2208 1 -1755 1 
+        0 0 
+        453 0 
+        0
+        spline 0 { ref 20 } F 0 F 453 F 0 F 651 
+        } 0 0 #
+-53 coedge $-1 $55 $51 $29 $148 reversed $50 $54 #
+-54 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -1755 1 -1104 1 
+        453 0 
+        453 651 
+        0
+        spline 0 { ref 20 } F 0 F 453 F 0 F 651 
+        } 0 0 #
+-55 coedge $-1 $57 $53 $18 $142 reversed $50 $56 #
+-56 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -1104 1 -651 1 
+        453 651 
+        0 651 
+        0
+        spline 0 { ref 20 } F 0 F 453 F 0 F 651 
+        } 0 0 #
+-57 coedge $-1 $51 $55 $7 $134 reversed $50 $58 #
+-58 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -651 1 -0 1 
+        0 651 
+        0 0 
+        0
+        spline 0 { ref 20 } F 0 F 453 F 0 F 651 
+        } 0 0 #
+-59 face $-1 $79 $61 $3 $-1 $60 forward single #
+-60 spline-surface $-1 forward { exactsur nubs 1 1 open open none none 2 2
+        0 1 651 1 
+        0 1 453 1 
+        -25.999999999999993 -427 0 
+        625 -427 0 
+        -25.999999999999993 26 0 
+        625 26 0 
+        0
+        0
+        0
+        0
+        0
+        0
+        0
+        F 0 F 651 F 0 F 453 } F 0 F 651 F 0 F 453 #
+-61 loop $-1 $70 $62 $59 #
+-62 coedge $-1 $64 $68 $11 $138 forward $61 $63 #
+-63 pcurve $-1 0 forward { exppc nubs 1 open 2
+        0 1 651 1 
+        0 0 
+        651 0 
+        0
+        spline 0 { ref 25 } F 0 F 651 F 0 F 453 
+        } 0 0 #
+-64 coedge $-1 $66 $62 $22 $146 forward $61 $65 #
+-65 pcurve $-1 0 forward { exppc nubs 1 open 2
+        651 1 1104 1 
+        651 0 
+        651 453 
+        0
+        spline 0 { ref 25 } F 0 F 651 F 0 F 453 
+        } 0 0 #
+-66 coedge $-1 $68 $64 $33 $152 forward $61 $67 #
+-67 pcurve $-1 0 forward { exppc nubs 1 open 2
+        1104 1 1755 1 
+        651 453 
+        0 453 
+        0
+        spline 0 { ref 25 } F 0 F 651 F 0 F 453 
+        } 0 0 #
+-68 coedge $-1 $62 $66 $44 $156 forward $61 $69 #
+-69 pcurve $-1 0 forward { exppc nubs 1 open 2
+        1755 1 2208 1 
+        0 453 
+        0 0 
+        0
+        spline 0 { ref 25 } F 0 F 651 F 0 F 453 
+        } 0 0 #
+-70 loop $-1 $-1 $71 $59 #
+-71 coedge $-1 $73 $77 $88 $174 forward $70 $72 #
+-72 pcurve $-1 0 forward { exppc nubs 1 open 2
+        26 1 624.99999999999989 1 
+        25.999999999999993 427 
+        625 427 
+        0
+        spline 0 { ref 25 } F 0 F 651 F 0 F 453 
+        } 0 0 #
+-73 coedge $-1 $75 $71 $99 $176 forward $70 $74 #
+-74 pcurve $-1 0 forward { exppc nubs 1 open 2
+        624.99999999999989 1 1026 1 
+        625 427 
+        625 26 
+        0
+        spline 0 { ref 25 } F 0 F 651 F 0 F 453 
+        } 0 0 #
+-75 coedge $-1 $77 $73 $110 $178 forward $70 $76 #
+-76 pcurve $-1 0 forward { exppc nubs 1 open 2
+        1026 1 1625 1 
+        625 26 
+        26.000000000000004 26 
+        0
+        spline 0 { ref 25 } F 0 F 651 F 0 F 453 
+        } 0 0 #
+-77 coedge $-1 $71 $75 $121 $180 forward $70 $78 #
+-78 pcurve $-1 0 forward { exppc nubs 1 open 2
+        1625 1 2026 1 
+        26.000000000000004 26 
+        25.999999999999993 427 
+        0
+        spline 0 { ref 25 } F 0 F 651 F 0 F 453 
+        } 0 0 #
+-79 face $-1 $90 $81 $3 $-1 $80 forward single #
+-80 spline-surface $-1 forward { exactsur nubs 1 1 open open none none 2 2
+        0 1 73 1 
+        26 1 624.99999999999989 1 
+        0 0 0 
+        0 0 -73 
+        599 0 0 
+        599 0 -73 
+        0
+        0
+        0
+        0
+        0
+        0
+        0
+        F 0 F 73 F 26 F 624.99999999999989 } F 0 F 73 F 26 F 624.99999999999989 #
+-81 loop $-1 $-1 $82 $79 #
+-82 coedge $-1 $84 $88 $119 $162 forward $81 $83 #
+-83 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -0 1 73 1 
+        0 26 
+        73 26 
+        0
+        spline 0 { ref 34 } F 0 F 73 F 26 F 624.99999999999989 
+        } 0 0 #
+-84 coedge $-1 $86 $82 $132 $160 forward $81 $85 #
+-85 pcurve $-1 0 forward { exppc nubs 1 open 2
+        26 1 624.99999999999989 1 
+        73 26 
+        73 624.99999999999989 
+        0
+        spline 0 { ref 34 } F 0 F 73 F 26 F 624.99999999999989 
+        } 0 0 #
+-86 coedge $-1 $88 $84 $93 $158 reversed $81 $87 #
+-87 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -73 1 -0 1 
+        73 624.99999999999989 
+        0 624.99999999999989 
+        0
+        spline 0 { ref 34 } F 0 F 73 F 26 F 624.99999999999989 
+        } 0 0 #
+-88 coedge $-1 $82 $86 $71 $174 reversed $81 $89 #
+-89 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -624.99999999999989 1 -26 1 
+        0 624.99999999999989 
+        0 26 
+        0
+        spline 0 { ref 34 } F 0 F 73 F 26 F 624.99999999999989 
+        } 0 0 #
+-90 face $-1 $101 $92 $3 $-1 $91 forward single #
+-91 spline-surface $-1 forward { exactsur nubs 1 1 open open none none 2 2
+        0 1 73 1 
+        624.99999999999989 1 1026 1 
+        599 0 0 
+        599 0 -73 
+        599 -401 0 
+        599 -401 -73 
+        0
+        0
+        0
+        0
+        0
+        0
+        0
+        F 0 F 73 F 624.99999999999989 F 1026 } F 0 F 73 F 624.99999999999989 F 1026 #
+-92 loop $-1 $-1 $93 $90 #
+-93 coedge $-1 $95 $99 $86 $158 forward $92 $94 #
+-94 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -0 1 73 1 
+        0 624.99999999999989 
+        73 624.99999999999989 
+        0
+        spline 0 { ref 39 } F 0 F 73 F 624.99999999999989 F 1026 
+        } 0 0 #
+-95 coedge $-1 $97 $93 $130 $166 forward $92 $96 #
+-96 pcurve $-1 0 forward { exppc nubs 1 open 2
+        624.99999999999989 1 1026 1 
+        73 624.99999999999989 
+        73 1026 
+        0
+        spline 0 { ref 39 } F 0 F 73 F 624.99999999999989 F 1026 
+        } 0 0 #
+-97 coedge $-1 $99 $95 $104 $164 reversed $92 $98 #
+-98 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -73 1 -0 1 
+        73 1026 
+        0 1026 
+        0
+        spline 0 { ref 39 } F 0 F 73 F 624.99999999999989 F 1026 
+        } 0 0 #
+-99 coedge $-1 $93 $97 $73 $176 reversed $92 $100 #
+-100 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -1026 1 -624.99999999999989 1 
+        0 1026 
+        0 624.99999999999989 
+        0
+        spline 0 { ref 39 } F 0 F 73 F 624.99999999999989 F 1026 
+        } 0 0 #
+-101 face $-1 $112 $103 $3 $-1 $102 forward single #
+-102 spline-surface $-1 forward { exactsur nubs 1 1 open open none none 2 2
+        0 1 73 1 
+        1026 1 1625 1 
+        599 -401 0 
+        599 -401 -73 
+        1.0658141036401503e-14 -401 0 
+        1.0658141036401503e-14 -401 -73 
+        0
+        0
+        0
+        0
+        0
+        0
+        0
+        F 0 F 73 F 1026 F 1625 } F 0 F 73 F 1026 F 1625 #
+-103 loop $-1 $-1 $104 $101 #
+-104 coedge $-1 $106 $110 $97 $164 forward $103 $105 #
+-105 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -0 1 73 1 
+        0 1026 
+        73 1026 
+        0
+        spline 0 { ref 44 } F 0 F 73 F 1026 F 1625 
+        } 0 0 #
+-106 coedge $-1 $108 $104 $128 $170 forward $103 $107 #
+-107 pcurve $-1 0 forward { exppc nubs 1 open 2
+        1026 1 1625 1 
+        73 1026 
+        73 1625 
+        0
+        spline 0 { ref 44 } F 0 F 73 F 1026 F 1625 
+        } 0 0 #
+-108 coedge $-1 $110 $106 $115 $168 reversed $103 $109 #
+-109 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -73 1 -0 1 
+        73 1625 
+        0 1625 
+        0
+        spline 0 { ref 44 } F 0 F 73 F 1026 F 1625 
+        } 0 0 #
+-110 coedge $-1 $104 $108 $75 $178 reversed $103 $111 #
+-111 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -1625 1 -1026 1 
+        0 1625 
+        0 1026 
+        0
+        spline 0 { ref 44 } F 0 F 73 F 1026 F 1625 
+        } 0 0 #
+-112 face $-1 $123 $114 $3 $-1 $113 forward single #
+-113 spline-surface $-1 forward { exactsur nubs 1 1 open open none none 2 2
+        0 1 73 1 
+        1625 1 2026 1 
+        1.0658141036401503e-14 -401 0 
+        1.0658141036401503e-14 -401 -73 
+        0 0 0 
+        0 0 -73 
+        0
+        0
+        0
+        0
+        0
+        0
+        0
+        F 0 F 73 F 1625 F 2026 } F 0 F 73 F 1625 F 2026 #
+-114 loop $-1 $-1 $115 $112 #
+-115 coedge $-1 $117 $121 $108 $168 forward $114 $116 #
+-116 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -0 1 73 1 
+        0 1625 
+        73 1625 
+        0
+        spline 0 { ref 49 } F 0 F 73 F 1625 F 2026 
+        } 0 0 #
+-117 coedge $-1 $119 $115 $126 $172 forward $114 $118 #
+-118 pcurve $-1 0 forward { exppc nubs 1 open 2
+        1625 1 2026 1 
+        73 1625 
+        73 2026 
+        0
+        spline 0 { ref 49 } F 0 F 73 F 1625 F 2026 
+        } 0 0 #
+-119 coedge $-1 $121 $117 $82 $162 reversed $114 $120 #
+-120 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -73 1 -0 1 
+        73 2026 
+        0 2026 
+        0
+        spline 0 { ref 49 } F 0 F 73 F 1625 F 2026 
+        } 0 0 #
+-121 coedge $-1 $115 $119 $77 $180 reversed $114 $122 #
+-122 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -2026 1 -1625 1 
+        0 2026 
+        0 1625 
+        0
+        spline 0 { ref 49 } F 0 F 73 F 1625 F 2026 
+        } 0 0 #
+-123 face $-1 $-1 $125 $3 $-1 $124 forward single #
+-124 spline-surface $-1 forward { exactsur nubs 1 1 open open none none 2 2
+        0 1 401 1 
+        0 1 599 1 
+        0 0 -73 
+        0 -401 -73 
+        599 0 -73 
+        599 -401 -73 
+        0
+        0
+        0
+        0
+        0
+        0
+        0
+        F 0 F 401 F 0 F 599 } F 0 F 401 F 0 F 599 #
+-125 loop $-1 $-1 $126 $123 #
+-126 coedge $-1 $128 $132 $117 $172 reversed $125 $127 #
+-127 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -2026 1 -1625 1 
+        0 0 
+        401 1.0658141036401503e-14 
+        0
+        spline 0 { ref 54 } F 0 F 401 F 0 F 599 
+        } 0 0 #
+-128 coedge $-1 $130 $126 $106 $170 reversed $125 $129 #
+-129 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -1625 1 -1026 1 
+        401 1.0658141036401503e-14 
+        401 599 
+        0
+        spline 0 { ref 54 } F 0 F 401 F 0 F 599 
+        } 0 0 #
+-130 coedge $-1 $132 $128 $95 $166 reversed $125 $131 #
+-131 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -1026 1 -624.99999999999989 1 
+        401 599 
+        0 599 
+        0
+        spline 0 { ref 54 } F 0 F 401 F 0 F 599 
+        } 0 0 #
+-132 coedge $-1 $126 $130 $84 $160 reversed $125 $133 #
+-133 pcurve $-1 0 forward { exppc nubs 1 open 2
+        -624.99999999999989 1 -26 1 
+        0 599 
+        0 0 
+        0
+        spline 0 { ref 54 } F 0 F 401 F 0 F 599 
+        } 0 0 #
+-134 edge $-1 $182 $184 $7 $135 forward #
+-135 intcurve-curve $-1 forward { exactcur nubs 1 open 2
+        0 1 651 1 
+        -25.999999999999993 -427 -100 
+        625 -427 -100 
+        0
+        null_surface
+        null_surface
+        nullbs
+        nullbs
+        I I
+        0
+        0
+        0
+        F 0 F 651 } F 0 F 651 #
+-136 edge $-1 $184 $186 $9 $137 forward #
+-137 intcurve-curve $-1 forward { exactcur nubs 1 open 2
+        0 1 100 1 
+        625 -427 -100 
+        625 -427 0 
+        0
+        null_surface
+        null_surface
+        nullbs
+        nullbs
+        I I
+        0
+        0
+        0
+        F 0 F 100 } F 0 F 100 #
+-138 edge $-1 $188 $186 $11 $139 forward #
+-139 intcurve-curve $-1 forward { exactcur nubs 1 open 2
+        0 1 651 1 
+        -25.999999999999993 -427 0 
+        625 -427 0 
+        0
+        null_surface
+        null_surface
+        nullbs
+        nullbs
+        I I
+        0
+        0
+        0
+        F 0 F 651 } F 0 F 651 #
+-140 edge $-1 $182 $188 $13 $141 forward #
+-141 intcurve-curve $-1 forward { exactcur nubs 1 open 2
+        0 1 100 1 
+        -25.999999999999993 -427 -100 
+        -25.999999999999993 -427 0 
+        0
+        null_surface
+        null_surface
+        nullbs
+        nullbs
+        I I
+        0
+        0
+        0
+        F 0 F 100 } F 0 F 100 #
+-142 edge $-1 $184 $190 $18 $143 forward #
+-143 intcurve-curve $-1 forward { exactcur nubs 1 open 2
+        651 1 1104 1 
+        625 -427 -100 
+        625 26 -100 
+        0
+        null_surface
+        null_surface
+        nullbs
+        nullbs
+        I I
+        0
+        0
+        0
+        F 651 F 1104 } F 651 F 1104 #
+-144 edge $-1 $190 $192 $20 $145 forward #
+-145 intcurve-curve $-1 forward { exactcur nubs 1 open 2
+        0 1 100 1 
+        625 26 -100 
+        625 26 0 
+        0
+        null_surface
+        null_surface
+        nullbs
+        nullbs
+        I I
+        0
+        0
+        0
+        F 0 F 100 } F 0 F 100 #
+-146 edge $-1 $186 $192 $22 $147 forward #
+-147 intcurve-curve $-1 forward { exactcur nubs 1 open 2
+        651 1 1104 1 
+        625 -427 0 
+        625 26 0 
+        0
+        null_surface
+        null_surface
+        nullbs
+        nullbs
+        I I
+        0
+        0
+        0
+        F 651 F 1104 } F 651 F 1104 #
+-148 edge $-1 $190 $194 $29 $149 forward #
+-149 intcurve-curve $-1 forward { exactcur nubs 1 open 2
+        1104 1 1755 1 
+        625 26 -100 
+        -25.999999999999993 26 -100 
+        0
+        null_surface
+        null_surface
+        nullbs
+        nullbs
+        I I
+        0
+        0
+        0
+        F 1104 F 1755 } F 1104 F 1755 #
+-150 edge $-1 $194 $196 $31 $151 forward #
+-151 intcurve-curve $-1 forward { exactcur nubs 1 open 2
+        0 1 100 1 
+        -25.999999999999993 26 -100 
+        -25.999999999999993 26 0 
+        0
+        null_surface
+        null_surface
+        nullbs
+        nullbs
+        I I
+        0
+        0
+        0
+        F 0 F 100 } F 0 F 100 #
+-152 edge $-1 $192 $196 $33 $153 forward #
+-153 intcurve-curve $-1 forward { exactcur nubs 1 open 2
+        1104 1 1755 1 
+        625 26 0 
+        -25.999999999999993 26 0 
+        0
+        null_surface
+        null_surface
+        nullbs
+        nullbs
+        I I
+        0
+        0
+        0
+        F 1104 F 1755 } F 1104 F 1755 #
+-154 edge $-1 $194 $182 $40 $155 forward #
+-155 intcurve-curve $-1 forward { exactcur nubs 1 open 2
+        1755 1 2208 1 
+        -25.999999999999993 26 -100 
+        -25.999999999999993 -427 -100 
+        0
+        null_surface
+        null_surface
+        nullbs
+        nullbs
+        I I
+        0
+        0
+        0
+        F 1755 F 2208 } F 1755 F 2208 #
+-156 edge $-1 $196 $188 $44 $157 forward #
+-157 intcurve-curve $-1 forward { exactcur nubs 1 open 2
+        1755 1 2208 1 
+        -25.999999999999993 26 0 
+        -25.999999999999993 -427 0 
+        0
+        null_surface
+        null_surface
+        nullbs
+        nullbs
+        I I
+        0
+        0
+        0
+        F 1755 F 2208 } F 1755 F 2208 #
+-158 edge $-1 $208 $198 $86 $159 forward #
+-159 intcurve-curve $-1 forward { exactcur nubs 1 open 2
+        0 1 73 1 
+        599 0 0 
+        599 0 -73 
+        0
+        null_surface
+        null_surface
+        nullbs
+        nullbs
+        I I
+        0
+        0
+        0
+        F 0 F 73 } F 0 F 73 #
+-160 edge $-1 $200 $198 $84 $161 forward #
+-161 intcurve-curve $-1 forward { exactcur nubs 1 open 2
+        26 1 624.99999999999989 1 
+        0 0 -73 
+        599 0 -73 
+        0
+        null_surface
+        null_surface
+        nullbs
+        nullbs
+        I I
+        0
+        0
+        0
+        F 26 F 624.99999999999989 } F 26 F 624.99999999999989 #
+-162 edge $-1 $206 $200 $82 $163 forward #
+-163 intcurve-curve $-1 forward { exactcur nubs 1 open 2
+        0 1 73 1 
+        0 0 0 
+        0 0 -73 
+        0
+        null_surface
+        null_surface
+        nullbs
+        nullbs
+        I I
+        0
+        0
+        0
+        F 0 F 73 } F 0 F 73 #
+-164 edge $-1 $210 $202 $97 $165 forward #
+-165 intcurve-curve $-1 forward { exactcur nubs 1 open 2
+        0 1 73 1 
+        599 -401 0 
+        599 -401 -73 
+        0
+        null_surface
+        null_surface
+        nullbs
+        nullbs
+        I I
+        0
+        0
+        0
+        F 0 F 73 } F 0 F 73 #
+-166 edge $-1 $198 $202 $95 $167 forward #
+-167 intcurve-curve $-1 forward { exactcur nubs 1 open 2
+        624.99999999999989 1 1026 1 
+        599 0 -73 
+        599 -401 -73 
+        0
+        null_surface
+        null_surface
+        nullbs
+        nullbs
+        I I
+        0
+        0
+        0
+        F 624.99999999999989 F 1026 } F 624.99999999999989 F 1026 #
+-168 edge $-1 $212 $204 $108 $169 forward #
+-169 intcurve-curve $-1 forward { exactcur nubs 1 open 2
+        0 1 73 1 
+        1.0658141036401503e-14 -401 0 
+        1.0658141036401503e-14 -401 -73 
+        0
+        null_surface
+        null_surface
+        nullbs
+        nullbs
+        I I
+        0
+        0
+        0
+        F 0 F 73 } F 0 F 73 #
+-170 edge $-1 $202 $204 $106 $171 forward #
+-171 intcurve-curve $-1 forward { exactcur nubs 1 open 2
+        1026 1 1625 1 
+        599 -401 -73 
+        1.0658141036401503e-14 -401 -73 
+        0
+        null_surface
+        null_surface
+        nullbs
+        nullbs
+        I I
+        0
+        0
+        0
+        F 1026 F 1625 } F 1026 F 1625 #
+-172 edge $-1 $204 $200 $117 $173 forward #
+-173 intcurve-curve $-1 forward { exactcur nubs 1 open 2
+        1625 1 2026 1 
+        1.0658141036401503e-14 -401 -73 
+        0 0 -73 
+        0
+        null_surface
+        null_surface
+        nullbs
+        nullbs
+        I I
+        0
+        0
+        0
+        F 1625 F 2026 } F 1625 F 2026 #
+-174 edge $-1 $206 $208 $71 $175 forward #
+-175 intcurve-curve $-1 forward { exactcur nubs 1 open 2
+        26 1 624.99999999999989 1 
+        0 0 0 
+        599 0 0 
+        0
+        null_surface
+        null_surface
+        nullbs
+        nullbs
+        I I
+        0
+        0
+        0
+        F 26 F 624.99999999999989 } F 26 F 624.99999999999989 #
+-176 edge $-1 $208 $210 $73 $177 forward #
+-177 intcurve-curve $-1 forward { exactcur nubs 1 open 2
+        624.99999999999989 1 1026 1 
+        599 0 0 
+        599 -401 0 
+        0
+        null_surface
+        null_surface
+        nullbs
+        nullbs
+        I I
+        0
+        0
+        0
+        F 624.99999999999989 F 1026 } F 624.99999999999989 F 1026 #
+-178 edge $-1 $210 $212 $75 $179 forward #
+-179 intcurve-curve $-1 forward { exactcur nubs 1 open 2
+        1026 1 1625 1 
+        599 -401 0 
+        1.0658141036401503e-14 -401 0 
+        0
+        null_surface
+        null_surface
+        nullbs
+        nullbs
+        I I
+        0
+        0
+        0
+        F 1026 F 1625 } F 1026 F 1625 #
+-180 edge $-1 $212 $206 $77 $181 forward #
+-181 intcurve-curve $-1 forward { exactcur nubs 1 open 2
+        1625 1 2026 1 
+        1.0658141036401503e-14 -401 0 
+        0 0 0 
+        0
+        null_surface
+        null_surface
+        nullbs
+        nullbs
+        I I
+        0
+        0
+        0
+        F 1625 F 2026 } F 1625 F 2026 #
+-182 vertex $-1 $134 $183 #
+-183 point $-1 -25.999999999999993 -427 -100 #
+-184 vertex $-1 $134 $185 #
+-185 point $-1 625 -427 -100 #
+-186 vertex $-1 $136 $187 #
+-187 point $-1 625 -427 0 #
+-188 vertex $-1 $138 $189 #
+-189 point $-1 -25.999999999999993 -427 0 #
+-190 vertex $-1 $142 $191 #
+-191 point $-1 625 26 -100 #
+-192 vertex $-1 $144 $193 #
+-193 point $-1 625 26 0 #
+-194 vertex $-1 $148 $195 #
+-195 point $-1 -25.999999999999993 26 -100 #
+-196 vertex $-1 $150 $197 #
+-197 point $-1 -25.999999999999993 26 0 #
+-198 vertex $-1 $158 $199 #
+-199 point $-1 599 0 -73 #
+-200 vertex $-1 $160 $201 #
+-201 point $-1 0 0 -73 #
+-202 vertex $-1 $164 $203 #
+-203 point $-1 599 -401 -73 #
+-204 vertex $-1 $168 $205 #
+-205 point $-1 1.0658141036401503e-14 -401 -73 #
+-206 vertex $-1 $174 $207 #
+-207 point $-1 0 0 0 #
+-208 vertex $-1 $174 $209 #
+-209 point $-1 599 0 0 #
+-210 vertex $-1 $176 $211 #
+-211 point $-1 599 -401 0 #
+-212 vertex $-1 $178 $213 #
+-213 point $-1 1.0658141036401503e-14 -401 0 #
+End-of-ACIS-data
