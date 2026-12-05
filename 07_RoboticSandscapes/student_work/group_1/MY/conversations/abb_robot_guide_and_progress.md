@@ -1,6 +1,6 @@
 # ABB robot: setup guide and project progress
 
-Last updated: 5 December 2026, session 4
+Last updated: 5 December 2026, end of session 4 (after 9f, commit `c58edce`)
 Branch: `sand-group01`. Last commit at that time: `782230c` (Stage 8 GH, helpers and sender). Uncommitted at the end of session 3: the Stage 8e edits to `send_to_robot_abb.py` and `data/settings.json`, `tools/slicer/`, this guide.
 Covers: session 1 (2 December), session 2 (3 December) and session 3 (4-5 December).
 All file paths start from `07_RoboticSandscapes/student_work/group_1/`, unless they say otherwise.
@@ -239,11 +239,30 @@ The comment lines in the module do not affect the robot. Keep them, they help pe
 
 # PART B: Where the project stands
 
-## B0. Pick up here (end of session 3, 5 December)
+## B0. Pick up here (end of session 4, 5 December, after 9f)
 
-**Where things stand in one paragraph:** the stamp and carving design (`sand_design.gh`) works in robot coordinates (GH space = `ob_MAS_Sandbox`, box size from `data/settings.json`). It exports stamps as keyframes (about 6 targets per stamp) or carving along curves. `send_to_robot_abb.py` sends both, tested only on a **fake robot** with placeholder TCPs. It **refuses to connect** until the real tool data is in `settings.json`. Nothing of the stamp or carving design has run in RobotStudio or on the real robot yet. The last real-robot activity was the air test and the corner check on 3 December (shovel tool).
+**Where things stand in one paragraph (session 4, after 9f, commit `c58edce`):** Stage 9 is done. `sand_design.gh` is now the lean rewrite (B3 Stage 9; 11 small Python components, groups 01 BOX, 02 GRID + CURVES, 03 MOTION VALUES, 04 CURVE OPERATIONS, 05 TRAVEL + CHECK, 06 IMPRINT, 07 JOB + EXPORT): the grid rows (or columns, "Curves along") become the design curves (optional wave graph), sorted by index into large / medium / small; per work point a digit makes a carve and a letter a stamp; carving runs first, then stamps. Motions live in the library `src/sand_operation_abb.py` (one class per motion); `send_to_robot_abb.py` (new, 161 lines) sends the exported `data/out_operations.json`. Tested on a fake robot only (user's export: 7 carving curves, 2,666 moves, about 21 min). Tool data `t_Carve` (slice_4-6) and `t_Stamp` (slice_1-3) are calculated (both [0, 0, 135], 90 deg mount turn) but **not on the robot** (`on_robot: false`, so the sender refuses). The old design, sender and library are in `MY/backup_before_lite_2026-12-05/`. Nothing of the new design has run in RobotStudio or on the real robot; the last real-robot activity was the air test and the corner check on 3 December (shovel tool).
 
-**Outstanding tasks, in order:**
+**Outstanding steps (after 9f), in order:**
+
+| # | Step | Who / waiting on | How |
+|---|---|---|---|
+| 1 | Backup of the real robot | User + instructor | A10 step 1 |
+| 2 | **Store `t_Carve` and `t_Stamp` on the robot** (`MAS_Sand_Scoop`, `TASK PERS`) | User + instructor | A10. Both: point [0, 0, 135], quaternion [0.7071068, 0, 0, 0.7071068]; load 0.1 kg at [0, 0, 42] (carve) / [0, 0, 43] (stamp) |
+| 3 | **Check the 90 deg mount turn** in RobotStudio | User | At joint 6 = 0 the blade lies along box y; tool0 x should then point along world x. If not, only the quaternion in `settings.json` (and on the robot) changes, the GH does not |
+| 4 | Tool models in RobotStudio | User | A11: attach the .sat (`tools/slicer/slice_4.sat`, `tools/single/slice_1.sat`) with rotation 0, 0, 90 and no offset; hide or delete the UR10e wrist bodies |
+| 5 | Compare the robot module with `settings.json` (N2) | User | Save `MAS_Sand_Scoop` as `robotstudio/backup/MAS_Sand_Scoop_real.modx`; Claude compares |
+| 6 | Set `on_robot: true` for the stored TCPs | User | `data/settings.json` |
+| 7 | Air test with the new tool | User | `air_test.tcps` = `["t_Carve"]`; A7 tests 2-4 (RobotStudio, then real, small first) |
+| 8 | **Stage 6 in RobotStudio** | Claude + user | Export a small job (1-2 curves); check wrist turns on transfers, carving drags, side presses near walls, real run time (fake robot: about 21 min for 7 curves) |
+| 9 | Stage 6 on the real robot | User (+ instructor) | `send_to_robot_abb.py`, type `no` first (values), then one operation 150 mm above the sand (lift the design), then one in the sand, then a few, then all (N9-N11) |
+| 10 | Weigh the printed tools | User | Replace the estimated 0.1 kg (A10, `settings.json`) |
+| 11 | Optional tidy-up | Claude shows, user edits | The two "copy in MY/" fallback lines (Box component `folder = ...`, sender `ROOT = ...`) can become `folder = gh_folder` / `ROOT = HERE` |
+| 12 | Q11: `*.rhl` in `group_1/.gitignore` | User | Housekeeping |
+
+Teammates: see `group_1/progress_debrief.md`; their AIs follow `group_1/CLAUDE.md` / `group_1/AGENTS.md`. The fake robot is now in the repo: `python tests/run_fake.py` (from `group_1`, `mas26_t1`).
+
+**Outstanding tasks (older list, kept for reference; items 2, 4, 5 done in session 4):**
 
 **Session 4 (5 December) decisions:** reference scripts are in `MY/ref_scripts/` (`sample_gh_1.gh`, `send_to_robot_test.py`), style in B10. **Shovel design scrapped** (Q2): delete it in the repo, keep the shovel tool data on the robot until a stamp TCP replaces it in the air test. **Force dropped** (Q4, Q5): stronger tools plus a bounds check in the sender. **Tools that will run: single-head stamps (`tools/single/`) and the slicer. The quad tool is not used.** `t_Dragging` goes with the shovel (Q6). Q8: faster travel and larger zones (B4).
 
@@ -265,7 +284,7 @@ The comment lines in the module do not affect the robot. Keep them, they help pe
 4. If the user works in Grasshopper, check which files are open through the LAMCP bridge (`Grasshopper.Instances.DocumentServer`). **Never open a .gh through the bridge.** Grasshopper only solves the active tab.
 5. Say where things stand in a few lines, then ask which outstanding task to take (normally 2 or 3 above), and ask for what it is waiting on.
 
-**The fake robot is not in the repo.** It lived in Claude's session scratchpad and is gone in a new session. To rebuild it:
+**The fake robot is now in the repo** (5 Dec): `tests/fake_rrc.py` + `tests/run_fake.py`; run `python tests/run_fake.py [job.json] [real]` from `group_1`. It reports moves, prompts, zones, travel-speed moves into the sand and the largest gap to a planned target. (Older notes on how it was first built:)
 - `fake_rrc.py` replaces `compas_rrc`: it records every command, and tracks the flange (`MoveToFrame` target × inverse tool frame) so `GetFrame` returns the current TCP pose. `Debug(SetTool(...))` returns the tool's 7 numbers; `Zone` has `FINE`, `Z1`, `Z5`.
 - A runner loads `send_to_robot_abb.py` as text, points `HERE`, the `settings.json` path, the job path and `LOGS` at test copies, replaces `input()` with "go", and runs `main()`.
 - **Placeholder TCPs:** every `t_Stamp*` / `t_Carve` = the model TCP of its operations (`op.TCP`), with `flange_to_mount` = no offset (`[0,0,0]`, `[1,0,0,0]`) for both tools.
@@ -343,7 +362,7 @@ Rules: Claude shows code and line numbers, the user edits and commits. Tested on
   - [x] 8d. JW's Stamp Movements and carving controls pasted into `sand_design.gh`; merged scripts (JW + our paths/box) in Stamp Movements, MotionGradient and the three previews; old controls removed (Tool mode selector kept). New **CarveMapping** component: `S` = JW's 600 x 400 design box turned onto the robot axes, `T` = 401 x 599 from SandBox -> Rectangle Mapping -> `carve_curves`.
   - [x] 8e. `settings.json`: `tools` (quad, slicer) with `flange_to_mount` each, `t_Carve`, carving types in `default_tcp`, `drag_zone` Z1. `send_to_robot_abb.py`: carving never uses `stamp_id`; `carving_moves()`; model TCP check per tool. Fixed a rounding bug in `robot_moves()` (keyframe stamps). Fake robot: all 6 carving variants and both stamp formats run; nothing at travel speed below the hover height.
   - [x] 8f. Guide
-- [ ] **Stage 9. Slimming down** to the style in B10 (decided 5 Dec: section headers + one short comment per step; `src/` keeps its classes but is trimmed). Each step: tested copy in the scratchpad first, GH output compared before/after (same targets), sender on the fake robot.
+- [x] **Stage 9. Slimming down** (done 5 Dec, commit `c58edce`; the sub-steps below kept their original plan text, the progress notes say what was built) to the style in B10 (decided 5 Dec: section headers + one short comment per step; `src/` keeps its classes but is trimmed). Each step: tested copy in the scratchpad first, GH output compared before/after (same targets), sender on the fake robot.
   - **Decided 5 Dec (later): rewrite, not trim.** A new lean copy `MY/sand_design_lite.gh` in the `sample_gh_1` structure (components pass plain points, curves and plane trees). It keeps **all 5 stamp motions, all 5 carving modes, wall avoidance by turning and the sand imprint preview**, labels **English only**. It replaces the earlier choice to keep the classes in `src/`. `sand_design.gh` stays as the reference until the copy matches it.
   - **Progress 5 Dec:** 9a done by the user (staged, not committed). 9b force scripts removed with it. 9c started: **01 Box (13 lines), 02 Grid (45), 03 Motion values (30) built** in `MY/sand_design_lite.gh` and saved; inputs copied from `sand_design` with English labels, faint wires, GooConverter on every input. Checks: same 187 points in the same order (0.0 mm) and the same motion values (5e-7 mm) as `sand_design` at its current settings; old and new grid code run side by side on 5 other settings (fit/no fit, uneven gaps, bent and wavy graphs, 0/45/90/135 deg, wall clearance 5-30): identical (1e-13 mm). Next: 04 Stamp planes. The quad head assignment (StampAssignment) is left out: one stamping TCP.
   - **Decided 5 Dec (later): `sand_operation_abb.py` stays as an external library of motion classes**, written like the old shovel `sand_operation.py` (base class + one small subclass per motion, `get_frames()`, `to_dict`/`from_dict`, `Sequence`). **Letters in a Pattern panel pick the class per point**, as in `design.gh` (`CCEE`): P Press, R Rock, S PressShift, T Twist, L PlateRock, any other character = empty point. The lean library is at **`MY/src/sand_operation_abb.py`** (153 lines) while the lite file lives in `MY/`; it replaces `src/sand_operation_abb.py` at 9f. The GH loads it from `src/` next to the GH file and drops it from memory first (`sys.modules.pop`), so the newest saved version always runs and the old `sand_design` copy is never used. `design.gh` was brought back by the user (on disk, still staged as deleted: `git restore --staged design.gh`).
@@ -380,7 +399,8 @@ Rules: Claude shows code and line numbers, the user edits and commits. Tested on
   - [ ] 9c. **Build `MY/sand_design_lite.gh`** (the user makes the empty file and makes it the active tab; Claude adds components through the bridge, copies sliders and graph mappers from `sand_design`): Box, Grid, Motion values, Stamp planes (5 motions, wall turning), Carve planes (5 modes), Travel + check (bounds: no target outside the box or below a set depth), Imprint preview, Export (simple JSON: per target frame, speed, in-sand flag; tool name per job).
   - [ ] 9d. **Compare** with `sand_design.gh` at the same slider values: same stamp count and centres, press planes within 0.1 mm / 0.1 deg for each motion, carving targets for each mode.
   - [ ] 9e. **New sender** for the simple JSON, in the style of `send_to_robot_test.py`, with the bounds check and the Q8 settings; fake robot.
-  - [ ] 9f. Replace `sand_design.gh` with the lite file (old one kept in `MY/` and git); retire `sand_operation_abb.py` and the unused `src/ref_python/` helpers.
+  - [x] 9f. Replace `sand_design.gh` with the lite file (old one kept in `MY/` and git); retire `sand_operation_abb.py` and the unused `src/ref_python/` helpers. **Done 5 Dec by the user** (`git mv` of the old `sand_design.gh`, `send_to_robot_abb.py`, `src/sand_operation_abb.py`, `src/ref_python/` into `MY/backup_before_lite_2026-12-05/`; lite file, new sender and new library moved into place; `MY/src` removed; committed `c58edce` with the tools move, settings, export and `MY/ref_scripts/`). The `Remove-Item src/ref_python` line in Claude's instructions failed harmlessly: `git mv` had already moved the folder with its cache. Checked after: the sender and library are byte-identical to the tested copies; `sand_design.gh` opened from `group_1`: every component solved, no errors or warnings, Box folder = `group_1`, library loaded from `group_1/src/`; sender at its new place on the fake robot: 2,666 moves, refuses with the real settings. The old `sand_design.gh` in the backup folder does not run there (expects `data/` beside it): reference only.
+  - [x] 9a-9e done along the way (see the progress notes above): shovel removed, force removed, lite file built and compared, new sender.
 
 **Old N-list, where it went:** N1 done. N2, N3 -> Stage 2. N4 done (route 1, the box turned in GH). N5 (`safe_height` 135) only for the old shovel `design.gh`. N6 (`joint_first` false) still open, do before Stage 6. N7 -> Stage 3. N8-N11 -> Stage 6. N12 dropped (no lift). N13 replaced by `stamp_id`.
 
@@ -433,24 +453,24 @@ Answered on 5 December:
 
 | File | What it is for |
 |---|---|
-| `send_to_robot_abb.py` | **The only sender.** Uses tools stored on the robot, by name. Sends stamps, carving and shovel operations (B9). |
-| `data/settings.json` | **The one reference file**: wobj, box, TCPs, run options, air test |
+| `send_to_robot_abb.py` | **The only sender** (since 9f: the 161-line rewrite). Loads `data/out_operations.json` with the library, checks before connecting (TCP `on_robot`, every target inside the box and above the floor), travel moves at `travel_speed` / `travel_zone`, hovers and presses `fine`, carving drags `drag_zone`, pause at a tool swap, turn-speed limit, CSV log. |
+| `data/settings.json` | **The one reference file**: wobj, box, TCPs (`t_Carve`, `t_Stamp`, shovel TCPs for the air test; `on_robot` flag, load), run options, air test |
 | `MY/send_to_robot_abb_test.py` | The air test |
-| `sand_design.gh` | **The stamp design.** Writes `data/out_operations.json` when Export JSON is pressed (replaces the shovel design). |
-| `src/sand_operation_abb.py` | **Master** operation classes for the ABB workflow (stamps, carving, drags, shovel). Since Stage 8 = JW's new `sand_operation.py` + 4 path/box edits (JW style again; restyle in Stage 9). |
-| `src/ref_python/` | Helper modules that `sand_design.gh` **loads while running** (not copies of component code). Do not move or rename them. |
-| `src/ref_python/sand_box.py` | Reads `box` from `settings.json` for the helpers |
-| `tools/slicer/End_Effector_Slicer.3dm` | Carving tool model (copied from JW) |
-| CarveMapping (component in `sand_design.gh`) | `S` (design box the curves were drawn in) and `T` (real box) for Rectangle Mapping of the carving curves. `design_x` / `design_y` empty = JW's 600 x 400. |
-| `src/sand_operation.py` | Old shovel classes, only for the old `design.gh` and the old `send_to_robot.py`. Not used by `send_to_robot_abb.py` anymore. |
-| `tools/quad/`, `tools/single/` | Stamp tool models used by `sand_design.gh` |
-| `config.json` | Only for the old shovel `design.gh` (its TCPs are the **old directions**, see C2). Keep it in `group_1`. |
-| `design.gh` | Old shovel design. Not changed. |
+| `sand_design.gh` | **The design** (since 9f: the lean rewrite). Grid rows/columns -> design curves (wave graph) -> per work point a carve (digit) or stamp (letter) -> Travel + check (wall turning for stamps, travel height, bounds) -> Imprint preview -> Job (Carving / Stamps / Both, carving first) + **Export JSON** to `data/out_operations.json`. Finds `data/` and `src/` next to itself. |
+| `src/sand_operation_abb.py` | **The motion library** (since 9f, 353 lines): `SandOperation`, stamps `Press`, `Rock`, `PressShift`, `Twist`, `PlateRock`; carving `CarvePath` with stations `SidePress`, `DoublePress`, `Zigzag`, `Drag`, `CurveStamp`; `Sequence`; `get_targets()` gives (frame, speed, travel / hover / work). A new motion = a new class + one line in `OPERATIONS` (or `STATIONS`) + a character in Curve operations. |
+| `tools/single/slice_1-3` | **Stamping tools** (.3dm read by the GH, .sat for RobotStudio); TCP [0, 0, 135] |
+| `tools/slicer/slice_4-6` | **Carving tools**; TCP [0, 0, 135]. `End_Effector_Slicer.3dm` = JW's old slicer, not used. |
+| `MY/backup_before_lite_2026-12-05/` | The pre-9f `sand_design.gh`, `send_to_robot_abb.py`, `src/sand_operation_abb.py` and `src/ref_python/` (reference only; the GH does not run from there) |
+| `MY/ref_scripts/` | The user's reference scripts for the writing style (B10) |
+| `progress_debrief.md` | **For teammates** (English + Korean): changes since Friday 4 Dec, key specifications, the GH map, how to add design inputs, style, AI rules, outstanding steps |
+| `CLAUDE.md`, `AGENTS.md` | **AI harness** (Claude Code / Codex, same text, English + Korean): strict propose-only rules, style, test and answer checklists. They also apply to the owner's own Claude sessions in `group_1` |
+| `tests/fake_rrc.py`, `tests/run_fake.py` | **Fake robot**: `python tests/run_fake.py [job.json] [real]` from `group_1` (`mas26_t1`); sends nothing anywhere |
+| `tools/quad/`, `tools/single/assembly_single.3dm`, `stamp1.3dm` | Old quad and draft single stamp models (not used) |
+| `design.gh` | Template for the letter-pattern idea (shovel era); its `src/sand_operation.py` and `config.json` were removed, so it no longer runs. |
 | `JW/261204/` | JW's stamp GH, its own `src/` and `robot_job.py`. Reference only. Updated 4 Dec with carving (`CARVING_CHANGES.txt`): source for Stage 8. |
 | `MY/backup_before_jw_merge_2026-12-04/` | Copy of our adapted files before the Stage 8 merge |
 | `data/logs/` | Run logs (CSV), ignored by git through `group_1/.gitignore` |
-| `data/out_operations.json` | The design to send. Still the 4 Dec stamp export in the old sampled format: export again before Stage 6 (B0). |
-| `examples/rrc_measure_force.py` | Prints the force, does not move the robot |
+| `data/out_operations.json` | The job to send, written by Export JSON in `sand_design.gh` (`{"job": ..., "operations": [...]}`, indented). Now: the user's carving export of 5 Dec (7 curves). |
 | `docker/docker-compose.yml` | Connects the computer to the robot |
 | `robotstudio/backup/C161_R161_RW7-19_BACKUP` | Real robot, 1 December. Has RRC. |
 | `robotstudio/backup/MAS_Sand_Scoop.modx` | Newest tool and box numbers (3 Dec) |
@@ -634,6 +654,8 @@ Read from `sample_gh_1.gh` (10 Python components, through the bridge, unchanged)
 | 4 Dec, night | Stage 8 done: backend merged (8c), GH merged with CarveMapping (8d), sender handles carving (8e). Stamps 1,121 keyframe targets, carving mode 1 452 targets, all inside the box; fake robot runs all modes. Commits `a82e568` (backup), `782230c` (Stage 8). |
 | 5 Dec | Guide updated for handover (B0). Session 3 closed. Waiting on: reference scripts (Stage 9) and tool measurements (Stage 2). |
 | **5 Dec** | Session 4. `ca221cb` committed Stage 8e. Reference scripts read (B10). Decisions: shovel scrapped, force dropped, single-head stamps + slicer instead of the quad tool, Q8 speeds. Stage 9 planned. Canvases compared (`sample_gh_1` about 650 lines of Python vs `sand_design` about 7,700 with helpers): decided to **rewrite as `MY/sand_design_lite.gh`**, keeping all features, English labels. `ca221cb` reviewed: its sender/settings changes are exactly Stage 8e. |
+| 5 Dec, afternoon-evening | Stage 9 built and tested component by component (B3 progress notes): lite GH, motion library, curves as the one design output, slicer tools, simplified settings, new sender, Travel + check, Imprint, Job + export, wave graph; user tests passed. |
+| 5 Dec, night | **9f** by the user, committed `c58edce`; checked by Claude. Outstanding steps listed in B0. Teammate debrief `progress_debrief.md`, AI harness `CLAUDE.md` / `AGENTS.md` (strict propose-only, English + Korean), fake robot in `tests/`. Session 4 closed. |
 
 ## C4. Sources
 - Session 1 log: `MY/conversations/conversation_01.md` (old file places)
