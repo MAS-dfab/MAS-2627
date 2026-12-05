@@ -27,18 +27,27 @@
         "t_Stamp1":     {"tool": "quad", "operations": ["MultiToolStamp"], "stamp_id": 1, "point": null, "quaternion": null, "mass": null, "cog": null},
         "t_Stamp2":     {"tool": "quad", "operations": ["MultiToolStamp"], "stamp_id": 2, "point": null, "quaternion": null, "mass": null, "cog": null},
         "t_Stamp3":     {"tool": "quad", "operations": ["MultiToolStamp"], "stamp_id": 3, "point": null, "quaternion": null, "mass": null, "cog": null},
-        "t_Stamp4":     {"tool": "quad", "operations": ["MultiToolStamp"], "stamp_id": 4, "point": null, "quaternion": null, "mass": null, "cog": null}
+        "t_Stamp4":     {"tool": "quad", "operations": ["MultiToolStamp"], "stamp_id": 4, "point": null, "quaternion": null, "mass": null, "cog": null},
+        "t_Carve":      {"tool": "slicer", "operations": ["CurveSidePress", "CurveDoublePress", "CurveZigzag", "CurvePatternDrag", "CurveStamp"], "point": null, "quaternion": null, "mass": null, "cog": null}
     },
 
     "_default_tcp": "The TCP used for an operation type that names no TCP and no stamp_id.",
     "default_tcp": {
         "Compaction": "t_Compaction",
         "Excavation": "t_Excavation",
-        "Dragging": "t_Dragging"
+        "Dragging": "t_Dragging",
+        "CurveSidePress": "t_Carve",
+        "CurveDoublePress": "t_Carve",
+        "CurveZigzag": "t_Carve",
+        "CurvePatternDrag": "t_Carve",
+        "CurveStamp": "t_Carve"
     },
 
-    "_flange_to_mount": "Where the quad tool model's mount plane sits on the flange (adapter height, bolt angle). Needed to turn the model TCPs from the stamp GH into robot tool data. null = not measured yet.",
-    "flange_to_mount": {"point": null, "quaternion": null},
+    "_tools": "Physical tools that have a model in sand_design.gh. flange_to_mount = where the model's mount plane sits on the flange (adapter height, bolt angle); needed to compare the GH model TCPs with the robot's tool data. null = not measured yet.",
+    "tools": {
+        "quad":   {"flange_to_mount": {"point": null, "quaternion": null}},
+        "slicer": {"flange_to_mount": {"point": null, "quaternion": null}}
+    },
     "_tcp_tolerance": "mm. A stamp's model TCP (through flange_to_mount) must be this close to its TCP above, or the script stops.",
     "tcp_tolerance": 1.0,
 
@@ -46,6 +55,7 @@
     "one_move": false,
     "travel_speed": 50,
     "travel_zone": "Z5",
+    "drag_zone": "Z1",
     "joint_first": true,
     "accel": 30,
     "max_speed": 100,

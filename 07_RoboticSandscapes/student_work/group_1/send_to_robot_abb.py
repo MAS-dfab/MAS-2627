@@ -19,6 +19,7 @@ WOBJ = SETTINGS["wobj"]["name"]
 TCPS = SETTINGS["tcps"]
 DEFAULT_TCP = SETTINGS["default_tcp"]
 STAMP_TCP = {entry["stamp_id"]: name for name, entry in TCPS.items() if "stamp_id" in entry} # head number -> TCP name
+TOOLS = SETTINGS["tools"] # physical tools with a model in the GH: where the model's mount sits on the flange
 TOLERANCE = SETTINGS["tcp_tolerance"] # mm, model TCP vs robot TCP
 ONE_MOVE = SETTINGS["one_move"] # if set at False, sends whole operation
 JOINT_FIRST = SETTINGS["joint_first"] # if set at False, first move is straight line
@@ -30,6 +31,8 @@ RRC_TURN_SPEED = 500 # degrees/s, fixed in RRC on robot
 TRAVEL_SPEED = SETTINGS["travel_speed"] # mm/s, for moves in the air
 TRAVEL_ZONE = getattr(rrc.Zone, SETTINGS["travel_zone"]) # the robot rounds off targets in the air instead of stopping
 STRAIGHT = 0.1 # mm and degrees: a frame this close to the robot's own straight move is left out
+DRAG_ZONE = getattr(rrc.Zone, SETTINGS["drag_zone"]) # carving drags round off their targets in the sand instead of stopping
+HOVER = 8.0 # mm above the sand: carving moves switch between travel speed and carving speed here
 LOGS = os.path.join(HERE, "data", "logs") # one CSV file per run
 
 def load_operations():
@@ -47,13 +50,13 @@ def load_operations():
             raise SystemExit(f"{name} cannot do {kind}: check its operations in data/settings.json")
         if TCPS[name]["point"] is None:
             raise SystemExit(f"{name} has no tool data yet: measure it, put it on the robot, then copy it into data/settings.json")
-        if operation.TCP is not None and "stamp_id" in TCPS[name]:
+        if operation.TCP is not None and TCPS[name]["tool"] in TOOLS:
             check_model_tcp(operation, name)
     return operations
 
 def get_name(operation):
-    # a stamp picks its TCP by head number (tool_id), any other operation by its type
-    if hasattr(operation, "tool_id"):
+    # a stamp picks its TCP by head number (tool_id), any other operation (carving too) by its type
+    if hasattr(operation, "tool_id") and not getattr(operation, "is_carving", False):
         return STAMP_TCP.get(operation.tool_id)
     return DEFAULT_TCP.get(operation.__class__.__name__)
 
@@ -65,17 +68,18 @@ def load_frame(entry):
     return Frame.from_quaternion(entry["quaternion"], point = entry["point"])
 
 def check_model_tcp(operation, name):
-    # the stamp's model TCP, placed on the flange with flange_to_mount, must match the robot's tool data
-    mount = SETTINGS["flange_to_mount"]
+    # the model TCP from the GH, placed on the flange with its tool's flange_to_mount, must match the robot's tool data
+    tool = TCPS[name]["tool"]
+    mount = TOOLS[tool]["flange_to_mount"]
     if mount["point"] is None:
-        raise SystemExit("flange_to_mount is not measured yet: see data/settings.json")
+        raise SystemExit(f"flange_to_mount of the {tool} is not measured yet: see tools in data/settings.json")
     model = Transformation.from_frame(load_frame(mount)) * Transformation.from_frame(operation.TCP)
     robot = Transformation.from_frame(load_frame(TCPS[name]))
     # three points of each frame: 1 mm apart at 100 mm is about 0.6 degrees
     for local in ([0, 0, 0], [100, 0, 0], [0, 0, 100]):
         gap = Point(*local).transformed(model).distance_to_point(Point(*local).transformed(robot))
         if gap > TOLERANCE:
-            raise SystemExit(f"{name}: the model TCP of head {operation.tool_id} is {gap:.1f} mm off the robot's tool data (limit {TOLERANCE} mm)")
+            raise SystemExit(f"{name}: the model TCP from the GH is {gap:.1f} mm off the robot's tool data (limit {TOLERANCE} mm)")
 
 def angle(a, b):
     # degrees between the orientations of two frames
@@ -113,14 +117,36 @@ def lowest_mount(operation, frames, samples = 20):
     return min(Frame.from_transformation(Transformation.from_frame(a.interpolate_frame(b, i / samples)) * inverse).point.z
                for a, b in zip(frames, frames[1:]) for i in range(samples + 1))
 
+def carving_moves(operation):
+    # (frame, speed, zone) for a carving operation: travel speed in the air, the planned carving speed in the sand
+    frames = operation.get_frames()
+    speeds = operation.get_motion_data()["frame_speeds"]
+    hover = max(station["frame"][0][2] for station in operation.stations) + HOVER
+    moves, previous = [], None
+    for k, (frame, speed) in enumerate(zip(frames, speeds)):
+        in_sand = frame.point.z < hover
+        if previous is not None and in_sand != (previous.point.z < hover):
+            # the move crosses the hover height: stop there, on the same straight move, to change speed
+            t = (previous.point.z - hover) / (previous.point.z - frame.point.z)
+            moves.append((previous.interpolate_frame(frame, t), speed if not in_sand else TRAVEL_SPEED, rrc.Zone.FINE))
+        if in_sand:
+            leaves = k + 1 == len(frames) or frames[k + 1].point.z >= hover
+            moves.append((frame, speed, DRAG_ZONE if operation.continuous and not leaves else rrc.Zone.FINE))
+        else:
+            moves.append((frame, TRAVEL_SPEED, TRAVEL_ZONE))
+        previous = frame
+    return moves
+
 def robot_moves(operation):
     # (frame, speed, zone) for every move the robot needs; between them it moves straight by itself
+    if getattr(operation, "is_carving", False):
+        return carving_moves(operation)    
     if not hasattr(operation, "get_contact_frames"):
         return [(frame, operation.speed, rrc.Zone.FINE) for frame in operation.get_frames()] # shovel: already a few frames
     contact = thin(operation.get_contact_frames()) # hover -> press -> back to hover
     high_in, high_out = [Frame([f.point.x, f.point.y, operation.clearance_z], f.xaxis, f.yaxis) for f in (contact[0], contact[-1])]
     frames = operation.get_frames()
-    start = next(i for i, f in enumerate(frames) if f.point.distance_to_point(high_in.point) < 1e-6 and angle(f, high_in) < 1e-6)
+    start = next(i for i, f in enumerate(frames) if f.point.distance_to_point(high_in.point) < STRAIGHT and angle(f, high_in) < STRAIGHT)
     # frames[0] is where the robot already is: the last stamp's end, seen from the new head
     transfer = []
     if start and lowest_mount(operation, [frames[0], high_in]) < lowest_mount(operation, frames[:start + 1]) - 1.0:
