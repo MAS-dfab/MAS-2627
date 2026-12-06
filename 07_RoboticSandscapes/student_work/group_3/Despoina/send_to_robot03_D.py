@@ -11,7 +11,7 @@ if GROUP_DIR not in sys.path:
 from compas.data import json_load
 from compas.geometry import Frame, Point, Vector
 import compas_urc as urc
-from sand_operation03_D import Sequence
+from sand_operation03_D_oilsand import Sequence
 
 CONFIG_FILE = os.path.join(GROUP_DIR, "config03.json")
 OPERATIONS_FILE = os.path.join(GROUP_DIR, "data", "operations_test03.json")
