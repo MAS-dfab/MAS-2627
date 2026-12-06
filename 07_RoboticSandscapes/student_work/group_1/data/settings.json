@@ -21,15 +21,18 @@
 
     "_tcps": "key = TCP name on the pendant. The motion library names the TCP of each operation (stamps t_Stamp, carving t_Carve). tool = the physical tool family; a different tool pauses the run for a swap. point, quaternion = tool data in flange (tool0) coordinates. on_robot = false: not stored on the robot yet, the sender will not run it. mass (kg), cog (mm) = tool load, for the tool data on the robot (RRC cannot send them).",
     "tcps": {
-        "t_Carve": {"tool": "slicer", "on_robot": false, "point": [0, 0, 135], "quaternion": [0.707106781, 0, 0, 0.707106781], "mass": 0.1, "cog": [0, 0, 42],
-                    "_note": "All slicers (tools/slicer/slice_4-6, future slicers to the same spec): blade tip at z 135, blade along model x. Mounted turned 90 deg (blade along box y at joint 6 = 0), so TCP x = tool0 y: check in RobotStudio. Load: heaviest slicer, estimated 76 g (3 walls PLA, 15 % infill), plus about 20 g of bolts."},
-        "t_Stamp": {"tool": "stamp", "on_robot": false, "point": [0, 0, 135], "quaternion": [0.707106781, 0, 0, 0.707106781], "mass": 0.1, "cog": [0, 0, 43],
-                    "_note": "All stamping tools (tools/single/slice_1-3, moved from the slicers on 5 Dec): same blade tip z 135 and 90 deg mount turn as the slicers. Load: heaviest, estimated 82 g, plus about 20 g of bolts."},
+        "t_Carve": {"tool": "slicer", "on_robot": false, "point": [0, 0 ,174], "quaternion": [0.707106781, 0, 0, 0.707106781], "mass": 0.8, "cog": [0, 0, 27.2],
+                    "_note": "All slicers (tools/slicer/slice_4-6, future slicers to the same spec): blade tip at z 135, blade along model x. Mounted turned 90 deg (blade along box y at joint 6 = 0), so TCP x = tool0 y: check in RobotStudio. Load: 0.7 kg Zimmer LWR50F + LWR50L, 0.1 kg printed tool, Zimmer centre of mass assumed at z 19.5."},
+        "t_Stamp": {"tool": "stamp", "on_robot": false, "point": [0, 0 ,174], "quaternion": [0.707106781, 0, 0, 0.707106781], "mass": 0.8, "cog": [0, 0, 27.3],
+                    "_note": "All stamping tools (tools/single/slice_1-3, moved from the slicers on 5 Dec): same blade tip z 135 and 90 deg mount turn as the slicers. Load: 0.7 kg Zimmer LWR50F + LWR50L, 0.1 kg printed tool, Zimmer centre of mass assumed at z 19.5."},
         "t_Compaction": {"tool": "shovel", "on_robot": true, "point": [-11.326, 11.226, 165.106], "quaternion": [0.382683432, 0, 0, 0.923879533], "mass": 1, "cog": [0, 0, 50],
                          "_note": "Old shovel, only for the air test until a new tool is on the robot."},
         "t_Excavation": {"tool": "shovel", "on_robot": true, "point": [-29.201, 29.014, 165.106], "quaternion": [0.382683432, 0, 0, 0.923879533], "mass": 1, "cog": [0, 0, 50],
                          "_note": "Old shovel, only for the air test until a new tool is on the robot."}
     },
+
+    "_tool_changer": "mm from the flange face to the face the tools are bolted to (Zimmer LWR50F + LWR50L); the tool models start there. Already included in the TCP points above.",
+    "tool_changer": 39.0,
 
     "_run": "send_to_robot_abb.py. one_move false = sends a whole operation at once. joint_first false = the first move is a straight line. travel = moves at the travel height, drag = carving moves that stay in the sand.",
     "one_move": false,
