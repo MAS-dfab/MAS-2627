@@ -22,7 +22,7 @@ from compas.geometry import Frame
 spec = importlib.util.spec_from_file_location("sender", os.path.join(ROOT, "send_to_robot_abb.py"))
 sender = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sender)
-sender.JOB = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(ROOT, "data", "out_operations.json")
+sender.JOB = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(ROOT, "data", "out_operations_2.json")
 sender.LOGS = os.path.join(tempfile.gettempdir(), "sand_fake_robot_logs")
 if not (len(sys.argv) > 2 and sys.argv[2] == "real"):
     sender.TCPS = {name: dict(entry, on_robot=True) for name, entry in sender.TCPS.items()}
