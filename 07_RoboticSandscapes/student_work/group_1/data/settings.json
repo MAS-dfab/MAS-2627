@@ -21,9 +21,9 @@
 
     "_tcps": "key = TCP name on the pendant. The motion library names the TCP of each operation (stamps t_Stamp, carving t_Carve). tool = the physical tool family; a different tool pauses the run for a swap. point, quaternion = tool data in flange (tool0) coordinates. on_robot = false: not stored on the robot yet, the sender will not run it. mass (kg), cog (mm) = tool load, for the tool data on the robot (RRC cannot send them).",
     "tcps": {
-        "t_Carve": {"tool": "slicer", "on_robot": false, "point": [0, 0 ,174], "quaternion": [0.707106781, 0, 0, 0.707106781], "mass": 0.8, "cog": [0, 0, 27.2],
+        "t_Carve": {"tool": "slicer", "on_robot": true, "point": [0, 0 ,174], "quaternion": [0.707106781, 0, 0, 0.707106781], "mass": 0.8, "cog": [0, 0, 27.2],
                     "_note": "All slicers (tools/slicer/slice_4-6, future slicers to the same spec): blade tip at z 135, blade along model x. Mounted turned 90 deg (blade along box y at joint 6 = 0), so TCP x = tool0 y: check in RobotStudio. Load: 0.7 kg Zimmer LWR50F + LWR50L, 0.1 kg printed tool, Zimmer centre of mass assumed at z 19.5."},
-        "t_Stamp": {"tool": "stamp", "on_robot": false, "point": [0, 0 ,174], "quaternion": [0.707106781, 0, 0, 0.707106781], "mass": 0.8, "cog": [0, 0, 27.3],
+        "t_Stamp": {"tool": "stamp", "on_robot": true, "point": [0, 0 ,174], "quaternion": [0.707106781, 0, 0, 0.707106781], "mass": 0.8, "cog": [0, 0, 27.3],
                     "_note": "All stamping tools (tools/single/slice_1-3, moved from the slicers on 5 Dec): same blade tip z 135 and 90 deg mount turn as the slicers. Load: 0.7 kg Zimmer LWR50F + LWR50L, 0.1 kg printed tool, Zimmer centre of mass assumed at z 19.5."},
         "t_Compaction": {"tool": "shovel", "on_robot": true, "point": [-11.326, 11.226, 165.106], "quaternion": [0.382683432, 0, 0, 0.923879533], "mass": 1, "cog": [0, 0, 50],
                          "_note": "Old shovel, only for the air test until a new tool is on the robot."},
@@ -44,12 +44,16 @@
     "max_speed": 250,
     "turn_speed": 45,
 
+    "_test_run": "send_to_robot_abb.py. lift = mm added to every target's z (150 = a test run in the air above the sand), 0 = the real job. count = send only the first operations, 0 = all.",
+    "lift": 0,
+    "count": 0,
+
     "_air_test": "MY/send_to_robot_abb_test.py. Runs once for each TCP in tcps, in this order. Tool numbers come from tcps above.",
     "air_test": {
-        "tcps": ["t_Compaction", "t_Excavation"],
-        "lift": 50,
-        "tilt": -10,
-        "speed": 20,
+        "tcps": ["t_Carve"],
+        "lift": 20,
+        "tilt": 2,
+        "speed": 10,
         "accel": 10,
         "max_speed": 50,
         "turn_speed": 5
