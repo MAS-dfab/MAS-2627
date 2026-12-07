@@ -33,7 +33,7 @@ ACCEL = SETTINGS["accel"]                                  # % of the robot's ma
 MAX_SPEED = SETTINGS["max_speed"]                          # mm/s
 TURN_SPEED = SETTINGS["turn_speed"]                        # degrees/s, the tool never turns faster than this
 RRC_TURN_SPEED = 500                                       # degrees/s, fixed in RRC on the robot
-
+STORED_TOLERANCE = 1.0                                     # mm and degrees: robot's tool + work object vs data/settings.json
 
 def load_operations():
     # the job, checked before connecting: every TCP on the robot, every target inside the box and above its floor
@@ -82,11 +82,22 @@ def get_speed(start, end, speed):
     return max(0.1, distance / turn_time), 100
 
 
-def print_stored(abb, instruction, name):
-    # prints the frame stored on the robot under this name, to compare with data/settings.json before moving
-    values = abb.send_and_wait(rrc.Debug(instruction(name, feedback_level=10001)), timeout=10)["float_values"]
-    frames = [Frame.from_quaternion(values[i + 3: i + 7], point=values[i:i + 3]) for i in range(0, len(values) - 6, 7)]
-    print(name, Frame.from_transformation(math.prod(map(Transformation.from_frame, frames), start=Transformation())))
+def check_stored(abb, name):
+    # the tool and work object stored on the robot must match data/settings.json:
+    # the tip read with them (robot) must sit where the flange plus the file's numbers put it
+    abb.send(rrc.SetTool("tool0"))
+    abb.send(rrc.SetWorkObject("wobj0"))
+    flange = abb.send_and_wait(rrc.GetFrame(), timeout=10)
+    abb.send(rrc.SetTool(name))
+    abb.send(rrc.SetWorkObject(WOBJ))
+    robot = abb.send_and_wait(rrc.GetFrame(), timeout=10)
+    wobj, tool = (Frame.from_quaternion(e["quaternion"], point=e["point"]) for e in (SETTINGS["wobj"], TCPS[name]))
+    file = Frame.from_transformation(Transformation.from_frame(wobj).inverse() * Transformation.from_frame(flange) * Transformation.from_frame(tool))
+    gap = robot.point.distance_to_point(file.point)
+    turn = 2 * math.degrees(math.acos(min(1.0, abs(sum(a * b for a, b in zip(robot.quaternion, file.quaternion))))))
+    print(f"{name} in {WOBJ}: tip now at x {robot.point.x:.1f}  y {robot.point.y:.1f}  z {robot.point.z:.1f}; robot vs settings.json {gap:.2f} mm, {turn:.2f} deg")
+    if gap > STORED_TOLERANCE or turn > STORED_TOLERANCE:
+        raise SystemExit(f"{name} or {WOBJ} on the robot differs from data/settings.json: copy the robot's numbers into the file (the robot is the master)")
 
 
 def run(abb, operations, log):
@@ -136,8 +147,7 @@ def main():
         abb = rrc.AbbClient(ros, "/rob1")
         print("Connected.")
         for name in sorted({operation.TCP for operation in operations}):
-            print_stored(abb, rrc.SetTool, name)
-        print_stored(abb, rrc.SetWorkObject, WOBJ)
+            check_stored(abb, name)
         if input(f"Mount the {TCPS[operations[0].TCP]['tool']}. The robot will move. Check the values above, then type go: ").strip() != "go":
             raise SystemExit("cancelled")
         abb.send(rrc.SetWorkObject(WOBJ))

@@ -28,6 +28,7 @@ if not (len(sys.argv) > 2 and sys.argv[2] == "real"):
     sender.TCPS = {name: dict(entry, on_robot=True) for name, entry in sender.TCPS.items()}
 for name, entry in sender.TCPS.items():
     fake_rrc.TOOLS[name] = Frame.from_quaternion(entry["quaternion"], point=entry["point"])
+    fake_rrc.WOBJS[sender.WOBJ] = Frame.from_quaternion(sender.SETTINGS["wobj"]["quaternion"], point=sender.SETTINGS["wobj"]["point"])
 
 # 2. Answer every prompt with "go", and run
 prompts = []
