@@ -44,12 +44,16 @@
     "max_speed": 250,
     "turn_speed": 45,
 
+    "_test_run": "send_to_robot_abb.py. lift = mm added to every target's z (150 = a test run in the air above the sand), 0 = the real job. count = send only the first operations, 0 = all.",
+    "lift": 0,
+    "count": 0,
+
     "_air_test": "MY/send_to_robot_abb_test.py. Runs once for each TCP in tcps, in this order. Tool numbers come from tcps above.",
     "air_test": {
         "tcps": ["t_Carve"],
-        "lift": 50,
-        "tilt": -10,
-        "speed": 20,
+        "lift": 20,
+        "tilt": 2,
+        "speed": 10,
         "accel": 10,
         "max_speed": 50,
         "turn_speed": 5
