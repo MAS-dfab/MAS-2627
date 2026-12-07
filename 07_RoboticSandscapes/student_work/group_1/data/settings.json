@@ -51,9 +51,9 @@
     "_air_test": "MY/send_to_robot_abb_test.py. Runs once for each TCP in tcps, in this order. Tool numbers come from tcps above.",
     "air_test": {
         "tcps": ["t_Carve"],
-        "lift": 20,
-        "tilt": 2,
-        "speed": 10,
+        "lift": 50,
+        "tilt": -30,
+        "speed": 40,
         "accel": 10,
         "max_speed": 50,
         "turn_speed": 5
