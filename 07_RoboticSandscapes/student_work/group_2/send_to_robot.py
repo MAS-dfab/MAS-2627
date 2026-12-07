@@ -11,7 +11,7 @@ import compas_urc as urc
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 
-from sand_operation import Sequence, load_tcps
+from sand_operation import Sequence, Deposit_point, Deposit_curve, load_tcps
 
 # Reads data/out_operations.json (made by design.gh) and sends it to the robot with compas_urc
 # https://github.com/MAS-dfab/compas_urc  (pip install git+https://github.com/MAS-dfab/compas_urc.git)
@@ -21,7 +21,7 @@ HERE = os.path.dirname(__file__)
 CONFIG_FILE = os.path.join(HERE, "config.json")
 OPERATIONS_FILE = os.path.join(HERE, "data", "out_operations.json")
 
-ACCEL = 100.0   # mm/s2
+ACCEL = 200.0   # mm/s2
 
 
 def load_config():
@@ -35,6 +35,17 @@ def wobj_to_robot_base(frame, wobj):
     transformation = Transformation.from_frame_to_frame(Frame.worldXY(), wobj)
     return frame.transformed(transformation)
 
+def run_tool_program(ur, config, file_name):
+    # plays one converted pendant program, e.g. "tool_programs/pick_shovel.json"
+    steps = json_load(os.path.join(HERE, file_name))
+    for step in steps:
+        if "move" in step:
+            ur.send(urc.MoveToJoints(step["q"], step["speed"], step["accel"]))
+        elif "wait" in step:
+            ur.send(urc.WaitTime(step["wait"]))
+        elif "io" in step:
+            ur.send(urc.SetDigital(config["io"]["clamp"], step["value"]))   # on = clamp closed 
+
 def main():
     config = load_config()
     wobj = Frame.from_points(Point(*config["wobj"]["origin"]), Point(*config["wobj"]["xaxis"]), Point(*config["wobj"]["xypoint"]))
@@ -46,15 +57,37 @@ def main():
     ur = urc.URClient(config["robot_ip"], frequency=125)
     ur.connect()
     try:
-        tool = None
+        tool = None   # the gripper starts empty
         last_ids = []  # sequence id of the last instruction of each operation, to show progress
         for operation in sequence.operations:
-            if operation.TCP != tool:   # the tool changes between compaction and excavation: set its TCP first
-                tool = operation.TCP
-                ur.send(urc.SetTool(urc.Tool(tool, name=operation.__class__.__name__)))
-            for frame in operation.get_frames():
+            needed = config["tcp"][operation.__class__.__name__]["tool"]   # "shovel" or "dispenser"
+            if needed != tool:
+                if tool is not None:
+                    run_tool_program(ur, config, config["tool_programs"][tool]["drop"])   # put the old tool back
+                run_tool_program(ur, config, config["tool_programs"][needed]["get"])     # pick up the new one
+                tool = needed
+
+            ur.send(urc.SetTool(urc.Tool(operation.TCP, name=operation.__class__.__name__)))
+
+            frames = operation.get_frames()
+
+            for n, frame in enumerate(frames):
                 ur.send(urc.MoveToFrame(wobj_to_robot_base(frame, wobj), operation.speed, ACCEL, 0.0, urc.Motion.LINEAR))
+
+                if isinstance(operation, Deposit_point):
+                    ur.send(urc.SetDigital(config["io"]["auger"], True))    # auger on
+                    ur.send(urc.WaitTime(operation.time))                    # for `time` seconds
+                    ur.send(urc.SetDigital(config["io"]["auger"], False))   # auger off
+
+                elif isinstance(operation, Deposit_curve):
+                    if n == 1:                                               # reached the first point of the string
+                        ur.send(urc.SetDigital(config["io"]["auger"], True))
+                    if n == len(frames) - 2:                                 # reached the last point of the string
+                        ur.send(urc.SetDigital(config["io"]["auger"], False))
             last_ids.append(ur.counter)
+
+        if tool is not None:
+            run_tool_program(ur, config, config["tool_programs"][tool]["drop"])   # empty gripper at the end
 
         while True:
             # print feedack on what percentage of the sequence is done, and which operation is currently executing
@@ -68,7 +101,7 @@ def main():
         print("all {} operations done".format(len(sequence)))
         ur.close()
     except KeyboardInterrupt:
-        ur.abort()
+        ur.abort(digital_outputs={config["io"]["auger"]: False})
         print("aborted")
 
 
