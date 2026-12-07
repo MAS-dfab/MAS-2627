@@ -1,4 +1,6 @@
 import math
+import os
+import sys
 
 from compas.geometry import Frame
 from compas.geometry import Point
@@ -20,10 +22,9 @@ ACCEL = 100.0         # mm/s2
 ROLLER_TCP_Z = 120.0  # mm, flange face to the bottom of the roller - MEASURE THIS (placeholder)
 ROLLER_TURN_DEG = -45.0 # degrees about the flange z-axis: 0 = the axle along flange y (rolls along flange x), 90 = turned
 
-# box frame (robot base, mm), fitted to the 4 corners of the right compartment on 2026-12-01, box top z 83.5
-TEST_WOBJ_ORIGIN = [537.7, -973.4, 83.5]
-TEST_WOBJ_XAXIS = [538.2, -373.4, 83.5]
-TEST_WOBJ_XYPOINT = [137.7, -973.1, 83.5]
+# box frame (robot base, mm): the measured wobj in G6_config.json (read in main)
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+from G6_config_weijiun import load_config, wobj_frame
 SAND_Z = -55.0        # mm, sand surface in the box frame (calibrated 2026-12-01: 55 mm below the box top)
 
 # the line in the box frame (x, y in mm): right compartment is x 327..600, y 0..400
@@ -40,7 +41,9 @@ def box_point(wobj, x, y, z):
 
 
 def main():
-    wobj = Frame.from_points(Point(*TEST_WOBJ_ORIGIN), Point(*TEST_WOBJ_XAXIS), Point(*TEST_WOBJ_XYPOINT))
+    config = load_config()
+    wobj = wobj_frame(config)      # measured wobj from G6_config.json
+    print("wobj from G6_config.json:", wobj)
     z_line = SAND_Z - PRESS + LIFT
     start = box_point(wobj, LINE_START[0], LINE_START[1], z_line)
     end = box_point(wobj, LINE_END[0], LINE_END[1], z_line)
@@ -62,9 +65,9 @@ def main():
     for name, frame in zip(["above start", "start", "end", "above end"], targets):
         print("  {:<12} {}".format(name, [round(v, 1) for v in frame.point]))
     print("line length {:.0f} mm, lowest z {:.1f} mm (sand surface z {:.1f} mm)".format(
-        start.distance_to_point(end), z_line + TEST_WOBJ_ORIGIN[2], SAND_Z + TEST_WOBJ_ORIGIN[2]))
+        start.distance_to_point(end), z_line + wobj.point.z, SAND_Z + wobj.point.z))
 
-    ur = urc.URClient(IP_ADDRESS, frequency=125)
+    ur = urc.URClient(config["robot_ip"], frequency=125)
     ur.connect()
     try:
         input("Hand on the E-stop. Press Enter to send, Ctrl+C to stop ")

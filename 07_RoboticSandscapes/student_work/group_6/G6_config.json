@@ -1,9 +1,8 @@
 {
-  "_note": [
-    "set robot_ip and measure the three work object points on the TOP edge of the sand box (inner corner = origin),",
-    "in robot base coordinates, in mm.",
-    "z = 0 is the top of the box, the sand is below."
-  ],
+  "_note": 
+  """set robot_ip and measure the three work object points on the TOP edge of the sand box (inner corner = origin), 
+  in robot base coordinates, in mm. 
+  z = 0 is the top of the box, the sand is below.""",
   "group": "group_06",
   "robot_ip": "169.254.10.10",
   "wobj": {
