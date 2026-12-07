@@ -1,8 +1,9 @@
 # ABB robot: setup guide and project progress
 
-Last updated: 5 December 2026, end of session 4 (after 9f, commit `c58edce`)
-Branch: `sand-group01`. Last commit at that time: `782230c` (Stage 8 GH, helpers and sender). Uncommitted at the end of session 3: the Stage 8e edits to `send_to_robot_abb.py` and `data/settings.json`, `tools/slicer/`, this guide.
-Covers: session 1 (2 December), session 2 (3 December) and session 3 (4-5 December).
+Last updated: 7 December 2026, end of sessions 5-6 (6-7 December, last commit `dc45cd1`, working tree clean)
+Branch: `sand-group01`.
+Covers: session 1 (2 December), session 2 (3 December), session 3 (4-5 December), session 4 (5 December) and sessions 5-6 (6-7 December: RobotStudio, first real-robot carving, JW merge, 45° slicers).
+**Start at B0.** The session 5-6 learnings are in B0, C1 (decisions), C2 (pitfalls, "Sessions 5-6") and C3 (log).
 All file paths start from `07_RoboticSandscapes/student_work/group_1/`, unless they say otherwise.
 
 ## Which part do you need?
@@ -12,6 +13,7 @@ All file paths start from `07_RoboticSandscapes/student_work/group_1/`, unless t
 | **Continuing this project** (a person or Claude) | **B0 first**, then B1-B9, then Part C |
 | **Setting up the robot for the first time** | Part A |
 | **Fixing a problem** | A8 (connection) and C2 (pitfalls) |
+| **Setting up the virtual robot in RobotStudio** | `MY/robot_setup.md` (step by step, English + Korean) |
 
 **How sure is each statement?**
 
@@ -239,7 +241,71 @@ The comment lines in the module do not affect the robot. Keep them, they help pe
 
 # PART B: Where the project stands
 
-## B0. Pick up here (end of session 4, 5 December, after 9f)
+## B0. Pick up here (end of sessions 5-6, 7 December 2026)
+
+**Where things stand in one paragraph:** The lean workflow from session 4 has now run in **RobotStudio** (full job, 1,145 moves) and on the **real robot** (air test, corner check and carving runs with `t_Carve`, 7 December). The tools sit on a **Zimmer tool changer (39 mm)**, so the blade tip is at **174 mm** from the flange; `t_Carve` and `t_Stamp` are stored on the real robot and match `settings.json`. The sender now **checks the robot's stored tool and work object before `go`**, has **test-run options** (`lift`, `count`) and a **tool-change stop** (lift to 150 mm, type `go`). The GH got a red **DESIGN INPUT** group (any design curves plug in there), a **Sine curves** test design, **same blade direction** on every curve, adjustable **curve-follow tolerance**, and JW's **spatial gradient, 08 PREVIEW and 06B estimated surface**. New **45° slicers** (`tools/slicer_45`) have their own tool data **`t_Carve45`** (tip 189 mm, 135° turn), picked automatically by the Carve model's folder. **Not done yet:** `t_Carve45` on the real robot is unconfirmed (the saved "real" module turned out to be the virtual one), the newest export has no stamps, and nothing with `t_Carve45` or the tool change has run on a robot. The project may move to an **ABB PoWa cobot** (specifications to be advised).
+
+### Current numbers (the robot is the master)
+| Item | Value | Real robot | RobotStudio pack | `settings.json` |
+|---|---|---|---|---|
+| Tool changer | Zimmer LWR50F + LWR50L, **39 mm**, 0.7 kg (user's value from the data sheets) | mounted | `pa_Toolchanger_Zimmer_LWR50F-00-01-A` on the flange, not turned | `"tool_changer": 39.0` |
+| `t_Carve` (slicers `tools/slicer`, slice_4-6) | [0, 0, **174**], q [0.707106781, 0, 0, 0.707106781] (90° mount turn), 0.8 kg at [0, 0, 27.2] | ✓ stored (module saved 7 Dec 09:50, commit `22012fe`) | ✓ | ✓ `on_robot: true`, `models: tools/slicer`, `blade_angle: 0` |
+| `t_Stamp` (stamps `tools/single`, slice_1-3) | [0, 0, 174], same turn, 0.8 kg at [0, 0, 27.3] | ✓ stored | ✓ | ✓ `on_robot: true`, `models: tools/single` |
+| **`t_Carve45`** (45° slicers `tools/slicer_45`, slice_7-13) | [0, 0, **189**] (tip at model z 150 + 39), q [0.382683432, 0, 0, 0.923879533] (**135°** = 90° mount + 45° blade), 0.8 kg at [0, 0, 27] (estimate) | **unconfirmed** (see outstanding 1) | ✓ (pack 7 Dec 22:52; `Slice_45` placed at 39 mm; TCP x along the blade, 0.0°) | **`on_robot: false`**, `models: tools/slicer_45`, `blade_angle: 45` |
+| `ob_MAS_Sandbox` | unchanged (B2) | ✓ | ✓ | ✓ |
+| Sand Z | **-35** (measured 7 Dec; the first value -31 was 4 mm too high) | – | – | GH slider |
+| Joint 6 range | ±270° (from `MOC.cfg`) | | | |
+| tool0 at joints 0, 0, 0, 0, 90, 0 (RobotStudio) | 867, 0, 1116 mm; tool0 z down, x towards the robot; with `t_Carve` the blade lies along box Y | | | |
+| Run options | travel 150 mm/s, Z20; drag Z1; accel 30 %; max speed 250; turn 45 °/s; **`lift` 0, `count` 0, `swap_z` 150** | | | ✓ |
+
+### Outstanding steps, in order
+| # | Step | Who / waiting on | How |
+|---|---|---|---|
+| 1 | **Save `MAS_Sand_Scoop` again from the REAL controller.** The file `robotstudio/backup/MAS_Sand_Scoop_real.modx` saved on 7 Dec 22:51 is byte-identical to the virtual (RobotStudio) module: it has RobotStudio's shovel numbers (165.104, -11.327) and lacks `t_MAS_Shovel`, `Test_Tip`, `t_Tip_test`, which are on the real robot. The true real record of 09:50 is in commit `22012fe`. | User (+ instructor) | RobotStudio -> Controller -> Add Controller -> **One Click Connect**, check it is the real controller (192.168.125.1, not `vC161_R161_RW7-19`) -> RAPID -> `T_ROB1` -> `MAS_Sand_Scoop` -> Save Module As. Claude compares it with `settings.json`. |
+| 2 | **Store `t_Carve45` on the real robot** if it is not there, then set `"on_robot": true` | User + instructor | Guide A10: `TASK PERS tooldata t_Carve45:=[TRUE,[[0,0,189],[0.382683432,0,0,0.923879533]],[0.8,[0,0,27],[1,0,0,0],0,0,0]];` (keep the other entries). Re-save the module (step 1) for Claude to check. |
+| 3 | **Air test with `t_Carve45`** | User | `air_test.tcps` = `["t_Carve45"]` (now `["t_Carve"]`); small first, then larger tilts (A7); the tip must stay still |
+| 4 | **Corner check with `t_Carve45`** | User | A9 with tool `t_Carve45`: origin corner about X 0, Y 0, Z 0. Confirms the 189 mm tip (RobotStudio once had 191 from a part placed at 41 mm). |
+| 5 | **Stamps in the job.** `data/out_operations_3.json` is set to Job = Both but has **0 stamps**: Large every = 1 makes every curve large and the Large pattern `34` has only digits | User (design) | Give some points a letter (e.g. Large every 2 so small curves take `R`, or a letter in the Large pattern like `3R4`), export with a new `file_name`, set the sender's `JOB` line, run `tests/run_fake.py`; Claude checks the order (all carving, tool change, stamps) |
+| 6 | **Ask the instructor how tool swaps must be done.** The sender lifts to `swap_z` (150 mm above the wall top) and waits for `go` with RRC running. If the rule is motors off / emergency stop during a swap, RRC stops: then run carving and stamps as two separate jobs | User + instructor | – |
+| 7 | **Real-robot runs with `t_Carve45`** and the first **tool change** | User (+ instructor) | Values only (type `no`; check line `0.00 mm, 0.00 deg`) -> `lift` 150 / `count` 1 -> in the sand `count` 1 -> a few -> all. Set `lift`/`count` back to 0 afterwards. |
+| 8 | **Send the run logs** (`data/logs/run_*.csv`) for checking; explain the 12:34 run on 7 Dec (its log stops after 9 moves of curve 3, which looks like Ctrl+C) | User | Claude compares planned and actual time per move |
+| 9 | **Weigh** the printed tools (slicer, 45° slicer, stamp) and, if possible, the Zimmer parts | User | Replace the estimated 0.8 kg loads: robot first, then `settings.json` |
+| 10 | **Check slice_7 and slice_8 shapes.** slice_7's tip is 36 mm wide across the blade (passes the GH check at 1.8x); slice_8 has a small tip and leaves 1 sine curve out at the wall (edge margin 40) | User | Look at the models / prints |
+| 11 | **Possible move to an ABB PoWa cobot (specifications to be advised).** See the list below. | Waiting on the specifications | – |
+| 12 | Optional: faster side presses. Each on-the-spot 20° tilt takes about 4 s (RobotStudio and real robot), so jobs with side presses take 1.3-1.5x the planned time | Claude proposes, user decides | The sender slows on-the-spot turns to 45 °/s with a 9 % override; acceleration 30 % slows them further |
+| 13 | Housekeeping | User | (a) sender comments: the `COUNT` line has its comment three times, the `STORED_TOLERANCE` comment sits at the end of the `SWAP_Z` line; library docstring line for `TCP` missing; (b) GH: Preview Off on the components now duplicated by 08 PREVIEW, Update surface off while designing, wire `Gradient guide curve` to the "Gradient guide" preview row, name the `Work points per curve` panel, Job + export comment still says `data/out_operations.json`; (c) `*.rhl`, `*.3dmbak`, `*.satbak` in `group_1/.gitignore` (17 such files tracked; `git rm --cached`); (d) the fallback lines `ROOT = ...` (sender) and `folder = ...` (Box) can become `ROOT = HERE` / `folder = gh_folder`; (e) `progress_debrief.md` still describes 5 December: update it for teammates (English + Korean) |
+
+**Move to an ABB PoWa cobot (outstanding 11), what will need redoing once the specifications are known:**
+| Area | What changes / what to check |
+|---|---|
+| RobotStudio | New robot model and virtual controller with RRC (four tasks `T_ROB1`, `T_CTRL`, `T_RX`, `T_TX`; `b_RRC_AutoIPAddress`); rebuild the station (changer, tools, box, collision set); update `MY/robot_setup.md` |
+| Real controller | Is RRC installed and configured? Network address -> `robot_ip` in `docker/docker-compose.yml` (A3) |
+| Box position | A new robot base means a **new `ob_MAS_Sandbox`** (3-point frame in RobotStudio + corner check A9). The GH works in box coordinates, so the design itself does not change; only the robot side does |
+| Flange and tools | Does the Zimmer LWR50F fit the PoWa flange? If an adapter is needed, `tool_changer` and all TCP heights change; the **mount turn** (90° now) may change, and with it every quaternion (`t_Carve`, `t_Stamp`, `t_Carve45`); loads |
+| Joint limits and reach | Read `MOC.cfg` (joint 6 range: wrist wind-up between curves); reach over the whole box at the travel height; the "tool down" pose (joints 0, 0, 0, 0, 90, 0 is GoFa-specific) |
+| Speeds | Collaborative speed limits vs `travel_speed` 150, `max_speed` 250, `accel`, `turn_speed`; the side-press timing |
+| Re-test | Fake robot -> RobotStudio air test and job -> real air test, corner check, values only, in the air, in the sand (as in sessions 5-6) |
+| Documents | Part A of this guide, `settings.json` notes, `MY/robot_setup.md`, `progress_debrief.md` |
+
+### What was tested in sessions 5-6, and how
+| Thing | Result | Label |
+|---|---|---|
+| Air test, `t_Carve` | Tip still during the tilt; `done, 0.00 mm` | RobotStudio |
+| Full carving job (1,145 moves, sine-free Grid design) | Ran through, no collision highlights, 18.0 min vs 13.5 planned (2.8 min of it: 46 side-press tilts at about 4 s each) | RobotStudio |
+| Air test, `t_Carve` (lift 50, tilt -30, speed 40) | `done, 0.04 mm`; flange-to-tip 174.0 mm | Real robot |
+| Corner check, `t_Carve` | "good" (readings not recorded) | Real robot |
+| Carving runs 7 Dec (`t_Carve`, sand assumed at -31) | 12:34 curves 1-2 + 9 moves of curve 3 logged (stopped); 12:41 curve 1 at `lift` 150 (31 moves); 12:44 curves 1-4 in the sand (159 moves, 6.8 min vs 4.6 planned). Cuts were about 4 mm shallower than designed (real sand at -35) | Real robot |
+| Stored-tool check, `lift`/`count`, job-file print | As designed; wrong tool data (90°, 39 mm, 2 mm work object) stops before `go` | Fake robot |
+| Tool change (lift to 150, `go`) | `go` -> stamps run; anything else -> stops, nothing for the stamp sent | Fake robot only |
+| `t_Carve45` job | Check line 0.00 mm, 0.00°; blade along every curve (0.0°) | Fake robot + GH in memory; RobotStudio station geometry |
+| Same-direction frames, follow sliders, sine curves, JW gradient (Spatial = False identical), Imprint / estimator fix | Identical results where expected; see C3 | GH in memory |
+| **Not tested anywhere on a robot** | `t_Carve45`, the tool change, stamps after carving, Spatial gradient = True, the sine design | – |
+
+**How Claude starts the next session:** read this B0, then C1-C3 "Sessions 5-6"; `git status`, `git log --oneline -5`; `docker ps` (never against the real robot); check which GH files are open through the LAMCP bridge (never open a .gh from a script); state where things stand and ask which outstanding step to take. Follow `group_1/CLAUDE.md` (propose, the user edits; tests on the fake robot or in memory).
+
+---
+
+## B0 (previous). Pick up here (end of session 4, 5 December, after 9f), kept for reference
 
 **Where things stand in one paragraph (session 4, after 9f, commit `c58edce`):** Stage 9 is done. `sand_design.gh` is now the lean rewrite (B3 Stage 9; 11 small Python components, groups 01 BOX, 02 GRID + CURVES, 03 MOTION VALUES, 04 CURVE OPERATIONS, 05 TRAVEL + CHECK, 06 IMPRINT, 07 JOB + EXPORT): the grid rows (or columns, "Curves along") become the design curves (optional wave graph), sorted by index into large / medium / small; per work point a digit makes a carve and a letter a stamp; carving runs first, then stamps. Motions live in the library `src/sand_operation_abb.py` (one class per motion); `send_to_robot_abb.py` (new, 161 lines) sends the exported `data/out_operations.json`. Tested on a fake robot only (user's export: 7 carving curves, 2,666 moves, about 21 min). Tool data `t_Carve` (slice_4-6) and `t_Stamp` (slice_1-3) are calculated (both [0, 0, 135], 90 deg mount turn) but **not on the robot** (`on_robot: false`, so the sender refuses). The old design, sender and library are in `MY/backup_before_lite_2026-12-05/`. Nothing of the new design has run in RobotStudio or on the real robot; the last real-robot activity was the air test and the corner check on 3 December (shovel tool).
 
@@ -292,6 +358,8 @@ Teammates: see `group_1/progress_debrief.md`; their AIs follow `group_1/CLAUDE.m
 
 ## B1. Status
 
+*State up to session 4 (5 December). For the current state and numbers see B0.*
+
 | Part | Status | Where |
 |---|---|---|
 | Connection: computer, Docker, RRC | **Works** | Real robot and RobotStudio |
@@ -305,6 +373,8 @@ Teammates: see `group_1/progress_debrief.md`; their AIs follow `group_1/CLAUDE.m
 | Docker | **Down** (checked 4 December) | - |
 
 ## B2. Current numbers
+
+*Numbers as of session 4. The tool data changed in sessions 5-6 (tool changer 39 mm, `t_Carve` / `t_Stamp` at 174, new `t_Carve45`): see the table in B0. `wobj` and `box` below are unchanged.*
 
 **Everything lives in `data/settings.json`** (since 4 December). The robot is the master: numbers are copied from the robot into the file, never the other way round.
 
@@ -411,6 +481,15 @@ Rules: Claude shows code and line numbers, the user edits and commits. Tested on
 | Q9 | `flange_to_mount`: the user exports the models **with the adapter and bolt angle** and sends them | Stage 2 |
 | Q10 | Weight: "similar to the shovel" (about 1 kg, still a guess) | Stage 2 |
 | Q11 | Add `*.rhl` (Rhino lock files) to `group_1/.gitignore`? | Housekeeping |
+| Q13 | Is `t_Carve45` stored on the **real** controller? (the saved "real" module of 7 Dec 22:51 is the virtual one) | 45° runs (B0 1-2) |
+| Q14 | How must tool swaps be done: robot waiting at `swap_z` with RRC running, or motors off / emergency stop (then two separate jobs)? | Stamps after carving in one run (B0 6) |
+| Q15 | What stopped the 12:34 run on 7 Dec in curve 3 (log ends after 9 moves)? | – |
+| Q16 | ABB PoWa cobot: model, flange, controller, RRC, mounting position | Robot move (B0 11) |
+| Q17 | Are the slice_7 (36 mm wide tip) and slice_8 (small tip) shapes intended? | Using those two tools |
+| Q18 | Real weights of the printed tools and the Zimmer parts (0.7 kg was taken from the data sheets) | Load data |
+| Q19 | Real corner-check readings with `t_Carve` (7 Dec, reported "good") | Record only |
+
+Answered in sessions 5-6: **Q9** (tools are modelled from their own mount face; the Zimmer changer adds 39 mm; mount turn 90°), **Q10** (0.7 kg Zimmer + about 0.1 kg tool = 0.8 kg, estimate), `t_Tip_test` / `Test_Tip` on the real robot are someone else's and not used.
 
 **Q12 (answered 5 Dec):** at most two motions, **carving** and **stamping** (texturing; its motion is not decided, likely a stamp). Each has several physical tools, designed with the **same reference TCP**, so one TCP per motion (`t_Stamp`, `t_Carve`) and a pause for a person at each tool swap. `src/261202_Edited_sand_operation_PS.py` stays (PS's file).
 
@@ -471,7 +550,17 @@ Answered on 5 December:
 | `MY/backup_before_jw_merge_2026-12-04/` | Copy of our adapted files before the Stage 8 merge |
 | `data/logs/` | Run logs (CSV), ignored by git through `group_1/.gitignore` |
 | `data/out_operations.json` | The job to send, written by Export JSON in `sand_design.gh` (`{"job": ..., "operations": [...]}`, indented). Now: the user's carving export of 5 Dec (7 curves). |
-| `docker/docker-compose.yml` | Connects the computer to the robot |
+| `docker/docker-compose.yml` | Connects the computer to the robot (now set to the real robot, `192.168.125.1`) |
+| **Since sessions 5-6:** | |
+| `send_to_robot_abb.py` | + `check_stored()` (robot's tool + work object vs `settings.json` via `GetFrame`, 1 mm / 1°, before `go`), `LIFT` / `COUNT` test options, job-file name in the `JOB = ...` line (edit it per job) and a `Job: ...` print, tool change: lift to `SWAP_Z` and type `go` |
+| `src/sand_operation_abb.py` | `CarvePath` carries its tool data name (`tcp`, default `t_Carve`; saved in the job file; old files load as `t_Carve`) |
+| `data/settings.json` | + `tool_changer` (39), `lift`, `count`, `swap_z`; per tool `models` (folder of its models) and `blade_angle` (blade direction in the model); `t_Carve45` |
+| `tests/fake_rrc.py`, `tests/run_fake.py` | Fake robot now models work objects (`WOBJS`) and rejects feedback levels over 255 like the ROS bridge |
+| `tools/slicer_45/` | 45° slicers slice_7-13 (.3dm + .sat): tip at model z 150, blade along the model's 45° diagonal; tool data `t_Carve45` |
+| `data/out_operations_1.json`, `_2`, `_3` | Exports: 1 = Grid design (`t_Carve`); 2 = sine design (`t_Carve`); 3 = sine design (`t_Carve45`, Job = Both but no stamps). The sender sends the file named in its `JOB` line |
+| `robotstudio/backup/MAS_Sand_Scoop_real.modx` | Meant as the copy of the real controller's module. **The version committed on 7 Dec (22:51) is the virtual one** (B0 1); the real one of 09:50 is in commit `22012fe` |
+| `MY/robot_setup.md` | Setting up the virtual robot in RobotStudio, step by step (English + Korean) |
+| `sand_design_JW.gh`, `sand_design_changes_JW.md` | JW's file and integration log (spatial gradient, 08 PREVIEW, 06B). Merged into `sand_design.gh` on 7 Dec; reference only |
 | `robotstudio/backup/C161_R161_RW7-19_BACKUP` | Real robot, 1 December. Has RRC. |
 | `robotstudio/backup/MAS_Sand_Scoop.modx` | Newest tool and box numbers (3 Dec) |
 | `robotstudio/Robotic_Sandscapes_01.rspag` | RobotStudio pack |
@@ -493,6 +582,9 @@ Answered on 5 December:
 - The user likes multiple-choice questions with room for their own answer, staged plans for approval, and a check by Claude after every edit (scripts by diff against a tested copy, GH components through the bridge).
 - In GH script components, set type hints of new inputs (they default to "ghdoc Object"). Read a script component's text through `GH_Archive` on the UI thread.
 - When changing a GH value list, toggle or `settings.json` for a test, set it back afterwards and say so.
+- **Since session 4, `group_1/CLAUDE.md` applies:** Claude proposes tested changes and the user edits (code, GH, settings). Claude writes new files only on request (e.g. `MY/robot_setup.md`) and edited this guide on 7 Dec with the user's explicit permission.
+- Test the **whole chain** a change can reach (Carve stations -> Curve operations -> Travel + check -> Imprint -> 06B -> export -> fake robot), not just the first components: a test that stopped at Travel + check missed the tool-name lookups in Imprint and 06B.
+- When a file is meant to come from the real controller, compare it with the last known real copy (git) before trusting it.
 
 ## B10. Writing style (Stage 9), from `MY/ref_scripts/`
 
@@ -555,6 +647,25 @@ Read from `sample_gh_1.gh` (10 Python components, through the bridge, unchanged)
 | `load_tcps` | Kept for shovel classes only. Stamps carry their own TCP. |
 | Type `go` before moving | Keep |
 | Slow turns, one move at a time | Keep |
+| **Sessions 5-6 (6-7 December):** | |
+| Tool changer | Zimmer LWR50F + LWR50L, 39 mm, stored once in `settings.json` (`tool_changer`). Tool models start at the tool's own mount face; the GH lifts them by 39 mm. TCP = model tip + 39 (slicers and stamps 174) |
+| Mount turn | Tools sit on the changer turned 90°: the turn lives only in the tool data quaternion; the RobotStudio model is placed at 0, 0, 39 with rotation 0, 0, 90. Model turn and quaternion always change together; rotating only the `.sat` changes nothing on the robot |
+| Tool load | 0.7 kg Zimmer (user, from the data sheets) + about 0.1 kg tool = 0.8 kg; centre of mass from the Zimmer centre assumed halfway up its 39 mm. Estimate until weighed |
+| Stored tool data check | Before `go`, the sender compares the robot's `t_*` + `ob_MAS_Sandbox` with `settings.json` through `GetFrame` (flange with `tool0`/`wobj0`, tip with the named tool/wobj): over 1 mm or 1° it stops. Never use `Debug(..., feedback_level=10001)` (rejected by the ROS bridge) |
+| Partial runs | `lift` (mm added to every target's z) and `count` (first N operations) in `settings.json`; 0 = the real job |
+| Job file | Chosen by editing the `JOB = ...` line in the sender (team choice; no command-line argument); the GH `file_name` panel names each export |
+| Tool change | The sender lifts straight up to `swap_z` (150 mm above the wall top), asks `Tool change: mount the …, step away, then type go`; anything else stops before the next tool is used |
+| Carving order | Job = Both exports all carving first, then all stamps (Job + export). One carving tool per job |
+| Frames between curves | **Same blade direction on every curve** (Carve stations toggle `same_direction`, on): a curve that starts against the previous one's end gets its frames turned 180° about the sand normal (all tools are 180°-symmetric). Option A: Side +1 = the same world side on every curve |
+| Curve following | Carve stations sliders `Follow tolerance [mm]`, `Follow angle [deg]`, `Max point spacing [mm]` (now 2 / 5 / 20). Bend points, not work points, set most of the frame count |
+| Design input | The red **DESIGN INPUT** group: `Design curves` (the plug), `Sand Z`, `Work points per curve`, rules panel. Any design = an ordered list of curves in box coordinates; index = robot order and size class; curve z is ignored |
+| Test design | `02b SINE CURVES`: curves along Y with their own amplitude, waves and phase (start,end panels + optional `Sine variation graph` fed by `Graph 0-1`) |
+| Sizes | `c % Large every == 0` -> large, else `c % Medium every == 0` -> medium, else small. Large every = 1 makes every curve large |
+| Design limits used | Sand Z -35 (measured); Press angle 20° (45° pushed zigzags into the walls at 30-40 mm deep); Edge margin 40 for the sine curves; floor + min -63 holds the blade depth |
+| JW features | Merged into our `sand_design.gh` (not the other way round): `Gradient position` (03, feeds `Motion values (carve).u`), 08 PREVIEW, 06B estimated surface (uncalibrated, preview only). Our newer Carve stations / Job + export scripts kept |
+| Tool models in previews | Imprint and 06B pick the tool model by operation type (`CarvePath` = carving), never by a tool-data name |
+| 45° slicers | Own tool data `t_Carve45` ([0, 0, 189], 135°), not a rotation of the GH planes (side presses and drags are built around the curve direction). `settings.json` per tool: `models` (folder) and `blade_angle`; the Tool component picks the tool data by the Carve model's folder and **stops if the model does not fit it** (tip within 1 mm of the TCP, centred within 1 mm, tip at least 1.5x longer along the TCP x than across) |
+| RobotStudio collision set | A = slicer part + Zimmer changer + robot; B = Sandbox; near miss 1 mm; jog test, then restart RRC |
 
 ## C2. Pitfalls
 
@@ -621,6 +732,49 @@ Read from `sample_gh_1.gh` (10 Python components, through the bridge, unchanged)
 | JSON: `"false"` in quotes counts as true | Write `true` and `false` without quotes |
 | `.gitignore` does not hide files that git already tracks | - |
 
+### Sessions 5-6 (6-7 December)
+
+**Design and GH**
+| Pitfall | What happened | How to avoid it |
+|---|---|---|
+| **Loops in the design curves** | Y columns + Row shift 34 + wave 20: the wave offset (20 mm) was larger than the bend radius at the zig-zag tips, so curves crossed themselves (14 crossings). The blade would spin up to 180° on 0.4 mm moves in the sand and joint 6 would wind about 1,020° (it has 540°) | Row shift END 0 with columns, or wave 0; check exports for self-crossings and big turns on tiny moves in the sand |
+| **180° turns between serpentine curves** | Every second curve runs the other way, so the wrist turned 176-179° between curves; near 180° the robot may turn either way and wind joint 6 | Keep `same_direction` on in Carve stations |
+| **Frame count barely follows Work points** | 20 or 30 work points gave 1,145 / 1,207 targets: ~950 were bend points from a slightly wiggly curve | Straight curves, or a coarser `Follow tolerance` |
+| **"Every N" counts curve numbers** | Large every = 1 and Medium every = 1 made every curve large; medium was never reached | Choose N for the rhythm wanted (e.g. 3 and 2 -> L S M L M) |
+| **Curve ends near the walls** | Sine curves run to the edge of the design area; the 51-60 mm blade reaches ~25-30 mm past each end; at depth with tilted zigzags, Travel + check left curves out | Edge margin 40 (sine, sand -35); read the Carving check panel before exporting |
+| **Sand Z sets every depth** | Measured -31 at first, later -35: the 7 Dec cuts were ~4 mm shallower than designed; with large depths the blade is held at floor + min | Measure the flattened sand before exporting; watch the "held at floor + min" warning |
+| **Job = Both can contain no stamps** | Export 3 had 0 stamps: no point had a letter | Check the Job info / export before going to the robot |
+| **GH does not notice file changes** | After editing `settings.json`, components keep old values until a recompute | F5 |
+| **A trailing comma breaks `settings.json`** | `".",},` stopped the Tool component (JSON error) and everything after it | Validate: `python -c "import json; json.load(open('data/settings.json'))"` |
+| **Tool names written into scripts** | Imprint (`tools[op.TCP]`) failed with `t_Carve45`; 06B (`if op.TCP != 't_Carve'`) silently skipped all 45° curves | Choose by operation type; grep scripts for `t_Carve` / `t_Stamp` when adding tool data |
+| **Copied objects keep references** | JW's `Gradient guide curve` still pointed at a curve in JW's Rhino file | Right-click -> Clear values after pasting |
+| **Two GH files open** | They share Python modules; only the active tab solves | Copy, then close the other tab without saving |
+
+**Tools and tool data**
+| Pitfall | What happened | How to avoid it |
+|---|---|---|
+| **Tool changer not in the models** | Models end at z 135 / 150 from their own mount face; the changer adds 39 mm. Without it the GH placed the tool 39 mm too high (wall check on the unsafe side) | `tool_changer` in `settings.json`; the Tool component lifts the models |
+| **45° tools are 15 mm longer** | Tip at model z 150 -> 189 from the flange. Run with `t_Carve` (174) they would cut 15 mm deeper. A folder number can carry the angle, not the height | Own tool data; the Tool component's model check stops on a mismatch |
+| **Part placement sets the TCP in RobotStudio** | `Slice_45` was placed at 41 mm instead of 39, so its TCP came out at 191 | Place every tool part at 0, 0, 39 on the changer; compare the pack's tool data with `settings.json` |
+| **RobotStudio tool data placeholders** | A new tool data had 1 kg at [0, 0, 1] | Enter the real load |
+| **A "real" module that is not real** | The module saved on 7 Dec 22:51 was the virtual one (shovel 165.104 / -11.327, no `t_MAS_Shovel`, `Test_Tip`, `t_Tip_test`) | Check the controller name / address before Save Module As; compare with the last real copy in git |
+| **RobotStudio "Copy position" units** | Gives metres (0.867 = 867 mm) | – |
+| **ACIS geometry can carry its own transform** | The `Sandbox` .sab has an internal 90° turn; reading only its vertices made the box look turned | Apply the body transform (it matches `ob_MAS_Sandbox` exactly) |
+
+**Robot, RRC and Docker**
+| Pitfall | What happened | How to avoid it |
+|---|---|---|
+| **Feedback level over 255** | The old sender asked for tool data with `feedback_level=10001`; the ROS bridge rejects it (field is uint8): "no reply", and afterwards the Docker link passed nothing until Docker was restarted (RobotStudio restarts did not help) | Never send it (now `check_stored`); after such a message: `docker compose ... down` then `up -d`. The fake robot now rejects such messages too |
+| **Docker Desktop not running** | `failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine` | Start Docker Desktop, wait for "Engine running" |
+| **Jogging stops RRC** | After jogging for the collision-set test, nothing answered | Restart RRC (Auto, motors on, PP to Main, Play) |
+| **Manual mode** | `RRC-Connected` can show while `T_ROB1` only runs with the enable button held | Auto mode; `T_ROB1` must show Running |
+| **Driver log** | "Network is unreachable" while RRC restarts; "Socket connected" lines appear late, in batches | Wait; check the time stamps |
+| **Ctrl+C** | Stops the sender's waiting and logging, not the robot: the robot finishes the curve it already has (the 12:34 log ended mid-curve) | Emergency stop for a real stop |
+| **`count` = the first N operations** | Running `count` 0 after `count` 4 re-cuts curves 1-4 | Flatten the sand, or plan which curves to run |
+| **Side presses are slow** | Each on-the-spot 20° tilt took ~4 s (planned ~0.5 s), in RobotStudio and on the real robot | Expect 1.3-1.5x the planned time on jobs with side presses |
+| **Shortest wrist turn** | RRC moves with `MoveL` and `ConfL\Off`: every move takes the shortest turn; joint 6 has ±270° | Keep turns between curves small (`same_direction`) |
+| **RRC finds tool data by name** | `SetTool` with a name that is not on the controller stops RRC (no reply) | `on_robot: true` only after the tool data is on the real robot (the sender refuses otherwise) |
+
 ### Corrections to Claude's own advice
 - Session 1: said the stored tool was probably wrong. Its axes only had other names.
 - Called the no-load force test valid without seeing the numbers.
@@ -632,6 +786,12 @@ Read from `sample_gh_1.gh` (10 Python components, through the bridge, unchanged)
 - Session 3: named a function `fit_to_box`, the same as the GH input.
 - Session 3: labelled the formula "robot x = 400 - GH y" as near left; it belongs to the far right corner.
 - Session 3: said the JW helper modules might be copies of component code. They are libraries the components load.
+- Session 5: the collision-set instructions asked to jog the robot without saying that RRC must be started again afterwards.
+- Session 5: the sender's tool-data printout (`feedback_level=10001`, written in session 4) was never tested against the ROS bridge; the fake robot did not check message sizes.
+- Session 6: the in-memory test of the 45° change stopped at Travel + check, so the tool-name lookups in Imprint and 06B were missed until the user hit the error.
+- Session 6: unclear wording: "carve_name should read t_Carve while the model is slice_4" was meant as a first check, before switching to slice_9.
+- Session 6: misread a `git diff` (said `lift`/`count` were missing from `settings.json`; they were in the working file) and corrected it after checking the file.
+- Session 6: the first reading of the RobotStudio box geometry ignored its internal ACIS turn; corrected before it was reported as a problem.
 
 ## C3. Log
 
@@ -657,9 +817,18 @@ Read from `sample_gh_1.gh` (10 Python components, through the bridge, unchanged)
 | 5 Dec, afternoon-evening | Stage 9 built and tested component by component (B3 progress notes): lite GH, motion library, curves as the one design output, slicer tools, simplified settings, new sender, Travel + check, Imprint, Job + export, wave graph; user tests passed. |
 | 5 Dec, night | **9f** by the user, committed `c58edce`; checked by Claude. Outstanding steps listed in B0. Teammate debrief `progress_debrief.md`, AI harness `CLAUDE.md` / `AGENTS.md` (strict propose-only, English + Korean), fake robot in `tests/`. Session 4 closed. |
 
+| **6 Dec, evening** | Session 5. Export check: loops and joint 6 wind-up (Y columns, Row shift 34, wave 20) -> design fixed with Row shift 0. Joint 6 ±270° read from `MOC.cfg`; RRC moves with `ConfL\Off`. Proposals tested and applied by the user: test-run options `lift`/`count`; tool changer 39 mm -> TCP 174 (`tool_changer`, Tool component); quaternion confirmed in RobotStudio (TCP x along the blade, part at 0, 0, 39, rotation 0, 0, 90); load 0.8 kg; same blade direction between curves; red DESIGN INPUT group; follow-tolerance sliders; job file name panel. RobotStudio air test with `t_Carve` passed. Sender bug found: `feedback_level=10001` rejected by the ROS bridge. `MY/robot_setup.md` written (later English + Korean). |
+| **7 Dec, morning** | Docker restart cleared the stuck link (the old sender's rejected message was the cause). `check_stored` and the fake-robot update applied. RobotStudio full job with collision set: 1,145 moves, 18.0 min vs 13.5 planned (side-press tilts ~4 s each). `t_Carve` and `t_Stamp` stored on the real robot (module saved 09:50, matched `settings.json`). |
+| **7 Dec, midday** | **Real robot:** air test with `t_Carve` (`done, 0.04 mm`, tilt -30), corner check good, sand measured (-31; later corrected to -35). Runs: 12:34 (in the sand, logging stopped in curve 3), 12:41 (curve 1, `lift` 150), 12:44 (curves 1-4 in the sand, 159 moves, 6.8 min vs 4.6). |
+| **7 Dec, afternoon** | Sine curves test design (02b) and Graph Mapper wiring explained; all-large curves need Edge margin 40 at Sand Z -35. JW's `sand_design_JW.gh` read through the bridge (not opened by script): spatial gradient, 08 PREVIEW and 06B copied into our file by the user; verified identical behaviour with Spatial = False; stale guide-curve reference cleared. |
+| **7 Dec, evening** | Tool change (lift to `swap_z` 150, type `go`) added to the sender. 45° slicers measured (tip 150, blade 45°): `t_Carve45` [0, 0, 189], 135°; tool data picked by model folder with a model-vs-tool-data check; `CarvePath` carries its tool name; Imprint and 06B fixed to choose by operation type. RobotStudio pack fixed (`Slice_45` at 39 mm, load 0.8 kg). Export 3 (`t_Carve45`, no stamps). The saved "real" module turned out to be the virtual one. Outstanding steps and the possible move to an ABB PoWa cobot logged in B0. Session 6 closed. |
+
 ## C4. Sources
 - Session 1 log: `MY/conversations/conversation_01.md` (old file places)
 - ABB manual 3HAC083267, "Force control Standard for GoFa" (from session 1)
 - Robot backups in `robotstudio/backup/`
 - JW stamp project: `JW/261204/` (README, `robot_job.py`, original GH)
 - UR reference for plane transforms: `MY_FILES/03_WEEK_03/101_roboting_trials.gh` (outside the repo; not changed)
+- Sessions 5-6: RRC RAPID read from the robot backup and the RobotStudio pack (`RRC_Base_Instructions_Rob.sysx`: `SetTool` feedback, `MoveToFrame` with `ConfL\Off`, `GetRobtarget` with the active tool and work object; `RRC_Config_Ctrl.sysx`; `MOC.cfg` joint limits); `compas_rrc` 2.0.0 source in `mas26_t1`; Docker logs (`abb-driver`, `ros-bridge`)
+- JW integration log: `sand_design_changes_JW.md`; RobotStudio setup: `MY/robot_setup.md`
+- Zimmer LWR50F-00-01-A and LWR50L-26-00001-A product pages (weights taken by the user; not opened by Claude)
