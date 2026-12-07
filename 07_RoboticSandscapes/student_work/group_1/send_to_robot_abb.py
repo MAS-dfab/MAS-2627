@@ -35,7 +35,8 @@ TURN_SPEED = SETTINGS["turn_speed"]                        # degrees/s, the tool
 LIFT = SETTINGS["lift"]                                    # mm added to every target's z: 150 = a test run in the air, 0 = the real job
 COUNT = SETTINGS["count"]                                  # send only the first COUNT operations, 0 = all                                  # send only the first COUNT operations, 0 = all         # degrees/s, the tool never turns faster than this
 RRC_TURN_SPEED = 500                                       # degrees/s, fixed in RRC on the robot
-STORED_TOLERANCE = 1.0                                     # mm and degrees: robot's tool + work object vs data/settings.json
+STORED_TOLERANCE = 1.0    
+SWAP_Z = SETTINGS["swap_z"]                                # mm above the wall top (box z): the robot waits up here for a tool change                                 # mm and degrees: robot's tool + work object vs data/settings.json
 
 def load_operations():
     # the job, checked before connecting: every TCP on the robot, every target inside the box and above its floor
@@ -107,10 +108,16 @@ def run(abb, operations, log):
     tool, tcp, previous = TCPS[operations[0].TCP]["tool"], None, None
     motion = rrc.Motion.JOINT if JOINT_FIRST else rrc.Motion.LINEAR
     for number, operation in enumerate(operations, start=1):
-        # 1. Another tool: pause for a person to swap it. Another TCP: switch to it
+        # 1. Another tool: lift straight up to the swap height, then wait for "go" once a person has swapped it. Another TCP: switch to it
         if TCPS[operation.TCP]["tool"] != tool:
             tool = TCPS[operation.TCP]["tool"]
-            input(f"\nMount the {tool}, step away, then press Enter: ")
+            up = Frame([previous.point.x, previous.point.y, max(SWAP_Z, previous.point.z)], previous.xaxis, previous.yaxis)
+            speed, override = get_speed(previous, up, TRAVEL_SPEED)
+            abb.send(rrc.SetMaxSpeed(override, MAX_SPEED))
+            abb.send_and_wait(rrc.MoveToFrame(up, speed, rrc.Zone.FINE, rrc.Motion.LINEAR, rrc.FeedbackLevel.DONE), timeout=60)
+            previous = up
+            if input(f"\nTool change: mount the {tool}, step away, then type go: ").strip() != "go":
+                raise SystemExit(f"stopped at the tool change: nothing for the {tool} was sent")
         if operation.TCP != tcp:
             tcp = operation.TCP
             abb.send(rrc.SetTool(tcp))

@@ -241,16 +241,17 @@ class CarvePath(SandOperation):
     """
     TCP = "t_Carve"
 
-    def __init__(self, frame, stations, paths=None, closure=None, continuous=False, **kwargs):
+    def __init__(self, frame, stations, paths=None, closure=None, continuous=False, tcp="t_Carve", **kwargs):
         super().__init__(frame, **kwargs)
         # stations may come as objects (GH) or as dicts (out_operations.json)
         self.stations = [s if isinstance(s, CarveStation) else CarveStation.from_dict(s) for s in stations]
         self.paths = paths or [[] for s in self.stations[1:]]
         self.closure = closure or []
         self.continuous = continuous
+        self.TCP = tcp   # older job files without "tcp" carve with t_Carve
 
     def params(self):
-        return {"stations": [s.to_dict() for s in self.stations], "paths": self.paths, "closure": self.closure, "continuous": self.continuous}
+        return {"stations": [s.to_dict() for s in self.stations], "paths": self.paths, "closure": self.closure, "continuous": self.continuous, "tcp": self.TCP}
 
     def stays_in(self, a, b):
         # does the blade stay in the sand from station a to station b?
