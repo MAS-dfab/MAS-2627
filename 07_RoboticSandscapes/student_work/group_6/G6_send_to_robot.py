@@ -25,7 +25,7 @@ from G6_sand_operation import Sequence, load_tcps
 # region ===== JSON FILES LOCATIONS =====
 HERE = os.path.dirname(__file__)
 CONFIG_FILE = os.path.join(HERE, "G6_config.json")
-OPERATIONS_FILE = os.path.join(HERE, "data", "G6_out_operations_tunnels.json")
+OPERATIONS_FILE = os.path.join(HERE, "data", "G6_out_operation_tunnel.json")
 
 # endregion
 
