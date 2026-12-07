@@ -15,7 +15,7 @@ import Grasshopper
 import G6_ur10e_sim_weijiun as ur10e_sim
 import G6_sand_path_weijiun as sand_path
 
-VERSION = 7                  # bump when Sim changes, so cached Sims and the conduit are rebuilt
+VERSION = 8                  # bump when Sim changes, so cached Sims and the conduit are rebuilt
 NEAR_LIMIT_DEG = 10.0        # joint closer than this to its limit = warning
 SINGULAR_DEG = 5.0           # wrist A5 / elbow A3 within this of 0 or 180 deg = singular
 SHOULDER_MM = 250.0          # wrist centre closer than this to the base axis = shoulder singularity (UR d4 = 174)
@@ -354,8 +354,8 @@ def timeline(show, sim, i):
 # ---------------------------------------------------------------- course workflow: Sequence (sand_operation) -> Sim
 # sim-only placeholder for where the box sits in front of the robot, used while config.json still has the
 # placeholder wobj (0,0,0 / 100,0,0 / 0,100,0). From the photo, NOT measured. Never written to config.json.
-# 2026-12-01: fitted to the 4 corners of the right compartment (left tooth tip, shovel turned 180 deg), box top z 83.5
-SIM_WOBJ_PLACEHOLDER = ((537.7, -973.4, 83.5), (538.2, -373.4, 83.5), (137.7, -973.1, 83.5))
+# 2026-12-01: copy of the measured wobj in G6_config.json (TCP Sand_01), only a fallback if the config is reset
+SIM_WOBJ_PLACEHOLDER = ((581.47, -1046.06, 85.72), (589.22, -448.10, 82.43), (181.28, -1045.00, 82.41))
 TOOL_TURN_DEG = 180.0        # the shovel is mounted turned 180 deg about the flange z-axis vs config.json / the obj
 
 
@@ -390,15 +390,20 @@ def _turned(plane):
     return p
 
 
-def solve_sequence(sequence, config, tool_mesh, obstacles=None, every=1, seed=None):
+def solve_sequence(sequence, config, tool_mesh, obstacles=None, every=1, seed=None, tool_tcp=None, turn_deg=TOOL_TURN_DEG):
     """sand_operation.Sequence (frames in the box frame) -> Sim placed in the box frame.
-    Each frame uses the TCP of its operation class. Returns (sim, wobj_is_placeholder)."""
+    Each frame uses the TCP of its operation class, or tool_tcp (rg.Plane, flange coords) for every frame if given.
+    turn_deg turns the TCP and the tool mesh about the flange z-axis (shovel 180, spiral tool 0).
+    Returns (sim, wobj_is_placeholder)."""
+    turn = rg.Transform.Rotation(math.radians(turn_deg), rg.Vector3d.ZAxis, rg.Point3d.Origin)
     targets, tools, labels = [], [], []
     for op in sequence.operations:
         frames = op.get_frames()
         for k, f in enumerate(frames):
             targets.append(_plane(f))
-            tools.append(_turned(_plane(op.TCP)))
+            tcp = rg.Plane(tool_tcp) if tool_tcp is not None else _plane(op.TCP)
+            tcp.Transform(turn)
+            tools.append(tcp)
             labels.append("%s %d/%d" % (op.__class__.__name__, k + 1, len(frames)))
     if not targets:
         return None, True
@@ -409,7 +414,7 @@ def solve_sequence(sequence, config, tool_mesh, obstacles=None, every=1, seed=No
     for g in (tool_mesh or []):
         if isinstance(g, (rg.Mesh, rg.Brep)):
             g = g.Duplicate()
-            g.Transform(_turn_xf())   # the real shovel sits turned on the flange, like its TCP
+            g.Transform(turn)         # the real tool sits turned on the flange, like its TCP
             geo.append(g)
     sig = (VERSION, "seq", str(base), tuple(str(t) for t in tools), len(geo), tuple(seed),
            tuple((round(p.OriginX, 2), round(p.OriginY, 2), round(p.OriginZ, 2),

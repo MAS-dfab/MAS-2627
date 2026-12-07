@@ -8,44 +8,50 @@ from compas.geometry import Vector
 
 import compas_urc as urc
 
-# Test of the whole chain WITHOUT a measured wobj: GH save -> data/out_operations.json -> config.json TCPs
+# Test of the whole chain: GH save -> data/out_operations.json -> G6_config.json (TCPs, wobj)
 # -> wobj transform -> compas_urc -> robot. Same steps as G6_send_to_robot.py, with three safety changes:
-#   1. the sand-box origin (wobj) = where the TCP is NOW (jog the robot to a free spot in the air first)
-#   2. every frame is lifted by Z_OFFSET (mm) on top of that, so nothing reaches the sand or the table
-#   3. only the first MAX_OPERATIONS operations are sent
-# It prints every target and waits for Enter before anything moves.
+#   1. every frame is lifted by Z_OFFSET (mm), so nothing reaches the sand or the table
+#   2. only the first MAX_OPERATIONS operations are sent
+#   3. it prints every target and waits for Enter before anything moves
 # Run:  & "C:\ProgramData\miniconda3\envs\mas26_t1\python.exe" G6_send_test_weijiun.py
 
 GROUP_DIR = os.path.join(os.path.dirname(__file__), "..")
 sys.path.insert(0, GROUP_DIR)
-import G6_send_to_robot as send     # the group script: load_config, load_sequence, wobj_to_robot_base
+sys.path.insert(0, os.path.join(GROUP_DIR, "src"))
+import G6_send_to_robot as send     # the group script: load_sequence, wobj_to_robot_base
 
-from sand_operation import load_tcps
+from sand_operation import OPERATIONS
+from G6_config_weijiun import CONFIG_FILE, load_config, set_tcps, wobj_frame
+from G6_orbit_operation_weijiun import Orbit
+OPERATIONS["Orbit"] = Orbit         # pattern letter O (cone tool), so load_sequence can rebuild it from the JSON
+from G6_insert_operation_weijiun import Insert
+OPERATIONS["Insert"] = Insert       # pattern letter I (tool in at an angle)
+from G6_insert_operation_weijiun import Hook
+OPERATIONS["Hook"] = Hook           # pattern letter H (hook tool: in, A6 turn, out)
+from G6_tools_weijiun import TOOL_FILE, get_tool, load_tool_a6, load_tool_index
 
-IP_ADDRESS = "169.254.10.10"  # config.json still has the placeholder 192.168.10.10
 Z_OFFSET = 0.0                # mm, extra lift here; 0 = heights come only from GH (level = sand -55, z lift slider)
 MAX_OPERATIONS = None         # None = every operation of the sequence; a number = only the first ones
 ACCEL = 100.0                 # mm/s2
 
-# test wobj, until the real one is measured into config.json (robot base, mm):
-# 2026-12-01 the box turned 90 deg with the divider. The 4 corners of the RIGHT compartment (275 wide) were touched
-# with the left tooth tip of the shovel (turned 180 deg on the flange); a box frame was fitted to them (max error 4 mm).
-# Box top = z 83.5. Box x (600 side) = robot base +Y, box y (400 side) = base -X. The left compartment (300) is
-# assumed to be on the far side from the robot (more negative base Y), so the box origin is at the far corner.
-TEST_WOBJ_ORIGIN = [537.7, -973.4, 83.5]     # box corner x = 0, y = 0 (far end, left compartment)
-TEST_WOBJ_XAXIS = [538.2, -373.4, 83.5]      # along the long side (600), toward the robot
-TEST_WOBJ_XYPOINT = [137.7, -973.1, 83.5]    # along the short side (400)
 USE_TCP_NOW = False           # True = old test: box origin = where the TCP is now
-TOOL_TURN_DEG = 180.0         # degrees, turns every TCP about the flange z-axis (shovel mounted 180 deg turned vs config.json)
 
+# the tool head is picked in GH (value list all_tool_mesh) and saved with the operations:
+# data/G6_tool_weijiun.json -> index in ALL_TOOL_MESH (src/G6_tools_weijiun.py): 0 shovel, 1 spiral ...
 
 def main():
-    load_tcps(send.CONFIG_FILE)              # each operation class gets its TCP from config.json
+    config = load_config()                   # G6_config.json: robot_ip, wobj (measured 2026-12-01), tcp
+    set_tcps(config, OPERATIONS)             # each operation class gets its TCP from G6_config.json
+    tool = get_tool(load_tool_index())       # the tool saved by GH
+    a6 = load_tool_a6()                      # degrees, the tool spun about its own axis (GH slider a6)
+    tool.set_tcps(OPERATIONS, a6)            # one-TCP tools give their TCP to every operation; a6 spins every TCP
+    turn = tool.turn                         # degrees about the flange z-axis (shovel 180, spiral 0)
     sequence = send.load_sequence()          # data/out_operations.json, written by save in GH
     operations = sequence.operations[:MAX_OPERATIONS]
-    print(send.load_config()["group"], sequence, "-> testing", len(operations), "operations")
+    print(config["group"], sequence, "-> testing", len(operations), "operations")
+    print("config:", CONFIG_FILE)
 
-    ur = urc.URClient(IP_ADDRESS, frequency=125)
+    ur = urc.URClient(config["robot_ip"], frequency=125)
     ur.connect()
     try:
         now = ur.send_and_wait(urc.GetFrame())
@@ -53,11 +59,12 @@ def main():
             # old test wobj: the box origin is where the TCP is now, box axes = robot base axes
             wobj = Frame(now.point, [1, 0, 0], [0, 1, 0])
         else:
-            # test wobj from the jogged points (same as Frame.from_points in G6_send_to_robot.py)
-            wobj = Frame.from_points(Point(*TEST_WOBJ_ORIGIN), Point(*TEST_WOBJ_XAXIS), Point(*TEST_WOBJ_XYPOINT))
+            # measured wobj from G6_config.json (same as Frame.from_points in G6_send_to_robot.py)
+            wobj = wobj_frame(config)
         lift = Vector(0, 0, Z_OFFSET)
-        print("test wobj:", wobj)
-        print("tool turn about flange z: {:.0f} deg (A6 at the first target should match the photo pose, about 34 deg)".format(TOOL_TURN_DEG))
+        print("wobj from G6_config.json:", wobj)
+        print("tool {} from {}: {}, a6 {:.0f} deg, Compaction TCP z {:.2f} mm".format(
+            load_tool_index(), TOOL_FILE, tool, a6, OPERATIONS["Compaction"].TCP.point.z))
 
         # every target in robot base coordinates, printed before anything moves
         targets = []
@@ -78,10 +85,10 @@ def main():
         for operation, target in targets:
             if operation.TCP != tool:   # the tool changes between compaction and excavation: set its TCP first
                 tool = operation.TCP
-                # the TCP turned about the flange z-axis, so the shovel faces the other way on the robot
-                turned = tool.rotated(math.radians(TOOL_TURN_DEG), [0, 0, 1], [0, 0, 0])
-                ur.send(urc.SetTool(urc.Tool(turned, name=operation.__class__.__name__)))
-            ur.send(urc.MoveToFrame(target, operation.speed, ACCEL, 0.0, urc.Motion.LINEAR))
+                # the TCP turned about the flange z-axis (tool.turn: shovel 180 deg, spiral 0 deg)
+                turned = tool.rotated(math.radians(turn), [0, 0, 1], [0, 0, 0])
+                ur.send(urc.SetTool(urc.Tool(turned, name="{}_{}".format(tool.name, operation.__class__.__name__))))
+            ur.send(urc.MoveToFrame(target, operation.speed, ACCEL, 0.0, urc.Motion.PROCESS))
 
         # wait in 1 s steps (like G6_send_to_robot.py): a wait without timeout cannot be stopped with Ctrl+C on Windows
         while True:
