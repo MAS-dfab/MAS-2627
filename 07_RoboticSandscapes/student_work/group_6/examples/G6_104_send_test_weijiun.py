@@ -13,22 +13,20 @@ import compas_urc as urc
 #   1. every frame is lifted by Z_OFFSET (mm), so nothing reaches the sand or the table
 #   2. only the first MAX_OPERATIONS operations are sent
 #   3. it prints every target and waits for Enter before anything moves
-# Run:  & "C:\ProgramData\miniconda3\envs\mas26_t1\python.exe" G6_send_test_weijiun.py
+# Run:  & "C:\ProgramData\miniconda3\envs\mas26_t1\python.exe" G6_104_send_test_weijiun.py
 
 GROUP_DIR = os.path.join(os.path.dirname(__file__), "..")
 sys.path.insert(0, GROUP_DIR)
 sys.path.insert(0, os.path.join(GROUP_DIR, "src"))
 import G6_send_to_robot as send     # the group script: load_sequence, wobj_to_robot_base
 
-from sand_operation import OPERATIONS
-from G6_config_weijiun import CONFIG_FILE, load_config, set_tcps, wobj_frame
-from G6_orbit_operation_weijiun import Orbit
+from G6_sand_operation import OPERATIONS   # same dict as G6_send_to_robot.py uses
+from G6_setup_weijiun import CONFIG_FILE, load_config, set_tcps, wobj_frame
+from G6_operations_weijiun import Orbit, Insert, Hook
 OPERATIONS["Orbit"] = Orbit         # pattern letter O (cone tool), so load_sequence can rebuild it from the JSON
-from G6_insert_operation_weijiun import Insert
 OPERATIONS["Insert"] = Insert       # pattern letter I (tool in at an angle)
-from G6_insert_operation_weijiun import Hook
 OPERATIONS["Hook"] = Hook           # pattern letter H (hook tool: in, A6 turn, out)
-from G6_tools_weijiun import TOOL_FILE, get_tool, load_tool_a6, load_tool_index
+from G6_setup_weijiun import TOOL_FILE, get_tool, load_tool_a6, load_tool_index
 
 Z_OFFSET = 0.0                # mm, extra lift here; 0 = heights come only from GH (level = sand -55, z lift slider)
 MAX_OPERATIONS = None         # None = every operation of the sequence; a number = only the first ones
@@ -37,9 +35,9 @@ ACCEL = 100.0                 # mm/s2
 USE_TCP_NOW = False           # True = old test: box origin = where the TCP is now
 
 # the tool head is picked in GH (value list all_tool_mesh) and saved with the operations:
-# data/G6_tool_weijiun.json -> index in ALL_TOOL_MESH (src/G6_tools_weijiun.py): 0 shovel, 1 spiral ...
+# data/G6_tool_weijiun.json -> index in ALL_TOOL_MESH (src/G6_setup_weijiun.py): 0 shovel, 1 spiral ...
 
-def main():
+if __name__ == "__main__":
     config = load_config()                   # G6_config.json: robot_ip, wobj (measured 2026-12-01), tcp
     set_tcps(config, OPERATIONS)             # each operation class gets its TCP from G6_config.json
     tool = get_tool(load_tool_index())       # the tool saved by GH
@@ -102,9 +100,3 @@ def main():
     except KeyboardInterrupt:
         ur.abort()
         print("aborted")
-
-
-if __name__ == "__main__":
-    main()
-
-

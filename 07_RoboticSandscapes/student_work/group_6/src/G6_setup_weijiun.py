@@ -1,21 +1,60 @@
 import json
 import math
 import os
+import re
 
 from compas.geometry import Frame
+from compas.geometry import Point
 from compas.geometry import Rotation
 from compas.geometry import Transformation
+from compas.geometry import Vector
 
-# All tool heads, by index = order of the meshes in the GH parameter "all_tool_mesh" (shovel = 0).
-# Pick the index in GH with the value list "tool_index". save in SandOperations writes it to data/G6_tool_weijiun.json,
-# G6_send_test_weijiun.py reads it from there, so GH and the robot always use the same tool.
-# New tool: add its mesh at the end of all_tool_mesh, one ToolHead at the end of ALL_TOOL_MESH, one item in tool_index.
+# Setup for my scripts and GH components: the shared config (wobj, TCPs) and the tool heads.
+# (Merged 2026-12-07 from G6_config_weijiun.py and G6_tools_weijiun.py.)
+
+# region ===== CONFIG =====
+# Reads group_6/G6_config.json for my scripts and GH components (the file is shared: only read here, never written).
+# A "_note" written with triple quotes is not valid JSON, so it is turned into a normal one-line string first.
 
 GROUP_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CONFIG_FILE = os.path.join(GROUP_DIR, "G6_config.json")
+
+
+def load_config(path=CONFIG_FILE):
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    # """ ... """ -> "..." on one line
+    text = re.sub(r'"""(.*?)"""', lambda m: json.dumps(" ".join(m.group(1).split())), text, flags=re.S)
+    return json.loads(text)
+
+
+def wobj_frame(config):
+    # box frame in robot base coordinates, same as Frame.from_points in G6_send_to_robot.py
+    w = config["wobj"]
+    return Frame.from_points(Point(*w["origin"]), Point(*w["xaxis"]), Point(*w["xypoint"]))
+
+
+def set_tcps(config, operations):
+    # same as load_tcps in sand_operation.py, but from the config dict: each operation class gets its TCP
+    # classes without a TCP in the config (Orbit, cone tool) keep their own
+    for name, operation_class in operations.items():
+        if name not in config["tcp"]:
+            continue
+        tcp = config["tcp"][name]
+        operation_class.TCP = Frame(Point(*tcp["point"]), Vector(*tcp["xaxis"]), Vector(*tcp["yaxis"]))
+
+# endregion
+
+# region ===== TOOLS =====
+# All tool heads, by index = order of the meshes in the GH parameter "all_tool_mesh" (shovel = 0).
+# Pick the index in GH with the value list "tool_index". save in SandOperations writes it to data/G6_tool_weijiun.json,
+# G6_104_send_test_weijiun.py reads it from there, so GH and the robot always use the same tool.
+# New tool: add its mesh at the end of all_tool_mesh, one ToolHead at the end of ALL_TOOL_MESH, one item in tool_index.
+
 TOOL_FILE = os.path.join(GROUP_DIR, "data", "G6_tool_weijiun.json")
 
 # the meshes in all_tool_mesh stand in a row in Rhino: flange centre of mesh k at x = ROW_X + ROW_STEP * k, y = ROW_Y, z = 0,
-# tool along +z (down when mounted). Checked on the spiral (= tools/G6_spiral_tool_weijiun.obj) and the shovel (= tools/shovel_tool.obj).
+# tool along +z (down when mounted). Checked on the spiral (= mesh 1 in all_tool_mesh, GH/G6_design_weijiun.ghx) and the shovel (= tools/shovel_tool.obj).
 ROW_X = -73.795 - 160.0   # mm, index 0 would be here; the shovel (index 0) stands at the end of the row instead
 ROW_STEP = 160.0
 ROW_Y = -446.085
@@ -137,3 +176,5 @@ def load_tool_a6(path=TOOL_FILE):
         return 0.0
     with open(path) as f:
         return json.load(f).get("a6", 0.0)
+
+# endregion

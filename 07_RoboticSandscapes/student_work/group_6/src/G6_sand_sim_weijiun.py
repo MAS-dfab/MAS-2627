@@ -1,6 +1,6 @@
 """Solver + player helpers for the sand_scape robot simulation (same split as the 05_3DP UR5 sim).
 
-Solver component : Sim = sand_sim.solve(...)   (IK for every target + collision check, cached)
+Solver component : Sim = sand_sim.solve_sequence(...)   (IK for every frame + collision check, cached)
 Player component : sand_sim.Player state, slider fit, Play, viewport timeline (a DisplayConduit, so it shows even
                    while the component preview is off and the geometry is drawn by the Custom Previews).
 """
@@ -13,7 +13,6 @@ import System.Drawing as sd
 import Grasshopper
 
 import G6_ur10e_sim_weijiun as ur10e_sim
-import G6_sand_path_weijiun as sand_path
 
 VERSION = 8                  # bump when Sim changes, so cached Sims and the conduit are rebuilt
 NEAR_LIMIT_DEG = 10.0        # joint closer than this to its limit = warning
@@ -200,42 +199,6 @@ class Sim(object):
         name = self.collisions[i].split(" / ")[0]
         parts, _ = self.parts(i)
         return [g for n, g in parts if n == name]
-
-
-def solve(targets_in, box_plane, base, disc_d, tool_plane=None, tool_mesh=None, seed=None,
-          obstacles=None, collision=True, every=5):
-    base = base or rg.Plane.WorldXY
-    dd = float(disc_d) if disc_d else 40.0
-    tamper_geo, off = ur10e_sim.tamper(rg.Plane.WorldXY, disc_d=dd)
-    if not isinstance(tool_plane, rg.Plane):
-        tool_plane = rg.Plane(rg.Point3d(0, 0, off), rg.Vector3d.XAxis, rg.Vector3d.YAxis)
-    tool_geo = [g for g in (tool_mesh or []) if isinstance(g, (rg.Mesh, rg.Brep))] or tamper_geo
-    seed = [float(v) for v in seed][:6] if seed and len(seed) >= 6 else SEED
-    if targets_in:
-        tg, pts, labels = sand_path.from_input(targets_in, box_plane)
-        source = "user"
-    else:
-        tg, pts, labels = sand_path.example_strips(box_plane)
-        source = "example"
-    if not tg:
-        return None
-    sig = (VERSION, source, str(base), str(tool_plane), dd, len(tool_mesh or []), tuple(seed),
-           tuple((round(p.OriginX, 2), round(p.OriginY, 2), round(p.OriginZ, 2),
-                  round(p.ZAxis.Z, 4), round(p.XAxis.X, 4)) for p in tg))
-    cache = sc.sticky.get("sand_sim_solve")
-    if cache and cache[0] == sig:
-        sim = cache[1]
-    else:
-        sim = Sim(tg, labels, pts, base, tool_plane, tool_geo, seed, source)
-        sc.sticky["sand_sim_solve"] = (sig, sim)
-        sc.sticky.pop("sand_sim_coll", None)
-    obstacles = [g for g in (obstacles or []) if g is not None] if collision else []
-    meshes = [_mesh(g) for g in obstacles]
-    csig = (id(sim), int(every or 1), tuple(str(m.GetBoundingBox(True)) for m in meshes if m is not None))
-    if sc.sticky.get("sand_sim_coll") != csig:
-        sim.check_collisions(obstacles, every or 1)
-        sc.sticky["sand_sim_coll"] = csig
-    return sim
 
 
 # ---------------------------------------------------------------- player: slider fit, play, timeline
