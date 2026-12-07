@@ -19,6 +19,7 @@ class SandOperation:
             safe_height: float, mm, how far above the frame the tool approaches and leaves
     """
     TCP = None  # the tcp, a frame in flange coordinates; each subclass gets its own from config.json (load_tcps)
+    TCP_NAME = None
 
     def __init__(self, frame, speed=20.0, force_limit=None, safe_height=50.0):
         self.frame = frame              # where the operation happens, in the sand-box frame
@@ -71,6 +72,7 @@ class SandOperation:
 # region ===== OPERATIONS / INHERITANCE =====
 class Compaction(SandOperation):
     """Presses the flat head of the shovel straight down into the sand and lifts it out again."""
+    TCP_NAME = "flat"
 
     def __init__(self, frame, depth=20.0, **kwargs):
         super().__init__(frame, **kwargs)
@@ -85,6 +87,7 @@ class Compaction(SandOperation):
 
 class Excavation(SandOperation):
     """Pushes the teeth in, drags the bucket along the frame x-axis, then scoops (tilts back) and lifts out."""
+    TCP_NAME = "teeth"
 
     def __init__(self, frame, depth=20.0, length=60.0, scoop_angle=30.0, **kwargs):
         super().__init__(frame, **kwargs)
@@ -103,6 +106,7 @@ class Excavation(SandOperation):
 
 class Entry(SandOperation):
     """Enters the box: down the slope, drags flat, ends at self.frame (start of the design line)."""
+    TCP_NAME = "teeth"
 
     def __init__(self, frame, depth=20.0, length=30.0, embankment_angle=30.0, scoop_angle=30.0, **kwargs):
         super().__init__(frame, **kwargs)
@@ -125,6 +129,7 @@ class Entry(SandOperation):
 
 class Exit(SandOperation):
     """Leaves the box: starts at self.frame (end of the design line), drags flat, scoops, climbs the slope."""
+    TCP_NAME = "teeth"
 
     def __init__(self, frame, depth=20.0, length=30.0, embankment_angle=30.0, scoop_angle=30.0, throw_angle=30.0, **kwargs):
         super().__init__(frame, **kwargs)
@@ -149,6 +154,7 @@ class Exit(SandOperation):
 
 class Stamp(SandOperation):
     """Presses the flat head of the shovel straight down into the sand and lifts it out again."""
+    TCP_NAME = "flat"
 
     def __init__(self, frame, depth_stamp=5.0, scoop_angle=30.0, **kwargs):
         super().__init__(frame, **kwargs)
@@ -166,11 +172,18 @@ class Stamp(SandOperation):
 
 class Tunnel(SandOperation):
     """Positions the tool with angle, Enters the sand in angle, Drills the tunnel while rotating to flat tool and in own axis, Exits the tunnel in reverse"""
-    
+    TCP_NAME = "drill_S115_A70_bighead"
+
     TWIST = 15.0
-    TURNS = 1
-    RAMP_STEPS = 4
-    DRILL_STEPS = 4
+    TURNS = 3
+    RAMP_STEPS = 24
+    DRILL_STEPS = 12
+    FUNNEL = 20
+    FUNNEL_WAVES = 6
+    RISE = 2.5
+    WIGGLE = 4.0
+    WIGGLE_EVERY = 4
+    BEAD_TWIST = 15.0
 
     def __init__(self, frame, depth=30.0, entry_angle=30.0, tool_angle=30.0, length=50.0, wall_thickness=10.0, **kwargs):
         super().__init__(frame, **kwargs)
@@ -186,16 +199,37 @@ class Tunnel(SandOperation):
 
     def tunnel_ends(self):
         x, z = self.frame.xaxis, self.frame.zaxis
-        end = self.frame.translated(x * -self.wall_thickness + z * self.depth)
-        start = end.translated(x * -self.length)
+        # Start at mouth of the tunnel
+        start = self.frame.translated(x * self.run + z * self.depth)     # foot of the ramp = start of the tunnel
+        end = start.translated(x * self.length)                          # end of the tunnel (before the rise)
+        # Start at end of the tunnel
+        # end = self.frame.translated(x * -self.wall_thickness + z * self.depth)
+        # start = end.translated(x * -self.length)
         return start, end
 
     def twisted(self, f, t, axis):
         angle = self.TWIST * math.sin(2 * math.pi * self.TURNS * t)
         return f.rotated(math.radians(angle), axis, f.point)
 
-    def entry_frames(self, steps=4):
-        x, z = self.frame.xaxis, self.frame.zaxis
+    def bead(self, f, arm, side):
+        g = f.translated(self.frame.yaxis * side * self.WIGGLE)
+        bead = g.rotated(math.radians(side * self.BEAD_TWIST), arm, g.point)
+        return bead
+
+    def vent(self, **kwargs):
+        _, end = self.tunnel_ends()
+        surface = end.translated(self.frame.zaxis * -self.depth)
+        ventilation = Vent(Frame(surface.point, self.frame.xaxis, self.frame.yaxis), depth = self.depth - self.RISE, **kwargs)
+        return ventilation
+
+    def mark(self, **kwargs):
+        _, end = self.tunnel_ends()
+        surface = end.translated(self.frame.zaxis * -self.depth)
+        mark_crosses = Mark(Frame(surface.point, self.frame.xaxis, self.frame.yaxis), **kwargs)
+        return mark_crosses
+
+    def entry_frames(self):
+        x, y, z = self.frame.xaxis, self.frame.yaxis, self.frame.zaxis
         bottom_frame, _ = self.tunnel_ends()                                        # foot of the slope
         ramp = x * self.run + z * self.depth                                        # vector top-bottom
         top_frame = bottom_frame.translated(ramp * -1)                              # top of the slope
@@ -206,31 +240,94 @@ class Tunnel(SandOperation):
         ramp_frames = []
         for i in range(1, self.RAMP_STEPS + 1):
             t = i / self.RAMP_STEPS
-            f = top_frame.translated(ramp * t)
+            side = self.FUNNEL * (1 - t) ** 2 * math.sin(2 * math.pi * self.FUNNEL_WAVES * t)
+            f = top_frame.translated(ramp * t + y * side)                            # down the ramp + sideways
             f_rotated = self.twisted(f, t, arm)
             ramp_frames.append(f_rotated)
         return [top_frame] + ramp_frames
 
-    def drill_frames(self, steps=4):
+    def drill_frames(self):
         x, y, z = self.frame.xaxis, self.frame.yaxis, self.frame.zaxis
         bottom_frame, _ = self.tunnel_ends()
 
         frames = []
         for i in range(1, self.DRILL_STEPS + 1): 
             t = i / self.DRILL_STEPS                                               # 0-1 remap tunnel distance  
-            f = bottom_frame.translated(x * self.length * t)                       # frames across length until end of the tunnel
+            f = bottom_frame.translated(x * self.length * t + z * (-self.RISE * t))# frames across length until end of the tunnel
             f_tilted = f.rotated(math.radians(self.tool_angle * t), y, f.point)    # tip of the tool at each point, tool tilts 0-30 in y (until is horizontal)
 
             a = math.radians(self.tool_angle * (1-t))
             arm = x * math.cos(a) + z * math.sin(a)                                # twist axis now
             f_twisted = self.twisted(f_tilted, t, arm)
             frames.append(f_twisted)
+
+            if i % self.WIGGLE_EVERY == 0:
+                for side in (-1,0,1,0):
+                    frames.append(self.bead(f_twisted, arm, side))
         return frames
 
     def get_frames(self):
         seq_entry = self.entry_frames() + self.drill_frames()
         seq_exit = list(reversed(seq_entry))[1:]
         return [self.above(seq_entry[0])] + seq_entry + seq_exit + [self.above(seq_exit[-1])]
+
+class Vent(SandOperation):
+    """Pokes a vertical vent from above the sand column into the end of a tunnel"""
+    TCP_NAME = "needle"
+
+    def __init__(self, frame, depth=20.0, **kwargs):
+        super().__init__(frame, **kwargs)
+        self.depth = depth
+
+    def params(self):
+        return {"depth": self.depth}
+
+    def get_frames(self):
+        bottom = self.frame.translated(self.frame.zaxis * self.depth)
+        return [self.above(self.frame), bottom, self.above(self.frame)]
+
+class Mark(SandOperation):
+    """Scratches a cross on the sand surface: where a sand column goes"""
+    TCP_NAME = "needle"
+
+    def __init__(self, frame, mark_size=30.0, mark_depth=2.0, **kwargs):
+        super().__init__(frame, **kwargs)
+        self.mark_size = mark_size
+        self.mark_depth = mark_depth
+
+    def params(self):
+        return {"mark_size": self.mark_size, "mark_depth": self.mark_depth}
+
+    def get_frames(self):
+        x, y, z = self.frame.xaxis, self.frame.yaxis, self.frame.zaxis
+        frames = []
+        for axis in (x,y):
+            a = self.frame.translated(axis * -self.mark_size + z * self.mark_depth)
+            b = self.frame.translated(axis * self.mark_size + z * self.mark_depth)
+            frames += [self.above(a), a, b, self.above(b)]
+        return frames
+
+class Level(SandOperation):
+    """Presses the flat 80*80 foot down to the target level and lifts it"""
+    TCP_NAME = "leveler"
+
+    def get_frames(self):
+        return [self.above(self.frame), self.frame.copy(), self.above(self.frame)]
+
+class Screed(SandOperation):
+    """Drags the flat foot along x at the target level: cuts off what sticks out"""
+    TCP_NAME = "leveler"
+
+    def __init__(self, frame, length=500.0, **kwargs):
+        super().__init__(frame, **kwargs)
+        self.length = length
+
+    def params(self):
+        return {"length": self.length}
+
+    def get_frames(self):
+        end = self.frame.translated(self.frame.xaxis * self.length)
+        return [self.above(self.frame), self.frame.copy(), end, self.above(end)]
 
 # endregion
 
@@ -242,7 +339,11 @@ OPERATIONS = {
     "Entry": Entry,
     "Exit": Exit,
     "Stamp": Stamp,
-    "Tunnel": Tunnel
+    "Tunnel": Tunnel,
+    "Vent": Vent,
+    "Mark": Mark,
+    "Level": Level,
+    "Screed": Screed
 }
 
 # endregion
@@ -285,11 +386,14 @@ class Sequence:
 
 # region ===== OPERATIONS ASSIGNMENT TO FRAMES =====
 def load_tcps(config_path):
+    # gives each operation class the TCP of the tool part it uses (its TCP_NAME)
     # reads the TCP frames from config.json and gives each operation class its own TCP
     # config.json: "tcp": {"Compaction": {"point": [...], "xaxis": [...], "yaxis": [...]}, "Excavation": {...}}
     tcps = json_load(config_path)["tcp"]
     for name, operation_class in OPERATIONS.items():
-        tcp = tcps[name]
+        if operation_class.TCP_NAME not in tcps:
+            raise KeyError(f"{name}.TCP_NAME = {operation_class.TCP_NAME!r} is not in config.json 'tcp'")
+        tcp = tcps[operation_class.TCP_NAME]
         operation_class.TCP = Frame(Point(*tcp["point"]), Vector(*tcp["xaxis"]), Vector(*tcp["yaxis"]))
 
 # endregion
