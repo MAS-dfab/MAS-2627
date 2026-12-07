@@ -21,7 +21,7 @@ HERE = os.path.dirname(__file__)
 CONFIG_FILE = os.path.join(HERE, "config.json")
 OPERATIONS_FILE = os.path.join(HERE, "data", "out_operations.json")
 
-ACCEL = 100.0   # mm/s2
+ACCEL = 300.0   # mm/s2
 
 
 def load_config():

@@ -17,7 +17,7 @@ class SandOperation:
     """
     TCP = None  # the tool centre point, a frame in flange coordinates; each subclass gets its own from config.json (load_tcps)
 
-    def __init__(self, frame, speed=20.0, force_limit=None, safe_height=50.0):
+    def __init__(self, frame, speed=25.0, force_limit=None, safe_height=50.0):
         self.frame = frame              # where the operation happens, in the sand-box frame
         self.speed = speed              # mm/s
         self.force_limit = force_limit  # N; None = position only
@@ -91,11 +91,18 @@ class Excavation(SandOperation):
     def params(self):
         return {"depth": self.depth, "length": self.length, "scoop_angle": self.scoop_angle}
 
+    # def get_frames(self):
+    #     enter_frame = self.frame.translated(self.frame.zaxis * self.depth)
+    #     drag_frame = enter_frame.translated(self.frame.xaxis * self.length)
+    #     scoop_frame = drag_frame.rotated(math.radians(self.scoop_angle), drag_frame.yaxis, drag_frame.point)
+    #     return [self.above(self.frame), enter_frame, drag_frame, scoop_frame, self.above(scoop_frame)]
     def get_frames(self):
         enter_frame = self.frame.translated(self.frame.zaxis * self.depth)
         drag_frame = enter_frame.translated(self.frame.xaxis * self.length)
         scoop_frame = drag_frame.rotated(math.radians(self.scoop_angle), drag_frame.yaxis, drag_frame.point)
-        return [self.above(self.frame), enter_frame, drag_frame, scoop_frame, self.above(scoop_frame)]
+        lifted_frame = self.above(scoop_frame)
+        release_frame = lifted_frame.rotated(math.radians(-self.scoop_angle), lifted_frame.yaxis, lifted_frame.point)
+        return [self.above(self.frame), enter_frame, drag_frame, scoop_frame, lifted_frame, release_frame]
 
 
 # every operation type that from_dict can rebuild; add new subclasses here
