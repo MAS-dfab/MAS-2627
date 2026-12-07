@@ -17,11 +17,11 @@ ROOT = HERE if os.path.isdir(os.path.join(HERE, "data")) else os.path.dirname(HE
 sys.path.insert(0, os.path.join(HERE, "src"))
 from sand_operation_abb import Sequence, CarvePath
 
-SETTINGS = json_load(os.path.join(ROOT, "data", "settings.json"))
-JOB = os.path.join(ROOT, "data", "out_operations.json")
-LOGS = os.path.join(ROOT, "data", "logs")                  # one CSV file per run
-WOBJ = SETTINGS["wobj"]["name"]
-TCPS = SETTINGS["tcps"]
+SETTINGS = json_load(os.path.join(ROOT, "data", "settings.json"))   # settings.json is the master settings/config file
+JOB = os.path.join(ROOT, "data", "out_operations_1.json")           # change this file name for a new exported json
+LOGS = os.path.join(ROOT, "data", "logs")                           # one CSV file per run
+WOBJ = SETTINGS["wobj"]["name"]                             
+TCPS = SETTINGS["tcps"]                                     
 BOX = SETTINGS["box"]
 
 ONE_MOVE = SETTINGS["one_move"]                            # True: wait for every move, False: send a whole operation at once
@@ -32,12 +32,14 @@ DRAG_ZONE = getattr(rrc.Zone, SETTINGS["drag_zone"])       # rounds off carving 
 ACCEL = SETTINGS["accel"]                                  # % of the robot's maximum (not mm/s2)
 MAX_SPEED = SETTINGS["max_speed"]                          # mm/s
 TURN_SPEED = SETTINGS["turn_speed"]                        # degrees/s, the tool never turns faster than this
+LIFT = SETTINGS["lift"]                                    # mm added to every target's z: 150 = a test run in the air, 0 = the real job
+COUNT = SETTINGS["count"]                                  # send only the first COUNT operations, 0 = all                                  # send only the first COUNT operations, 0 = all         # degrees/s, the tool never turns faster than this
 RRC_TURN_SPEED = 500                                       # degrees/s, fixed in RRC on the robot
 STORED_TOLERANCE = 1.0                                     # mm and degrees: robot's tool + work object vs data/settings.json
 
 def load_operations():
     # the job, checked before connecting: every TCP on the robot, every target inside the box and above its floor
-    operations = Sequence.from_dict(json_load(JOB)).operations
+    operations = Sequence.from_dict(json_load(JOB)).operations[:COUNT or None]
     if not operations:
         raise SystemExit("out_operations.json has no operations")
     for i, operation in enumerate(operations):
@@ -66,7 +68,7 @@ def robot_moves(operation):
             zone = DRAG_ZONE          # the blade carries on through the sand to the next target
         else:
             zone = rrc.Zone.FINE      # stop exactly: hover points, presses
-        moves.append((frame, speed, zone))
+        moves.append((frame.translated([0, 0, LIFT]), speed, zone))
     return moves
 
 
@@ -141,6 +143,9 @@ def run(abb, operations, log):
 
 def main():
     operations = load_operations()
+    if LIFT or COUNT:
+        print(f"TEST RUN: {len(operations)} operation(s), {LIFT} mm above the planned targets")
+    print(f"Job: {os.path.relpath(JOB, ROOT)}, {len(operations)} operations")
     ros = rrc.RosClient()
     try:
         ros.run()
