@@ -12,7 +12,7 @@ from compas.geometry import Vector
 
 import compas_urc as urc
 
-from sand_operation03_D_oilsand import Sequence
+from sand_operation03_D import Sequence
 
 # Reads data/out_operations_test03.json (already in robot-base coordinates + with TCP)
 # and sends it to the robot with compas_urc
