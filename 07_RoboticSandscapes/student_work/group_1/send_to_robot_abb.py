@@ -31,9 +31,9 @@ TRAVEL_ZONE = getattr(rrc.Zone, SETTINGS["travel_zone"])   # rounds off targets 
 DRAG_ZONE = getattr(rrc.Zone, SETTINGS["drag_zone"])       # rounds off carving targets that stay in the sand
 ACCEL = SETTINGS["accel"]                                  # % of the robot's maximum (not mm/s2)
 MAX_SPEED = SETTINGS["max_speed"]                          # mm/s
-TURN_SPEED = SETTINGS["turn_speed"]  
+TURN_SPEED = SETTINGS["turn_speed"]                        # degrees/s, the tool never turns faster than this
 LIFT = SETTINGS["lift"]                                    # mm added to every target's z: 150 = a test run in the air, 0 = the real job
-COUNT = SETTINGS["count"]                                  # send only the first COUNT operations, 0 = all         # degrees/s, the tool never turns faster than this
+COUNT = SETTINGS["count"]                                  # send only the first COUNT operations, 0 = all                                  # send only the first COUNT operations, 0 = all         # degrees/s, the tool never turns faster than this
 RRC_TURN_SPEED = 500                                       # degrees/s, fixed in RRC on the robot
 STORED_TOLERANCE = 1.0                                     # mm and degrees: robot's tool + work object vs data/settings.json
 
