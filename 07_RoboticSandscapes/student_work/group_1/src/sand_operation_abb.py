@@ -84,7 +84,6 @@ class SandOperation:
         frame = Frame(*data["frame"])
         return OPERATIONS[data["type"]](frame, speed=data["speed"], travel_z=data["travel_z"], roll=data["roll"], **data["params"])
 
-
 # Stamps: the tool presses in along its own (tilted) axis; each subclass adds its own second movement
 class Stamp(SandOperation):
     """Holds every stamp value; the subclasses only use the ones they need."""
@@ -111,13 +110,11 @@ class Stamp(SandOperation):
         pose = pose.rotated(math.radians(twist), surface.zaxis, surface.point)
         return pose.translated(pose.zaxis * (depth / pose.zaxis.dot(surface.zaxis)))
 
-
 class Press(Stamp):
     """One press."""
 
     def get_poses(self):
         return [(self.frame, self.pose(self.frame, self.depth, self.tilt))]
-
 
 class Rock(Stamp):
     """Press, then press again with the opposite tilt (and extra depth)."""
@@ -125,7 +122,6 @@ class Rock(Stamp):
     def get_poses(self):
         return [(self.frame, self.pose(self.frame, self.depth, self.tilt)),
                 (self.frame, self.pose(self.frame, self.depth + self.extra_depth, -self.tilt))]
-
 
 class PressShift(Stamp):
     """Press, then slide by shift (in shift_direction) and press again with the opposite tilt."""
@@ -137,14 +133,12 @@ class PressShift(Stamp):
         return [(f, self.pose(f, self.depth, self.tilt)),
                 (moved, self.pose(moved, self.depth + self.extra_depth, -self.tilt))]
 
-
 class Twist(Stamp):
     """Press, then twist about the sand normal while pressing deeper."""
 
     def get_poses(self):
         return [(self.frame, self.pose(self.frame, self.depth, self.tilt)),
                 (self.frame, self.pose(self.frame, self.depth + self.extra_depth, self.tilt, self.twist))]
-
 
 class PlateRock(Stamp):
     """Press straight down, rock to +plate_angle and -plate_angle about the buried tip, back to straight, lift."""
@@ -154,7 +148,6 @@ class PlateRock(Stamp):
         press = self.frame.translated(self.frame.zaxis * self.depth)
         axis = self.frame.zaxis.cross(self.frame.xaxis)
         return [(self.frame, press.rotated(math.radians(a), axis, press.point)) for a in (0.0, self.plate_angle, -self.plate_angle, 0.0)]
-
 
 # Carving: the blade works at points (stations) along a curve; each station is a small class picked by a character
 class CarveStation:
@@ -201,20 +194,17 @@ class CarveStation:
         data = dict(data)
         return STATIONS[data.pop("type")](Frame(*data.pop("frame")), **data)
 
-
 class SidePress(CarveStation):
     """1: centre -> one side -> centre."""
 
     def poses(self, index):
         return [self.centre(), self.side_pose(self.side), self.centre()]
 
-
 class DoublePress(CarveStation):
     """2: centre -> one side -> the other side -> centre."""
 
     def poses(self, index):
         return [self.centre(), self.side_pose(self.side), self.side_pose(-self.side), self.centre()]
-
 
 class Zigzag(CarveStation):
     """3: one side pose, alternating sides from station to station; stays in the sand."""
@@ -223,7 +213,6 @@ class Zigzag(CarveStation):
     def poses(self, index):
         return [self.side_pose(self.side if index % 2 == 0 else -self.side)]
 
-
 class Drag(CarveStation):
     """4: passes straight through the centre; stays in the sand."""
     STAYS_IN = True
@@ -231,14 +220,12 @@ class Drag(CarveStation):
     def poses(self, index):
         return [self.centre()]
 
-
 class CurveStamp(CarveStation):
     """5: comes down, presses the centre, lifts out."""
     LIFTS = True
 
     def poses(self, index):
         return [self.centre()]
-
 
 # every station type that CarveStation.from_dict can rebuild
 STATIONS = {"SidePress": SidePress, "DoublePress": DoublePress, "Zigzag": Zigzag, "Drag": Drag, "CurveStamp": CurveStamp}
@@ -307,7 +294,6 @@ class CarvePath(SandOperation):
     def get_frames(self):
         return [frame for frame, speed, kind in self.get_targets()]
 
-
 # every operation type that from_dict can rebuild; add new subclasses here
 OPERATIONS = {
     "Press": Press,
@@ -317,7 +303,6 @@ OPERATIONS = {
     "PlateRock": PlateRock,
     "CarvePath": CarvePath,
 }
-
 
 class Sequence:
     """An ordered list of SandOperations: the whole job for the robot, in the order it runs.

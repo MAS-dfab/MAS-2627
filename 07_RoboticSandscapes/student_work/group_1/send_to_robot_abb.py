@@ -17,11 +17,11 @@ ROOT = HERE if os.path.isdir(os.path.join(HERE, "data")) else os.path.dirname(HE
 sys.path.insert(0, os.path.join(HERE, "src"))
 from sand_operation_abb import Sequence, CarvePath
 
-SETTINGS = json_load(os.path.join(ROOT, "data", "settings.json"))
-JOB = os.path.join(ROOT, "data", "out_operations_1.json")
-LOGS = os.path.join(ROOT, "data", "logs")                  # one CSV file per run
-WOBJ = SETTINGS["wobj"]["name"]
-TCPS = SETTINGS["tcps"]
+SETTINGS = json_load(os.path.join(ROOT, "data", "settings.json"))   # settings.json is the master settings/config file
+JOB = os.path.join(ROOT, "data", "out_operations_1.json")           # change this file name for a new exported json
+LOGS = os.path.join(ROOT, "data", "logs")                           # one CSV file per run
+WOBJ = SETTINGS["wobj"]["name"]                             
+TCPS = SETTINGS["tcps"]                                     
 BOX = SETTINGS["box"]
 
 ONE_MOVE = SETTINGS["one_move"]                            # True: wait for every move, False: send a whole operation at once
