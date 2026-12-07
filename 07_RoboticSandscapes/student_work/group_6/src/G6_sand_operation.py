@@ -18,7 +18,7 @@ class SandOperation:
             force_limit: float or None, N; None = position only, no force feedback
             safe_height: float, mm, how far above the frame the tool approaches and leaves
     """
-    TCP = None  # the tool centre point, a frame in flange coordinates; each subclass gets its own from config.json (load_tcps)
+    TCP = None  # the tcp, a frame in flange coordinates; each subclass gets its own from config.json (load_tcps)
 
     def __init__(self, frame, speed=20.0, force_limit=None, safe_height=50.0):
         self.frame = frame              # where the operation happens, in the sand-box frame
@@ -68,7 +68,7 @@ class SandOperation:
 
 # endregion
 
-# region ===== OPERATIONS / FUNCTIONS =====
+# region ===== OPERATIONS / INHERITANCE =====
 class Compaction(SandOperation):
     """Presses the flat head of the shovel straight down into the sand and lifts it out again."""
 
@@ -101,6 +101,137 @@ class Excavation(SandOperation):
         scoop_frame = drag_frame.rotated(math.radians(self.scoop_angle), drag_frame.yaxis, drag_frame.point)
         return [self.above(self.frame), enter_frame, drag_frame, scoop_frame, self.above(scoop_frame)]
 
+class Entry(SandOperation):
+    """Enters the box: down the slope, drags flat, ends at self.frame (start of the design line)."""
+
+    def __init__(self, frame, depth=20.0, length=30.0, embankment_angle=30.0, scoop_angle=30.0, **kwargs):
+        super().__init__(frame, **kwargs)
+        self.depth = depth
+        self.length = length
+        self.embankment_angle = embankment_angle
+        self.scoop_angle = scoop_angle
+        self.run = self.depth / math.tan(math.radians(self.embankment_angle))
+
+    def params(self):
+        return {"depth": self.depth, "length": self.length, "embankment_angle": self.embankment_angle, "scoop_angle": self.scoop_angle}
+
+    def get_frames(self):
+        x, z = self.frame.xaxis, self.frame.zaxis
+        rotated_frame = self.frame.rotated(math.radians(-self.scoop_angle), self.frame.yaxis, self.frame.point) 
+        enter_frame = rotated_frame.translated(x * -self.length)                           #foot of the slope
+        start_frame = enter_frame.translated((x * -self.run) + z * -self.depth)         #top of the slope
+        scoop_frame = start_frame.rotated(math.radians(self.scoop_angle), start_frame.yaxis, start_frame.point)         
+        return [self.above(scoop_frame), self.above(start_frame), start_frame, enter_frame, rotated_frame]
+
+class Exit(SandOperation):
+    """Leaves the box: starts at self.frame (end of the design line), drags flat, scoops, climbs the slope."""
+
+    def __init__(self, frame, depth=20.0, length=30.0, embankment_angle=30.0, scoop_angle=30.0, throw_angle=30.0, **kwargs):
+        super().__init__(frame, **kwargs)
+        self.depth = depth
+        self.length = length
+        self.embankment_angle = embankment_angle
+        self.scoop_angle = scoop_angle
+        self.throw_angle = throw_angle
+        self.run = self.depth / math.tan(math.radians(self.embankment_angle))
+
+    def params(self):
+        return {"depth": self.depth, "length": self.length, "embankment_angle": self.embankment_angle, "scoop_angle": self.scoop_angle, "throw_angle": self.throw_angle}
+        
+    def get_frames(self):
+        x, z = self.frame.xaxis, self.frame.zaxis
+        rotated_frame = self.frame.rotated(math.radians(-self.scoop_angle), self.frame.yaxis, self.frame.point)
+        drag_frame = rotated_frame.translated(x * self.length)
+        out_frame = drag_frame.translated(x * self.run + z * -self.depth)
+        scoop_frame = out_frame.rotated(math.radians(self.scoop_angle), out_frame.yaxis, out_frame.point)
+        throw_frame = self.above(scoop_frame).rotated(math.radians(-self.throw_angle), self.above(scoop_frame).yaxis, self.above(scoop_frame).point)
+        return [rotated_frame, drag_frame, out_frame, scoop_frame, self.above(scoop_frame), throw_frame, self.above(scoop_frame)]
+
+class Stamp(SandOperation):
+    """Presses the flat head of the shovel straight down into the sand and lifts it out again."""
+
+    def __init__(self, frame, depth_stamp=5.0, scoop_angle=30.0, **kwargs):
+        super().__init__(frame, **kwargs)
+        self.depth_stamp = depth_stamp  # mm, how far the head presses below the frame
+        self.scoop_angle = scoop_angle
+
+    def params(self):
+        return {"depth_stamp": self.depth_stamp, "scoop_angle": self.scoop_angle}
+
+    def get_frames(self):
+        rotated_frame = self.frame.rotated(math.radians(-self.scoop_angle), self.frame.yaxis, self.frame.point)
+        rotate_frame = self.frame.rotated(math.radians(self.scoop_angle), self.frame.yaxis, self.frame.point)
+        stamp_frame = self.frame.translated(self.frame.zaxis * self.depth_stamp)
+        return [rotated_frame, self.frame.copy(), stamp_frame, self.frame.copy(), rotated_frame]
+
+class Tunnel(SandOperation):
+    """Positions the tool with angle, Enters the sand in angle, Drills the tunnel while rotating to flat tool and in own axis, Exits the tunnel in reverse"""
+    
+    TWIST = 15.0
+    TURNS = 1
+    RAMP_STEPS = 4
+    DRILL_STEPS = 4
+
+    def __init__(self, frame, depth=30.0, entry_angle=30.0, tool_angle=30.0, length=50.0, wall_thickness=10.0, **kwargs):
+        super().__init__(frame, **kwargs)
+        self.depth = depth              # mm, how deep the arm goes (roof of sand above it = depth-tool thickness)
+        self.entry_angle = entry_angle  # degrees from horizontal
+        self.tool_angle = tool_angle    # degrees the tool has by design (120 L -> 30)
+        self.length = length            # mm, drill distance, limited by tool design angle
+        self.wall_thickness = wall_thickness
+        self.run = self.depth / math.tan(math.radians(self.entry_angle))
+
+    def params(self):
+        return {"depth": self.depth, "entry_angle": self.entry_angle, "tool_angle": self.tool_angle, "length": self.length, "wall_thickness": self.wall_thickness}
+
+    def tunnel_ends(self):
+        x, z = self.frame.xaxis, self.frame.zaxis
+        end = self.frame.translated(x * -self.wall_thickness + z * self.depth)
+        start = end.translated(x * -self.length)
+        return start, end
+
+    def twisted(self, f, t, axis):
+        angle = self.TWIST * math.sin(2 * math.pi * self.TURNS * t)
+        return f.rotated(math.radians(angle), axis, f.point)
+
+    def entry_frames(self, steps=4):
+        x, z = self.frame.xaxis, self.frame.zaxis
+        bottom_frame, _ = self.tunnel_ends()                                        # foot of the slope
+        ramp = x * self.run + z * self.depth                                        # vector top-bottom
+        top_frame = bottom_frame.translated(ramp * -1)                              # top of the slope
+
+        a = math.radians(self.tool_angle)
+        arm = x * math.cos(a) + z * math.sin(a)
+
+        ramp_frames = []
+        for i in range(1, self.RAMP_STEPS + 1):
+            t = i / self.RAMP_STEPS
+            f = top_frame.translated(ramp * t)
+            f_rotated = self.twisted(f, t, arm)
+            ramp_frames.append(f_rotated)
+        return [top_frame] + ramp_frames
+
+    def drill_frames(self, steps=4):
+        x, y, z = self.frame.xaxis, self.frame.yaxis, self.frame.zaxis
+        bottom_frame, _ = self.tunnel_ends()
+
+        frames = []
+        for i in range(1, self.DRILL_STEPS + 1): 
+            t = i / self.DRILL_STEPS                                               # 0-1 remap tunnel distance  
+            f = bottom_frame.translated(x * self.length * t)                       # frames across length until end of the tunnel
+            f_tilted = f.rotated(math.radians(self.tool_angle * t), y, f.point)    # tip of the tool at each point, tool tilts 0-30 in y (until is horizontal)
+
+            a = math.radians(self.tool_angle * (1-t))
+            arm = x * math.cos(a) + z * math.sin(a)                                # twist axis now
+            f_twisted = self.twisted(f_tilted, t, arm)
+            frames.append(f_twisted)
+        return frames
+
+    def get_frames(self):
+        seq_entry = self.entry_frames() + self.drill_frames()
+        seq_exit = list(reversed(seq_entry))[1:]
+        return [self.above(seq_entry[0])] + seq_entry + seq_exit + [self.above(seq_exit[-1])]
+
 # endregion
 
 # region ===== FROM_DICT =====
@@ -108,6 +239,10 @@ class Excavation(SandOperation):
 OPERATIONS = {
     "Compaction": Compaction,
     "Excavation": Excavation,
+    "Entry": Entry,
+    "Exit": Exit,
+    "Stamp": Stamp,
+    "Tunnel": Tunnel
 }
 
 # endregion

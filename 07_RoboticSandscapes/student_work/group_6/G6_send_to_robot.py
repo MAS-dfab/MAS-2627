@@ -12,9 +12,9 @@ import compas_urc as urc
 # endregion
 
 # region ===== PATH SAND_OPERATION =====
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
 
-from sand_operation import Sequence, load_tcps
+from G6_sand_operation import Sequence, load_tcps
 
 # Reads data/out_operations.json (made by design.gh) and sends it to the robot with compas_urc
 # https://github.com/MAS-dfab/compas_urc  (pip install git+https://github.com/MAS-dfab/compas_urc.git)
@@ -22,11 +22,14 @@ from sand_operation import Sequence, load_tcps
 
 # endregion
 
-# region ===== PARAMETERS =====
+# region ===== JSON FILES LOCATIONS =====
 HERE = os.path.dirname(__file__)
-CONFIG_FILE = os.path.join(HERE, "config.json")
-OPERATIONS_FILE = os.path.join(HERE, "data", "out_operations.json")
+CONFIG_FILE = os.path.join(HERE, "G6_config.json")
+OPERATIONS_FILE = os.path.join(HERE, "data", "G6_out_operations_tunnels.json")
 
+# endregion
+
+# region ===== PARAMETERS =====
 ACCEL = 100.0   # mm/s2
 
 # endregion
@@ -39,7 +42,7 @@ def load_sequence():
     return Sequence.from_dict(json_load(OPERATIONS_FILE))
 
 def wobj_to_robot_base(frame, wobj):
-    # same idea as rhino_to_robotbase in 04_RoboticBricks: from the sand-box frame to the robot base frame
+    # from the sand-box frame to the robot base frame
     transformation = Transformation.from_frame_to_frame(Frame.worldXY(), wobj)
     return frame.transformed(transformation)
 
@@ -50,8 +53,8 @@ def main():
     config = load_config()
     wobj = Frame.from_points(Point(*config["wobj"]["origin"]), Point(*config["wobj"]["xaxis"]), Point(*config["wobj"]["xypoint"]))
 
-    load_tcps(CONFIG_FILE)        # each operation class gets its TCP from config.json
-    sequence = load_sequence()    # safe heights are already in the frames (above() in each operation)
+    load_tcps(CONFIG_FILE)           # each operation class gets its TCP from config.json
+    sequence = load_sequence()       # safe heights are already in the frames (above() in each operation)
     print(config["group"], sequence)
 
     ur = urc.URClient(config["robot_ip"], frequency=125)
