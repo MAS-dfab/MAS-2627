@@ -33,14 +33,14 @@
     "Deposit_point": {
       "_note": "center point of hopper",
       "tool": "dispenser",
-      "point": [38.39, -6.04, 190.84],
+      "point": [0, 0, 490.0],
       "xaxis": [1.0, 0.0, 0.0],
       "yaxis": [0.0, 1.0, 0.0]
     },
     "Deposit_curve": {
       "_note": "center point of hopper",
       "tool": "dispenser",
-      "point": [38.39, -6.04, 190.84],
+      "point": [0, 0, 490.0],
       "xaxis": [1.0, 0.0, 0.0],
       "yaxis": [0.0, 1.0, 0.0]
     },
@@ -53,13 +53,17 @@
     }
   },
   "tool_programs": {
-    "shovel":  {"pick": "tool_programs/pick_shovel.json",  "drop": "tool_programs/drop_shovel.json"},
-    "dispenser": {"pick": "tool_programs/pick_dispenser.json", "drop": "tool_programs/drop_dispenser.json"}
+    "shovel":  {"get": "tool_programs/get_shovel.json",  "drop": "tool_programs/drop_shovel.json"},
+    "dispenser": {"get": "tool_programs/get_dispenser.json", "drop": "tool_programs/drop_dispenser.json"}
   },
   "excavation_drop": {
     "_note": "location for droping sand after being excavated",
     "point": [720.0, 150.0, 150.0],
     "xaxis": [1.0, 0.0, 0.0],
     "yaxis": [0.0, -1.0, 0.0]  
+  },
+    "io": {
+    "clamp": 0, 
+    "auger": 1
   }
 }

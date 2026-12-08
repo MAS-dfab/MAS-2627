@@ -82,15 +82,14 @@ class Compaction(SandOperation):
 class Excavation(SandOperation):
     """Pushes the teeth in, drags the bucket along the frame x-axis, then scoops (tilts back) and lifts out."""
     DROP_FRAME = None # where the sand is tipped out, the same for every excavation; set by load_tcps from config.json
-    def __init__(self, frame, depth=20.0, length=60.0, curve = 20.0, scoop_angle=30.0, **kwargs):
+    def __init__(self, frame, depth=20.0, length=60.0, scoop_angle=30.0, **kwargs):
         super().__init__(frame, **kwargs)
         self.depth = depth              # mm, how deep the tip goes below the frame
         self.length = length            # mm, how far it drags along the frame x-axis
-        self.curve = curve              # mm, how much the path curves
         self.scoop_angle = scoop_angle  # degrees, how far the tool tilts back at the end to hold the sand
 
     def params(self):
-        return {"depth": self.depth, "length": self.length, "curve": self.curve, "scoop_angle": self.scoop_angle}
+        return {"depth": self.depth, "length": self.length, "scoop_angle": self.scoop_angle}
 
     def get_frames(self):
         enter_frame = self.frame.translated(self.frame.zaxis * self.depth)
@@ -100,7 +99,7 @@ class Excavation(SandOperation):
         carry_frame = drop_frame.rotated(math.radians(self.scoop_angle), drop_frame.yaxis, drop_frame.point)   # still tilted back, holding the sand
         dump_frame = drop_frame.rotated(math.radians(-self.scoop_angle), drop_frame.yaxis, drop_frame.point)
         return [self.above(self.frame), enter_frame, drag_frame, scoop_frame, self.above(scoop_frame), self.above(carry_frame), carry_frame, dump_frame, self.above(drop_frame)]
-
+    
 class Drag(SandOperation):
     """Pushes bucket/tip in, drags the bucket along the frame x-axis, then lifts out."""
     def __init__(self, frame, depth=20.0, path=None, **kwargs): # if just one point, defaul length is 20
