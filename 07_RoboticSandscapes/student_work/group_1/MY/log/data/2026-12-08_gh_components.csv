@@ -1,0 +1,16 @@
+name,groups,inputs,outputs,solve_ms,lines,code_lines,comment_lines,functions,classes
+Box,01 BOX,0,5,56.3,20,14,3,0,0
+Grid,02 GRID + CURVES,27,6,50.9,96,70,15,4,0
+Carve stations,04 CURVE OPERATIONS (carves + stamps),12,4,55.1,70,49,12,4,0
+Motion values (carve),04 CURVE OPERATIONS (carves + stamps),12,10,52.5,33,25,5,1,0
+Curve operations,04 CURVE OPERATIONS (carves + stamps),27,4,857.5,84,64,13,2,0
+Tool,05 TRAVEL + CHECK,3,5,3289.2,53,43,6,2,0
+Travel + check (stamps),05 TRAVEL + CHECK,13,6,2719.8,76,57,12,2,0
+Travel + check (carve),05 TRAVEL + CHECK,13,6,780.1,76,57,12,2,0
+Job + export,07 JOB + EXPORT,6,3,368.8,13,9,2,0,0
+Imprint,06 IMPRINT,10,2,6957.9,64,53,8,2,0
+Sine curves,02b SINE CURVES (test design),13,2,15.4,49,35,8,2,0
+Gradient position,03 MOTION VALUES,7,2,128.7,37,31,3,0,0
+Surface estimate,06B ESTIMATED CARVING SURFACE / uncalibrated preview only,16,3,5114.6,167,143,12,3,0
+Preview geometry,08 PREVIEW / colours and visibility,9,9,307.3,34,23,6,2,0
+Curve order,DESIGN INPUT,3,4,163.9,27,18,5,0,0

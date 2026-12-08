@@ -183,7 +183,7 @@ GH solve time per component (last solve): Imprint 6.96 s, Surface estimate 5.11 
 
 Answered on 8 Dec: runs 7 Dec 09:07 and 8 Dec 09:52, 09:53 ran in RobotStudio; all other runs on the real robot.
 
-**Stage 0 (8 Dec, evening):** done by the user: Motion values duplicate removed, GH saved, guide rows pasted. Then the `progress_debrief.md` path in `CLAUDE.md` / `AGENTS.md` (done by the user) and an update of the debrief to 8 Dec (draft by Claude, English + Korean, pasted by the user); then the commit.
+**Stage 0 (8 Dec, evening):** done by the user: Motion values duplicate removed, GH saved, guide rows pasted. Then the `progress_debrief.md` path in `CLAUDE.md` / `AGENTS.md` (done by the user) and an update of the debrief to 8 Dec (draft by Claude, English + Korean, pasted by the user). Committed by the user as `2e514d2` (22:47): `CLAUDE.md`, `AGENTS.md`, guide, debrief, this log, `sand_design.gh` (saved; Motion values has section 1 once, Update surface off, checked through the bridge). Not in that commit: `MY/log/data/`, `MY/log/scripts/`, the new stamp models, the PoWa RobotStudio files.
 
 **Open (next):** Stage 1 (PoWa robot numbers) and Stage 2 (Tool component for flat stamps).
 

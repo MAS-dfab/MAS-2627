@@ -1,0 +1,66 @@
+{
+    "_about": "The one reference file for the ABB setup. Read by the sand design (GH), send_to_robot_abb.py and MY/send_to_robot_abb_test.py. The robot is the master: copy numbers from MAS_Sand_Scoop on the robot into this file, never the other way round.",
+    "_units": "mm, mm/s, degrees, degrees/s, kg; accel in % of the robot's maximum; quaternion = [w, x, y, z], the same order as on the pendant",
+    "_source": "wobj and shovel numbers from robotstudio/backup/MAS_Sand_Scoop.modx (3 Dec 2026). t_Carve and t_Stamp calculated from the tool models (5 Dec 2026), not on the robot yet.",
+
+    "_wobj": "The sand box frame on the robot. Origin = near right top inside corner, seen from the robot. x away from the robot (short side), y to the left (long side), z up.",
+    "wobj": {
+        "name": "ob_MAS_Sandbox",
+        "point": [563.2, -376.11, 696.61],
+        "quaternion": [0.999977787, 0.00048732, -0.005371099, -0.003916418]
+    },
+
+    "_box": "The real sand box, in the wobj frame above. Measured outside 453 x 651 mm with 26 mm walls, so inside 401 x 599 mm. depth = top edge to floor.",
+    "box": {
+        "inside_x": 401.0,
+        "inside_y": 599.0,
+        "depth": 73.0,
+        "wall": 26.0,
+        "floor": 27.0
+    },
+
+    "_tcps": "key = TCP name on the pendant. The motion library names the TCP of each operation (stamps t_Stamp, carving t_Carve). tool = the physical tool family; a different tool pauses the run for a swap. point, quaternion = tool data in flange (tool0) coordinates. on_robot = false: not stored on the robot yet, the sender will not run it. mass (kg), cog (mm) = tool load, for the tool data on the robot (RRC cannot send them).",
+    "tcps": {
+        "t_Carve": {"tool": "slicer", "on_robot": true, "point": [0, 0 ,174], "quaternion": [0.707106781, 0, 0, 0.707106781], "mass": 0.8, "cog": [0, 0, 27.2], "models": "tools/slicer", "blade_angle": 0,
+                    "_note": "All slicers (tools/slicer/slice_4-6, future slicers to the same spec): blade tip at z 135, blade along model x. Mounted turned 90 deg (blade along box y at joint 6 = 0), so TCP x = tool0 y: check in RobotStudio. Load: 0.7 kg Zimmer LWR50F + LWR50L, 0.1 kg printed tool, Zimmer centre of mass assumed at z 19.5."},
+        "t_Carve45": {"tool": "slicer_45", "on_robot": true, "point": [0, 0, 189], "quaternion": [0.382683432, 0, 0, 0.923879533], "mass": 0.8, "cog": [0, 0, 27], "models": "tools/slicer_45", "blade_angle": 45,
+                      "_note": "45 deg slicers (tools/slicer_45/slice_7-13): tip at model z 150 + 39 mm tool changer = 189; blade along the model's 45 deg diagonal, so TCP x = 90 deg mount turn + 45 = 135 deg about z (check in RobotStudio). Load estimated like t_Carve; weigh."},
+        "t_Stamp": {"tool": "stamp", "on_robot": true, "point": [0, 0 ,174], "quaternion": [0.707106781, 0, 0, 0.707106781], "mass": 0.8, "cog": [0, 0, 27.3], "models": "tools/single", "blade_angle": 0,
+                    "_note": "All stamping tools (tools/single/slice_1-3, moved from the slicers on 5 Dec): same blade tip z 135 and 90 deg mount turn as the slicers. Load: 0.7 kg Zimmer LWR50F + LWR50L, 0.1 kg printed tool, Zimmer centre of mass assumed at z 19.5."},
+        "t_Compaction": {"tool": "shovel", "on_robot": true, "point": [-11.326, 11.226, 165.106], "quaternion": [0.382683432, 0, 0, 0.923879533], "mass": 1, "cog": [0, 0, 50],
+                         "_note": "Old shovel, only for the air test until a new tool is on the robot."},
+        "t_Excavation": {"tool": "shovel", "on_robot": true, "point": [-29.201, 29.014, 165.106], "quaternion": [0.382683432, 0, 0, 0.923879533], "mass": 1, "cog": [0, 0, 50],
+                         "_note": "Old shovel, only for the air test until a new tool is on the robot."}
+    },
+
+    "_tool_changer": "mm from the flange face to the face the tools are bolted to (Zimmer LWR50F + LWR50L); the tool models start there. Already included in the TCP points above.",
+    "tool_changer": 39.0,
+
+    "_run": "send_to_robot_abb.py. one_move false = sends a whole operation at once. joint_first false = the first move is a straight line. travel = moves at the travel height, drag = carving moves that stay in the sand.",
+    "one_move": false,
+    "travel_speed": 150,
+    "travel_zone": "Z20",
+    "drag_zone": "Z1",
+    "joint_first": false,
+    "accel": 30,
+    "max_speed": 250,
+    "turn_speed": 45,
+
+    "_test_run": "send_to_robot_abb.py. lift = mm added to every target's z (150 = a test run in the air above the sand), 0 = the real job. count = send only the first operations, 0 = all.",
+    "lift": 0,
+    "count": 0,
+
+    "_swap_z": "send_to_robot_abb.py. mm above the wall top (box z) where the robot waits for a tool change, straight up from where the last curve ended.",
+    "swap_z": 150,
+
+    "_air_test": "MY/send_to_robot_abb_test.py. Runs once for each TCP in tcps, in this order. Tool numbers come from tcps above.",
+    "air_test": {
+        "tcps": ["t_Carve45"],
+        "lift": 50,
+        "tilt": 30,
+        "speed": 40,
+        "accel": 10,
+        "max_speed": 50,
+        "turn_speed": 5
+    }
+}
