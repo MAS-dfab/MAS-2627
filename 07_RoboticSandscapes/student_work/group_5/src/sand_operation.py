@@ -168,6 +168,38 @@ class PathFollow(SandOperation):
             path_frames.append(frame.translated(self.frame.zaxis * self.depth))
         return [self.above(path_frames[0])] + path_frames + [self.above(path_frames[-1])]
 
+class CircularInsertion(Insertion):
+
+    def __init__(self, frame, depth=20.0, radius=0.0, tilt=0.0, **kwargs):
+        super().__init__(frame, depth=depth, **kwargs)
+        self.radius = radius
+        self.tilt = tilt
+
+    def params(self):
+        return {"depth": self.depth, "radius": self.radius, "tilt": self.tilt}
+
+    def get_frames(self):
+        insert_frame = self.frame.translated(self.frame.zaxis * self.depth)
+
+        frames = [self.above(self.frame), insert_frame]
+
+        steps = 36
+        tilt = math.radians(self.tilt)
+
+        for i in range(steps + 1):
+            angle = 2 * math.pi * i / steps
+            radial = (self.frame.xaxis * math.cos(angle) + self.frame.yaxis * math.sin(angle))
+            tangent = (self.frame.xaxis * -math.sin(angle) + self.frame.yaxis * math.cos(angle))
+            point = insert_frame.point + radial * self.radius
+            frame = Frame(point, self.frame.xaxis, self.frame.yaxis)
+            frame = frame.rotated(-tilt, tangent, frame.point)
+            frames.append(frame)
+
+        frames.append(insert_frame)
+        frames.append(self.above(self.frame))
+
+        return frames
+
 
 # every operation type that from_dict can rebuild; add new subclasses here
 OPERATIONS = {
@@ -176,6 +208,7 @@ OPERATIONS = {
     "Excavation": Excavation,
     "Insertion": Insertion,
     "PathFollow": PathFollow,
+    "CircularInsertion": CircularInsertion
 }
 
 
@@ -218,5 +251,6 @@ def load_tcps(config_path):
     # config.json: "tcp": {"Compaction": {"point": [...], "xaxis": [...], "yaxis": [...]}, "Excavation": {...}}
     tcps = json_load(config_path)["tcp"]
     for name, operation_class in OPERATIONS.items():
-        tcp = tcps[name]
+        tcp_name = "Insertion" if name == "CircularInsertion" else name
+        tcp = tcps[tcp_name]
         operation_class.TCP = Frame(Point(*tcp["point"]), Vector(*tcp["xaxis"]), Vector(*tcp["yaxis"]))
