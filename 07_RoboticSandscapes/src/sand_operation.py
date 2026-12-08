@@ -17,7 +17,7 @@ class SandOperation:
     """
     TCP = None  # the tool centre point, a frame in flange coordinates; each subclass gets its own from config.json (load_tcps)
 
-    def __init__(self, frame, speed=25.0, force_limit=None, safe_height=50.0):
+    def __init__(self, frame, speed=20.0, force_limit=None, safe_height=50.0):
         self.frame = frame              # where the operation happens, in the sand-box frame
         self.speed = speed              # mm/s
         self.force_limit = force_limit  # N; None = position only
@@ -81,34 +81,95 @@ class Compaction(SandOperation):
 
 class Excavation(SandOperation):
     """Pushes the teeth in, drags the bucket along the frame x-axis, then scoops (tilts back) and lifts out."""
-
-    def __init__(self, frame, depth=20.0, length=60.0, scoop_angle=30.0, **kwargs):
+    DROP_FRAME = None # where the sand is tipped out, the same for every excavation; set by load_tcps from config.json
+    def __init__(self, frame, depth=20.0, length=60.0, curve = 20.0, scoop_angle=30.0, **kwargs):
         super().__init__(frame, **kwargs)
         self.depth = depth              # mm, how deep the tip goes below the frame
         self.length = length            # mm, how far it drags along the frame x-axis
+        self.curve = curve              # mm, how much the path curves
         self.scoop_angle = scoop_angle  # degrees, how far the tool tilts back at the end to hold the sand
 
     def params(self):
-        return {"depth": self.depth, "length": self.length, "scoop_angle": self.scoop_angle}
+        return {"depth": self.depth, "length": self.length, "curve": self.curve, "scoop_angle": self.scoop_angle}
 
-    # def get_frames(self):
-    #     enter_frame = self.frame.translated(self.frame.zaxis * self.depth)
-    #     drag_frame = enter_frame.translated(self.frame.xaxis * self.length)
-    #     scoop_frame = drag_frame.rotated(math.radians(self.scoop_angle), drag_frame.yaxis, drag_frame.point)
-    #     return [self.above(self.frame), enter_frame, drag_frame, scoop_frame, self.above(scoop_frame)]
     def get_frames(self):
         enter_frame = self.frame.translated(self.frame.zaxis * self.depth)
         drag_frame = enter_frame.translated(self.frame.xaxis * self.length)
         scoop_frame = drag_frame.rotated(math.radians(self.scoop_angle), drag_frame.yaxis, drag_frame.point)
-        lifted_frame = self.above(scoop_frame)
-        release_frame = lifted_frame.rotated(math.radians(-self.scoop_angle), lifted_frame.yaxis, lifted_frame.point)
-        return [self.above(self.frame), enter_frame, drag_frame, scoop_frame, lifted_frame, release_frame]
+        drop_frame = self.DROP_FRAME
+        carry_frame = drop_frame.rotated(math.radians(self.scoop_angle), drop_frame.yaxis, drop_frame.point)   # still tilted back, holding the sand
+        dump_frame = drop_frame.rotated(math.radians(-self.scoop_angle), drop_frame.yaxis, drop_frame.point)
+        return [self.above(self.frame), enter_frame, drag_frame, scoop_frame, self.above(scoop_frame), self.above(carry_frame), carry_frame, dump_frame, self.above(drop_frame)]
+
+class Drag(SandOperation):
+    """Pushes bucket/tip in, drags the bucket along the frame x-axis, then lifts out."""
+    def __init__(self, frame, depth=20.0, path=None, **kwargs): # if just one point, defaul length is 20
+        super().__init__(frame, **kwargs)
+        self.depth = depth              # mm, how deep the tip goes below the frame
+        # path: list of [point, xaxis, yaxis], in the sand-box frame (lists, so it survives JSON)
+        self.path = path or [[list(frame.point), list(frame.xaxis), list(frame.yaxis)]]
+
+    def params(self):
+        return {"depth": self.depth, "path": self.path}
+
+    def get_frames(self):
+        frames = [Frame(Point(*p), Vector(*x), Vector(*y)) for p, x, y in self.path]
+        in_sand = [f.translated(f.zaxis * self.depth) for f in frames]
+        return [self.above(frames[0])] + in_sand + [self.above(in_sand[-1])]
+
+
+class Deposit_point(SandOperation):
+    """drops sand from height"""
+    def __init__(self, frame, height=20.0, time=1.0, **kwargs):
+        super().__init__(frame, **kwargs)
+        self.height = height
+        self.time = time
+
+    def params(self):
+        return {"height": self.height, "time": self.time}
+
+    def get_frames(self):
+        return [self.above(self.frame)]
+
+class Deposit_curve(SandOperation):
+    def __init__(self, frame, height=20.0, path=None, **kwargs): # if just one point, defaul length is 20
+        super().__init__(frame, **kwargs)
+        self.height = height              # mm, how high the tip goes above the frame
+        # path: list of [point, xaxis, yaxis], in the sand-box frame (lists, so it survives JSON)
+        self.path = path or [[list(frame.point), list(frame.xaxis), list(frame.yaxis)]]
+
+    def params(self):
+        return {"height": self.height, "path": self.path}
+
+    def get_frames(self):
+        frames = [Frame(Point(*p), Vector(*x), Vector(*y)) for p, x, y in self.path]
+        above_sand = [f.translated(f.zaxis * -self.height) for f in frames]
+        return [self.above(frames[0])] + above_sand + [self.above(above_sand[-1])]
+
+class Twist(SandOperation):
+    """twists the tool in place"""
+    def __init__(self, frame, twist_angle=45.0, depth=20.0, **kwargs):
+        super().__init__(frame, **kwargs)
+        self.twist_angle = twist_angle              # degrees, how far to twist
+        self.depth = depth              # mm, how deep the twist goes
+
+    def params(self):
+        return {"twist_angle": self.twist_angle, "depth": self.depth}
+
+    def get_frames(self):
+        press_frame = self.frame.translated(self.frame.zaxis * self.depth)
+        twist_frame = self.frame.rotated(math.radians(self.twist_angle), self.frame.zaxis, self.frame.point)
+        return [self.above(self.frame), press_frame, twist_frame, self.above(twist_frame)]
 
 
 # every operation type that from_dict can rebuild; add new subclasses here
 OPERATIONS = {
     "Compaction": Compaction,
     "Excavation": Excavation,
+    "Drag": Drag,
+    "Deposit_point": Deposit_point,
+    "Deposit_curve": Deposit_curve,
+    "Twist": Twist
 }
 
 
@@ -149,7 +210,11 @@ class Sequence:
 def load_tcps(config_path):
     # reads the TCP frames from config.json and gives each operation class its own TCP
     # config.json: "tcp": {"Compaction": {"point": [...], "xaxis": [...], "yaxis": [...]}, "Excavation": {...}}
-    tcps = json_load(config_path)["tcp"]
+    config = json_load(config_path)
+    tcps = config["tcp"]
     for name, operation_class in OPERATIONS.items():
         tcp = tcps[name]
         operation_class.TCP = Frame(Point(*tcp["point"]), Vector(*tcp["xaxis"]), Vector(*tcp["yaxis"]))
+
+    drop = config["excavation_drop"]
+    Excavation.DROP_FRAME = Frame(Point(*drop["point"]), Vector(*drop["xaxis"]), Vector(*drop["yaxis"]))
