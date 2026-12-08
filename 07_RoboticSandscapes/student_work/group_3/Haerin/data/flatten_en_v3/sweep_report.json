@@ -1,0 +1,17 @@
+{
+  "id": "19d7db75e72d4d7e9a64f1f35c0cbb70",
+  "action": "flatten",
+  "created_at": "2026-12-04T15:26:51+00:00",
+  "source_id": "c73141e212614effba73ad404bc08565",
+  "source_token": "18ebae11939f172dd579c3c9ef39a7274216294afb9fd5166f5015955a593b1b",
+  "continuation_key": "91befd0feb4a56177f00a9a1e3f8f7b4dca56755b44b02b47a0ab0395ae4b3e1",
+  "status": "complete",
+  "phases_done": 2,
+  "total_phases": 2,
+  "requested_level": -43.51263199023936,
+  "applied_level": -43.51263199023936,
+  "layer_levels": [
+    -43.51263199023936
+  ],
+  "finished_at": "2026-12-04T15:33:39+00:00"
+}

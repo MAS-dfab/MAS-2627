@@ -1,0 +1,12 @@
+{
+  "schema": "group03-flatten-en-v3",
+  "id": "c6392076911748588ea37c0adfad2f9e",
+  "created_at": "2026-12-04T13:15:20+00:00",
+  "survey_key": "03aff0b505385b604ecad27d7359777d714fe25b1e8ab7bfe91b48d700b9a51c",
+  "status": "aborted",
+  "phase": "before",
+  "points": [],
+  "simulated": false,
+  "error": "Place the TCP above the box rim, with at least 5 mm clearance, before running.",
+  "used_for_sweep": "invalidated_by_start_test"
+}
