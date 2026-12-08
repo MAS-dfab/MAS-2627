@@ -4,7 +4,7 @@ services:
     image: compasrrc/compas_rrc_driver:v1.1.2
     container_name: ros-master
     environment:
-      -  ROS_HOSTNAME=ros-master
+      - ROS_HOSTNAME=ros-master
       - ROS_MASTER_URI=http://ros-master:11311
     ports:
       - "11311:11311"
@@ -41,8 +41,8 @@ services:
       - --wait
       - compas_rrc_driver
       - bringup.launch
-      # - robot_ip:=host.docker.internal  # Virtual Controller  
-      - robot_ip:=192.168.125.1         # Real Robot Service or Managment Port
+      - robot_ip:=host.docker.internal  # Virtual Controller  
+      # - robot_ip:=192.168.125.1         # Real Robot Service or Managment Port
       # - robot_ip:=xxx.xxx.xxx.xxx       # Real Robot WAN Port
       - robot_streaming_port:=30101
       - robot_state_port:=30201

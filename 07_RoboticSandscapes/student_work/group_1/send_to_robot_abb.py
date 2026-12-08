@@ -17,13 +17,15 @@ ROOT = HERE if os.path.isdir(os.path.join(HERE, "data")) else os.path.dirname(HE
 sys.path.insert(0, os.path.join(HERE, "src"))
 from sand_operation_abb import Sequence, CarvePath
 
+# FILE VARIABLES -------------------------------------------------------------------------------------------------------
 SETTINGS = json_load(os.path.join(ROOT, "data", "settings.json"))   # settings.json is the master settings/config file
-JOB = os.path.join(ROOT, "data", "out_operations_1.json")           # change this file name for a new exported json
+JOB = os.path.join(ROOT, "data", "out_operations_3.json")           # change this file name for a new exported json
 LOGS = os.path.join(ROOT, "data", "logs")                           # one CSV file per run
+
+# SETTING VARIABLES -------------------------------------------------------------------------------------------------------
 WOBJ = SETTINGS["wobj"]["name"]                             
 TCPS = SETTINGS["tcps"]                                     
 BOX = SETTINGS["box"]
-
 ONE_MOVE = SETTINGS["one_move"]                            # True: wait for every move, False: send a whole operation at once
 JOINT_FIRST = SETTINGS["joint_first"]                      # True: the very first move is a joint move
 TRAVEL_SPEED = SETTINGS["travel_speed"]                    # mm/s, every move to or from the travel height
@@ -38,11 +40,11 @@ RRC_TURN_SPEED = 500                                       # degrees/s, fixed in
 STORED_TOLERANCE = 1.0    
 SWAP_Z = SETTINGS["swap_z"]                                # mm above the wall top (box z): the robot waits up here for a tool change                                 # mm and degrees: robot's tool + work object vs data/settings.json
 
+# the job, checked before connecting: every TCP on the robot, every target inside the box and above its floor
 def load_operations():
-    # the job, checked before connecting: every TCP on the robot, every target inside the box and above its floor
     operations = Sequence.from_dict(json_load(JOB)).operations[:COUNT or None]
     if not operations:
-        raise SystemExit("out_operations.json has no operations")
+        raise SystemExit("json file has no operations")
     for i, operation in enumerate(operations):
         entry = TCPS.get(operation.TCP)
         if entry is None or not entry["on_robot"]:
@@ -53,9 +55,8 @@ def load_operations():
                 raise SystemExit(f"operation {i} ({type(operation).__name__}): target {x:.1f}, {y:.1f}, {z:.1f} is outside the box or below its floor")
     return operations
 
-
+# (frame, speed, zone) for every target; the robot moves straight between them
 def robot_moves(operation):
-    # (frame, speed, zone) for every target; the robot moves straight between them
     targets = operation.get_targets()
     moves = []
     for k, (frame, speed, kind) in enumerate(targets):
@@ -72,9 +73,8 @@ def robot_moves(operation):
         moves.append((frame.translated([0, 0, LIFT]), speed, zone))
     return moves
 
-
+# slows a move down so the tool never turns faster than TURN_SPEED; returns (speed, override %)
 def get_speed(start, end, speed):
-    # slows a move down so the tool never turns faster than TURN_SPEED; returns (speed, override %)
     distance = start.point.distance_to_point(end.point)
     dot = abs(sum(a * b for a, b in zip(start.quaternion, end.quaternion)))
     turn_time = 2 * math.degrees(math.acos(min(1.0, dot))) / TURN_SPEED
@@ -84,10 +84,9 @@ def get_speed(start, end, speed):
         return speed, 100.0 * TURN_SPEED / RRC_TURN_SPEED   # turning on the spot: slow the robot's own turn speed
     return max(0.1, distance / turn_time), 100
 
-
+# the tool and work object stored on the robot must match data/settings.json:
+# the tip read with them (robot) must sit where the flange plus the file's numbers put it
 def check_stored(abb, name):
-    # the tool and work object stored on the robot must match data/settings.json:
-    # the tip read with them (robot) must sit where the flange plus the file's numbers put it
     abb.send(rrc.SetTool("tool0"))
     abb.send(rrc.SetWorkObject("wobj0"))
     flange = abb.send_and_wait(rrc.GetFrame(), timeout=10)
@@ -105,6 +104,7 @@ def check_stored(abb, name):
 
 def run(abb, operations, log):
     log.writerow(["operation", "type", "tcp", "move", "x", "y", "z", "speed", "zone (-1 = fine)", "planned_s", "actual_s"])
+    # adds 
     tool, tcp, previous = TCPS[operations[0].TCP]["tool"], None, None
     motion = rrc.Motion.JOINT if JOINT_FIRST else rrc.Motion.LINEAR
     for number, operation in enumerate(operations, start=1):

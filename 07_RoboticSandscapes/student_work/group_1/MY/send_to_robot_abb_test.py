@@ -90,8 +90,9 @@ def main():
         ros.run()
         abb = rrc.AbbClient(ros, "/rob1")
         print("Connected.")
-        abb.send(rrc.SetTool("tool0"))
-        abb.send(rrc.SetWorkObject("wobj0"))
+        abb.send(rrc.SetTool("tool0"))          # defines default tool (robot_flange)
+        abb.send(rrc.SetWorkObject("wobj0"))    # defines default workobject (robot_base)
+        # if you do not set the above, it may just read the last tool and workobject
         abb.send(rrc.SetAcceleration(SETTINGS["accel"], SETTINGS["accel"]))
         for name in SETTINGS["tcps"]:
             tool = TCPS[name]["tool"]
