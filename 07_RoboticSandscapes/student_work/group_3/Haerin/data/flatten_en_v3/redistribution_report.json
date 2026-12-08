@@ -1,0 +1,19 @@
+{
+  "id": "4dbc9a7141a843f1a9b71fb0c4d9e10e",
+  "action": "redistribute",
+  "created_at": "2026-12-07T16:50:01+00:00",
+  "source_id": "d3753a88c449479db6edd92affc91136",
+  "source_token": "7351906fa3a6ff48d3d5d7e1b2f446a542e6d71e866b0a7965e08d8e49d09dd0",
+  "continuation_key": "91befd0feb4a56177f00a9a1e3f8f7b4dca56755b44b02b47a0ab0395ae4b3e1",
+  "status": "aborted",
+  "phases_done": 2,
+  "total_phases": 3,
+  "requested_level": -45.71219441549588,
+  "applied_level": -45.71219441549588,
+  "layer_levels": [
+    -37.90224322484289,
+    -40.50556028839389,
+    -43.108877351944884
+  ],
+  "error": "Vertical entry force limit reached (cap 25.0 N; stop sample 25.3 N). Motion stopped; run Survey again."
+}
