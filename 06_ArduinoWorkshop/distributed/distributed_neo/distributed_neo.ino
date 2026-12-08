@@ -2,14 +2,14 @@
 #include <PubSubClient.h>
 #include <Adafruit_NeoPixel.h>
 
-const char* WIFI_SSID  = "a";
-const char* WIFI_PASS  = "12345678";
+const char* WIFI_SSID  = "Pixel";
+const char* WIFI_PASS  = "123456789";
 const char* MQTT_HOST  = "broker.emqx.io";
 const int   MQTT_PORT  = 1883;
 const char* MQTT_TOPIC = "ananya/neo/set";          // (1) semicolon
 
 const int LED_PIN   = 6;                           // (2) pin name, not 6
-const int LED_COUNT = 1;
+const int LED_COUNT = 2;
 
 Adafruit_NeoPixel strip(LED_COUNT, LED_PIN, NEO_GRB + NEO_KHZ800);
 WiFiClient net;
@@ -17,6 +17,7 @@ PubSubClient mqtt(net);
 
 void setColor(int r, int g, int b) {
   strip.setPixelColor(0, strip.Color(r, g, b));
+  strip.setPixelColor(1, strip.Color(r/2, g, b));
   strip.show();
   Serial.printf("colour -> %d,%d,%d\n", r, g, b);   // (4) no state publish
 } 
