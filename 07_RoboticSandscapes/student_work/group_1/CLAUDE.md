@@ -4,7 +4,7 @@ This file is for Claude Code. `AGENTS.md` holds the same rules for Codex. They a
 이 파일은 Claude Code용입니다. `AGENTS.md`에 Codex용으로 같은 규칙이 있습니다. `07_RoboticSandscapes/student_work/group_1/` 안의 모든 작업에 적용됩니다.
 
 ## 0. Read first / 먼저 읽기
-1. `progress_debrief.md` (what the system is, how inputs are added, the style).
+1. `MY/conversations/progress_debrief.md` (what the system is, how inputs are added, the style).
 2. `MY/conversations/abb_robot_guide_and_progress.md`, sections B0 (where things stand), B8 (rules), B10 (style), C2 (pitfalls).
 3. The code you are asked about: `sand_design.gh` (Grasshopper), `src/sand_operation_abb.py` (motion library), `send_to_robot_abb.py` (sender), `data/settings.json`.
 
@@ -37,7 +37,7 @@ This file is for Claude Code. `AGENTS.md` holds the same rules for Codex. They a
 4. Show the test: the same inputs before and after (counts, targets, a fake robot run), and say what is not tested. / 테스트를 보여 주기: 변경 전후 같은 입력(개수, 타깃, 가짜 로봇), 테스트하지 않은 것도 밝히기.
 5. One change at a time; ask before the next. When something is a design choice, offer 2-4 options with a recommendation. / 한 번에 하나씩; 디자인 선택은 2-4개 옵션과 추천안.
 
-## 3. Style the code must follow / 코드 스타일 (see `progress_debrief.md` section 5)
+## 3. Style the code must follow / 코드 스타일 (see `MY/conversations/progress_debrief.md` section 5)
 - GH components: **plain script** (no `Script_Instance` class), inputs by name, outputs as variables, a function only if used twice. / 단순 스크립트, 클래스 없음.
 - **Numbered sections + one short comment per step** saying what it is for; no long docstrings or input-list headers. / 번호 섹션 + 단계마다 짧은 주석.
 - **Lean**: few lines; checks only where a wrong value could cause real harm (robot safety, bounds, angles). / 간결하게; 꼭 필요한 검사만.
