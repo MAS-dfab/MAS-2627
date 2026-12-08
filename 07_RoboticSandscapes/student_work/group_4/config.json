@@ -27,8 +27,8 @@
       "xaxis": [0.707, -0.707, 0.0],
       "yaxis": [0.707, 0.707, 0.0]
     },
-    "Poke": {
-      "_note": "tips of the teeth, z-axis tilted 30 degrees toward the teeth",
+    "Pound": {
+      "_note": "pound tcp pounds",
       "point": [28.991, -28.991, 126.1],
       "xaxis": [0.707, -0.707, 0.0],
       "yaxis": [0.707, 0.707, 0.0]

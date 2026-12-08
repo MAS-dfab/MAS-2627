@@ -122,26 +122,20 @@ class Excavation(SandOperation):
         return [self.above(self.frame), enter_frame, drag_frame, scoop_frame, dump_frame, dump_frame_1, self.above(self.frame)]
         #return [self.above(self.frame), first_scoop_frame, self.above(self.frame)]
 
-class Poke(SandOperation):
+class Pound(SandOperation):
     """Turns the shovel, backs off along its x-axis and up, then stabs the teeth in a straight diagonal line
     through the point into the sand, and pulls them out the same way. The shovel itself does not tilt."""
 
-    def __init__(self, frame, depth=100.0, rotation=30, offset=100.0, lift=30.0, **kwargs):
+    def __init__(self, frame, depth=100.0, **kwargs):
         super().__init__(frame, **kwargs)
-        self.depth = depth        # mm, how far the teeth go below the frame (vertical)
-        self.rotation = rotation  # degrees, turns the shovel around the TCP z-axis, sets the direction of the mark
-        self.offset = offset      # mm, how far the start point is behind the point, along the turned x-axis
-        self.lift = lift          # mm, how far the start point is above the point; offset/lift sets the angle of the stab
+        self.depth = depth        # mm, how far the pound (vertical)
 
     def params(self):
-        return {"depth": self.depth, "rotation": self.rotation, "offset": self.offset, "lift": self.lift}
+        return {"depth": self.depth}
 
     def basic(self):
-        turned_frame = self.frame.rotated(math.radians(180), self.frame.zaxis, self.frame.point)  # turn in place around the TCP z-axis
-        tiled_frame = turned_frame.rotated(math.radians(self.rotation), turned_frame.yaxis, turned_frame.point)
-        start_frame = self.above(tiled_frame).translated(turned_frame.xaxis * -self.offset)
-        poke_frame = start_frame.translated(start_frame.xaxis.unitized() * self.depth)
-        return [self.above(turned_frame), start_frame, poke_frame, start_frame, self.above(turned_frame)]
+        pound_frame = self.frame.translated(self.frame.zaxis * self.depth)  # pound!
+        return [self.above(self.frame), pound_frame, self.above(self.frame)]
 
     def pattern(self):
         basic_frames = self.basic()
@@ -156,7 +150,7 @@ OPERATIONS = {
     "Compaction": Compaction,
     "Excavation": Excavation,
     "Zen": Zen,
-    "Poke": Poke,
+    "Pound": Pound,
 }
 
 

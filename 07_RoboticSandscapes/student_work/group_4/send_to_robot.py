@@ -5,6 +5,8 @@ from compas.data import json_load
 from compas.geometry import Frame
 from compas.geometry import Point
 from compas.geometry import Transformation
+from pickup import pick_up_stick
+
 
 import compas_rrc as rrc
 
@@ -52,16 +54,18 @@ def main():
         abb = rrc.AbbClient(ros, '/rob1')
         print('Connected.')
 
-        abb.send_and_wait(rrc.SetTool("t_MAS_Shovel_4_1"))
+        abb.send_and_wait(rrc.SetTool("t_MAS_presser"))
         print("tooled")
         abb.send_and_wait(rrc.SetWorkObject("ob_MAS_sandbox"))
         print("worked")
+
+        # pick_up_stick(abb)
 
     try:
         # tool = None
         last_ids = []  # sequence id of the last instruction of each operation, to show progress
         if not DRY_RUN:
-            abb.send_and_wait(rrc.MoveToJoints([0, 0, 0, 0, 0, 0], [], 100, rrc.Zone.Z200))
+            abb.send_and_wait(rrc.MoveToJoints([0, -20, 45, -90, 90, 210], [], 100, rrc.Zone.Z200))
         for operation in sequence.operations:
             # if operation.TCP != tool:   # the tool changes between compaction and excavation: set its TCP first
             #     tool = operation.TCP
@@ -73,7 +77,7 @@ def main():
                     abb.send(rrc.MoveToFrame(frame, 50, rrc.Zone.FINE, rrc.Motion.LINEAR))
                     last_ids.append(abb.counter)
         if not DRY_RUN:
-            abb.send_and_wait(rrc.MoveToJoints([0, 0, 0, 0, 0, 0], [], 100, rrc.Zone.Z200))
+            abb.send_and_wait(rrc.MoveToJoints([0, -20, 45, -90, 90, 210], [], 100, rrc.Zone.Z200))
 
 
         # while True:
