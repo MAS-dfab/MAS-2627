@@ -23,7 +23,7 @@ HERE = os.path.dirname(__file__)
 CONFIG_FILE = os.path.join(HERE, "config.json")
 OPERATIONS_FILE = os.path.join(HERE, "data", "out_operations.json")
 
-ACCEL = 100.0   # mm/s2
+ACCEL = 200.0   # mm/s2
 
 
 def load_config():
@@ -74,7 +74,7 @@ def main():
             for frame in operation.get_frames():
                 print(frame)
                 if not DRY_RUN:
-                    abb.send(rrc.MoveToFrame(frame, 50, rrc.Zone.FINE, rrc.Motion.LINEAR))
+                    abb.send(rrc.MoveToFrame(frame, 200, rrc.Zone.FINE, rrc.Motion.LINEAR))
                     last_ids.append(abb.counter)
         if not DRY_RUN:
             abb.send_and_wait(rrc.MoveToJoints([0, -20, 45, -90, 90, 210], [], 100, rrc.Zone.Z200))
