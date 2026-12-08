@@ -11,7 +11,7 @@ import compas_urc as urc
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
 
-from sand_operation import Sequence, load_tcps
+from sand_operation_pause_force import Sequence, load_tcps
 
 # Reads data/out_operations.json (made by design.gh) and sends it to the robot with compas_urc
 # https://github.com/MAS-dfab/compas_urc  (pip install git+https://github.com/MAS-dfab/compas_urc.git)
