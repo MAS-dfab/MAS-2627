@@ -1,4 +1,4 @@
-"""UR10e simulation for Rhino 8 (CPython): real visual meshes posed by joint values, read from deps/ur10e/ur10e.urdf.
+"""UR10e simulation for Rhino 8 (CPython): real visual meshes posed by joint values, read from src/G6_ur10e_model_weijiun/ur10e.urdf.
 
 Use (Grasshopper Python 3 component):
     import ur10e_sim

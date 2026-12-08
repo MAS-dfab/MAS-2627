@@ -67,11 +67,14 @@ def _angle_between(a, b):
 
 class Sim(object):
     """IK + collision result for a whole path. len(sim) = number of targets.
-    tool_plane : TCP in the flange frame. tool_geo : tool geometry in the flange frame (Meshes or Breps)."""
+    tool_plane : TCP in the flange frame, one per target (or one for all).
+    tool_geo : tool geometry in the flange frame (Meshes or Breps), one list per target (or one list for all)."""
 
     def __init__(self, targets, labels, tamp_pts, base, tool_plane, tool_geo, seed, source):
         self.targets, self.labels, self.tamp_pts = targets, labels, tamp_pts
-        self.base, self.tool_geo, self.source = base, tool_geo, source
+        self.base, self.source = base, source
+        per_target = len(tool_geo) == len(targets) and all(isinstance(g, list) for g in tool_geo)
+        self.tool_geos = list(tool_geo) if per_target else [list(tool_geo)] * len(targets)
         self.tool_planes = list(tool_plane) if isinstance(tool_plane, (list, tuple)) else [tool_plane] * len(targets)
         self.tool_plane = self.tool_planes[0]
         self.off = self.tool_plane.OriginZ
@@ -104,7 +107,7 @@ class Sim(object):
         robot, frames, tool0 = ur10e_sim.pose(self.base, self.qs[i])
         out = list(zip(LINK_NAMES, robot))
         x = _xf(tool0)
-        for k, g in enumerate(self.tool_geo):
+        for k, g in enumerate(self.tool_geos[i]):
             d = g.Duplicate()
             d.Transform(x)
             out.append(("tool %d" % k, d))
@@ -319,7 +322,6 @@ def timeline(show, sim, i):
 # placeholder wobj (0,0,0 / 100,0,0 / 0,100,0). From the photo, NOT measured. Never written to config.json.
 # 2026-12-01: copy of the measured wobj in G6_config.json (TCP Sand_01), only a fallback if the config is reset
 SIM_WOBJ_PLACEHOLDER = ((581.47, -1046.06, 85.72), (589.22, -448.10, 82.43), (181.28, -1045.00, 82.41))
-TOOL_TURN_DEG = 180.0        # the shovel is mounted turned 180 deg about the flange z-axis vs config.json / the obj
 
 
 def wobj_points(config):
@@ -343,50 +345,42 @@ def _plane(frame):
     return rg.Plane(rg.Point3d(*frame.point), rg.Vector3d(*frame.xaxis), rg.Vector3d(*frame.yaxis))
 
 
-def _turn_xf():
-    return rg.Transform.Rotation(math.radians(TOOL_TURN_DEG), rg.Vector3d.ZAxis, rg.Point3d.Origin)
+def _geo_key(g):
+    # short fingerprint of a tool mesh, so the cache sees a changed or turned mesh (not only a changed count)
+    bb = g.GetBoundingBox(True)
+    v = g.Vertices[0] if isinstance(g, rg.Mesh) and g.Vertices.Count else None
+    return (str(bb), (round(v.X, 3), round(v.Y, 3), round(v.Z, 3)) if v is not None else None)
 
 
-def _turned(plane):
-    p = rg.Plane(plane)
-    p.Transform(_turn_xf())
-    return p
-
-
-def solve_sequence(sequence, config, tool_mesh, obstacles=None, every=1, seed=None, tool_tcp=None, turn_deg=TOOL_TURN_DEG):
+def solve_sequence(sequence, config, tool_meshes, obstacles=None, every=1, seed=None):
     """sand_operation.Sequence (frames in the box frame) -> Sim placed in the box frame.
-    Each frame uses the TCP of its operation class, or tool_tcp (rg.Plane, flange coords) for every frame if given.
-    turn_deg turns the TCP and the tool mesh about the flange z-axis (shovel 180, spiral tool 0).
+    Each frame uses the TCP of its operation class and the tool mesh of its tool part:
+    tool_meshes = {TCP_NAME: [Mesh or Brep in flange coords]} (no mesh for a part = only the robot is checked).
+    The TCP is not turned; the meshes are used as given (the GH Sim component turns the shovel mesh like ShovelPreview).
     Returns (sim, wobj_is_placeholder)."""
-    turn = rg.Transform.Rotation(math.radians(turn_deg), rg.Vector3d.ZAxis, rg.Point3d.Origin)
-    targets, tools, labels = [], [], []
+    targets, tools, geos, labels, gsig = [], [], [], [], []
     for op in sequence.operations:
         frames = op.get_frames()
+        geo = [g.Duplicate() for g in (tool_meshes or {}).get(getattr(op, "TCP_NAME", None), []) if isinstance(g, (rg.Mesh, rg.Brep))]
+        gsig.append(tuple(_geo_key(g) for g in geo))
         for k, f in enumerate(frames):
             targets.append(_plane(f))
-            tcp = rg.Plane(tool_tcp) if tool_tcp is not None else _plane(op.TCP)
-            tcp.Transform(turn)
-            tools.append(tcp)
+            tools.append(_plane(op.TCP))
+            geos.append(geo)
             labels.append("%s %d/%d" % (op.__class__.__name__, k + 1, len(frames)))
     if not targets:
         return None, True
     pts, placeholder = wobj_points(config)
     base = robot_base_in_box(*pts)
     seed = [float(v) for v in seed][:6] if seed and len(seed) >= 6 else SEED
-    geo = []
-    for g in (tool_mesh or []):
-        if isinstance(g, (rg.Mesh, rg.Brep)):
-            g = g.Duplicate()
-            g.Transform(turn)         # the real tool sits turned on the flange, like its TCP
-            geo.append(g)
-    sig = (VERSION, "seq", str(base), tuple(str(t) for t in tools), len(geo), tuple(seed),
+    sig = (VERSION, "seq", str(base), tuple(str(t) for t in tools), tuple(gsig), tuple(seed),
            tuple((round(p.OriginX, 2), round(p.OriginY, 2), round(p.OriginZ, 2),
                   round(p.ZAxis.X, 4), round(p.ZAxis.Y, 4), round(p.ZAxis.Z, 4), round(p.XAxis.X, 4)) for p in targets))
     cache = sc.sticky.get("sand_sim_seq")
     if cache and cache[0] == sig:
         sim = cache[1]
     else:
-        sim = Sim(targets, labels, [t.Origin for t in targets], base, tools, geo, seed, "sequence")
+        sim = Sim(targets, labels, [t.Origin for t in targets], base, tools, geos, seed, "sequence")
         sc.sticky["sand_sim_seq"] = (sig, sim)
         sc.sticky.pop("sand_sim_seq_coll", None)
     obstacles = [g for g in (obstacles or []) if g is not None]
