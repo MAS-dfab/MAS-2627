@@ -22,7 +22,7 @@ SETTINGS = json_load(os.path.join(ROOT, "data", "settings.json"))   # settings.j
 JOB = os.path.join(ROOT, "data", "out_stamps_3.json")           # change this file name for a new exported json
 LOGS = os.path.join(ROOT, "data", "logs")                           # one CSV file per run
 COMPOSE = os.path.join(ROOT, "docker", "docker-compose.yml")        # its active robot_ip line says where the commands go
-bs
+
 # SETTING VARIABLES -------------------------------------------------------------------------------------------------------
 WOBJ = SETTINGS["wobj"]["name"]                             
 TCPS = SETTINGS["tcps"]                                     

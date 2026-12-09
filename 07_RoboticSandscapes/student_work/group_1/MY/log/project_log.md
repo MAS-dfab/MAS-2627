@@ -50,7 +50,7 @@ Paths start from `07_RoboticSandscapes/student_work/group_1/`.
 | 6 Dec | 5 | Test-run options, tool changer 39 mm, same blade direction, DESIGN INPUT | RobotStudio, fake robot | 767 (5) | 3 |
 | 7 Dec | 6 | RobotStudio full job, tools stored, **first carving in sand**, JW merge, tool change, 45° slicers | Real robot, RobotStudio | 797 (5) | 20 |
 | 8 Dec | 7-8 | Curve order, restyles, export with stamps; **move to PoWa CRB 1920**; design shift to point stamping | Real robot (air, corners), RobotStudio | 798 (5) | 3 |
-| 9 Dec | 9 | JW's fabric workflow adopted as **`sand_design_stamping.gh`**; PS 40 mm head set; **head turns** fitted to the pattern; **one sender** with head changes and a tool-change pose | Fake robot, in memory (RobotStudio jog by the user) | 822 (5) | 4 (JW, PS, 2 merges) |
+| 9 Dec | 9 | JW's fabric workflow adopted as **`sand_design_stamping.gh`**; PS 40 mm head set; **head turns** fitted to the pattern; **one sender** with head changes and a tool-change pose; RobotStudio rehearsal on the virtual PoWa; **first real stamping** (64 stamps, three heads) | **Real robot (PoWa)**, RobotStudio, fake robot | 827 (5) | 8 (JW, PS, 2 merges, 4 by the user) |
 
 Pipeline Python = the group's own sender, motion library, GH helper modules, air-test script and fake robot (not `JW/`, `examples/`, `compas_rrc_python/`). Source: Git (`data/history_code_metrics.csv`). The GH scripts are counted separately from 8 Dec (the `.gh` history cannot be read without opening old files).
 
@@ -301,6 +301,36 @@ Full job at `lift` 0 per head: hexagon 6 stamps 4.7 s each, rhombus 12 stamps 4.
 **Head models turned +30° (14:20-14:25, user):** in RobotStudio the auto-attached heads had to be turned 30° anticlockwise (seen facing the flange, i.e. +30° about the tool +Z) to sit as they are bolted on. All six `tools/single/stamp_1-6` models (and their `.sat`) were turned +30° about Z in Rhino, so the models again show the heads as mounted (tool data unchanged: `t_Stamp` not turned). Checked (**In memory**, bridge): pads now hexagons 0° / 60° / …, triangle 90° / 210° / 330°, rhombus short diagonal at 30°; tips at z 135, centred. Stamp tools recomputed the turns automatically: hexagon **0°**, rhombus **−90°**, triangle **60°** (before: 30° / −60° / −30°). New export **`out_stamps_3.json`**: same 64 stamp centres as `out_stamps_2.json`, every stamp turned by the same 30° (by symmetry), identical to the in-memory prediction; **Fake robot**: 64 done, three head prompts. `out_stamps_1.json` and `out_stamps_2.json` use the old head orientation and must not be run on the real robot.
 
 **Open (next):** Stage 1 on the real PoWa: tool data, box frame and SafeMove from the real controller, a pendant +X check per head (pad turns), a slow jog to the tool-change pose, weigh the heads, corner check, sand level. Then Stage 7 (real stamping). Docker back to `192.168.125.1` and `settings.json` to the real controller's numbers before any real run. Canvas tidy-up (6f). `CLAUDE.md` / `AGENTS.md` / debrief still name `sand_design.gh` as the main file.
+
+**Evening: first real stamping on the PoWa (Stage 7 started)**
+
+- **Decision (user):** use the RobotStudio box frame and `t_Stamp` on the real robot (the module from `robotstudio/backup/MAS_Sand_Scoop_real_new.modx`), without a corner check first; risk accepted. `b_RRC_AutoIPAddress` stays FALSE on the real controller. Docker points at `192.168.125.1`.
+- **`out_stamps_3.json` re-exported at 15:08 under the same name:** sand level −35 → **−32**, depth 20 → **12.1-27.9 mm** (Motion graph), same 64 stamp centres and turns. The 14:55 and 15:02 runs used the earlier version of the file.
+
+**Runs (Real robot, PoWa CRB 1920; `lift` and `count` inferred from the lowest target and the number of operations; all targets checked against the job file, x/y equal to 0.0 mm):**
+
+| Run | Where | Operations / moves | Path [m] | Lowest z | Planned [min] | Actual [min] | Actual / planned |
+|---|---|---|---|---|---|---|---|
+| 14:55 | Real, `lift` 150, first 28 (hexagons, rhombi, 10 triangles), first export | 28 / 137 | 5.99 | 95 | 2.13 | 3.50 | 1.64 |
+| 15:02 | Real, `lift` 50, 6 hexagons, first export | 6 / 26 | 1.13 | −5 | 0.37 | 0.50 | 1.35 |
+| 15:10 | Real, `lift` 50, first 2, re-export | 2 / 8 | 0.27 | 2.7 | 0.10 | 0.13 | 1.37 |
+| **15:11** | **Real, `lift` 0, full job in the sand** | **64 / 320** | **13.14** | **−59.9** | **4.94** | **6.75** | **1.37** |
+
+Full job per head: hexagon 6 stamps 4.5 s each (planned 3.3), rhombus 12 stamps 6.0 s (4.5), triangle 46 stamps 6.7 s (4.9). The log file spans 15:11:29-15:26:21, so about 8 min of the 15 went to the start prompt and the two head changes (**In memory**, from the log). On the real PoWa actual / planned is **1.37**, against 1.09 in RobotStudio; `settings.json` has accel 30 % (the RobotStudio rehearsal ran at 50 %). Whether the collaborative speed control also slows it is not known.
+
+**Found afterwards (Git, 15:30 commit `936e912`):** `send_to_robot_abb.py` has a stray line `bs` under the file variables, so the sender (and `log_metrics.py`, which loads it) stops with `NameError`. With only that line removed (scratch copy, **Fake robot**): `out_stamps_3.json` 64 of 64 done, prompts hexagon → rhombus → triangle, lowest target −59.87. The day-log data above were made with that copy (`log_metrics.py` unchanged otherwise). `tests/run_fake.py` reports `travel_speed_into_sand` 29 and `largest_gap_to_target_mm` 233 for this job: an artefact of the test pairing moves with targets by position after the head-change joint moves, not a fault in the job (the real log matches the job target by target).
+
+**To fill in (user), real stamping:**
+
+| Item | Value |
+|---|---|
+| Measured sand level (−32 used) and how it was levelled | outstanding |
+| Imprint depth at a few marked stamps vs design (12-28 mm) | outstanding |
+| Photos (top view, `run_20261209_151129_real.jpg`) | outstanding |
+| Pendant +X check per head, corner check | not done (risk accepted) |
+| Time per head change, stops or warnings | outstanding |
+
+Handover for teammates: `MY/conversations/Handover.md` (use of the files, open items). `MY/conversations/progress_debrief.md` updated to 9 Dec.
 
 ---
 

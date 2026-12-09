@@ -1,10 +1,11 @@
 # Progress debrief / 진행 요약 — Group 1, Robotic Sandscapes (ABB GoFa → ABB PoWa CRB 1920)
 
-State: 8 December 2026, evening (after commit `3d5057e`). Paths start from `07_RoboticSandscapes/student_work/group_1/`.
-기준: 2026년 12월 8일 저녁 (커밋 `3d5057e` 이후). 모든 경로는 `07_RoboticSandscapes/student_work/group_1/` 기준입니다.
+State: 9 December 2026, evening (after commit `936e912` and the first real stamping run on the PoWa). Paths start from `07_RoboticSandscapes/student_work/group_1/`.
+기준: 2026년 12월 9일 저녁 (커밋 `936e912`와 PoWa 첫 실제 스탬핑 실행 이후). 모든 경로는 `07_RoboticSandscapes/student_work/group_1/` 기준입니다.
 
 | You want to / 하려는 일 | Read / 읽을 곳 |
 |---|---|
+| **Use the files now: design, export, run a stamping job; open items** / **지금 파일 사용: 디자인, 내보내기, 스탬핑 실행; 미결 항목** | **`MY/conversations/Handover.md`** |
 | Know where things stand / 현재 상황 | Section 0 |
 | Know what changed, by day / 날짜별 변경 사항 | Section 1 |
 | Know how the system works now / 현재 시스템 구조 | Sections 2 and 3 |
@@ -19,12 +20,24 @@ State: 8 December 2026, evening (after commit `3d5057e`). Paths start from `07_R
 
 ## 0. In short / 요약
 
-**EN.**
+**EN, 9 December (current).**
+- **Stamping works on the real PoWa.** The full job `data/out_stamps_3.json` ran in the sand: 64 Press stamps with three heads (hexagon `stamp_1`, rhombus `stamp_5`, triangle `stamp_4`), two head changes at the tool-change pose, every logged target equal to the job; 6.75 min of moves vs 4.94 planned (1.37×).
+- **Main files now:** `sand_design_stamping.gh` (based on JW's shared-vertex fabric pattern, cleaned to our style), the **one sender** `send_to_robot_abb.py` (also stops for head changes), `data/settings.json`. The carving file moved to `MY/sand_design.gh` as a backup.
+- **Robot numbers:** box frame and `t_Stamp` are the **RobotStudio** numbers, loaded on the real controller as well; no corner check on the PoWa yet; heads not weighed. **The committed sender has a stray line `bs` that stops it: delete it first** (`Handover.md` section 0).
+- The 8 December notes below are kept for the history.
+
+**KO, 12월 9일 (현재).**
+- **실제 PoWa에서 스탬핑이 작동합니다.** 전체 작업 `data/out_stamps_3.json`이 모래에서 실행되었습니다: 헤드 3개(육각형 `stamp_1`, 마름모 `stamp_5`, 삼각형 `stamp_4`)로 Press 스탬프 64개, 툴 교체 자세에서 헤드 교체 2회, 기록된 모든 타깃이 작업과 일치; 동작 시간 6.75분 vs 계획 4.94분(1.37배).
+- **현재 주요 파일:** `sand_design_stamping.gh`(JW의 꼭짓점 공유 패브릭 패턴 기반, 우리 스타일로 정리), **하나뿐인 송신기** `send_to_robot_abb.py`(헤드 교체에서도 멈춤), `data/settings.json`. 카빙 파일은 백업으로 `MY/sand_design.gh`로 옮김.
+- **로봇 숫자:** 박스 좌표계와 `t_Stamp`는 **RobotStudio** 값이며 실제 컨트롤러에도 같은 값이 들어감; PoWa 코너 체크 아직 없음; 헤드 무게 미측정. **커밋된 송신기에 실행을 막는 `bs` 한 줄이 있음: 먼저 지우기**(`Handover.md` 0장).
+- 아래 12월 8일 내용은 기록으로 남겨 둡니다.
+
+**EN, 8 December.**
 - The lean workflow from 5 December has run in **RobotStudio** and **carved in the sand on the real GoFa** (7 December: 7 runs, 1.18x the planned time). Since then: 45° slicers with their own tool data `t_Carve45`, stamps in the same job as carving with a **tool change stop**, a **Curve order** component, JW's spatial gradient, 06B surface estimate and 08 PREVIEW. Stamps, `t_Carve45` and the tool change have run in RobotStudio only.
 - **8 December: the project moves to an ABB PoWa CRB 1920-20/1.67.** There is no tool changer (tools bolt straight onto the flange), the flange has **6 holes**, and the sand box sits turned 89.5° in the robot base. The GH works in box coordinates, so **the design itself does not change**, only the robot numbers. Those numbers exist from **RobotStudio** but not yet from the real controller, so `data/settings.json` still holds the **GoFa** numbers. **Do not run anything on the PoWa before Stage 1 (section 7) is done.**
 - **Design direction:** the focus moves to **simple point stamping** with new hexagonal stamps (`tools/single/stamp_1-3`). Carving stays in the GH in case it is needed. Grids (regular / diagrid / hexagrid), design points and point sorting are planned (Stage 3), not built yet.
 
-**KO.**
+**KO, 12월 8일.**
 - 12월 5일의 간결한 워크플로가 **RobotStudio**에서 실행되었고, **실제 GoFa로 모래를 카빙**했습니다(12월 7일: 7회 실행, 계획 시간의 1.18배). 그 이후: 자체 툴 데이터 `t_Carve45`를 가진 45° 슬라이서, 카빙과 같은 작업 안의 스탬프와 **툴 교체 정지**, **Curve order** 컴포넌트, JW의 공간 그라디언트, 06B 표면 추정, 08 PREVIEW. 스탬프, `t_Carve45`, 툴 교체는 RobotStudio에서만 실행되었습니다.
 - **12월 8일: 프로젝트가 ABB PoWa CRB 1920-20/1.67로 옮겨갑니다.** 툴 체인저가 없고(툴을 플랜지에 바로 볼트로 고정), 플랜지 구멍은 **6개**이며, 모래 박스는 로봇 베이스 기준으로 89.5° 돌아가 있습니다. GH는 박스 좌표로 작업하므로 **디자인 자체는 바뀌지 않고** 로봇 숫자만 바뀝니다. 그 숫자는 **RobotStudio**에는 있지만 실제 컨트롤러에서는 아직 확인되지 않았으므로, `data/settings.json`에는 아직 **GoFa** 숫자가 있습니다. **7장의 Stage 1이 끝나기 전에는 PoWa에서 아무것도 실행하지 마세요.**
 - **디자인 방향:** 새 육각형 스탬프(`tools/single/stamp_1-3`)를 사용한 **단순한 점 스탬핑**에 집중합니다. 카빙은 필요할 경우를 위해 GH에 남겨 둡니다. 격자(정격자 / 다이아그리드 / 육각 격자), 디자인 점, 점 정렬은 계획 단계(Stage 3)이며 아직 만들지 않았습니다.
@@ -68,6 +81,18 @@ State: 8 December 2026, evening (after commit `3d5057e`). Paths start from `07_R
 | **Direction** | Focus on simple point stamping; carving kept; plan in section 7 | 단순한 점 스탬핑에 집중; 카빙은 유지; 계획은 7장 |
 | Log | Day-by-day log with parameters, code size, time and path per operation: `MY/log/` | 파라미터, 코드 규모, 작업별 시간과 경로를 담은 일별 기록: `MY/log/` |
 
+### Tuesday 9 December / 12월 9일 (화)
+| What / 무엇 | EN | KO |
+|---|---|---|
+| JW's workflow adopted | JW's stamp-only fabric workflow (shared-vertex pattern: hexagon → rhombi → triangles, Press only, `stamp_shape` in the library) became the base: `sand_design_stamping.gh`. Her later area update (X/Y Start/End, per-stamp check) merged in | JW의 스탬프 전용 패브릭 워크플로(꼭짓점 공유 패턴: 육각형 → 마름모 → 삼각형, Press만, 라이브러리의 `stamp_shape`)를 기본으로 채택: `sand_design_stamping.gh`. 이후 영역 업데이트(X/Y Start/End, 스탬프별 검사)도 통합 |
+| Heads | PS's 40 mm set: hexagon `stamp_1`, rhombus `stamp_5`, triangle `stamp_4` (`tools/single`). All six head models turned **+30°** about Z to match how they are bolted | PS의 40 mm 세트: 육각형 `stamp_1`, 마름모 `stamp_5`, 삼각형 `stamp_4`. 실제 장착 방향에 맞게 헤드 모델 6개 모두 Z축 **+30°** 회전 |
+| Stamp tools | Tool data picked by the model's folder; each head's turn fitted onto the pattern (now 0° / −90° / 60°), export blocked if a head does not fit (her check let pads land up to 20.7 mm off) | 모델 폴더로 툴 데이터 선택; 헤드마다 패턴에 맞는 회전 계산(현재 0° / −90° / 60°), 맞지 않으면 내보내기 차단(이전 검사는 패드가 최대 20.7 mm 벗어나도 통과) |
+| One sender | `send_to_robot_abb.py` treats each head as its own tool: lift to `swap_z`, joint move to the change pose **[135, 10, 10, 0, −20, 0]**, wait for `go`, move back. Prints `Target: real / robotstudio` (from `docker-compose.yml`) and puts it in the log name. JW's sender retired to `JW/` | `send_to_robot_abb.py`가 헤드마다 별도 툴로 처리: `swap_z`로 올라가 교체 자세 **[135, 10, 10, 0, −20, 0]**로 관절 이동, `go` 대기, 복귀. `Target: real / robotstudio` 출력 및 로그 이름에 표시. JW의 송신기는 `JW/`로 |
+| RobotStudio (virtual PoWa) | Stage 6 done: full job 5.15 min vs 4.74 planned (1.09×). Needed `b_RRC_AutoIPAddress` TRUE and, **virtual only**, `ISH_b_FunctionalityIsUsed := FALSE` | Stage 6 완료: 전체 작업 계획 4.74분 대비 5.15분(1.09배). `b_RRC_AutoIPAddress` TRUE와 **가상에서만** `ISH_b_FunctionalityIsUsed := FALSE` 필요 |
+| `settings.json` | RobotStudio numbers: box frame, `t_Stamp` [≈0, ≈0, 135] not turned, `tool_changer` 0; wall clearance 5 mm; press 20 mm/s | RobotStudio 값: 박스 좌표계, 회전 없는 `t_Stamp` [≈0, ≈0, 135], `tool_changer` 0; 벽 여유 5 mm; 누르기 20 mm/s |
+| **Real PoWa** | 14:55 air run (28 stamps, `lift` 150), 15:02 and 15:10 short runs at `lift` 50, **15:11 the full job in the sand**: 64 stamps, depth 12-28 mm below sand Z −32, two head changes; 4.5 / 6.0 / 6.7 s per stamp (hexagon / rhombus / triangle), 1.37× planned | 14:55 공중 실행(28개, `lift` 150), 15:02와 15:10 `lift` 50 짧은 실행, **15:11 모래에서 전체 작업**: 64개, 모래 Z −32 아래 12-28 mm, 헤드 교체 2회; 스탬프당 4.5 / 6.0 / 6.7초, 계획의 1.37배 |
+| Handover | `MY/conversations/Handover.md`: how to use the files and the open items | `MY/conversations/Handover.md`: 파일 사용법과 미결 항목 |
+
 ---
 
 ## 2. Key specifications / 핵심 사양
@@ -83,20 +108,20 @@ State: 8 December 2026, evening (after commit `3d5057e`). Paths start from `07_R
 |---|---|---|---|---|
 | `t_Carve` | slicer | `tools/slicer/slice_4-6` | [0, 0, 174], 90°, 0.8 kg | [0, 0, 135], 90° |
 | `t_Carve45` | slicer_45 | `tools/slicer_45/slice_7-13` (blade on the 45° diagonal) | [0, 0, 189], 135°, 0.8 kg | [0, 0.004, 150], 90° (open: see below / 미결: 아래 참고) |
-| `t_Stamp` | stamp | `tools/single/slice_1-3`, new `stamp_1-3` | [0, 0, 174], 90°, 0.8 kg | [0, 0, 135], 90° |
+| `t_Stamp` | stamp | in use: `tools/single/stamp_1` (hexagon), `stamp_5` (rhombus), `stamp_4` (triangle) / 사용 중 | [0, 0, 174], 90°, 0.8 kg | [≈0, ≈0, 135], **not turned** (RobotStudio numbers, also loaded on the real PoWa; ran 9 Dec) / **회전 없음** |
 
 - **EN.**
   - **Model convention (all tools):** origin = the tool's own mount face, **+Z towards the tip**, mm, blade along model x (45° slicers: along the 45° diagonal, `blade_angle` 45 in `settings.json`). Tips at model z 135 (slicers, stamps) and 150 (45° slicers). The GH adds `tool_changer` (39 mm on the GoFa, 0 on the PoWa).
   - **Tool data by folder:** each `settings.json` TCP has a `models` folder; the Tool component picks the TCP from the model's folder and stops if the tip or blade does not fit it. Scripts choose behaviour by **operation type**, never by a `t_...` name.
   - **Bolt patterns:** the old tools have 4 holes on a 50 mm circle at 45°; the new hex stamps have 6 × M6 at 0° / 60°; the PoWa flange has 6 holes. On it, the old tools can only hold on **2 bolts** (instructor to approve; their holes are Ø4.9 mm), and the 45° slicer can never have the same turn as the straight tools, so the `t_Carve45` turn above needs a **pendant jog check** (Tool frame, +X must slide along the blade).
   - **Loads:** the PoWa tool data still has a placeholder (1 kg at [0, 0, 1]); the tools must be weighed. The hex stamps are heavier than the old ones (solid 271-346 cm³).
-  - **The hex stamps do not pass the GH Tool check yet** (it expects a thin blade): fixed in Stage 2.
+  - **Stamp heads (9 Dec):** the heads are bolted turned 30° anticlockwise (seen facing the flange), and their models show them that way; `t_Stamp` itself is not turned. The **Stamp tools** component in `sand_design_stamping.gh` reads each head's pads and computes the turn that puts them on the pattern corners (now hexagon 0°, rhombus −90°, triangle 60°).
 - **KO.**
   - **모델 규칙(모든 툴):** 원점 = 툴 자체의 장착면, **+Z는 툴 끝 방향**, mm, 날은 모델 x 방향(45° 슬라이서: 45° 대각선, `settings.json`의 `blade_angle` 45). 끝은 모델 z 135(슬라이서, 스탬프)와 150(45° 슬라이서). GH가 `tool_changer`를 더함(GoFa 39 mm, PoWa 0).
   - **폴더로 툴 데이터 선택:** `settings.json`의 각 TCP에는 `models` 폴더가 있고, Tool 컴포넌트는 모델 폴더로 TCP를 고르며 끝이나 날이 맞지 않으면 멈춥니다. 스크립트는 `t_...` 이름이 아니라 **작업 종류**로 동작을 고릅니다.
   - **볼트 패턴:** 기존 툴은 지름 50 mm 원 위 45° 위치에 구멍 4개, 새 육각 스탬프는 0° / 60° 위치에 M6 6개, PoWa 플랜지는 구멍 6개. 따라서 기존 툴은 **볼트 2개**로만 고정 가능(강사 승인 필요; 구멍 Ø4.9 mm)하고, 45° 슬라이서는 일반 슬라이서와 같은 회전을 가질 수 없으므로 위 `t_Carve45` 회전은 **펜던트 조그 확인**이 필요합니다(Tool 좌표계, +X가 날을 따라 움직여야 함).
   - **하중:** PoWa 툴 데이터는 아직 임시값(1 kg, [0, 0, 1]); 툴 무게를 재야 합니다. 육각 스탬프는 기존 툴보다 무겁습니다(속이 찬 부피 271-346 cm³).
-  - **육각 스탬프는 아직 GH Tool 검사를 통과하지 못합니다**(얇은 날을 기대함): Stage 2에서 수정.
+  - **스탬프 헤드(9일):** 헤드는 플랜지를 마주 보았을 때 반시계 30° 돌아간 상태로 볼트 고정되며, 모델도 그렇게 되어 있습니다; `t_Stamp` 자체는 회전 없음. `sand_design_stamping.gh`의 **Stamp tools** 컴포넌트가 헤드의 패드를 읽고 패턴 꼭짓점에 맞는 회전을 계산합니다(현재 육각형 0°, 마름모 −90°, 삼각형 60°).
 
 ### 2.3 Motions (library) / 동작 (라이브러리)
 | Char | Class | What it does / 동작 |
@@ -132,12 +157,41 @@ State: 8 December 2026, evening (after commit `3d5057e`). Paths start from `07_R
 | Sender, before `go`: stored tool and box frame vs `settings.json` / 송신기, `go` 전: 저장된 툴과 박스 좌표계 비교 | `send_to_robot_abb.py` | stops above 1 mm / 1° |
 
 ### 2.5 Sending / 송신
-- **EN.** The sender reads the job named in its `JOB` line (now `data/out_operations_3.json`): change that line with every new export. Travel 150 mm/s, zone `Z20` at the travel height; hovers and presses stop exactly (`fine`); carving targets that stay in the sand `Z1`; work speed from Speed START/END (5 mm/s); acceleration 30 %, max 250 mm/s; turning never faster than 45°/s. Test runs: `lift` 150 = the whole job 150 mm in the air, `count` = only the first operations (set both back to 0). Tool change: the robot lifts to `swap_z` and waits until you type `go`. One CSV log per run in `data/logs/` (not in git; the summaries are in `MY/log/data/`). The PoWa's collaborative speed control limits the tool to 250 mm/s.
-- **KO.** 송신 스크립트는 `JOB` 줄에 적힌 작업(현재 `data/out_operations_3.json`)을 읽습니다: 새로 내보낼 때마다 이 줄을 바꾸세요. 이동 150 mm/s, 이동 높이에서 zone `Z20`; 호버와 누르기는 정확히 정지(`fine`); 모래 속에 머무는 카빙 타깃은 `Z1`; 작업 속도는 Speed START/END(5 mm/s); 가속 30 %, 최대 250 mm/s; 회전은 45°/초 이하. 테스트 실행: `lift` 150 = 전체 작업을 150 mm 공중에서, `count` = 처음 몇 개 작업만(끝나면 둘 다 0으로). 툴 교체: 로봇이 `swap_z`로 올라가 `go`를 입력할 때까지 기다림. 실행마다 `data/logs/`에 CSV 로그(git 제외; 요약은 `MY/log/data/`). PoWa의 협동 속도 제어는 툴 속도를 250 mm/s로 제한합니다.
+- **EN, 9 December.** One sender for everything. `JOB` now = `data/out_stamps_3.json` (the job that ran on the real PoWa). Each stamp head (`stamp_shape`) counts as its own tool: at a head change the robot lifts to `swap_z`, makes a joint move to **`swap_joints` [135, 10, 10, 0, −20, 0]** (beside the left wall, about 5-8 s), waits for `go`, and moves back; a job with several heads stops before connecting while `swap_joints` is empty. The sender prints `Target: real` or `robotstudio` from the active `robot_ip` line of `docker/docker-compose.yml`, and logs go to `data/logs/run_<date>_<time>_<real|robotstudio>.csv`. Press speed 20 mm/s, accel 30 % in `settings.json` (the RobotStudio rehearsal used 50 %). Step-by-step use: `Handover.md` section 4.
+- **KO, 12월 9일.** 모든 작업에 송신기 하나. `JOB` = `data/out_stamps_3.json`(실제 PoWa에서 실행된 작업). 스탬프 헤드(`stamp_shape`)마다 별도 툴로 처리: 헤드 교체 시 `swap_z`로 올라가 **`swap_joints` [135, 10, 10, 0, −20, 0]**(왼쪽 벽 옆, 약 5-8초)로 관절 이동, `go` 대기 후 복귀; `swap_joints`가 비어 있으면 헤드가 여러 개인 작업은 연결 전에 멈춤. 송신기는 `docker/docker-compose.yml`의 활성 `robot_ip` 줄로 `Target: real` 또는 `robotstudio`를 출력하고, 로그는 `data/logs/run_<날짜>_<시간>_<real|robotstudio>.csv`. 누르기 속도 20 mm/s, `settings.json`의 가속 30 %(RobotStudio 리허설은 50 %). 단계별 사용법: `Handover.md` 4장.
+- **EN, 8 December (carving).** The sender reads the job named in its `JOB` line (now `data/out_operations_3.json`): change that line with every new export. Travel 150 mm/s, zone `Z20` at the travel height; hovers and presses stop exactly (`fine`); carving targets that stay in the sand `Z1`; work speed from Speed START/END (5 mm/s); acceleration 30 %, max 250 mm/s; turning never faster than 45°/s. Test runs: `lift` 150 = the whole job 150 mm in the air, `count` = only the first operations (set both back to 0). Tool change: the robot lifts to `swap_z` and waits until you type `go`. One CSV log per run in `data/logs/` (not in git; the summaries are in `MY/log/data/`). The PoWa's collaborative speed control limits the tool to 250 mm/s.
+- **KO, 12월 8일 (카빙).** 송신 스크립트는 `JOB` 줄에 적힌 작업(현재 `data/out_operations_3.json`)을 읽습니다: 새로 내보낼 때마다 이 줄을 바꾸세요. 이동 150 mm/s, 이동 높이에서 zone `Z20`; 호버와 누르기는 정확히 정지(`fine`); 모래 속에 머무는 카빙 타깃은 `Z1`; 작업 속도는 Speed START/END(5 mm/s); 가속 30 %, 최대 250 mm/s; 회전은 45°/초 이하. 테스트 실행: `lift` 150 = 전체 작업을 150 mm 공중에서, `count` = 처음 몇 개 작업만(끝나면 둘 다 0으로). 툴 교체: 로봇이 `swap_z`로 올라가 `go`를 입력할 때까지 기다림. 실행마다 `data/logs/`에 CSV 로그(git 제외; 요약은 `MY/log/data/`). PoWa의 협동 속도 제어는 툴 속도를 250 mm/s로 제한합니다.
 
 ---
 
-## 3. The GH file / GH 파일 (`sand_design.gh`)
+## 3. The GH files / GH 파일
+
+### 3.1 Stamping (main since 9 December) / 스탬핑 (12월 9일부터 주 파일): `sand_design_stamping.gh`
+
+```
+01 BOX ─> 02 SHARED-VERTEX PATTERN ─> 03 STAMP VALUES ─> 04 STAMP PLANES + OPERATIONS
+   ─> 05 STAMP TOOL + TRAVEL CHECK ─> 07 STAMP JOB + EXPORT ─> data/<file_name> ─> send_to_robot_abb.py
+                                  └─> 06 FABRIC CONTACT PREVIEW, 08 PREVIEW (previews only)
+```
+
+| Group | Components | Main inputs / 주요 입력 |
+|---|---|---|
+| 01 BOX | Box | `data/settings.json`; **Sand / fabric level Z [mm]** |
+| 02 SHARED-VERTEX PATTERN | Shared-vertex pattern | Triangle side (40 = the head set), Count X / Y, area X/Y Start/End, edge margin, Pattern graph, transition centre / width, optional guide curve |
+| 03 STAMP VALUES | Stamp values | Press depth `start,end`, Speed START/END, Motion graph, Min above floor |
+| 04 STAMP PLANES + OPERATIONS | Stamp centre planes + order, Stamp operations | Stamp order (X first / Y first); head turns from 05 |
+| 05 STAMP TOOL + TRAVEL CHECK | Stamp tools, Travel + check / stamps | Hexagon / Rhombus / Triangle model panels, wall clearance (5), travel clearance |
+| 06 FABRIC CONTACT PREVIEW | Fabric contact preview | preview only (no physics) |
+| 07 STAMP JOB + EXPORT | Stamp job + export | `file_name` (new each time), Export |
+| 08 PREVIEW | Preview geometry, Stamp order diagram | colours, visibility, order numbers |
+
+- **EN.** 11 script components, 679 lines (JW's original: 738), about 1.5 s per full solve (9 Dec snapshot). Order: all hexagons, then rhombi, then triangles (one head change between groups); within a group, rows (or columns), the next stamp sharing a corner where possible.
+- **KO.** 스크립트 컴포넌트 11개, 679줄(JW 원본: 738), 전체 계산 약 1.5초(9일 기록). 순서: 육각형 전부, 그다음 마름모, 그다음 삼각형(그룹 사이 헤드 교체 1회); 그룹 안에서는 행(또는 열) 순서, 가능하면 꼭짓점을 공유하는 다음 스탬프.
+
+### 3.2 Carving (backup since 9 December) / 카빙 (12월 9일부터 백업): `MY/sand_design.gh`
+
+Three carve components are disabled (user's choice). The description below is the 8 December state.
+카빙 컴포넌트 3개는 꺼져 있습니다(사용자 선택). 아래 설명은 12월 8일 상태입니다.
 
 ```
 01 BOX ─> DESIGN INPUT: Design curves (02 Grid, 02b Sine curves, or your own) ─> Curve order ─> 04 Carve stations
@@ -228,6 +282,18 @@ Golden rule: **design in the box frame, change one group at a time, test, then e
 
 ## 7. What comes next / 다음 단계
 
+**From 9 December / 12월 9일부터:** Stage 6 (RobotStudio) is done and Stage 7 has started (first real stamping run). Stages 2 and 3 were replaced by JW's pattern and the Stamp tools component. The open items, in order, are in **`Handover.md` section 6**:
+Stage 6(RobotStudio) 완료, Stage 7 시작(첫 실제 스탬핑). Stage 2와 3은 JW의 패턴과 Stamp tools 컴포넌트로 대체되었습니다. 미결 항목은 순서대로 **`Handover.md` 6장**에 있습니다:
+
+| | EN | KO |
+|---|---|---|
+| 6A | Before the next real run: delete the stray `bs` line in the sender; retire `out_stamps_1/2.json`; corner check on the PoWa; save the real controller's module; pendant +X check per head; weigh the heads; keep the real controller's RRC address and speed control settings | 다음 실제 실행 전: 송신기의 `bs` 줄 삭제; `out_stamps_1/2.json` 정리; PoWa 코너 체크; 실제 컨트롤러 모듈 저장; 헤드별 펜던트 +X 확인; 헤드 무게 측정; 실제 컨트롤러의 RRC 주소와 속도 제어 설정 유지 |
+| 6B | Record: measured sand level, imprint depths, photos, head-change time, RobotStudio rehearsal items | 기록: 측정 모래 높이, 자국 깊이, 사진, 헤드 교체 시간, RobotStudio 리허설 항목 |
+| 6C | Code and files: accel for real runs (1.37× planned), fake-robot checks with joint moves, sender comments, `t_Stamp` note, `CLAUDE.md` / `AGENTS.md` file name, guide Part A / B0 for the PoWa, `.gitignore` backups, GH tidy-up | 코드와 파일: 실제 실행 가속(계획의 1.37배), 관절 이동이 있는 가짜 로봇 검사, 송신기 주석, `t_Stamp` 메모, `CLAUDE.md` / `AGENTS.md` 파일 이름, PoWa용 가이드 Part A / B0, `.gitignore` 백업, GH 정리 |
+| 6D | Later: carving on the PoWa, final head set, point Z as depth, other stamp motions, merging the GH files | 나중에: PoWa에서 카빙, 최종 헤드 세트, 점 Z 깊이, 다른 스탬프 동작, GH 파일 통합 |
+
+The 8 December plan, kept for reference / 12월 8일 계획(참고용):
+
 | Stage | EN | KO |
 |---|---|---|
 | 1 | **PoWa robot numbers:** instructor (bolts, 2-bolt hold, speed limits); save the tool module from the **real** controller; pendant jog check of each tool's direction; weigh the tools; then update `settings.json` (`wobj`, TCPs, `tool_changer` 0, loads) | **PoWa 로봇 숫자:** 강사(볼트, 2볼트 고정, 속도 제한); **실제** 컨트롤러에서 툴 모듈 저장; 펜던트 조그로 각 툴 방향 확인; 툴 무게 측정; 그다음 `settings.json` 수정(`wobj`, TCP, `tool_changer` 0, 하중) |
@@ -239,5 +305,5 @@ Golden rule: **design in the box frame, change one group at a time, test, then e
 | 7 | **Real PoWa:** air test per stamp, corner check, **measure Sand Z on the new box**, stamp job step by step, measure imprint depths, **photos**, send the logs | **실제 PoWa:** 스탬프별 에어 테스트, 코너 체크, **새 박스의 모래 높이 측정**, 단계별 스탬프 작업, 자국 깊이 측정, **사진**, 로그 전달 |
 | 8 | Later: carving on 2 bolts if needed, faster rocks / side presses, housekeeping, sand scanning, guide Part A and `MY/robot_setup.md` for the PoWa | 나중에: 필요 시 볼트 2개로 카빙, 더 빠른 rock / 사이드 프레스, 정리 작업, 모래 스캔, PoWa용 가이드 Part A와 `MY/robot_setup.md` |
 
-Full details: `MY/conversations/abb_robot_guide_and_progress.md` (B0) and `MY/conversations/conversation_02.md`; day log: `MY/log/project_log.md`.
-자세한 내용: `MY/conversations/abb_robot_guide_and_progress.md`(B0)와 `MY/conversations/conversation_02.md`; 일별 기록: `MY/log/project_log.md`.
+Full details: `MY/conversations/Handover.md` (current use and open items), `MY/conversations/abb_robot_guide_and_progress.md` (robot setup; B0 is still the 7 December state) and `MY/conversations/conversation_02.md`; day log: `MY/log/project_log.md`.
+자세한 내용: `MY/conversations/Handover.md`(현재 사용법과 미결 항목), `MY/conversations/abb_robot_guide_and_progress.md`(로봇 설정; B0는 아직 12월 7일 상태)와 `MY/conversations/conversation_02.md`; 일별 기록: `MY/log/project_log.md`.

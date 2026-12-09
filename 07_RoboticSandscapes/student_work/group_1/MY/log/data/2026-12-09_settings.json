@@ -42,7 +42,7 @@
     "travel_zone": "Z20",
     "drag_zone": "Z1",
     "joint_first": false,
-    "accel": 50,
+    "accel": 30,
     "max_speed": 250,
     "turn_speed": 45,
 
