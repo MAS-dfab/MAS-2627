@@ -82,7 +82,7 @@ class Compaction(SandOperation):
 class Excavation(SandOperation):
     """Pushes the teeth in, drags the bucket along the frame x-axis, then scoops (tilts back) and lifts out."""
     DROP_FRAME = None # where the sand is tipped out, the same for every excavation; set by load_tcps from config.json
-    def __init__(self, frame, depth=20.0, length=60.0, scoop_angle=30.0, **kwargs):
+    def __init__(self, frame, depth=20.0, length=50.0, scoop_angle=30.0, **kwargs):
         super().__init__(frame, **kwargs)
         self.depth = depth              # mm, how deep the tip goes below the frame
         self.length = length            # mm, how far it drags along the frame x-axis
@@ -114,7 +114,7 @@ class Drag(SandOperation):
     def get_frames(self):
         frames = [Frame(Point(*p), Vector(*x), Vector(*y)) for p, x, y in self.path]
         in_sand = [f.translated(f.zaxis * self.depth) for f in frames]
-        return [self.above(frames[0])] + in_sand + [self.above(in_sand[-1])]
+        return [self.above(in_sand[0])] + in_sand + [self.above(in_sand[-1])]
 
 
 class Deposit_point(SandOperation):
