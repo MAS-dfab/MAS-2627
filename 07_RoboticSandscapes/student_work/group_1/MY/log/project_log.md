@@ -263,7 +263,44 @@ The stamping canvas has 108 objects and 127 wires: 20 sliders, 22 panels, 3 togg
 | Real sand Z on the PoWa box | outstanding |
 | Head weights (`stamp_1`, `stamp_4`, `stamp_5`) | outstanding |
 
-**Open (next):** Stage 1 on the real PoWa: tool data and box frame from the controller, a pendant jog per head to confirm the pad turns, a slow jog to the tool-change pose before relying on `swap_joints`, weigh the heads. Stage 6: RobotStudio run of `out_stamps_1.json`. Canvas tidy-up (6f: group order, red DESIGN INPUT group). `sand_design.gh` has Carve stations, Curve operations and Job + export disabled and unsaved changes (scripts unchanged).
+**Afternoon: JW's area update and the RobotStudio rehearsal on the virtual PoWa (Stage 6)**
+
+- `sand_design.gh` moved to `MY/` as the backup carving file (to be left until the other tasks are done).
+- **JW's update** (pulled 10:56) merged into our cleaned stamping scripts (drafted and tested by Claude, pasted by the user): the pattern sits in a chosen **area** (X/Y Start/End sliders) instead of the box centre + offsets, each stamp (not each parent hexagon) is kept only if it lies inside the area minus the edge margin, area and margin boundaries are previewed; serpentine order starts at the first used row; empty footprint branches skipped. Tests (**In memory**): whole box = identical job; smaller areas export and run (**Fake robot**); wrong areas stop with clear messages.
+- **Wall clearance 1 → 5 mm** (covers some box-frame error until the PoWa box is calibrated; no stamps lost).
+- **RobotStudio `t_Stamp`** (user): `stamp_1` attached not turned; tool data [−0.000495, −0.000249, 135], quaternion [1, 0, 0, 0], load placeholder 1 kg. Matches the GH (model axes = tool axes, tip at z 135, no changer; **In memory**: same turns, pads within 0.01 mm). `settings.json` set to the RobotStudio numbers for the rehearsal (`tool_changer` 0, `t_Stamp`, RobotStudio box frame).
+- **Head weights (estimate, In memory, from the models; not measured):** solid volumes 212–360 cm³; solid PLA 0.26–0.45 kg, average of the six 0.39 kg, centre of gravity on the axis at z 45–57 mm (average 50.6). Printed parts weigh less (infill); weighing still outstanding.
+- **RobotStudio setup problems solved:** `b_RRC_AutoIPAddress` set TRUE (`T_CTRL` / `RRC_Config_Ctrl`); the "Refuse to start" error belongs to the background task `T_ProgKey` and is harmless; **RRC did not start** because the Collaborative Speed Control START routine in `T_ROB1` blocks while its protective area reads "interrupted" (no SafeMove configuration in the virtual controller) → `ISH_b_FunctionalityIsUsed := FALSE` in `InternalSpeedHandling_User`, **virtual controller only** (on the real PoWa the routine must stay on); guard stop cleared with Motors On. Then RRC-Connected.
+- **Sender changes (user pasted, Claude's code, Fake robot):** tool-change joint move at full speed override (the 9 % override slowed the tip to 13.5 mm/s: 54–90 s each way; now about 5–8 s, joints on average 13–22°/s, estimate on the RobotStudio model); the run target is read from the active `robot_ip` line of `docker/docker-compose.yml`, printed before `go`, and written into the log name (`run_<date>_<time>_robotstudio|real.csv`); all earlier logs renamed accordingly (7 Dec 09:07, 8 Dec 09:52 / 09:53 and all 9 Dec runs = RobotStudio, the other 7 Dec runs = real GoFa); `log_metrics.py` writes a `where` column.
+- **Faster stamping (user):** press speed 5 → **20 mm/s** (GH Speed START/END), `accel` 30 → **50 %**. Planned per stamp 12.8 → 4.4 s.
+
+**Job `out_stamps_2.json`** (area X 0–401, Y 0–280; 75 stamps in the area, 64 after the wall check: 6 / 12 / 46; press 20 mm at 20 mm/s): 320 targets, 13.2 m path, **4.7 min planned** (**In memory**, `data/2026-12-09_job_out_stamps_2.csv`).
+
+**Runs (RobotStudio, virtual PoWa CRB 1920; `lift` and `count` inferred from the lowest target and the number of operations):**
+
+| Run | Where | Operations / moves | Path [m] | Lowest z | Planned [min] | Actual [min] | Actual / planned |
+|---|---|---|---|---|---|---|---|
+| 12:20 | RobotStudio, `lift` 150, first 8 (one head change) | 8 / 40 | 1.81 | 95 | 1.78 | 1.86 | 1.04 |
+| 12:34 | RobotStudio, `lift` 150, 6 hexagons | 6 / 30 | 1.28 | 95 | 0.51 | 0.55 | 1.08 |
+| 12:36 | RobotStudio, `lift` 0, first 18 | 18 / 88 | 3.92 | −55 | 1.65 | 1.77 | 1.07 |
+| 13:30 | RobotStudio, `lift` 0, 6 hexagons | 6 / 30 | 1.28 | −55 | 0.51 | 0.55 | 1.09 |
+| 13:37 | RobotStudio, `lift` 150, full job | 64 / 320 | 13.23 | 95 | 4.81 | 5.23 | 1.09 |
+| **13:45** | **RobotStudio, `lift` 0, full job** | **64 / 320** | **13.23** | **−55** | **4.74** | **5.15** | **1.09** |
+
+Full job at `lift` 0 per head: hexagon 6 stamps 4.7 s each, rhombus 12 stamps 4.9 s, triangle 46 stamps 4.8 s (actual / planned 1.09-1.10). The logged times leave out the head changes (lift, joint moves, waiting for `go`); the sender restarts its clock at each operation. Actual / planned on the virtual PoWa is 1.04-1.09, against 1.12-1.50 on the real GoFa (7 Dec) and 2.47 for the Rock stamps in RobotStudio (8 Dec).
+
+**To fill in (user), RobotStudio rehearsal:**
+
+| Item | Value |
+|---|---|
+| Collisions, joint limits, joint-6 wind-up, wrist near the walls | outstanding |
+| Head change: time per change, and how the move to the change pose looked | outstanding |
+| `tool0` reading at the tool-change pose (expected about −691 / 834 / 1028 mm) | outstanding |
+| Orientation of `stamp_5` / `stamp_4` after auto-attach | outstanding |
+
+**Head models turned +30° (14:20-14:25, user):** in RobotStudio the auto-attached heads had to be turned 30° anticlockwise (seen facing the flange, i.e. +30° about the tool +Z) to sit as they are bolted on. All six `tools/single/stamp_1-6` models (and their `.sat`) were turned +30° about Z in Rhino, so the models again show the heads as mounted (tool data unchanged: `t_Stamp` not turned). Checked (**In memory**, bridge): pads now hexagons 0° / 60° / …, triangle 90° / 210° / 330°, rhombus short diagonal at 30°; tips at z 135, centred. Stamp tools recomputed the turns automatically: hexagon **0°**, rhombus **−90°**, triangle **60°** (before: 30° / −60° / −30°). New export **`out_stamps_3.json`**: same 64 stamp centres as `out_stamps_2.json`, every stamp turned by the same 30° (by symmetry), identical to the in-memory prediction; **Fake robot**: 64 done, three head prompts. `out_stamps_1.json` and `out_stamps_2.json` use the old head orientation and must not be run on the real robot.
+
+**Open (next):** Stage 1 on the real PoWa: tool data, box frame and SafeMove from the real controller, a pendant +X check per head (pad turns), a slow jog to the tool-change pose, weigh the heads, corner check, sand level. Then Stage 7 (real stamping). Docker back to `192.168.125.1` and `settings.json` to the real controller's numbers before any real run. Canvas tidy-up (6f). `CLAUDE.md` / `AGENTS.md` / debrief still name `sand_design.gh` as the main file.
 
 ---
 

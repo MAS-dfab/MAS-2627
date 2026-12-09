@@ -19,9 +19,10 @@ from sand_operation_abb import Sequence, CarvePath
 
 # FILE VARIABLES -------------------------------------------------------------------------------------------------------
 SETTINGS = json_load(os.path.join(ROOT, "data", "settings.json"))   # settings.json is the master settings/config file
-JOB = os.path.join(ROOT, "data", "out_stamp_1.json")           # change this file name for a new exported json
+JOB = os.path.join(ROOT, "data", "out_stamps_3.json")           # change this file name for a new exported json
 LOGS = os.path.join(ROOT, "data", "logs")                           # one CSV file per run
-
+COMPOSE = os.path.join(ROOT, "docker", "docker-compose.yml")        # its active robot_ip line says where the commands go
+bs
 # SETTING VARIABLES -------------------------------------------------------------------------------------------------------
 WOBJ = SETTINGS["wobj"]["name"]                             
 TCPS = SETTINGS["tcps"]                                     
@@ -38,7 +39,10 @@ LIFT = SETTINGS["lift"]                                    # mm added to every t
 COUNT = SETTINGS["count"]                                  # send only the first COUNT operations, 0 = all                                  # send only the first COUNT operations, 0 = all         # degrees/s, the tool never turns faster than this
 RRC_TURN_SPEED = 500                                       # degrees/s, fixed in RRC on the robot
 STORED_TOLERANCE = 1.0    
-SWAP_JOINTS = SETTINGS.get("swap_joints")                 # degrees J1-J6: the robot waits here (flange near horizontal) for a tool or head change; jogged on the robot
+SWAP_JOINTS = SETTINGS.get("swap_joints") 
+# where this run goes: the active (not commented) robot_ip line of docker-compose.yml; host.docker.internal = RobotStudio
+ROBOT_IP = next((l.split(":=")[1].split("#")[0].strip() for l in open(COMPOSE, encoding="utf-8") if "robot_ip:=" in l and not l.strip().startswith("#")), "unknown") if os.path.isfile(COMPOSE) else "unknown"
+TARGET = "robotstudio" if ROBOT_IP in ("host.docker.internal", "127.0.0.1") else "unknown" if ROBOT_IP == "unknown" else "real"                # degrees J1-J6: the robot waits here (flange near horizontal) for a tool or head change; jogged on the robot
 SWAP_Z = SETTINGS["swap_z"]                                # mm above the wall top (box z): the robot waits up here for a tool change                                 # mm and degrees: robot's tool + work object vs data/settings.json
 
 # the physical tool an operation needs: its stamp head (hexagon, rhombus, triangle stamp) or the tool of its tool data
@@ -125,12 +129,12 @@ def run(abb, operations, log):
             abb.send_and_wait(rrc.MoveToFrame(up, speed, rrc.Zone.FINE, rrc.Motion.LINEAR, rrc.FeedbackLevel.DONE), timeout=60)
             previous = up
             joints, axes = abb.send_and_wait(rrc.GetJoints(), timeout=10)
-            abb.send(rrc.SetMaxSpeed(100.0 * TURN_SPEED / RRC_TURN_SPEED, MAX_SPEED))   # the wrist turns about 100 deg: no faster than TURN_SPEED
+            abb.send(rrc.SetMaxSpeed(100, MAX_SPEED)) # full speed: the tip travels about 1 m, so the wrist turns at about 20 deg/s, under TURN_SPEED
             print("\nmoving to the tool-change pose")
-            abb.send_and_wait(rrc.MoveToJoints(rrc.RobotJoints(*SWAP_JOINTS), axes, TRAVEL_SPEED, rrc.Zone.FINE, rrc.FeedbackLevel.DONE), timeout=600)   # slow joint move: can take a minute or more
+            abb.send_and_wait(rrc.MoveToJoints(rrc.RobotJoints(*SWAP_JOINTS), axes, TRAVEL_SPEED, rrc.Zone.FINE, rrc.FeedbackLevel.DONE), timeout=120)   # slow joint move: can take a minute or more
             if input(f"Tool change: mount the {tool}, step away, then type go: ").strip() != "go":
                 raise SystemExit(f"stopped at the tool change: nothing for the {tool} was sent")
-            abb.send_and_wait(rrc.MoveToJoints(joints, axes, TRAVEL_SPEED, rrc.Zone.FINE, rrc.FeedbackLevel.DONE), timeout=600)
+            abb.send_and_wait(rrc.MoveToJoints(joints, axes, TRAVEL_SPEED, rrc.Zone.FINE, rrc.FeedbackLevel.DONE), timeout=120)
         if operation.TCP != tcp:
             tcp = operation.TCP
             abb.send(rrc.SetTool(tcp))
@@ -166,6 +170,7 @@ def main():
     if LIFT or COUNT:
         print(f"TEST RUN: {len(operations)} operation(s), {LIFT} mm above the planned targets")
     print(f"Job: {os.path.relpath(JOB, ROOT)}, {len(operations)} operations")
+    print(f"Target: {TARGET} (robot_ip {ROBOT_IP} in docker/docker-compose.yml; restart Docker after changing it)")
     ros = rrc.RosClient()
     try:
         ros.run()
@@ -178,7 +183,7 @@ def main():
         abb.send(rrc.SetWorkObject(WOBJ))
         abb.send(rrc.SetAcceleration(ACCEL, ACCEL))
         os.makedirs(LOGS, exist_ok=True)
-        path = os.path.join(LOGS, time.strftime("run_%Y%m%d_%H%M%S.csv"))
+        path = os.path.join(LOGS, time.strftime("run_%Y%m%d_%H%M%S") + f"_{TARGET}.csv")   # e.g. run_20261209_133742_robotstudio.csv
         with open(path, "w", newline="") as stream:
             run(abb, operations, csv.writer(stream))
         print(f"log: {path}")

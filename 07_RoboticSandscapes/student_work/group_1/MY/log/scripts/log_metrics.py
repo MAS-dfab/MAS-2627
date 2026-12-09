@@ -75,9 +75,10 @@ write(f"{DATE}_job_{os.path.splitext(os.path.basename(job))[0]}.csv", rows)
 runs, summary = [], []
 for path in sorted(glob.glob(os.path.join(GROUP, "data", "logs", "run_*.csv"))):
     name, ops, last = os.path.basename(path)[4:-4], {}, None
+    where =  name.split("_", 2)[2] if name.count("_") >= 2 else "not recorded" #  run_<date>_<time>_<robotstudio|real>.csv; older logs have no target
     for r in csv.DictReader(open(path, encoding="utf-8")):
         point = [float(r[k]) for k in "xyz"]
-        op = ops.setdefault(int(r["operation"]), dict(run=name, operation=int(r["operation"]), type=r["type"], tcp=r["tcp"],
+        op = ops.setdefault(int(r["operation"]), dict(run=name, where=where, operation=int(r["operation"]), type=r["type"], tcp=r["tcp"],
                                                       moves=0, path_mm=0.0, planned_s=0.0, actual_s=0.0, lowest_z=point[2]))
         op["moves"] += 1
         op["path_mm"] += distance(last, point) if last else 0.0
@@ -91,7 +92,7 @@ for path in sorted(glob.glob(os.path.join(GROUP, "data", "logs", "run_*.csv"))):
         runs.append(op)
     if ops:
         planned, actual = sum(o["planned_s"] for o in ops.values()), sum(o["actual_s"] for o in ops.values())
-        summary.append(dict(run=name, operations=len(ops), moves=sum(o["moves"] for o in ops.values()),
+        summary.append(dict(run=name, where=where, operations=len(ops), moves=sum(o["moves"] for o in ops.values()),
                             tcps=" ".join(sorted({o["tcp"] for o in ops.values()})), path_mm=round(sum(o["path_mm"] for o in ops.values()), 1),
                             lowest_z=min(o["lowest_z"] for o in ops.values()), planned_min=round(planned / 60, 2),
                             actual_min=round(actual / 60, 2), actual_vs_planned=round(actual / planned, 2) if planned else None))
