@@ -88,7 +88,7 @@ class SandOperation:
 class Stamp(SandOperation):
     """Holds every stamp value; the subclasses only use the ones they need."""
 
-    def __init__(self, frame, depth=1.0, tilt=0.0, extra_depth=0.0, shift=0.0, shift_direction=90.0, twist=0.0, plate_angle=5.0, **kwargs):
+    def __init__(self, frame, depth=1.0, tilt=0.0, extra_depth=0.0, shift=0.0, shift_direction=90.0, twist=0.0, plate_angle=5.0, stamp_shape=None, **kwargs):
         # kwargs passes speed, travel_z and roll on to SandOperation
         super().__init__(frame, **kwargs)
         self.depth = depth                      # mm, first press, measured straight down from the sand
@@ -98,10 +98,16 @@ class Stamp(SandOperation):
         self.shift_direction = shift_direction  # degrees in the frame's xy plane, 0 = frame x
         self.twist = twist                      # degrees, Twist: turn about the sand normal
         self.plate_angle = plate_angle          # degrees, PlateRock: rocking angle each way
+        if stamp_shape not in (None, "hexagon", "rhombus", "triangle"):
+            raise ValueError("Stamp shape must be hexagon, rhombus or triangle.")
+        self.stamp_shape = stamp_shape          # physical head; separate from its calibrated TCP name
 
     def params(self):
-        return {"depth": self.depth, "tilt": self.tilt, "extra_depth": self.extra_depth, "shift": self.shift,
-                "shift_direction": self.shift_direction, "twist": self.twist, "plate_angle": self.plate_angle}
+        values = {"depth": self.depth, "tilt": self.tilt, "extra_depth": self.extra_depth, "shift": self.shift,
+                  "shift_direction": self.shift_direction, "twist": self.twist, "plate_angle": self.plate_angle}
+        if self.stamp_shape is not None:
+            values["stamp_shape"] = self.stamp_shape
+        return values
 
     def pose(self, surface, depth, tilt, twist=0.0):
         # lean the tool by tilt, twist it, then push it in along its own axis until the tip is depth below the sand
