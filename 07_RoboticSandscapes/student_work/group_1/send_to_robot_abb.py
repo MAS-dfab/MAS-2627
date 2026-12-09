@@ -19,7 +19,7 @@ from sand_operation_abb import Sequence, CarvePath
 
 # FILE VARIABLES -------------------------------------------------------------------------------------------------------
 SETTINGS = json_load(os.path.join(ROOT, "data", "settings.json"))   # settings.json is the master settings/config file
-JOB = os.path.join(ROOT, "data", "out_operations_3.json")           # change this file name for a new exported json
+JOB = os.path.join(ROOT, "data", "out_stamp_1.json")           # change this file name for a new exported json
 LOGS = os.path.join(ROOT, "data", "logs")                           # one CSV file per run
 
 # SETTING VARIABLES -------------------------------------------------------------------------------------------------------
@@ -38,7 +38,13 @@ LIFT = SETTINGS["lift"]                                    # mm added to every t
 COUNT = SETTINGS["count"]                                  # send only the first COUNT operations, 0 = all                                  # send only the first COUNT operations, 0 = all         # degrees/s, the tool never turns faster than this
 RRC_TURN_SPEED = 500                                       # degrees/s, fixed in RRC on the robot
 STORED_TOLERANCE = 1.0    
+SWAP_JOINTS = SETTINGS.get("swap_joints")                 # degrees J1-J6: the robot waits here (flange near horizontal) for a tool or head change; jogged on the robot
 SWAP_Z = SETTINGS["swap_z"]                                # mm above the wall top (box z): the robot waits up here for a tool change                                 # mm and degrees: robot's tool + work object vs data/settings.json
+
+# the physical tool an operation needs: its stamp head (hexagon, rhombus, triangle stamp) or the tool of its tool data
+def tool_label(operation):
+    shape = getattr(operation, "stamp_shape", None)
+    return f"{shape} stamp" if shape else TCPS[operation.TCP]["tool"]
 
 # the job, checked before connecting: every TCP on the robot, every target inside the box and above its floor
 def load_operations():
@@ -53,6 +59,8 @@ def load_operations():
             x, y, z = frame.point
             if not (0 <= x <= BOX["inside_x"] and 0 <= y <= BOX["inside_y"]) or z <= -BOX["depth"]:
                 raise SystemExit(f"operation {i} ({type(operation).__name__}): target {x:.1f}, {y:.1f}, {z:.1f} is outside the box or below its floor")
+    if len({tool_label(op) for op in operations}) > 1 and not SWAP_JOINTS:
+        raise SystemExit("this job changes tools: jog the robot to a tool-change pose and put its joints into swap_joints in data/settings.json first")
     return operations
 
 # (frame, speed, zone) for every target; the robot moves straight between them
@@ -105,19 +113,24 @@ def check_stored(abb, name):
 def run(abb, operations, log):
     log.writerow(["operation", "type", "tcp", "move", "x", "y", "z", "speed", "zone (-1 = fine)", "planned_s", "actual_s"])
     # adds 
-    tool, tcp, previous = TCPS[operations[0].TCP]["tool"], None, None
+    tool, tcp, previous = tool_label(operations[0]), None, None
     motion = rrc.Motion.JOINT if JOINT_FIRST else rrc.Motion.LINEAR
     for number, operation in enumerate(operations, start=1):
-        # 1. Another tool: lift straight up to the swap height, then wait for "go" once a person has swapped it. Another TCP: switch to it
-        if TCPS[operation.TCP]["tool"] != tool:
-            tool = TCPS[operation.TCP]["tool"]
+        # 1. Another tool or head: lift straight up to the swap height, joint move to the tool-change pose, wait for "go", then back the same way. Another TCP: switch to it
+        if tool_label(operation) != tool:
+            tool = tool_label(operation)
             up = Frame([previous.point.x, previous.point.y, max(SWAP_Z, previous.point.z)], previous.xaxis, previous.yaxis)
             speed, override = get_speed(previous, up, TRAVEL_SPEED)
             abb.send(rrc.SetMaxSpeed(override, MAX_SPEED))
             abb.send_and_wait(rrc.MoveToFrame(up, speed, rrc.Zone.FINE, rrc.Motion.LINEAR, rrc.FeedbackLevel.DONE), timeout=60)
             previous = up
-            if input(f"\nTool change: mount the {tool}, step away, then type go: ").strip() != "go":
+            joints, axes = abb.send_and_wait(rrc.GetJoints(), timeout=10)
+            abb.send(rrc.SetMaxSpeed(100.0 * TURN_SPEED / RRC_TURN_SPEED, MAX_SPEED))   # the wrist turns about 100 deg: no faster than TURN_SPEED
+            print("\nmoving to the tool-change pose")
+            abb.send_and_wait(rrc.MoveToJoints(rrc.RobotJoints(*SWAP_JOINTS), axes, TRAVEL_SPEED, rrc.Zone.FINE, rrc.FeedbackLevel.DONE), timeout=600)   # slow joint move: can take a minute or more
+            if input(f"Tool change: mount the {tool}, step away, then type go: ").strip() != "go":
                 raise SystemExit(f"stopped at the tool change: nothing for the {tool} was sent")
+            abb.send_and_wait(rrc.MoveToJoints(joints, axes, TRAVEL_SPEED, rrc.Zone.FINE, rrc.FeedbackLevel.DONE), timeout=600)
         if operation.TCP != tcp:
             tcp = operation.TCP
             abb.send(rrc.SetTool(tcp))
@@ -160,7 +173,7 @@ def main():
         print("Connected.")
         for name in sorted({operation.TCP for operation in operations}):
             check_stored(abb, name)
-        if input(f"Mount the {TCPS[operations[0].TCP]['tool']}. The robot will move. Check the values above, then type go: ").strip() != "go":
+        if input(f"Mount the {tool_label(operations[0])}. The robot will move. Check the values above, then type go: ").strip() != "go":
             raise SystemExit("cancelled")
         abb.send(rrc.SetWorkObject(WOBJ))
         abb.send(rrc.SetAcceleration(ACCEL, ACCEL))

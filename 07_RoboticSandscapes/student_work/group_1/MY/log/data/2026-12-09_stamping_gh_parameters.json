@@ -1,0 +1,517 @@
+{
+ "summary": {
+  "date": "2026-12-09",
+  "file": "C:\\Users\\micha\\Dropbox\\MY_Projects\\100_ETH\\REPOS\\CLONED\\MAS-2627\\07_RoboticSandscapes\\student_work\\group_1\\sand_design_stamping.gh",
+  "objects": 108,
+  "wires": 127,
+  "object_types": {
+   "GH_Panel": 22,
+   "GH_CustomPreviewComponent": 16,
+   "GH_ColourSwatch": 17,
+   "GH_NumberSlider": 20,
+   "ScriptComponent": 12,
+   "GH_Group": 10,
+   "Param_Curve": 1,
+   "GH_ButtonObject": 1,
+   "GH_GraphMapper": 2,
+   "Component_Range": 1,
+   "GH_BooleanToggle": 3,
+   "GH_ValueList": 1,
+   "GH_TextTag3DComponent": 2
+  },
+  "script_components": 11,
+  "script_lines": 679,
+  "solve_ms_scripts": 1467.8
+ },
+ "inputs": [
+  {
+   "name": "TEAM HANDOFF",
+   "type": "GH_Panel",
+   "groups": [
+    "07 STAMP JOB + EXPORT"
+   ],
+   "value": "1. Connect individual models for all used heads in 05.\r\n2. Export data/<file_name> (a new name each time) and set JOB in send_to_robot_abb.py (line 22) to it.\r\n3. Send with send_to_robot_abb.py (stops at every head change; needs swap_joints in data/settings.json).\r\n4. At each English terminal prompt: replace the head, then type go.\r\nThe sender waits before sending the next group. No robot calibration data is changed."
+  },
+  {
+   "name": "Triangle model [.3dm]",
+   "type": "GH_Panel",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "value": "tools/single/stamp_4.3dm"
+  },
+  {
+   "name": "DISPLAY",
+   "type": "GH_Panel",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": "Colours/opacity: double-click each swatch.\r\nVisibility: right-click each Custom Preview.\r\nFaces are flat pattern diagrams, not a prediction of stretched fabric."
+  },
+  {
+   "name": "Plane display size [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": 8.0,
+   "min": 1.0,
+   "max": 50.0,
+   "decimals": 1
+  },
+  {
+   "name": "Gradient guide curve",
+   "type": "Param_Curve",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN",
+    "gradient guide_curve"
+   ],
+   "referenced_items": 1,
+   "items_now": 1,
+   "wired": false
+  },
+  {
+   "name": "PATTERN / ordered gradient",
+   "type": "GH_Panel",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN"
+   ],
+   "value": "Hexagon \u2192 2 rhombi + 2 triangles \u2192 1 rhombus + 4 triangles \u2192 6\n  triangles along the guide.<br>Triangle side = the heads' pad spacing (40\n  mm: stamp_1 / 5 / 4).<br>Transition centre / width move and soften the\n  change; Pattern graph shapes it."
+  },
+  {
+   "name": "MODELS / one physical head per file",
+   "type": "GH_Panel",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "value": "One centred head per file in tools/single (tool data t_Stamp in\n  settings.json).<br>Stamp tools turns each head so its pads sit on the\n  pattern corners."
+  },
+  {
+   "name": "Preview target",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "value": 228.0,
+   "min": 0.0,
+   "max": 1000.0,
+   "decimals": 0
+  },
+  {
+   "name": "Travel clearance above walls [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "value": 23.0,
+   "min": 1.0,
+   "max": 200.0,
+   "decimals": 1
+  },
+  {
+   "name": "Rhombus model [.3dm]",
+   "type": "GH_Panel",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "value": "tools/single/stamp_5.3dm"
+  },
+  {
+   "name": "Hexagon model [.3dm]",
+   "type": "GH_Panel",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "value": "tools/single/stamp_1.3dm"
+  },
+  {
+   "name": "Min above floor [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "03 STAMP VALUES"
+   ],
+   "value": 10.0,
+   "min": 0.0,
+   "max": 70.0,
+   "decimals": 1
+  },
+  {
+   "name": "MOTION / vertical Press only",
+   "type": "GH_Panel",
+   "groups": [
+    "03 STAMP VALUES"
+   ],
+   "value": "Depth [mm]: one value or start,end below the sand level, read\n  along the guide by the Motion graph.<br>All stamps are vertical presses;\n  shared pins may be pressed twice."
+  },
+  {
+   "name": "Motion graph / depth + speed",
+   "type": "GH_GraphMapper",
+   "groups": [
+    "03 STAMP VALUES"
+   ],
+   "graph": "GH_BezierGraph",
+   "x": [
+    0.0,
+    1.0
+   ],
+   "y": [
+    0.0,
+    1.0
+   ],
+   "samples_at_0_25_50_75_100": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "name": "Speed END [mm/s]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "03 STAMP VALUES"
+   ],
+   "value": 5.0,
+   "min": 0.1,
+   "max": 50.0,
+   "decimals": 1
+  },
+  {
+   "name": "Speed START [mm/s]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "03 STAMP VALUES"
+   ],
+   "value": 5.0,
+   "min": 0.1,
+   "max": 50.0,
+   "decimals": 1
+  },
+  {
+   "name": "Press depth [mm] / start,end",
+   "type": "GH_Panel",
+   "groups": [
+    "03 STAMP VALUES"
+   ],
+   "value": "20,20"
+  },
+  {
+   "name": "Pattern graph / four stages",
+   "type": "GH_GraphMapper",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN"
+   ],
+   "graph": "GH_BezierGraph",
+   "x": [
+    0.0,
+    1.0
+   ],
+   "y": [
+    0.0,
+    1.0
+   ],
+   "samples_at_0_25_50_75_100": [
+    0.0,
+    0.3395,
+    0.4871,
+    0.6577,
+    1.0
+   ]
+  },
+  {
+   "name": "Pattern edge margin [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN"
+   ],
+   "value": 10.0,
+   "min": 0.0,
+   "max": 100.0,
+   "decimals": 1
+  },
+  {
+   "name": "Wall clearance [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "value": 1.0,
+   "min": 0.0,
+   "max": 30.0,
+   "decimals": 1
+  },
+  {
+   "name": "Triangle side [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN"
+   ],
+   "value": 40.0,
+   "min": 1.0,
+   "max": 100.0,
+   "decimals": 1
+  },
+  {
+   "name": "Sand / fabric level Z [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "01 BOX / measured settings"
+   ],
+   "value": -35.0,
+   "min": -73.0,
+   "max": 0.0,
+   "decimals": 1
+  },
+  {
+   "name": "Offset Y from box centre [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN"
+   ],
+   "value": 0.0,
+   "min": -600.0,
+   "max": 600.0,
+   "decimals": 1
+  },
+  {
+   "name": "Offset X from box centre [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN"
+   ],
+   "value": 0.0,
+   "min": -400.0,
+   "max": 400.0,
+   "decimals": 1
+  },
+  {
+   "name": "Count Y [parent hexagons]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN"
+   ],
+   "value": 7.0,
+   "min": 1.0,
+   "max": 30.0,
+   "decimals": 0
+  },
+  {
+   "name": "Count X [parent hexagons]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN"
+   ],
+   "value": 6.0,
+   "min": 1.0,
+   "max": 30.0,
+   "decimals": 0
+  },
+  {
+   "name": "Toggle",
+   "type": "GH_BooleanToggle",
+   "groups": [],
+   "value": true
+  },
+  {
+   "name": "Transition width [%]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN"
+   ],
+   "value": 80.0,
+   "min": 1.0,
+   "max": 100.0,
+   "decimals": 0
+  },
+  {
+   "name": "Transition centre [%]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN"
+   ],
+   "value": 56.0,
+   "min": 0.0,
+   "max": 100.0,
+   "decimals": 0
+  },
+  {
+   "name": "Stamp order [axis]",
+   "type": "GH_ValueList",
+   "groups": [
+    "04 STAMP PLANES + OPERATIONS"
+   ],
+   "selected": [
+    "X first / horizontal rows"
+   ],
+   "options": [
+    "X first / horizontal rows",
+    "Y first / vertical columns"
+   ]
+  },
+  {
+   "name": "Show stamp order",
+   "type": "GH_BooleanToggle",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": true
+  },
+  {
+   "name": "Order preview gap [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": 140.0,
+   "min": 0.0,
+   "max": 500.0,
+   "decimals": 0
+  },
+  {
+   "name": "Order text size [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": 6.0,
+   "min": 1.0,
+   "max": 10.0,
+   "decimals": 1
+  },
+  {
+   "name": "Show fabric / sand surface",
+   "type": "GH_BooleanToggle",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": true
+  },
+  {
+   "name": "Surface detail",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": 4.0,
+   "min": 2.0,
+   "max": 8.0,
+   "decimals": 0
+  },
+  {
+   "name": "Relief display scale [x]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": 1.0,
+   "min": 0.0,
+   "max": 10.0,
+   "decimals": 1
+  },
+  {
+   "name": "file_name",
+   "type": "GH_Panel",
+   "groups": [
+    "07 STAMP JOB + EXPORT"
+   ],
+   "value": "out_stamps_1.json"
+  }
+ ],
+ "results": [
+  {
+   "name": "PLANE COUNTS",
+   "type": "GH_Panel",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "text": "154 work planes | 700 robot target planes, including approach and retreat"
+  },
+  {
+   "name": "PATTERN RESULT",
+   "type": "GH_Panel",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN"
+   ],
+   "text": "Parent hexagons: 42 of 42 fit (6 x 7). Stamps: 154, H / R / T: 14 / 28 / 112.\nTriangle side 40 mm, footprint 380.0 x 519.6 mm, 138 shared pins.\nNo guide connected: left-to-right across the pattern."
+  },
+  {
+   "name": "TOOL + TRAVEL CHECK",
+   "type": "GH_Panel",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "text": "Hexagon: 6/6 pads, tip 0.00 mm error, turned 30.0 deg onto the pattern.\nRhombus: 4/4 pads, tip 0.00 mm error, turned -60.0 deg onto the pattern.\nTriangle: 3/3 pads, tip 0.00 mm error, turned -30.0 deg onto the pattern.\n140 stamps / 700 targets / 14 rejected / travel Z 23.0 mm\nHexagon: 14 kept, 0 rejected; model wall check\nRhombus: 28 kept, 0 rejected; model wall check\nTriangle: 98 kept, 14 rejected; model wall check"
+  },
+  {
+   "name": "PREVIEW / geometry, not physics",
+   "type": "GH_Panel",
+   "groups": [
+    "06 FABRIC CONTACT PREVIEW"
+   ],
+   "text": "140 stamps / 131 pins, surface on (relief x1.0).\nSketch only: no tension, compaction or rebound."
+  },
+  {
+   "name": "JOB / EXPORT STATUS",
+   "type": "GH_Panel",
+   "groups": [
+    "07 STAMP JOB + EXPORT"
+   ],
+   "text": "One job: H 14 -> R 28 -> T 98.\nC:\\Users\\micha\\Dropbox\\MY_Projects\\100_ETH\\REPOS\\CLONED\\MAS-2627\\07_RoboticSandscapes\\student_work\\group_1\\data\\out_stamps_1.json\nReady to export."
+  },
+  {
+   "name": "ORDER / all three stamps",
+   "type": "GH_Panel",
+   "groups": [
+    "04 STAMP PLANES + OPERATIONS"
+   ],
+   "text": "154 stamps, X first, next stamp shares a corner where possible.\nTool lifts between runs: hexagon 0, rhombus 1, triangle 6"
+  },
+  {
+   "name": "STAMP RESULT",
+   "type": "GH_Panel",
+   "groups": [
+    "04 STAMP PLANES + OPERATIONS"
+   ],
+   "text": "Hexagon 14 -> Rhombus 28 -> Triangle 112: 154 stamps, 770 targets."
+  },
+  {
+   "name": "status",
+   "type": "GH_Panel",
+   "groups": [],
+   "text": "listening on http://127.0.0.1:8765"
+  },
+  {
+   "name": "ORDER PREVIEW / stamps numbered from 1",
+   "type": "GH_Panel",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "text": "140 stamps: HEXAGON 1-14 | RHOMBUS 15-42 | TRIANGLE 43-140"
+  },
+  {
+   "name": "FABRIC / SAND - conceptual preview",
+   "type": "GH_Panel",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "text": "140 stamps / 131 pins, surface on (relief x1.0).\nSketch only: no tension, compaction or rebound."
+  },
+  {
+   "name": "Model ready",
+   "type": "GH_Panel",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "text": "True"
+  },
+  {
+   "name": "Turns",
+   "type": "GH_Panel",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "text": "{'hexagon': 30.0, 'rhombus': -60.0, 'triangle': -30.0}"
+  }
+ ]
+}

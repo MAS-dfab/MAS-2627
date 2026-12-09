@@ -52,6 +52,8 @@
 
     "_swap_z": "send_to_robot_abb.py. mm above the wall top (box z) where the robot waits for a tool change, straight up from where the last curve ended.",
     "swap_z": 150,
+    "_swap_joints": "send_to_robot_abb.py. J1-J6 in degrees of the tool-change pose (flange near horizontal, beside the box); jogged on the robot. null = jobs with a tool or head change are refused.",
+    "swap_joints": [135, 10, 10, 0, -20, 0],
 
     "_air_test": "MY/send_to_robot_abb_test.py. Runs once for each TCP in tcps, in this order. Tool numbers come from tcps above.",
     "air_test": {

@@ -50,6 +50,7 @@ Paths start from `07_RoboticSandscapes/student_work/group_1/`.
 | 6 Dec | 5 | Test-run options, tool changer 39 mm, same blade direction, DESIGN INPUT | RobotStudio, fake robot | 767 (5) | 3 |
 | 7 Dec | 6 | RobotStudio full job, tools stored, **first carving in sand**, JW merge, tool change, 45° slicers | Real robot, RobotStudio | 797 (5) | 20 |
 | 8 Dec | 7-8 | Curve order, restyles, export with stamps; **move to PoWa CRB 1920**; design shift to point stamping | Real robot (air, corners), RobotStudio | 798 (5) | 3 |
+| 9 Dec | 9 | JW's fabric workflow adopted as **`sand_design_stamping.gh`**; PS 40 mm head set; **head turns** fitted to the pattern; **one sender** with head changes and a tool-change pose | Fake robot, in memory (RobotStudio jog by the user) | 822 (5) | 4 (JW, PS, 2 merges) |
 
 Pipeline Python = the group's own sender, motion library, GH helper modules, air-test script and fake robot (not `JW/`, `examples/`, `compas_rrc_python/`). Source: Git (`data/history_code_metrics.csv`). The GH scripts are counted separately from 8 Dec (the `.gh` history cannot be read without opening old files).
 
@@ -186,6 +187,83 @@ Answered on 8 Dec: runs 7 Dec 09:07 and 8 Dec 09:52, 09:53 ran in RobotStudio; a
 **Stage 0 (8 Dec, evening):** done by the user: Motion values duplicate removed, GH saved, guide rows pasted. Then the `progress_debrief.md` path in `CLAUDE.md` / `AGENTS.md` (done by the user) and an update of the debrief to 8 Dec (draft by Claude, English + Korean, pasted by the user). Committed by the user as `2e514d2` (22:47): `CLAUDE.md`, `AGENTS.md`, guide, debrief, this log, `sand_design.gh` (saved; Motion values has section 1 once, Update surface off, checked through the bridge). Not in that commit: `MY/log/data/`, `MY/log/scripts/`, the new stamp models, the PoWa RobotStudio files.
 
 **Open (next):** Stage 1 (PoWa robot numbers) and Stage 2 (Tool component for flat stamps).
+
+## 9 Dec, session 9: stamping file, head turns, one sender
+
+**Overnight (Git):** JW pushed a stamp-only fabric workflow (`sand_design_JW.gh`: shared-vertex pattern hexagon → rhombi → triangles, own stamping order, Press only, three test heads in `tools/test/`, own sender, optional `stamp_shape` in `src/sand_operation_abb.py`). PS pushed a new end-effector model. Job 3 still passes with the library change (**Fake robot**).
+
+**Decisions (user):** adopt JW's workflow as the stamping file **`sand_design_stamping.gh`** (a copy of hers); carving stays in `sand_design.gh` until the outstanding tasks are done; Press only; depth from her panel + Motion graph (point Z later); heads grouped by pad count and swapped per group in one job; stamps near walls left out (hers); her fabric preview is enough; Min above floor 10 mm; one sender for everything (`send_to_robot_abb_JW.py` retired).
+
+**Heads (In memory, from the model files):** PS added `tools/single/stamp_4` (triangle), `stamp_5` (rhombus), `stamp_6` (hexagon, 40.47 mm). With `stamp_1` (hexagon) they form a 40 mm set: pads 40 mm apart, tips at model z 135. Each head needs its own turn to put its pads on the pattern corners: hexagon **30°**, rhombus **−60°**, triangle **−30°** (her test heads: 0°). Her tool check compared pad count and spacing but not the angle: with the PS heads it passed while the pads landed **up to 20.7 mm** off the corners.
+
+**GH changes** (code drafted and tested by Claude, pasted by the user, checked through the bridge):
+
+| Step | Change |
+|---|---|
+| 1 | `TEAM HANDOFF` panel: send only with the sender that stops at head changes |
+| 3 | **Stamp tools:** tool data picked by the model's folder (`tools/single` → `t_Stamp`); each head's turn fitted onto the first stamp of its shape (blocks export if none fits). **Stamp operations:** turns each stamp's frame by its head's turn |
+| 4 | Triangle side 30 → **40**, Count 8 × 10 → **6 × 7** (the largest count that fits whole) |
+| 6 | Export file name as a panel input (`file_name`); `model_key` removed; repeated checks removed (kept: floor/box/wall in Travel + check, head fit, guide curve, `MAX_PARENTS`, Depth panel); unused outputs removed; f-strings; shorter info texts and notes |
+| – | Every time inputs or outputs were added or removed, GH reset the other inputs to "ghdoc Object"; set back to No Type Hint each time |
+
+**Sender** (`send_to_robot_abb.py`, user pasted): a stamp's head (`stamp_shape`) counts as its own tool. At each tool or head change: lift to `swap_z`, read the joints, joint move to **`swap_joints` [135, 10, 10, 0, −20, 0]** (wrist held to 45°/s), wait for `go`, joint move back the same way. A job with more than one tool stops before connecting while `swap_joints` is not set. `tests/fake_rrc.py` records joint moves. The pose was jogged in **RobotStudio** by the user; checked **in memory** on RobotStudio's CRB 1920-20/1.67 model: flange horizontal, beside the left wall (box −42, 1035, 312 mm above the wall top), the joint move stays ≥ 139 mm above the wall top from the middle and all four corners of the box.
+
+**Tests:**
+
+| Test | Result | Where |
+|---|---|---|
+| Her test heads, side 30, old vs new Stamp tools | same job down to the last digit (turns 0°) | In memory |
+| PS heads, side 40, new Stamp tools | all 490 pads within 0.005 mm of their corners | In memory |
+| Job 3 (carving + stamps), old vs new sender | all 1,751 moves identical; 1 change = 2 joint moves | Fake robot |
+| Stamp job, JW's sender vs new sender | all 702 moves identical; prompts hexagon → rhombus → triangle | Fake robot |
+| `swap_joints` empty | multi-tool job stops before connecting; one-head job runs | Fake robot |
+| Clean-up (6c/6e) vs before | same job, values, order numbers, fabric surface; heads that don't fit, a tilted stamp, a bad Depth panel and a too-deep stamp are all stopped | In memory |
+| **`data/out_stamps_1.json`** (exported by the user) | 140 stamps done, 702 moves, 2 head changes (4 joint moves), check line 0.00 mm / 0.00°; moves identical to the tested job | Fake robot |
+
+**Design parameters (`sand_design_stamping.gh`; full list in `data/2026-12-09_stamping_gh_parameters.json`, 37 inputs):**
+
+| Group | Parameters |
+|---|---|
+| Box / sand | Sand level Z −35 mm |
+| Pattern | Triangle side 40 mm; Count 6 × 7 parent hexagons; offsets 0; edge margin 10 mm; transition centre 56 %, width 80 %; Pattern graph (0, 0.34, 0.49, 0.66, 1); no guide curve (left to right) |
+| Values | Press depth 20,20 mm; speed 5 mm/s; Motion graph linear; Min above floor 10 mm |
+| Order | X first (rows), next stamp shares a corner where possible |
+| Tools | `stamp_1` / `stamp_5` / `stamp_4` (turns 30° / −60° / −30°); wall clearance 1 mm; travel clearance 23 mm |
+| Export | `out_stamps_1.json` |
+
+**Result panels (In memory):** pattern 42 of 42 parent hexagons, 154 stamps (14 / 28 / 112), 138 shared pins · Travel + check: **140 stamps / 700 targets / 14 rejected** (the outer column of triangles along the far wall: the triangle head reaches 34.2 mm from its centre, 3.9 mm too close to the wall; left out on purpose, the export is not affected) · travel Z 23.0 mm · order: hexagon 1-14, rhombus 15-42, triangle 43-140; tool lifts between runs: hexagon 0, rhombus 1, triangle 6.
+
+**Job `out_stamps_1.json` per head (In memory, sender's own planning; `data/2026-12-09_job_out_stamps_1.csv`):**
+
+| Head | Stamps | Moves | Travel [m] | In the sand [m] | Planned [min] | Per stamp |
+|---|---|---|---|---|---|---|
+| hexagon (`stamp_1`) | 14 | 70 | 2.69 | 0.39 | 2.9 | 12.3 s, 192 mm travel |
+| rhombus (`stamp_5`) | 28 | 140 | 5.81 | 0.78 | 6.0 | 12.9 s, 207 mm travel |
+| triangle (`stamp_4`) | 98 | 490 | 16.71 | 2.74 | 21.0 | 12.9 s, 171 mm travel |
+| **Total** | **140** | **700** | **25.2** | **3.9** | **29.9** | planning 0.39 s (Python) |
+
+Not in the planned time: the two head changes (joint moves at reduced wrist speed, about 1 min each way by estimate, plus unbolting). A press takes longer than yesterday's Rock stamps (12.8 s vs 5.1 s) because it goes 20 mm deep at 5 mm/s and back.
+
+**Code (Git and In memory):**
+
+| Part | Files / components | Lines | Last solve |
+|---|---|---|---|
+| Python pipeline | 5 files (`data/2026-12-09_code_metrics.csv`) | 822 (8 Dec: 798): sender +13, fake robot +5, library +6 | – |
+| GH `sand_design_stamping.gh` | 11 script components (`data/2026-12-09_stamping_gh_components.csv`) | 679 (her copy: 738) | 1.47 s total (Travel + check 0.74 s) |
+| GH `sand_design.gh` (carving, for comparison, 8 Dec) | 15 script components | 899 | 20.9 s total |
+
+The stamping canvas has 108 objects and 127 wires: 20 sliders, 22 panels, 3 toggles, 1 value list, 2 graph mappers, 10 groups.
+
+**To fill in (user):**
+
+| Item | Value |
+|---|---|
+| `JOB` line in `send_to_robot_abb.py` saved to disk as `out_stamps_1.json` | outstanding (the file on disk still read `out_operations_3.json` at 10:32) |
+| `tool0` reading at the tool-change pose in RobotStudio (expected about −691 / 834 / 1028 mm) | outstanding |
+| Real sand Z on the PoWa box | outstanding |
+| Head weights (`stamp_1`, `stamp_4`, `stamp_5`) | outstanding |
+
+**Open (next):** Stage 1 on the real PoWa: tool data and box frame from the controller, a pendant jog per head to confirm the pad turns, a slow jog to the tool-change pose before relying on `swap_joints`, weigh the heads. Stage 6: RobotStudio run of `out_stamps_1.json`. Canvas tidy-up (6f: group order, red DESIGN INPUT group). `sand_design.gh` has Carve stations, Curve operations and Job + export disabled and unsaved changes (scripts unchanged).
 
 ---
 

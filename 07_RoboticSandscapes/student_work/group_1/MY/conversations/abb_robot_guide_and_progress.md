@@ -488,6 +488,7 @@ Rules: Claude shows code and line numbers, the user edits and commits. Tested on
 | Q17 | Are the slice_7 (36 mm wide tip) and slice_8 (small tip) shapes intended? | Using those two tools |
 | Q18 | Real weights of the printed tools and the Zimmer parts (0.7 kg was taken from the data sheets) | Load data |
 | Q19 | Real corner-check readings with `t_Carve` (7 Dec, reported "good") | Record only |
+| Q20 | Sand scanning (`examples/202_sensor_scan.py`) to calibrate 06B? The example logs a distance sensor every 0.1 s through a controller cyclic job (`r_RRC_InitScanCycle` / `r_RRC_FlyByScan`, raw `/rob1/robot_response` topic), robot-base coordinates, console output only (its `scan_*.json` is never written). Our log (`send_to_robot_abb.py`) writes one CSV row per finished move (planned target in box coordinates, planned vs actual s). Before use: the scan routines are not on our controller (2-3 Dec backups have only `r_RRC_CyJobEnd` and the force job), the stop is sent before the moves finish, no sensor offset / calibration, raster hard-coded in robot base. Revisit after the move to the PoWa | Instructor (RAPID), sensor |
 
 Answered in sessions 5-6: **Q9** (tools are modelled from their own mount face; the Zimmer changer adds 39 mm; mount turn 90°), **Q10** (0.7 kg Zimmer + about 0.1 kg tool = 0.8 kg, estimate), `t_Tip_test` / `Test_Tip` on the real robot are someone else's and not used.
 
