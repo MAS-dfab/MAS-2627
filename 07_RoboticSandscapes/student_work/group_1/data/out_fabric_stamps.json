@@ -1,0 +1,9653 @@
+{
+  "operations": [
+    {
+      "type": "Press",
+      "frame": [
+        [
+          43.0,
+          52.682759921435014,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "hexagon"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          88.0,
+          78.66352203496818,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "hexagon"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          133.0,
+          52.682759921435014,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "hexagon"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          178.0,
+          78.66352203496818,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "hexagon"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          223.0,
+          52.682759921435014,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "hexagon"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          268.0,
+          78.66352203496818,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "hexagon"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          313.0,
+          52.682759921435014,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "hexagon"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          358.0,
+          78.66352203496818,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "hexagon"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          358.0,
+          130.6250462620345,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "hexagon"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          313.0,
+          104.64428414850134,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "hexagon"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          268.0,
+          130.6250462620345,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "hexagon"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          223.0,
+          104.64428414850134,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "hexagon"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          178.0,
+          130.6250462620345,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "hexagon"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          133.0,
+          104.64428414850134,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "hexagon"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          88.0,
+          130.6250462620345,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "hexagon"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          43.0,
+          104.64428414850134,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "hexagon"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          43.0,
+          156.6058083755676,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "hexagon"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          88.0,
+          182.5865704891008,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "hexagon"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          133.0,
+          156.6058083755676,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "hexagon"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          178.0,
+          182.5865704891008,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "hexagon"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          223.0,
+          156.6058083755676,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "hexagon"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          268.0,
+          182.5865704891008,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "hexagon"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          313.0,
+          156.6058083755676,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "hexagon"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          358.0,
+          182.5865704891008,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "hexagon"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          365.5,
+          221.55771365940052,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          320.5,
+          195.57695154586736,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          343.0,
+          234.5480947161671,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          365.5,
+          273.51923788646684,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          320.5,
+          247.53847577293368,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          298.0,
+          208.56733260263394,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          275.5,
+          221.55771365940052,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          230.5,
+          195.57695154586736,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          253.0,
+          234.5480947161671,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          230.5,
+          247.53847577293368,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          208.0,
+          208.56733260263394,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          185.5,
+          221.55771365940052,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          140.5,
+          195.57695154586736,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          163.0,
+          234.5480947161671,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          140.5,
+          247.53847577293368,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          118.0,
+          208.56733260263394,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          95.5,
+          221.55771365940052,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          50.5,
+          195.57695154586736,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          28.0,
+          208.56733260263394,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          28.0,
+          260.52885682970026,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          50.5,
+          247.53847577293368,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          73.0,
+          234.5480947161671,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          73.0,
+          286.5096189432334,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          95.5,
+          273.51923788646684,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          118.0,
+          260.52885682970026,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          118.0,
+          312.4903810567665,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          140.5,
+          299.5,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          163.0,
+          286.5096189432334,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          185.5,
+          273.51923788646684,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          208.0,
+          260.52885682970026,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          208.0,
+          312.4903810567665,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          185.5,
+          325.4807621135331,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          163.0,
+          338.4711431702997,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          140.5,
+          351.4615242270662,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          95.5,
+          325.4807621135331,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          50.5,
+          299.5,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          28.0,
+          312.4903810567665,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          50.5,
+          351.4615242270662,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          73.0,
+          338.4711431702997,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          95.5,
+          377.4422863405994,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          140.5,
+          403.42304845413264,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          185.5,
+          429.40381056766574,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          230.5,
+          455.38457268119885,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          253.0,
+          286.5096189432334,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          275.5,
+          273.51923788646684,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          298.0,
+          260.52885682970026,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          298.0,
+          312.4903810567665,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          320.5,
+          299.5,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          343.0,
+          286.5096189432334,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          365.5,
+          325.4807621135331,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          343.0,
+          338.4711431702997,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          365.5,
+          377.4422863405994,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          320.5,
+          351.4615242270662,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          275.5,
+          325.4807621135331,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          230.5,
+          299.5,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          253.0,
+          338.4711431702997,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          230.5,
+          351.4615242270662,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          275.5,
+          377.4422863405994,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          320.5,
+          403.42304845413264,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          365.5,
+          429.40381056766574,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          185.5,
+          377.4422863405994,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          230.5,
+          403.42304845413264,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          275.5,
+          429.40381056766574,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          320.5,
+          455.38457268119885,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          95.5,
+          429.40381056766574,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          50.5,
+          403.42304845413264,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          50.5,
+          455.38457268119885,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          140.5,
+          455.38457268119885,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "rhombus"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          373.0,
+          243.20834875401147,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          358.0,
+          251.8686027918559,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          328.0,
+          269.1891108675447,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          313.0,
+          277.849364905389,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          283.0,
+          295.1698729810778,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          268.0,
+          303.83012701892216,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          238.0,
+          321.1506350946109,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          223.0,
+          329.8108891324553,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          193.0,
+          347.13139720814405,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          178.0,
+          355.7916512459885,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          208.0,
+          355.7916512459885,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          208.0,
+          373.1121593216772,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          238.0,
+          373.1121593216772,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          268.0,
+          355.7916512459885,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          283.0,
+          347.13139720814405,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          313.0,
+          329.8108891324553,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          328.0,
+          321.1506350946109,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          358.0,
+          303.83012701892216,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          373.0,
+          295.1698729810778,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          328.0,
+          217.22758664047834,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          313.0,
+          225.8878406783227,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          283.0,
+          243.20834875401147,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          268.0,
+          251.8686027918559,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          238.0,
+          269.1891108675447,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          223.0,
+          277.849364905389,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          193.0,
+          295.1698729810778,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          178.0,
+          303.83012701892216,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          148.0,
+          321.1506350946109,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          133.0,
+          329.8108891324553,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          103.0,
+          347.13139720814405,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          88.0,
+          355.7916512459885,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          118.0,
+          355.7916512459885,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          118.0,
+          373.1121593216772,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          148.0,
+          373.1121593216772,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          133.0,
+          381.7724133595216,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          163.0,
+          381.7724133595216,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          163.0,
+          399.0929214352104,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          193.0,
+          399.0929214352104,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          223.0,
+          381.7724133595216,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          253.0,
+          381.7724133595216,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          253.0,
+          399.0929214352104,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          268.0,
+          407.7531754730548,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          283.0,
+          399.0929214352104,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          298.0,
+          373.1121593216772,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          298.0,
+          355.7916512459885,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          313.0,
+          381.7724133595216,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          328.0,
+          373.1121593216772,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          358.0,
+          355.7916512459885,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          373.0,
+          347.13139720814405,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          238.0,
+          217.22758664047834,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          223.0,
+          225.8878406783227,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          193.0,
+          243.20834875401147,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          178.0,
+          251.8686027918559,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          148.0,
+          269.1891108675447,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          133.0,
+          277.849364905389,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          103.0,
+          295.1698729810778,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          88.0,
+          303.83012701892216,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          58.0,
+          321.1506350946109,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          43.0,
+          329.8108891324553,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          28.0,
+          355.7916512459885,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          28.0,
+          373.1121593216772,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          58.0,
+          373.1121593216772,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          43.0,
+          381.7724133595216,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          73.0,
+          381.7724133595216,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          73.0,
+          399.0929214352104,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          103.0,
+          399.0929214352104,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          88.0,
+          407.7531754730548,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          118.0,
+          407.7531754730548,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          118.0,
+          425.07368354874353,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          148.0,
+          425.07368354874353,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          178.0,
+          407.7531754730548,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          208.0,
+          407.7531754730548,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          238.0,
+          425.07368354874353,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          208.0,
+          425.07368354874353,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          223.0,
+          433.73393758658796,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          253.0,
+          433.73393758658796,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          253.0,
+          451.0544456622767,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          283.0,
+          451.0544456622767,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          298.0,
+          425.07368354874353,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          298.0,
+          407.7531754730548,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          313.0,
+          433.73393758658796,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          328.0,
+          425.07368354874353,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          343.0,
+          399.0929214352104,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          343.0,
+          381.7724133595216,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          373.0,
+          399.0929214352104,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          358.0,
+          407.7531754730548,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          343.0,
+          433.73393758658796,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          373.0,
+          451.0544456622767,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          343.0,
+          451.0544456622767,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          358.0,
+          459.7146997001211,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          373.0,
+          485.6954618136542,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          358.0,
+          477.03520777580985,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          373.0,
+          503.01596988934307,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          343.0,
+          485.6954618136542,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          328.0,
+          477.03520777580985,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          298.0,
+          459.7146997001211,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          268.0,
+          459.7146997001211,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          298.0,
+          477.03520777580985,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          268.0,
+          477.03520777580985,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          238.0,
+          477.03520777580985,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          208.0,
+          459.7146997001211,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          193.0,
+          451.0544456622767,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          163.0,
+          433.73393758658796,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          133.0,
+          433.73393758658796,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          163.0,
+          451.0544456622767,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          178.0,
+          459.7146997001211,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          208.0,
+          477.03520777580985,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          178.0,
+          477.03520777580985,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          148.0,
+          477.03520777580985,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          118.0,
+          459.7146997001211,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          103.0,
+          451.0544456622767,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          73.0,
+          433.73393758658796,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          58.0,
+          425.07368354874353,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          28.0,
+          407.7531754730548,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          28.0,
+          425.07368354874353,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          43.0,
+          433.73393758658796,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          73.0,
+          451.0544456622767,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          88.0,
+          459.7146997001211,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          118.0,
+          477.03520777580985,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          88.0,
+          477.03520777580985,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          58.0,
+          477.03520777580985,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          28.0,
+          459.7146997001211,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          28.0,
+          477.03520777580985,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          43.0,
+          485.6954618136542,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          73.0,
+          485.6954618136542,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          103.0,
+          485.6954618136542,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          133.0,
+          485.6954618136542,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          163.0,
+          485.6954618136542,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          193.0,
+          485.6954618136542,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          223.0,
+          485.6954618136542,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          253.0,
+          485.6954618136542,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          283.0,
+          485.6954618136542,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          313.0,
+          485.6954618136542,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          343.0,
+          503.01596988934307,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          358.0,
+          511.67622392718744,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          373.0,
+          537.6569860407205,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          373.0,
+          554.9774941164093,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          358.0,
+          563.6377481542537,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          358.0,
+          528.9967320028762,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          343.0,
+          554.9774941164094,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          343.0,
+          537.6569860407207,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          328.0,
+          511.67622392718744,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          328.0,
+          528.9967320028762,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          313.0,
+          503.01596988934307,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          283.0,
+          503.01596988934307,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          253.0,
+          503.01596988934307,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          268.0,
+          511.67622392718744,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          298.0,
+          511.67622392718744,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          313.0,
+          537.6569860407205,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          298.0,
+          528.9967320028762,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          283.0,
+          537.6569860407205,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          283.0,
+          554.9774941164093,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          268.0,
+          563.6377481542537,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          268.0,
+          528.9967320028762,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          253.0,
+          554.9774941164094,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          253.0,
+          537.6569860407207,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          238.0,
+          511.67622392718744,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          238.0,
+          528.9967320028762,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          223.0,
+          503.01596988934307,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          193.0,
+          503.01596988934307,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          163.0,
+          503.01596988934307,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          178.0,
+          511.67622392718744,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          208.0,
+          511.67622392718744,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          223.0,
+          537.6569860407205,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          208.0,
+          528.9967320028762,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          193.0,
+          537.6569860407205,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          193.0,
+          554.9774941164093,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          178.0,
+          563.6377481542537,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          178.0,
+          528.9967320028762,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          163.0,
+          554.9774941164094,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          163.0,
+          537.6569860407207,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          148.0,
+          511.67622392718744,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          148.0,
+          528.9967320028762,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          133.0,
+          503.01596988934307,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          103.0,
+          503.01596988934307,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          73.0,
+          503.01596988934307,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          88.0,
+          511.67622392718744,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          118.0,
+          511.67622392718744,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          133.0,
+          537.6569860407205,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          118.0,
+          528.9967320028762,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          103.0,
+          537.6569860407205,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          103.0,
+          554.9774941164093,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          88.0,
+          563.6377481542537,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          88.0,
+          528.9967320028762,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          73.0,
+          554.9774941164094,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          73.0,
+          537.6569860407207,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          58.0,
+          511.67622392718744,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          58.0,
+          528.9967320028762,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          43.0,
+          503.01596988934307,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          43.0,
+          537.6569860407205,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          28.0,
+          511.67622392718744,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          28.0,
+          528.9967320028762,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          148.0,
+          217.22758664047834,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          133.0,
+          225.8878406783227,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          103.0,
+          243.20834875401147,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          88.0,
+          251.8686027918559,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          58.0,
+          269.1891108675447,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          43.0,
+          277.849364905389,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          58.0,
+          217.22758664047834,
+          -35.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    },
+    {
+      "type": "Press",
+      "frame": [
+        [
+          43.0,
+          225.8878406783227,
+          -35.0
+        ],
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          -0.5000000000000001,
+          0.0
+        ]
+      ],
+      "speed": 5.0,
+      "travel_z": 23.0,
+      "roll": 0.0,
+      "params": {
+        "depth": 20.0,
+        "tilt": 0.0,
+        "extra_depth": 0.0,
+        "shift": 0.0,
+        "shift_direction": 90.0,
+        "twist": 0.0,
+        "plate_angle": 5.0,
+        "stamp_shape": "triangle"
+      }
+    }
+  ],
+  "job": "stamps",
+  "fabric_stamp": {
+    "schema": 2,
+    "shape_order": [
+      "hexagon",
+      "rhombus",
+      "triangle"
+    ],
+    "triangle_side_mm": 30.0,
+    "count_x": 8,
+    "count_y": 10,
+    "model_key": "166564c55a10ef23d3a8613de1045d1cea5cd3f99b14201d9b958fe2d7435f20"
+  }
+}

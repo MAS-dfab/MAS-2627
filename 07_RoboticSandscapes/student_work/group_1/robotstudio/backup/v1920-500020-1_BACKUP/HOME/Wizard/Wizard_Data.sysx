@@ -1,0 +1,11 @@
+MODULE Wizard_Data (SYSMODULE)
+    !***************************************************************************
+    !*                              Common parameters                          *
+    !***************************************************************************
+    ! Predefined common targets for user to use	
+
+    PERS num wi_forceoffset:=0;
+
+    PERS num wi_insertoffset:=5;
+
+ENDMODULE

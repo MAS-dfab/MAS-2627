@@ -488,6 +488,7 @@ Rules: Claude shows code and line numbers, the user edits and commits. Tested on
 | Q17 | Are the slice_7 (36 mm wide tip) and slice_8 (small tip) shapes intended? | Using those two tools |
 | Q18 | Real weights of the printed tools and the Zimmer parts (0.7 kg was taken from the data sheets) | Load data |
 | Q19 | Real corner-check readings with `t_Carve` (7 Dec, reported "good") | Record only |
+| Q20 | Sand scanning (`examples/202_sensor_scan.py`) to calibrate 06B? The example logs a distance sensor every 0.1 s through a controller cyclic job (`r_RRC_InitScanCycle` / `r_RRC_FlyByScan`, raw `/rob1/robot_response` topic), robot-base coordinates, console output only (its `scan_*.json` is never written). Our log (`send_to_robot_abb.py`) writes one CSV row per finished move (planned target in box coordinates, planned vs actual s). Before use: the scan routines are not on our controller (2-3 Dec backups have only `r_RRC_CyJobEnd` and the force job), the stop is sent before the moves finish, no sensor offset / calibration, raster hard-coded in robot base. Revisit after the move to the PoWa | Instructor (RAPID), sensor |
 
 Answered in sessions 5-6: **Q9** (tools are modelled from their own mount face; the Zimmer changer adds 39 mm; mount turn 90°), **Q10** (0.7 kg Zimmer + about 0.1 kg tool = 0.8 kg, estimate), `t_Tip_test` / `Test_Tip` on the real robot are someone else's and not used.
 
@@ -541,7 +542,7 @@ Answered on 5 December:
 | `tools/slicer/slice_4-6` | **Carving tools**; TCP [0, 0, 135]. `End_Effector_Slicer.3dm` = JW's old slicer, not used. |
 | `MY/backup_before_lite_2026-12-05/` | The pre-9f `sand_design.gh`, `send_to_robot_abb.py`, `src/sand_operation_abb.py` and `src/ref_python/` (reference only; the GH does not run from there) |
 | `MY/ref_scripts/` | The user's reference scripts for the writing style (B10) |
-| `progress_debrief.md` | **For teammates** (English + Korean): changes since Friday 4 Dec, key specifications, the GH map, how to add design inputs, style, AI rules, outstanding steps |
+| `MY/conversations/progress_debrief.md` | **For teammates** (English + Korean): changes since Friday 4 Dec, key specifications, the GH map, how to add design inputs, style, AI rules, outstanding steps |
 | `CLAUDE.md`, `AGENTS.md` | **AI harness** (Claude Code / Codex, same text, English + Korean): strict propose-only rules, style, test and answer checklists. They also apply to the owner's own Claude sessions in `group_1` |
 | `tests/fake_rrc.py`, `tests/run_fake.py` | **Fake robot**: `python tests/run_fake.py [job.json] [real]` from `group_1` (`mas26_t1`); sends nothing anywhere |
 | `tools/quad/`, `tools/single/assembly_single.3dm`, `stamp1.3dm` | Old quad and draft single stamp models (not used) |
@@ -822,6 +823,7 @@ Read from `sample_gh_1.gh` (10 Python components, through the bridge, unchanged)
 | **7 Dec, midday** | **Real robot:** air test with `t_Carve` (`done, 0.04 mm`, tilt -30), corner check good, sand measured (-31; later corrected to -35). Runs: 12:34 (in the sand, logging stopped in curve 3), 12:41 (curve 1, `lift` 150), 12:44 (curves 1-4 in the sand, 159 moves, 6.8 min vs 4.6). |
 | **7 Dec, afternoon** | Sine curves test design (02b) and Graph Mapper wiring explained; all-large curves need Edge margin 40 at Sand Z -35. JW's `sand_design_JW.gh` read through the bridge (not opened by script): spatial gradient, 08 PREVIEW and 06B copied into our file by the user; verified identical behaviour with Spatial = False; stale guide-curve reference cleared. |
 | **7 Dec, evening** | Tool change (lift to `swap_z` 150, type `go`) added to the sender. 45° slicers measured (tip 150, blade 45°): `t_Carve45` [0, 0, 189], 135°; tool data picked by model folder with a model-vs-tool-data check; `CarvePath` carries its tool name; Imprint and 06B fixed to choose by operation type. RobotStudio pack fixed (`Slice_45` at 39 mm, load 0.8 kg). Export 3 (`t_Carve45`, no stamps). The saved "real" module turned out to be the virtual one. Outstanding steps and the possible move to an ABB PoWa cobot logged in B0. Session 6 closed. |
+| **8 Dec** | Session 7. `MAS_Sand_Scoop` re-saved from the real controller: `t_Carve45` stored and matching `settings.json` (`on_robot: true`). Real robot: air test ±30 with `t_Carve` (0.02 / 0.04 mm, 45° slicer mounted) and `t_Carve45` (tilt along the blade, tip moved slightly); corner check with `t_Carve45`: about 6 mm offset in -Y at all four corners, box size right, Z within ~2 mm (recalibrate after the move to the PoWa). Export 3: 5 carving curves + 200 Rock stamps (one tool change), centre-out; fake robot passed. New **Curve order** component; JW's Gradient position, Preview geometry, Surface estimate (now with stamp dents, no fallback) and Motion values (carve) restyled with identical outputs (in memory + live checks).|
 
 ## C4. Sources
 - Session 1 log: `MY/conversations/conversation_01.md` (old file places)

@@ -1,0 +1,1142 @@
+{
+ "summary": {
+  "date": "2026-12-08",
+  "file": "C:\\Users\\micha\\Dropbox\\MY_Projects\\100_ETH\\REPOS\\CLONED\\MAS-2627\\07_RoboticSandscapes\\student_work\\group_1\\sand_design.gh",
+  "objects": 180,
+  "wires": 223,
+  "object_types": {
+   "ScriptComponent": 15,
+   "GH_BooleanToggle": 9,
+   "GH_Panel": 35,
+   "GH_NumberSlider": 45,
+   "GH_ValueList": 5,
+   "Component_Range": 1,
+   "GH_GraphMapper": 6,
+   "GH_Group": 26,
+   "Param_Geometry": 1,
+   "GH_ButtonObject": 1,
+   "GH_ParamViewer": 1,
+   "Param_Curve": 2,
+   "Param_Mesh": 1,
+   "GH_ColourSwatch": 15,
+   "GH_CustomPreviewComponent": 15,
+   "Python3Component": 1,
+   "Param_Point": 1
+  },
+  "script_components": 15,
+  "script_lines": 899,
+  "solve_ms_scripts": 20918.0
+ },
+ "inputs": [
+  {
+   "name": "Toggle",
+   "type": "GH_BooleanToggle",
+   "groups": [],
+   "value": true
+  },
+  {
+   "name": "Count X",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 GRID + CURVES"
+   ],
+   "value": 23.0,
+   "min": 1.0,
+   "max": 30.0,
+   "decimals": 0
+  },
+  {
+   "name": "Count Y",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 GRID + CURVES"
+   ],
+   "value": 10.0,
+   "min": 1.0,
+   "max": 30.0,
+   "decimals": 0
+  },
+  {
+   "name": "Origin X [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 GRID + CURVES"
+   ],
+   "value": 20.0,
+   "min": 1.0,
+   "max": 599.0,
+   "decimals": 2
+  },
+  {
+   "name": "Origin Y [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 GRID + CURVES"
+   ],
+   "value": 20.0,
+   "min": 1.0,
+   "max": 399.0,
+   "decimals": 2
+  },
+  {
+   "name": "Sand Z [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "DESIGN INPUT"
+   ],
+   "value": -35.0,
+   "min": -50.0,
+   "max": 100.0,
+   "decimals": 3
+  },
+  {
+   "name": "X gap START [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 GRID + CURVES"
+   ],
+   "value": 50.0,
+   "min": 2.0,
+   "max": 120.0,
+   "decimals": 2
+  },
+  {
+   "name": "X gap END [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 GRID + CURVES"
+   ],
+   "value": 50.0,
+   "min": 2.0,
+   "max": 120.0,
+   "decimals": 2
+  },
+  {
+   "name": "Y gap START [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 GRID + CURVES"
+   ],
+   "value": 30.0,
+   "min": 2.0,
+   "max": 120.0,
+   "decimals": 2
+  },
+  {
+   "name": "Y gap END [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 GRID + CURVES"
+   ],
+   "value": 30.0,
+   "min": 2.0,
+   "max": 120.0,
+   "decimals": 2
+  },
+  {
+   "name": "Row shift START [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 GRID + CURVES"
+   ],
+   "value": 0.0,
+   "min": -100.0,
+   "max": 100.0,
+   "decimals": 2
+  },
+  {
+   "name": "Row shift END [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 GRID + CURVES"
+   ],
+   "value": 0.0,
+   "min": -100.0,
+   "max": 100.0,
+   "decimals": 2
+  },
+  {
+   "name": "Layout direction",
+   "type": "GH_ValueList",
+   "groups": [
+    "02 GRID + CURVES"
+   ],
+   "selected": [
+    "Y reverse"
+   ],
+   "options": [
+    "X +",
+    "Y +",
+    "Diagonal +",
+    "Diagonal -",
+    "X reverse",
+    "Y reverse",
+    "+X/-Y diagonal"
+   ]
+  },
+  {
+   "name": "Wall clearance [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 GRID + CURVES"
+   ],
+   "value": 1.0,
+   "min": 0.0,
+   "max": 30.0,
+   "decimals": 1
+  },
+  {
+   "name": "Fit to area",
+   "type": "GH_BooleanToggle",
+   "groups": [
+    "02 GRID + CURVES"
+   ],
+   "value": true
+  },
+  {
+   "name": "Edge margin [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 GRID + CURVES"
+   ],
+   "value": 40.0,
+   "min": 0.0,
+   "max": 200.0,
+   "decimals": 3
+  },
+  {
+   "name": "Spacing graph",
+   "type": "GH_GraphMapper",
+   "groups": [
+    "02 GRID + CURVES"
+   ],
+   "graph": "GH_BezierGraph",
+   "x": [
+    0.0,
+    1.0
+   ],
+   "y": [
+    0.0,
+    1.0
+   ],
+   "samples_at_0_25_50_75_100": [
+    0.0,
+    0.092,
+    0.2619,
+    0.5363,
+    1.0
+   ]
+  },
+  {
+   "name": "Row shift graph",
+   "type": "GH_GraphMapper",
+   "groups": [
+    "02 GRID + CURVES"
+   ],
+   "graph": "GH_BezierGraph",
+   "x": [
+    0.0,
+    1.0
+   ],
+   "y": [
+    0.0,
+    1.0
+   ],
+   "samples_at_0_25_50_75_100": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "name": "Press angle [deg]",
+   "type": "GH_Panel",
+   "groups": [
+    "03 MOTION VALUES"
+   ],
+   "value": "20,20"
+  },
+  {
+   "name": "Depth [mm]",
+   "type": "GH_Panel",
+   "groups": [
+    "03 MOTION VALUES"
+   ],
+   "value": "0.5,1"
+  },
+  {
+   "name": "Tilt [deg]",
+   "type": "GH_Panel",
+   "groups": [
+    "03 MOTION VALUES"
+   ],
+   "value": "-10,10"
+  },
+  {
+   "name": "Rotation [deg]",
+   "type": "GH_Panel",
+   "groups": [
+    "03 MOTION VALUES"
+   ],
+   "value": "0,0"
+  },
+  {
+   "name": "Extra depth [mm]",
+   "type": "GH_Panel",
+   "groups": [
+    "03 MOTION VALUES"
+   ],
+   "value": "0,0"
+  },
+  {
+   "name": "Press shift [mm]",
+   "type": "GH_Panel",
+   "groups": [
+    "03 MOTION VALUES"
+   ],
+   "value": "0,0"
+  },
+  {
+   "name": "Shift direction [deg]",
+   "type": "GH_Panel",
+   "groups": [
+    "03 MOTION VALUES"
+   ],
+   "value": "90,90"
+  },
+  {
+   "name": "Twist [deg]",
+   "type": "GH_Panel",
+   "groups": [
+    "03 MOTION VALUES"
+   ],
+   "value": "0,0"
+  },
+  {
+   "name": "Speed START [mm/s]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "03 MOTION VALUES"
+   ],
+   "value": 5.0,
+   "min": 0.1,
+   "max": 50.0,
+   "decimals": 2
+  },
+  {
+   "name": "Speed END [mm/s]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "03 MOTION VALUES"
+   ],
+   "value": 5.0,
+   "min": 0.1,
+   "max": 50.0,
+   "decimals": 2
+  },
+  {
+   "name": "Motion graph",
+   "type": "GH_GraphMapper",
+   "groups": [
+    "03 MOTION VALUES"
+   ],
+   "graph": "GH_BezierGraph",
+   "x": [
+    0.0,
+    1.0
+   ],
+   "y": [
+    0.0,
+    1.0
+   ],
+   "samples_at_0_25_50_75_100": [
+    0.0,
+    0.0309,
+    0.141,
+    0.3821,
+    1.0
+   ]
+  },
+  {
+   "name": "Area X start [0-1 of box]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 GRID + CURVES"
+   ],
+   "value": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "decimals": 3
+  },
+  {
+   "name": "Area X end [0-1 of box]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 GRID + CURVES"
+   ],
+   "value": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "decimals": 3
+  },
+  {
+   "name": "Area Y start [0-1 of box]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 GRID + CURVES"
+   ],
+   "value": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "decimals": 3
+  },
+  {
+   "name": "Area Y end [0-1 of box]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 GRID + CURVES"
+   ],
+   "value": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "decimals": 3
+  },
+  {
+   "name": "Max angle [deg]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "04 CURVE OPERATIONS (carves + stamps)"
+   ],
+   "value": 45.0,
+   "min": 0.0,
+   "max": 80.0,
+   "decimals": 1
+  },
+  {
+   "name": "Work points per curve",
+   "type": "GH_Panel",
+   "groups": [
+    "DESIGN INPUT"
+   ],
+   "value": "20"
+  },
+  {
+   "name": "Continuous (1, 2)",
+   "type": "GH_BooleanToggle",
+   "groups": [
+    "04 CURVE OPERATIONS (carves + stamps)"
+   ],
+   "value": false
+  },
+  {
+   "name": "Side",
+   "type": "GH_ValueList",
+   "groups": [
+    "04 CURVE OPERATIONS (carves + stamps)"
+   ],
+   "selected": [
+    "Left"
+   ],
+   "options": [
+    "Left",
+    "Right"
+   ]
+  },
+  {
+   "name": "Large every [curves]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "04 CURVE OPERATIONS (carves + stamps)"
+   ],
+   "value": 6.0,
+   "min": 1.0,
+   "max": 10.0,
+   "decimals": 0
+  },
+  {
+   "name": "Medium every [curves]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "04 CURVE OPERATIONS (carves + stamps)"
+   ],
+   "value": 4.0,
+   "min": 1.0,
+   "max": 10.0,
+   "decimals": 0
+  },
+  {
+   "name": "Large pattern",
+   "type": "GH_Panel",
+   "groups": [
+    "04 CURVE OPERATIONS (carves + stamps)"
+   ],
+   "value": "24"
+  },
+  {
+   "name": "Large depth [mm]",
+   "type": "GH_Panel",
+   "groups": [
+    "04 CURVE OPERATIONS (carves + stamps)"
+   ],
+   "value": "15,25"
+  },
+  {
+   "name": "Medium pattern",
+   "type": "GH_Panel",
+   "groups": [
+    "04 CURVE OPERATIONS (carves + stamps)"
+   ],
+   "value": "34"
+  },
+  {
+   "name": "Medium depth [mm]",
+   "type": "GH_Panel",
+   "groups": [
+    "04 CURVE OPERATIONS (carves + stamps)"
+   ],
+   "value": "7,12"
+  },
+  {
+   "name": "Small pattern",
+   "type": "GH_Panel",
+   "groups": [
+    "04 CURVE OPERATIONS (carves + stamps)"
+   ],
+   "value": "R"
+  },
+  {
+   "name": "Small depth [mm]",
+   "type": "GH_Panel",
+   "groups": [
+    "04 CURVE OPERATIONS (carves + stamps)"
+   ],
+   "value": "3,5"
+  },
+  {
+   "name": "Attractor (point or curve, optional)",
+   "type": "Param_Geometry",
+   "groups": [
+    "04 CURVE OPERATIONS (carves + stamps)"
+   ],
+   "referenced_items": 0,
+   "items_now": 0,
+   "wired": false
+  },
+  {
+   "name": "Carve rules",
+   "type": "GH_Panel",
+   "groups": [
+    "04 CURVE OPERATIONS (carves + stamps)"
+   ],
+   "value": "Design curves = the grid rows. Curve index c (0 = first row):\r\n  c % Large every == 0  -> large\r\n  else c % Medium every == 0  -> medium\r\n  else  -> small\r\nEach work point takes the next character of its size's pattern:\r\n1 One-side press (away from the attractor; no attractor = Side)\r\n2 Both-side press\r\n3 Zigzag\r\n4 Drag\r\n5 Curve stamp\r\nP Press  R Rock  S Press + Shift  T Twist  L Plate Rock  (stamps: blade along the curve, turned by Rotation, depth from the Depth panel)\r\n- leave the point out\r\nStamps are done after all carving, with the stamp tool.\r\n3 and 4 keep the blade in the sand to and from their neighbours; 5 always lifts.\r\nContinuous: 1 and 2 also stay in.\r\nCarve depth: the size's depth panel (start,end along the Motion graph).\r\nPoint heights: Z graph and the line in Carve stations."
+  },
+  {
+   "name": "Min above floor [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "04 CURVE OPERATIONS (carves + stamps)"
+   ],
+   "value": 5.0,
+   "min": 0.0,
+   "max": 73.0,
+   "decimals": 1
+  },
+  {
+   "name": "Z graph (0 = floor + min, 1 = sand top)",
+   "type": "GH_GraphMapper",
+   "groups": [
+    "04 CURVE OPERATIONS (carves + stamps)"
+   ],
+   "graph": "GH_BezierGraph",
+   "x": [
+    0.0,
+    1.0
+   ],
+   "y": [
+    0.0,
+    1.0
+   ],
+   "samples_at_0_25_50_75_100": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Stamp model",
+   "type": "GH_Panel",
+   "groups": [
+    "05 TRAVEL + CHECK"
+   ],
+   "value": "tools/single/slice_1.3dm"
+  },
+  {
+   "name": "Carve model",
+   "type": "GH_Panel",
+   "groups": [
+    "05 TRAVEL + CHECK"
+   ],
+   "value": "tools/slicer_45/slice_9.3dm"
+  },
+  {
+   "name": "Travel clearance above walls [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "05 TRAVEL + CHECK"
+   ],
+   "value": 23.0,
+   "min": 0.0,
+   "max": 100.0,
+   "decimals": 1
+  },
+  {
+   "name": "Max turn [deg]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "05 TRAVEL + CHECK"
+   ],
+   "value": 180.0,
+   "min": 0.0,
+   "max": 180.0,
+   "decimals": 0
+  },
+  {
+   "name": "Turn step [deg]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "05 TRAVEL + CHECK"
+   ],
+   "value": 15.0,
+   "min": 1.0,
+   "max": 90.0,
+   "decimals": 0
+  },
+  {
+   "name": "Turn stamps",
+   "type": "GH_BooleanToggle",
+   "groups": [
+    "05 TRAVEL + CHECK"
+   ],
+   "value": true
+  },
+  {
+   "name": "Turn carving (no: the blade follows the curve)",
+   "type": "GH_BooleanToggle",
+   "groups": [
+    "05 TRAVEL + CHECK"
+   ],
+   "value": true
+  },
+  {
+   "name": "Preview stamp target",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "05 TRAVEL + CHECK"
+   ],
+   "value": 0.0,
+   "min": 0.0,
+   "max": 999.0,
+   "decimals": 0
+  },
+  {
+   "name": "Preview carve target",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "05 TRAVEL + CHECK"
+   ],
+   "value": 0.0,
+   "min": 0.0,
+   "max": 999.0,
+   "decimals": 0
+  },
+  {
+   "name": "Job",
+   "type": "GH_ValueList",
+   "groups": [
+    "07 JOB + EXPORT"
+   ],
+   "selected": [
+    "Both (carving, then stamps)"
+   ],
+   "options": [
+    "Carving",
+    "Stamps",
+    "Both (carving, then stamps)"
+   ]
+  },
+  {
+   "name": "Update imprint (slow)",
+   "type": "GH_BooleanToggle",
+   "groups": [
+    "06 IMPRINT"
+   ],
+   "value": true
+  },
+  {
+   "name": "Imprint resolution [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "06 IMPRINT"
+   ],
+   "value": 2.0,
+   "min": 1.0,
+   "max": 10.0,
+   "decimals": 1
+  },
+  {
+   "name": "Curves along",
+   "type": "GH_ValueList",
+   "groups": [
+    "02 GRID + CURVES"
+   ],
+   "selected": [
+    "X: rows, short side"
+   ],
+   "options": [
+    "X: rows, short side",
+    "Y: columns, long side"
+   ]
+  },
+  {
+   "name": "Wave amplitude [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 GRID + CURVES"
+   ],
+   "value": 0.0,
+   "min": 0.0,
+   "max": 100.0,
+   "decimals": 1
+  },
+  {
+   "name": "Wave phase per curve [0-1]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 GRID + CURVES"
+   ],
+   "value": 0.0,
+   "min": 0.0,
+   "max": 1.0,
+   "decimals": 3
+  },
+  {
+   "name": "Wave graph (0.5 = straight, 1 = left, 0 = right)",
+   "type": "GH_GraphMapper",
+   "groups": [
+    "02 GRID + CURVES"
+   ],
+   "graph": "GH_BezierGraph",
+   "x": [
+    0.0,
+    1.0
+   ],
+   "y": [
+    0.0,
+    1.0
+   ],
+   "samples_at_0_25_50_75_100": [
+    0.5847,
+    0.6902,
+    0.5717,
+    0.4459,
+    0.5
+   ]
+  },
+  {
+   "name": "same_direction",
+   "type": "GH_BooleanToggle",
+   "groups": [
+    "04 CURVE OPERATIONS (carves + stamps)"
+   ],
+   "value": true
+  },
+  {
+   "name": "Design curves",
+   "type": "Param_Curve",
+   "groups": [
+    "DESIGN INPUT"
+   ],
+   "referenced_items": 0,
+   "items_now": 15,
+   "wired": true
+  },
+  {
+   "name": "Design input rules",
+   "type": "GH_Panel",
+   "groups": [
+    "DESIGN INPUT"
+   ],
+   "value": "Design curves: list, in robot order (index 0 first; index sets the size).\r\nEach curve runs start -> end = direction of travel.\r\nBox coordinates in mm: x 0-401 (away from robot), y 0-599 (left). Keep ends ~30 mm from walls.\r\nCurve z is ignored: height = Sand Z + Z graph.\r\nNo loops or bends tighter than ~25 mm.\r\nWork points per curve: one number per curve, repeats (\"30\" = all 30)"
+  },
+  {
+   "name": "Follow tolerance [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "04 CURVE OPERATIONS (carves + stamps)"
+   ],
+   "value": 2.0,
+   "min": 0.1,
+   "max": 5.0,
+   "decimals": 3
+  },
+  {
+   "name": "Follow angle [deg]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "04 CURVE OPERATIONS (carves + stamps)"
+   ],
+   "value": 5.0,
+   "min": 1.0,
+   "max": 30.0,
+   "decimals": 3
+  },
+  {
+   "name": "Max point spacing [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "04 CURVE OPERATIONS (carves + stamps)"
+   ],
+   "value": 20.0,
+   "min": 5.0,
+   "max": 60.0,
+   "decimals": 3
+  },
+  {
+   "name": "file_name",
+   "type": "GH_Panel",
+   "groups": [
+    "07 JOB + EXPORT"
+   ],
+   "value": "out_operations_3.json"
+  },
+  {
+   "name": "Sine curve count",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02b SINE CURVES (test design)"
+   ],
+   "value": 15.0,
+   "min": 1.0,
+   "max": 15.0,
+   "decimals": 3
+  },
+  {
+   "name": "Waves per curve",
+   "type": "GH_Panel",
+   "groups": [
+    "02b SINE CURVES (test design)"
+   ],
+   "value": "1,3"
+  },
+  {
+   "name": "Sine variation graph",
+   "type": "GH_GraphMapper",
+   "groups": [
+    "02b SINE CURVES (test design)"
+   ],
+   "graph": "GH_ConicGraph",
+   "x": [
+    0.0,
+    1.0
+   ],
+   "y": [
+    0.0,
+    1.0
+   ],
+   "samples_at_0_25_50_75_100": [
+    0.0,
+    0.5929,
+    0.8213,
+    0.9526,
+    1.0
+   ]
+  },
+  {
+   "name": "Phase step [0-1 per curve]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02b SINE CURVES (test design)"
+   ],
+   "value": 0.25,
+   "min": 0.0,
+   "max": 1.0,
+   "decimals": 2
+  },
+  {
+   "name": "Sine amplitude",
+   "type": "GH_Panel",
+   "groups": [
+    "02b SINE CURVES (test design)"
+   ],
+   "value": "1,5"
+  },
+  {
+   "name": "Spatial gradient",
+   "type": "GH_BooleanToggle",
+   "groups": [
+    "03 MOTION VALUES"
+   ],
+   "value": false
+  },
+  {
+   "name": "Spatial direction [deg]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "03 MOTION VALUES"
+   ],
+   "value": 0.0,
+   "min": 0.0,
+   "max": 360.0,
+   "decimals": 0
+  },
+  {
+   "name": "Gradient basis",
+   "type": "GH_Panel",
+   "groups": [
+    "03 MOTION VALUES"
+   ],
+   "value": "False: along each work curve (existing).\r\nTrue + guide: nearest XY point, start 0 -> end 1.\r\nTrue + empty guide: Spatial direction across box.\r\nUses the existing Motion graph and START/END.\r\nCurve below: set ONE OPEN Gradient guide curve."
+  },
+  {
+   "name": "Gradient guide curve",
+   "type": "Param_Curve",
+   "groups": [
+    "03 MOTION VALUES"
+   ],
+   "referenced_items": 0,
+   "items_now": 0,
+   "wired": false
+  },
+  {
+   "name": "Update surface",
+   "type": "GH_BooleanToggle",
+   "groups": [
+    "06B ESTIMATED CARVING SURFACE / uncalibrated preview only"
+   ],
+   "value": true
+  },
+  {
+   "name": "Resolution [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "06B ESTIMATED CARVING SURFACE / uncalibrated preview only"
+   ],
+   "value": 4.0,
+   "min": 2.0,
+   "max": 10.0,
+   "decimals": 1
+  },
+  {
+   "name": "Pileup ratio [0-1]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "06B ESTIMATED CARVING SURFACE / uncalibrated preview only"
+   ],
+   "value": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "decimals": 2
+  },
+  {
+   "name": "Spread radius [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "06B ESTIMATED CARVING SURFACE / uncalibrated preview only"
+   ],
+   "value": 20.0,
+   "min": 0.0,
+   "max": 80.0,
+   "decimals": 1
+  },
+  {
+   "name": "Slope assumption [deg]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "06B ESTIMATED CARVING SURFACE / uncalibrated preview only"
+   ],
+   "value": 40.0,
+   "min": 5.0,
+   "max": 80.0,
+   "decimals": 1
+  },
+  {
+   "name": "ESTIMATE / calibration controls",
+   "type": "GH_Panel",
+   "groups": [
+    "06B ESTIMATED CARVING SURFACE / uncalibrated preview only"
+   ],
+   "value": "Pileup = fraction redistributed (1 = all).\r\nSpread = bank distribution radius in mm.\r\nSlope = assumed relaxation angle.\r\nDefaults are NOT measured sand properties.\r\nCompare Resolution 4 and 2 before trusting detail.\r\nSymmetric banks; no directional flow model.\r\nPreview only. Stamp heights remain unchanged.\r\nBlue = below / brown = above original sand."
+  },
+  {
+   "name": "Estimated surface preview",
+   "type": "Param_Mesh",
+   "groups": [
+    "06B ESTIMATED CARVING SURFACE / uncalibrated preview only"
+   ],
+   "referenced_items": 0,
+   "items_now": 1,
+   "wired": true
+  },
+  {
+   "name": "Plane display size [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "08 PREVIEW / colours and visibility"
+   ],
+   "value": 10.0,
+   "min": 1.0,
+   "max": 30.0,
+   "decimals": 1
+  },
+  {
+   "name": "DISPLAY CONTROLS",
+   "type": "GH_Panel",
+   "groups": [
+    "08 PREVIEW / colours and visibility"
+   ],
+   "value": "Double-click a colour swatch to edit its colour / opacity.\r\nRight-click a named Custom Preview: Preview ON / OFF.\r\nRobot planes include every start, work and retreat target.\r\nPlane size changes display only.\r\nEstimated sand is an uncalibrated preview, not a robot surface."
+  },
+  {
+   "name": "Curve order",
+   "type": "GH_ValueList",
+   "groups": [
+    "DESIGN INPUT"
+   ],
+   "selected": [
+    "Centre out"
+   ],
+   "options": [
+    "As drawn",
+    "Centre out",
+    "Outside in"
+   ]
+  },
+  {
+   "name": "Order centre",
+   "type": "Param_Point",
+   "groups": [
+    "DESIGN INPUT"
+   ],
+   "referenced_items": 0,
+   "items_now": 0,
+   "wired": false
+  },
+  {
+   "name": "Settle steps",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "06B ESTIMATED CARVING SURFACE / uncalibrated preview only"
+   ],
+   "value": 160.0,
+   "min": 1.0,
+   "max": 500.0,
+   "decimals": 3
+  },
+  {
+   "name": "Settle stop [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "06B ESTIMATED CARVING SURFACE / uncalibrated preview only"
+   ],
+   "value": 0.01,
+   "min": 0.0,
+   "max": 0.1,
+   "decimals": 3
+  },
+  {
+   "name": "Side preview offset [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "06B ESTIMATED CARVING SURFACE / uncalibrated preview only"
+   ],
+   "value": 500.0,
+   "min": 0.0,
+   "max": 1000.0,
+   "decimals": 3
+  }
+ ],
+ "results": [
+  {
+   "name": "status",
+   "type": "GH_Panel",
+   "groups": [],
+   "text": "listening on http://127.0.0.1:8765"
+  },
+  {
+   "name": "Job info",
+   "type": "GH_Panel",
+   "groups": [
+    "07 JOB + EXPORT"
+   ],
+   "text": "both: 205 operations, 1750 targets"
+  },
+  {
+   "name": "Imprint info",
+   "type": "GH_Panel",
+   "groups": [
+    "06 IMPRINT"
+   ],
+   "text": "15696 cells pressed, deepest 25.0 mm below the sand"
+  },
+  {
+   "name": "Stamps check",
+   "type": "GH_Panel",
+   "groups": [
+    "05 TRAVEL + CHECK"
+   ],
+   "text": "200 operations, 0 turned, 0 left out, travel height 27.5 mm"
+  },
+  {
+   "name": "Carving check",
+   "type": "GH_Panel",
+   "groups": [
+    "05 TRAVEL + CHECK"
+   ],
+   "text": "5 operations, 0 turned, 0 left out, travel height 23.0 mm"
+  },
+  {
+   "name": "Area",
+   "type": "GH_Panel",
+   "groups": [
+    "02 GRID + CURVES"
+   ],
+   "text": "Rectangle (w=321, h=519)"
+  },
+  {
+   "name": "ESTIMATED SURFACE / status and volume",
+   "type": "GH_Panel",
+   "groups": [
+    "06B ESTIMATED CARVING SURFACE / uncalibrated preview only"
+   ],
+   "text": "UNCALIBRATED ESTIMATE / preview only\n5 curves / 15150 cells / 4390 sampled poses\n200 stamps (dents only) / 4490 sampled poses / pressed 153.1 cm3\nBelow original surface 13.6 mm / above 8.8 mm\nRemoved 564.1 / deposited 564.1 / unplaced 0.0 cm3\nUnmodelled 0.0 cm3 / balance error 6.98e-10 mm3\nSlope residual 0.023 mm (4 neighbours)\nSymmetric banks; closed walls keep the sand. Sweep per curve, then deposit; speed and cohesion not modelled.\nStamps press without pile-up. The robot export does not use this surface."
+  },
+  {
+   "name": "PLANE COUNTS",
+   "type": "GH_Panel",
+   "groups": [
+    "08 PREVIEW / colours and visibility"
+   ],
+   "text": "300 work planes | 1750 robot planes (all targets)"
+  },
+  {
+   "name": "Sorting order",
+   "type": "GH_Panel",
+   "groups": [
+    "DESIGN INPUT"
+   ],
+   "text": "Centre out from 202, 300: drawn curves 7, 8, 6, 9, 5, 10, 4, 11, 3, 12, 2, 13, 1, 14, 0"
+  },
+  {
+   "name": "Message",
+   "type": "GH_Panel",
+   "groups": [
+    "03 MOTION VALUES"
+   ],
+   "text": "Along curve: start (0) -> end (1)"
+  }
+ ]
+}

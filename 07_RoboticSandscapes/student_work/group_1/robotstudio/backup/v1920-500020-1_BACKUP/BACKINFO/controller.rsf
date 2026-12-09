@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ProductSettings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" version="2.0">
+  <Products>
+    <Product name="RobotOS" version="21.0.1+297" id="abb.robotics.robotos" distName="RobotWare" distVersion="8.2.1">
+      <Features>
+        <Feature id="abb.robotics.robotos" displayName="Robot Controller Operating System" robot="1" />
+      </Features>
+    </Product>
+    <Product name="RobotControl" version="8.2.1+1023" id="abb.robotics.robotcontrol" distName="RobotWare" distVersion="8.2.1">
+      <Features>
+        <Feature id="abb.robotics.robotcontrol.base" displayName="RobotControl Base" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.languages.english" displayName="English" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.options.profinet.ms" displayName="3020-1 PROFINET Controller" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.options.profinet.profisafe.controller" displayName="3023-1 PROFIsafe Controller" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.options.ethernetip.adapter" displayName="3024-2 EtherNet/IP Adapter" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.options.absoluteaccuracy" displayName="3101-1/2/3/4 Absolute Accuracy" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.options.worldzones" displayName="3106-1 World Zones" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.options.pathrecovery" displayName="3113-1 Path Recovery" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.options.softmove" displayName="3108-1 SoftMove" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.options.collisiondetection" displayName="3107-1 Collision Detection" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.options.collisionavoidance" displayName="3150-1 Collision Avoidance" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.options.robotstudioconnect" displayName="3119-1 RobotStudio Connect" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.options.flexpendant.essential" displayName="3120-2 FlexPendant Essential App Package" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.options.flexpendant.program" displayName="3151-1 FlexPendant Program Package" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.options.addinprepared" displayName="3121-1 RW Add-In Prepared" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.options.multitasking" displayName="3114-1 Multitasking" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.options.safemove.collaborative" displayName="3043-3 SafeMove Collaborative" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.options.safemove.smpnp" displayName="Safe Move Plug and Play" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.options.keylessmodeswitch2" displayName="3044-2 Keyless Mode Switch, 2 modes" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.options.safetyaddinenabled" displayName="3089-1 SafeMove Add-In Support" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.options.leadthrough" displayName="Leadthrough" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.options.nocat0stop" displayName="No Category 0" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.controllerhw.variant.e10" displayName="E10" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.controllerhw.varianttype.e10.typea" displayName="E10 Type A" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.controllerhw.axiscomputer.none" displayName="System without axis computer" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.controllerhw.io.integrated" displayName="Integrated IO" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.controllerhw.m28.05" displayName="Main computer M28.05" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.controllerhw.drivesystem.b2" displayName="B2" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.controllerhw.fancontrol.simple" displayName="Simple fan control" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.options.motorcommutation" displayName="Motor Commutation" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.options.sis" displayName="Service Info System" robot="1" />
+        <Feature id="abb.robotics.robotcontrol.options.calrev" displayName="PoWa Rev Update Helper" robot="1" />
+      </Features>
+    </Product>
+    <Product name="FlexPendantSoftwareUpdate" version="2.3.2+1365" id="abb.robotics.flexpendantapps" distName="RobotWare" distVersion="8.2.1">
+      <Features>
+        <Feature id="abb.robotics.flexpendantapps.apps" displayName="FlexPendant App Package" robot="1" />
+      </Features>
+    </Product>
+    <Product name="Robots" version="2.2.1+126" id="abb.robotics.robots" distName="RobotWare" distVersion="8.2.1">
+      <Features>
+        <Feature id="abb.robotics.robots.robots.base.crb1920" displayName="CRB 1920 Base" robot="1" />
+        <Feature id="abb.robotics.robots.robots.crb1920.20-1_67" displayName="CRB 1920-20/1.67" robot="1" />
+      </Features>
+    </Product>
+    <Product name="CollaborativeSpeedControl" version="1.4.1" id="abb.robotics.collaborativespeedcontrol" distName="Collaborative Speed Control" distVersion="1.4.1">
+      <Features>
+        <Feature id="abb.robotics.collaborativespeedcontrol.sicklaserscannerprofisafe" displayName="3051-1 Profisafe Package" robot="1" />
+        <Feature id="abb.robotics.collaborativespeedcontrol.base" displayName="Collaborative Speed Control Base" robot="1" />
+      </Features>
+    </Product>
+    <Product name="PoWaASI" version="1.0.3" id="abb.robotics.powaasi" distName="PoWa ASI web app" distVersion="1.0.3">
+      <Features>
+        <Feature id="abb.robotics.powaasi.asihmi" displayName="PoWa ASI" robot="1" />
+      </Features>
+    </Product>
+    <Product name="Wizard" version="1.7.3" id="abb.cn.robotics.wizard" distName="Wizard Easy Programming" distVersion="1.7.3">
+      <Features>
+        <Feature id="abb.cn.robotics.wizard.wizard" displayName="Wizard" robot="1" />
+      </Features>
+    </Product>
+  </Products>
+</ProductSettings>

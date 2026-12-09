@@ -1,0 +1,180 @@
+# Handover / 인수인계 — Group 1, Robotic Sandscapes: stamping on the ABB PoWa CRB 1920
+
+State: 9 December 2026, evening, after commit `936e912` and the **first real stamping run** (64 stamps, three heads, 15:11). Paths start from `07_RoboticSandscapes/student_work/group_1/`.
+기준: 2026년 12월 9일 저녁, 커밋 `936e912`와 **첫 실제 스탬핑 실행**(스탬프 64개, 헤드 3개, 15:11) 이후. 모든 경로는 `07_RoboticSandscapes/student_work/group_1/` 기준입니다.
+
+This file is for teammates who **use** the files: design a stamp pattern, export it, and run it on the robot. Background and history: `MY/conversations/progress_debrief.md`; day log: `MY/log/project_log.md`.
+이 파일은 파일을 **사용하는** 팀원을 위한 것입니다: 스탬프 패턴 디자인, 내보내기, 로봇 실행. 배경과 기록: `MY/conversations/progress_debrief.md`; 일별 기록: `MY/log/project_log.md`.
+
+**How sure is each statement? / 확실성 표시:** **Real robot** (on the PoWa) · **RobotStudio** (simulation / 시뮬레이션) · **Fake robot** (`tests/run_fake.py`, records commands only / 명령만 기록) · **In memory** (calculated / 계산).
+
+---
+
+## 0. Fix this first / 먼저 고칠 것
+
+**EN.** `send_to_robot_abb.py` as committed (`936e912`) **does not start**: a stray line `bs` sits under the file variables, and Python stops there with `NameError: name 'bs' is not defined`. The real run at 15:11 was made before that line got in. Delete the line, so the block reads:
+**KO.** 커밋된(`936e912`) `send_to_robot_abb.py`는 **실행되지 않습니다**: 파일 변수 아래에 잘못 들어간 `bs` 한 줄이 있어 Python이 `NameError: name 'bs' is not defined`로 멈춥니다. 15:11의 실제 실행은 이 줄이 들어가기 전이었습니다. 그 줄을 지워 블록이 다음과 같이 되게 하세요:
+
+```python
+COMPOSE = os.path.join(ROOT, "docker", "docker-compose.yml")        # its active robot_ip line says where the commands go
+
+# SETTING VARIABLES -------------------------------------------------------------------------------------------------------
+```
+
+Tested (**Fake robot**, a copy with only that line removed): `out_stamps_3.json` runs through, 64 of 64 operations, prompts hexagon → rhombus → triangle, lowest target z −59.87. `MY/log/scripts/log_metrics.py` also fails until the line is gone (it loads the sender).
+테스트(**가짜 로봇**, 그 줄만 지운 사본): `out_stamps_3.json` 64개 작업 모두 완료, 헤드 안내 육각형 → 마름모 → 삼각형, 최저 타깃 z −59.87. `MY/log/scripts/log_metrics.py`도 이 줄이 지워질 때까지 실패합니다(송신기를 불러오기 때문).
+
+---
+
+## 1. In short / 요약
+
+**EN.**
+- **The stamping workflow works on the real robot.** On 9 Dec the full job `data/out_stamps_3.json` ran on the PoWa: 64 Press stamps with three heads (6 hexagon, 12 rhombus, 46 triangle), two head changes at the tool-change pose, all 320 logged targets equal to the job file (**Real robot**).
+- **Main files:** `sand_design_stamping.gh` (design), `send_to_robot_abb.py` (the one sender, also for head changes), `data/settings.json` (robot numbers), `src/sand_operation_abb.py` (motion library), heads in `tools/single/`.
+- **The robot numbers are RobotStudio's.** The box frame and `t_Stamp` in `settings.json` and on the real controller come from the RobotStudio station. A corner check on the real PoWa has not been done (the user accepted this risk). The first real run went well, but **do the open items in section 6A before relying on positions to the millimetre.**
+- Carving is paused. The carving file is kept as a backup in `MY/sand_design.gh`.
+
+**KO.**
+- **스탬핑 워크플로가 실제 로봇에서 작동합니다.** 12월 9일 전체 작업 `data/out_stamps_3.json`이 PoWa에서 실행되었습니다: 헤드 3개로 Press 스탬프 64개(육각형 6, 마름모 12, 삼각형 46), 툴 교체 자세에서 헤드 교체 2회, 기록된 타깃 320개 모두 작업 파일과 일치(**실제 로봇**).
+- **주요 파일:** `sand_design_stamping.gh`(디자인), `send_to_robot_abb.py`(헤드 교체까지 하는 하나뿐인 송신기), `data/settings.json`(로봇 숫자), `src/sand_operation_abb.py`(동작 라이브러리), 헤드는 `tools/single/`.
+- **로봇 숫자는 RobotStudio 값입니다.** `settings.json`과 실제 컨트롤러의 박스 좌표계와 `t_Stamp`는 RobotStudio 스테이션에서 온 값입니다. 실제 PoWa에서 코너 체크는 하지 않았습니다(사용자가 위험을 감수하기로 함). 첫 실제 실행은 잘 되었지만, **밀리미터 단위 위치를 믿기 전에 6A 항목을 끝내세요.**
+- 카빙은 멈춘 상태입니다. 카빙 파일은 백업으로 `MY/sand_design.gh`에 있습니다.
+
+---
+
+## 2. Files: use these, not those / 파일: 사용할 것과 사용하지 말 것
+
+| File / 파일 | Use / 용도 | Note / 참고 |
+|---|---|---|
+| `sand_design_stamping.gh` | **Design and export** / **디자인과 내보내기** | Based on JW's fabric workflow; groups 01-08 (section 3) / JW의 패브릭 워크플로 기반; 그룹 01-08(3장) |
+| `send_to_robot_abb.py` | **The only sender** (stamps, carving, head changes) / **유일한 송신기** | `JOB` line = the job to run; fix section 0 first / `JOB` 줄 = 실행할 작업; 먼저 0장 수정 |
+| `data/settings.json` | Robot numbers, run options / 로봇 숫자, 실행 옵션 | The robot is the master: change numbers on the robot first, then here / 로봇이 기준: 로봇에서 먼저 바꾸고 여기에 |
+| `src/sand_operation_abb.py` | Motion classes (`Press` etc.), `stamp_shape` | Loaded by the GH and the sender / GH와 송신기가 불러옴 |
+| `tools/single/stamp_1`, `stamp_5`, `stamp_4` (.3dm + .sat) | Heads in use: hexagon, rhombus, triangle (40 mm set) / 사용 중인 헤드: 육각형, 마름모, 삼각형(40 mm 세트) | Models turned +30° on 9 Dec to match how the heads are bolted / 9일에 실제 장착 방향에 맞게 +30° 회전 |
+| `data/out_stamps_3.json` | **The job that ran on the real robot** / **실제 로봇에서 실행된 작업** | Re-exported at 15:08 under the same name (sand Z −32, depth 12-28 mm) / 15:08에 같은 이름으로 다시 내보냄 |
+| `tests/run_fake.py` | Fake robot test before every real run / 실제 실행 전 가짜 로봇 테스트 | Nothing is sent anywhere / 아무것도 보내지 않음 |
+| `docker/docker-compose.yml` | `robot_ip`: real (`192.168.125.1`, active now) or RobotStudio (`host.docker.internal`) | Restart Docker after changing it / 바꾼 뒤 Docker 재시작 |
+| `robotstudio/backup/MAS_Sand_Scoop_real_new.modx` | Tool data and box frame module (from the **virtual** PoWa) / 툴 데이터와 박스 모듈(**가상** PoWa에서) | Load only this module onto the real robot, never the whole RobotStudio backup / 실제 로봇에는 이 모듈만, RobotStudio 백업 전체는 절대 안 됨 |
+| **Do not run / 실행 금지:** `data/out_stamps_1.json`, `out_stamps_2.json` | Old head orientation: the pads would miss the corners / 이전 헤드 방향: 패드가 꼭짓점을 벗어남 | Delete or rename them / 지우거나 이름 변경 |
+| Reference only / 참고만: `sand_design_JW.gh`, `JW/` (incl. `send_to_robot_abb_JW.py`), `MY/sand_design.gh` (carving backup) | | Never change `JW/` / `JW/`는 절대 변경 금지 |
+
+---
+
+## 3. The stamping GH file / 스탬핑 GH 파일 (`sand_design_stamping.gh`)
+
+```
+01 BOX ─> 02 SHARED-VERTEX PATTERN ─> 03 STAMP VALUES ─> 04 STAMP PLANES + OPERATIONS
+   ─> 05 STAMP TOOL + TRAVEL CHECK ─> 07 STAMP JOB + EXPORT ─> data/<file_name> ─> send_to_robot_abb.py
+                                  └─> 06 FABRIC CONTACT PREVIEW, 08 PREVIEW (previews only / 미리보기만)
+```
+
+| Group / 그룹 | What you set / 설정하는 것 | Values of the job that ran / 실행된 작업 값 |
+|---|---|---|
+| 01 BOX | **Sand / fabric level Z [mm]**: measure it before each session / 매 세션 전에 측정 | −32 |
+| 02 SHARED-VERTEX PATTERN | Triangle side (tied to the head set: keep 40), Count X / Y, area X/Y Start/End, edge margin, Pattern graph + transition centre / width (hexagon → rhombi → triangles), optional guide curve / 삼각형 변(헤드 세트에 맞춤: 40 유지), 개수, 영역, 여백, 패턴 그래프, 선택: 가이드 커브 | side 40; area X 0-401, Y 0-280; 75 stamps in the area |
+| 03 STAMP VALUES | Press depth `start,end` [mm] below the sand, Speed START/END [mm/s], Motion graph, Min above floor [mm] / 누르기 깊이, 속도, 동작 그래프, 바닥 위 최소 | depth 12.1-27.9 mm, 20 mm/s, floor limit 10 mm |
+| 04 STAMP PLANES + OPERATIONS | Stamp order (X first / Y first) / 스탬프 순서 | hexagon → rhombus → triangle |
+| 05 STAMP TOOL + TRAVEL CHECK | One model per head (Hexagon / Rhombus / Triangle model panels), wall clearance, travel clearance / 헤드마다 모델 하나, 벽 여유, 이동 여유 | `stamp_1` / `stamp_5` / `stamp_4`; turns **0° / −90° / 60°**; wall clearance 5 mm; 11 stamps rejected near the walls → 64 |
+| 07 STAMP JOB + EXPORT | `file_name` (**a new name each time**), Export button / 매번 **새 이름** | `out_stamps_3.json` |
+
+**EN.** Read the panels before you export: **TOOL + TRAVEL CHECK** must show every head with all pads fitting and the turns above, **JOB / EXPORT STATUS** must say "Ready to export". Stamp tools blocks the export if a head does not fit the pattern. When you add an input to a script component, GH resets the type hints of **all** its inputs to "ghdoc Object": set them back to **No Type Hint**.
+**KO.** 내보내기 전에 패널을 확인하세요: **TOOL + TRAVEL CHECK**에 모든 헤드의 패드가 맞고 위의 회전값이 보여야 하며, **JOB / EXPORT STATUS**에 "Ready to export"가 있어야 합니다. 헤드가 패턴에 맞지 않으면 Stamp tools가 내보내기를 막습니다. 스크립트 컴포넌트에 입력을 추가하면 GH가 **모든** 입력의 type hint를 "ghdoc Object"로 되돌립니다: 다시 **No Type Hint**로 설정하세요.
+
+---
+
+## 4. Running a stamping job, step by step / 스탬핑 작업 실행 순서
+
+Always with the instructor's OK and the emergency stop in reach. **Ctrl+C does not stop the robot.**
+항상 강사의 허락을 받고 비상 정지 버튼을 손 닿는 곳에 두세요. **Ctrl+C로는 로봇이 멈추지 않습니다.**
+
+| # | EN | KO |
+|---|---|---|
+| 1 | **Measure the sand level** (3-5 points, box z, wall top = 0) and set it in 01 BOX. | **모래 높이 측정**(3-5곳, 박스 z, 벽 윗면 = 0)하고 01 BOX에 입력. |
+| 2 | Design in GH, check the panels (section 3), give a **new `file_name`**, press Export. | GH에서 디자인, 패널 확인(3장), **새 `file_name`**, Export 누르기. |
+| 3 | In `send_to_robot_abb.py`, set the `JOB` line to the new file and **save (Ctrl+S)**. | `send_to_robot_abb.py`의 `JOB` 줄을 새 파일로 바꾸고 **저장(Ctrl+S)**. |
+| 4 | Fake robot, from `group_1` in the `mas26_t1` environment: `python tests/run_fake.py data/<file>.json real`. Must end with "all N operations done", one prompt per head, and a lowest target above the floor limit. (Ignore `travel_speed_into_sand` and `largest_gap_to_target_mm` for jobs with head changes: the joint moves shift the test's pairing; see 6C.) | 가짜 로봇(`group_1`, `mas26_t1` 환경): `python tests/run_fake.py data/<file>.json real`. "all N operations done", 헤드마다 안내 하나, 바닥 제한 위의 최저 타깃이어야 함. (헤드 교체가 있는 작업에서는 `travel_speed_into_sand`와 `largest_gap_to_target_mm`는 무시: 관절 이동 때문에 테스트의 짝이 어긋남; 6C 참고.) |
+| 5 | Docker: the active `robot_ip` line in `docker/docker-compose.yml` must be `192.168.125.1` (real). `docker compose -f docker/docker-compose.yml up -d`, then `docker ps` (ros-master, ros-bridge, abb-driver). | Docker: `docker/docker-compose.yml`의 활성 `robot_ip` 줄이 `192.168.125.1`(실제)이어야 함. `up -d` 후 `docker ps` 확인. |
+| 6 | Pendant: four tasks on (`T_ROB1`, `T_CTRL`, `T_RX`, `T_TX`), PP to Main, Auto, motors on, Play. Keep the **scanner zone clear** (collaborative speed control waits while someone is in it). Wait for `RRC-Connected`. On the real robot `b_RRC_AutoIPAddress` stays **FALSE**. | 펜던트: 네 태스크 켜기, PP to Main, Auto, 모터 on, Play. **스캐너 구역을 비우기**(사람이 있으면 협동 속도 제어가 기다림). `RRC-Connected` 기다리기. 실제 로봇에서 `b_RRC_AutoIPAddress`는 **FALSE** 유지. |
+| 7 | Mount the **hexagon** head (always the same holes: the models assume the heads sit turned 30° anticlockwise, seen facing the flange). | **육각형** 헤드 장착(항상 같은 구멍: 모델은 플랜지를 마주 보았을 때 반시계 30° 돌아간 장착을 가정). |
+| 8 | `python send_to_robot_abb.py`. Check the printout: `Target: real`, the job name, and the check line **robot vs settings.json 0.00 mm, 0.00 deg** (it stops above 1 mm / 1°). First time with a new job: type `no` (nothing moves). | `python send_to_robot_abb.py`. 출력 확인: `Target: real`, 작업 이름, 확인 줄 **0.00 mm, 0.00 deg**(1 mm / 1° 넘으면 멈춤). 새 작업은 처음에 `no` 입력(움직이지 않음). |
+| 9 | Test run: `settings.json` `"lift": 150` (whole job 150 mm in the air) and `"count": N` (only the first N stamps); type `go`. Then `lift` 50, then `lift` 0. **Set both back to 0** for the real job. | 테스트: `settings.json`의 `"lift": 150`(전체 작업을 150 mm 위에서), `"count": N`(처음 N개만); `go`. 그다음 `lift` 50, `lift` 0. 실제 작업 전 **둘 다 0으로**. |
+| 10 | **Head change:** after the last stamp of a head the robot lifts to 150 mm above the wall top, makes a joint move to the change pose **[135, 10, 10, 0, −20, 0]** (beside the left wall, flange horizontal, about 5-8 s), and asks: "Tool change: mount the rhombus stamp, step away, then type go". Change the head, step out of the cell, type `go`. Anything else stops the run (nothing for the next head is sent). | **헤드 교체:** 한 헤드의 마지막 스탬프 후 로봇이 벽 윗면 위 150 mm로 올라가고, 교체 자세 **[135, 10, 10, 0, −20, 0]**(왼쪽 벽 옆, 플랜지 수평, 약 5-8초)로 관절 이동한 뒤 묻습니다: "Tool change: mount the rhombus stamp, step away, then type go". 헤드를 바꾸고 셀 밖으로 나온 뒤 `go`. 다른 입력은 실행을 멈춤. |
+| 11 | After the run: the log is `data/logs/run_<date>_<time>_real.csv` (not in git). Note sand level, photos, imprint depths, stops (section 6B) and pass the log on for the day log. | 실행 후: 로그는 `data/logs/run_<날짜>_<시간>_real.csv`(git 제외). 모래 높이, 사진, 자국 깊이, 정지 기록(6B) 후 로그 전달. |
+| 12 | Stop: no move running → Stop on the pendant, Manual, motors off → `docker compose -f docker/docker-compose.yml down`. | 종료: 움직임 없음 확인 → 펜던트 Stop, Manual, 모터 off → `docker compose ... down`. |
+
+**RobotStudio instead of the real robot / 실제 로봇 대신 RobotStudio:** `robot_ip` → `host.docker.internal` and `up -d`; in the virtual controller `b_RRC_AutoIPAddress` TRUE and `ISH_b_FunctionalityIsUsed := FALSE` (**virtual only**; on the real PoWa the speed control routine stays on). The sender prints `Target: robotstudio` and names the log `_robotstudio`.
+`robot_ip` → `host.docker.internal` 후 `up -d`; 가상 컨트롤러에서 `b_RRC_AutoIPAddress` TRUE, `ISH_b_FunctionalityIsUsed := FALSE`(**가상에서만**; 실제 PoWa에서는 속도 제어 루틴을 켜 둠). 송신기는 `Target: robotstudio`를 출력하고 로그 이름에 `_robotstudio`를 붙입니다.
+
+---
+
+## 5. Current numbers / 현재 값
+
+| Item / 항목 | Value / 값 | Source / 출처 |
+|---|---|---|
+| Robot | ABB PoWa CRB 1920-20/1.67, RobotWare 8.2.1, RRC v1.1.0, collaborative speed control (max 250 mm/s) | instructor / 강사 |
+| `ob_MAS_Sandbox` | [343.61, 869.42, 714.72], q [0.710397282, 0.005022754, −0.003689456, 0.703773303] (box turned about 89.5° in the base) | **RobotStudio** station; same numbers loaded on the real robot; **no corner check yet** |
+| Box (in `ob_MAS_Sandbox`) | inside 401 × 599 mm, wall top z 0, floor z −73 | measured / 측정 |
+| `t_Stamp` (all heads) | [−0.0005, −0.0002, 135], q [1, 0, 0, 0] (not turned) | **RobotStudio** (from the head models); runs fine on the real robot |
+| Load | robot module: 1 kg at [0, 0, 1] (placeholder); `settings.json`: 0.8 kg at [0, 0, 27.3]; heads estimated 0.26-0.45 kg solid PLA | **not weighed** / **무게 미측정** |
+| `tool_changer` | 0 (heads bolt straight onto the flange) | – |
+| Sand level | −32 in the job that ran (−35 on the GoFa box, 7 Dec) | GH slider; **measurement not recorded** |
+| Run options | travel 150 mm/s, Z20; press 20 mm/s; accel **30 %** (RobotStudio rehearsal used 50 %); `lift` 0, `count` 0; `swap_z` 150; `swap_joints` [135, 10, 10, 0, −20, 0] | `settings.json` |
+| Head turns in GH | hexagon 0°, rhombus −90°, triangle 60° | **In memory**, GH (models turned +30°) |
+
+---
+
+## 6. Open items to resolve / 해결할 항목
+
+### 6A. Before the next real run / 다음 실제 실행 전
+
+| # | Item / 항목 | Who / 누구 | How / 방법 |
+|---|---|---|---|
+| A1 | **Delete the stray `bs` line** in `send_to_robot_abb.py` (section 0). Blocks the sender and the log script. / 송신기의 `bs` 줄 삭제(0장). | user / 사용자 | Edit, save, then the fake robot (step 4) |
+| A2 | **Delete or rename `data/out_stamps_1.json` and `out_stamps_2.json`** (old head orientation). From now on, export under a new name each time: `out_stamps_3.json` was overwritten at 15:08, so the 14:55 and 15:02 real logs belong to an earlier version of that file (sand −35, depth 20). / 이전 방향 파일 삭제; 매번 새 이름으로 내보내기. | user | – |
+| A3 | **Corner check on the real PoWa** with `t_Stamp` in `ob_MAS_Sandbox` (guide A9): inside corners (0, 0), (401, 0), (0, 599), (401, 599), first at a safe height, then at z 0. Within 2-3 mm: keep the frame (wall clearance 5 mm covers it). Further off: teach the frame again on the real robot (3 points), then copy it into RobotStudio and `settings.json`. / 실제 PoWa 코너 체크. | user + instructor | pendant, Manual |
+| A4 | **Save the real controller's `MAS_Sand_Scoop` module** (RobotStudio → One Click Connect → check it is the **real** controller → RAPID → `T_ROB1` → Save Module As) next to the virtual one, so we know what is really stored. / 실제 컨트롤러 모듈 저장. | user | guide A10 (no write access needed) |
+| A5 | **Pendant +X check per head** (Tool frame `t_Stamp`, jog +X): hexagon → +X points at a pad; rhombus → its short diagonal lies 30° from +X; triangle → one pad on +Y. Confirms the head turns. If it was done today, record it. / 헤드별 펜던트 +X 확인. | user | pendant, slow jog |
+| A6 | **Weigh the three heads** (with bolts) and put mass and centre of gravity into `t_Stamp` on the robot first, then `settings.json` (now 1 kg placeholder on the robot, 0.8 kg in the file). / 헤드 무게 측정 후 로봇 먼저, 그다음 파일. | user + instructor | scale; centre of gravity estimate z ≈ 50 mm from the models |
+| A7 | **Never restore the RobotStudio backup onto the real robot** (it would bring `b_RRC_AutoIPAddress` TRUE and the switched-off speed control). Confirm on the real controller: `b_RRC_AutoIPAddress` FALSE, `ISH_b_FunctionalityIsUsed` TRUE. / RobotStudio 백업 복원 금지; 실제 설정 확인. | user + instructor | – |
+
+### 6B. To record (presentation data) / 기록할 것(발표 자료)
+
+| # | Item / 항목 | Where to put it / 위치 |
+|---|---|---|
+| B1 | Measured sand level for the 15:11 run (−32 used) and how it was levelled / 측정한 모래 높이와 평탄화 방법 | `MY/log/project_log.md`, "To fill in" |
+| B2 | Imprint depth at a few marked stamps vs designed depth (12-28 mm) / 표시한 몇 개 스탬프의 자국 깊이 vs 설계 깊이 | same |
+| B3 | Photos of the imprint (top view, file name = run name, e.g. `run_20261209_151129_real.jpg`) / 사진 | same |
+| B4 | Head-change time. The 15:11 log spans 15:11:29-15:26:21 (about 15 min) but holds 6.75 min of moves, so about 8 min went to the start prompt and two head changes (**In memory**, from the log) / 헤드 교체 시간 | same |
+| B5 | What the 14:55 (28 stamps at `lift` 150), 15:02 (6 hexagons at `lift` 50) and 15:10 (2 stamps at `lift` 50) runs were for, and any stops / 이전 실행의 목적과 정지 | same |
+| B6 | RobotStudio rehearsal items still open: collisions / joint limits / wrist near the walls, `tool0` reading at the change pose (expected about −691 / 834 / 1028 mm) / RobotStudio 미결 항목 | same |
+
+### 6C. Code and files (propose → the person edits) / 코드와 파일(제안 → 사람이 수정)
+
+| # | Item / 항목 |
+|---|---|
+| C1 | **Speed:** real runs took **1.37×** the planned time (RobotStudio: 1.09×). Settings now have accel 30 % (the rehearsal had 50 %). Decide the accel for real runs; test a few stamps at 50 % with `count`. / 실제 실행은 계획 시간의 1.37배; 가속 결정. |
+| C2 | `tests/run_fake.py`: `travel_speed_into_sand` and `largest_gap_to_target_mm` pair moves with targets by position, so the joint moves of a head change make them wrong. Should skip joint moves. Claude can propose the change. / 가짜 로봇 검사 수정. |
+| C3 | Sender comments: the `TARGET` line carries the old `SWAP_JOINTS` comment and `SWAP_JOINTS` has none; the `COUNT` comment appears three times; the `SWAP_Z` line ends with a stray comment; the joint-move comment still says "can take a minute or more" (full speed now, timeout 120 s); a dangling `# adds` in `run()`. / 송신기 주석 정리. |
+| C4 | `settings.json` `t_Stamp` `_note` still describes the old slicers (slice_1-3, 90° turn, Zimmer changer): rewrite for the PoWa heads. / `_note` 갱신. |
+| C5 | `CLAUDE.md` and `AGENTS.md` name `sand_design.gh` as the GH file: change to `sand_design_stamping.gh` (carving backup: `MY/sand_design.gh`). / AI 규칙 파일의 GH 이름 갱신. |
+| C6 | `abb_robot_guide_and_progress.md`: B0 still at 7 Dec, Part A still describes the GoFa (address, "tool down" pose, A9 `wobj0` numbers). Update for the PoWa. / 가이드 PoWa용 갱신. |
+| C7 | `.gitignore`: 32 backup files are tracked (12 new today). Add `*.3dmbak`, `*.satbak`, `*.stpbak`, `*.rhl` and `git rm --cached` them. / 백업 파일 git 제외. |
+| C8 | GH canvas tidy-up (step 6f: group numbering and layout); check the `TEAM HANDOFF` panel text still fits the one-sender workflow. / GH 정리. |
+
+### 6D. Later / 나중에
+
+| # | Item / 항목 |
+|---|---|
+| D1 | Carving on the PoWa: `t_Carve` / `t_Carve45` exist only as RobotStudio numbers; the old 4-hole tools hold on 2 bolts only (instructor), and `t_Carve45`'s turn needs a pendant check. Decide whether carving comes back (`MY/sand_design.gh`, three carve components disabled). / PoWa에서 카빙 여부 결정. |
+| D2 | Which heads are final: `stamp_6` (hexagon 40.47) and `stamp_2` / `stamp_3` are not used now. / 최종 헤드 결정. |
+| D3 | Point Z as stamp depth, sand level group (change 2, on hold), other stamp motions (Rock, Twist) with the new heads. / 점 Z 깊이 등. |
+| D4 | Merge the parallel GH files (stamping, carving backup, JW's) once the design settles. / GH 파일 통합. |
+
+---
+
+## 7. Rules and where to read more / 규칙과 참고 자료
+
+- **The robot is the master:** numbers go onto the robot first, then into `settings.json`. Never invent them. / **로봇이 기준.**
+- **Test on the fake robot before every real run**, and say where something was tested (real robot / RobotStudio / fake robot / in memory). / **실제 실행 전 가짜 로봇 테스트.**
+- **AIs propose, people edit** (`CLAUDE.md`, `AGENTS.md`). Never change `JW/`. / **AI는 제안, 사람이 수정.** `JW/` 변경 금지.
+- More: `MY/conversations/progress_debrief.md` (system, by day), `MY/conversations/abb_robot_guide_and_progress.md` (robot setup, Part A; pitfalls C2), `MY/log/project_log.md` (day log with tests and runs), `MY/log/data/runs_summary.csv` (every run). / 더 보기: 위 파일들.
