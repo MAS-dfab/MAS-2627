@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<Version>
+  <Major>8</Major>
+  <Minor>2</Minor>
+  <Build>2596</Build>
+  <Revision>1</Revision>
+  <SubRevision>0</SubRevision>
+  <BuildTag></BuildTag>
+  <VersionName>8.2.1</VersionName>
+  <RobAPICompatibilityRevision>5</RobAPICompatibilityRevision>
+  <Title>RobotControl</Title>
+  <Type>RobotWare</Type>
+  <Description>Controller Software</Description>
+  <Date>2026-09-10</Date>
+  <MCTimeStamp></MCTimeStamp>
+</Version>

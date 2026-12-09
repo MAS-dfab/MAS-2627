@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SystemProperties>
+  <SystemName>v1920-500020-1</SystemName>
+  <SerialNo>VIRTUAL_CONTROLLER</SerialNo>
+  <UsedMedia>
+    <Media path="C:/Users/micha/AppData/Local/ABB/RobotWare/RobotOS_21.0.1" name="RobotOS" version="21.0.1+297" versionName="21.0.1"/>
+    <Media path="C:/Users/micha/AppData/Local/ABB/RobotWare/RobotControl_8.2.1" name="RobotControl" version="8.2.1+1023" versionName="8.2.1"/>
+    <Media path="C:/Users/micha/AppData/Local/ABB/RobotWare/FlexPendant/Apps_2.3.2" name="FlexPendantSoftwareUpdate" version="2.3.2+1365" versionName="2.3.2"/>
+    <Media path="C:/Users/micha/AppData/Local/ABB/RobotWare/Robots_2.2.1" name="Robots" version="2.2.1+126" versionName="2.2.1"/>
+    <Media path="C:/Users/micha/AppData/Local/ABB/RobotWare/CollaborativeSpeedControl_1.4.1" name="CollaborativeSpeedControl" version="1.4.1" versionName="1.4.1"/>
+    <Media path="C:/Users/micha/AppData/Local/ABB/RobotWare/PoWaASI_1.0.3" name="PoWaASI" version="1.0.3" versionName="1.0.3"/>
+    <Media path="C:/Users/micha/AppData/Local/ABB/RobotWare/Wizard_1.7.3" name="Wizard" version="1.7.3" versionName="1.7.3"/>
+  </UsedMedia>
+  <ControlModule>
+    <Option descr="RobotControl Base"/>
+    <Option descr="English"/>
+    <Option descr="3020-1 PROFINET Controller"/>
+    <Option descr="3023-1 PROFIsafe Controller"/>
+    <Option descr="3024-2 EtherNet/IP Adapter"/>
+    <Option descr="3101-1/2/3/4 Absolute Accuracy"/>
+    <Option descr="3106-1 World Zones"/>
+    <Option descr="3113-1 Path Recovery"/>
+    <Option descr="3108-1 SoftMove"/>
+    <Option descr="3107-1 Collision Detection"/>
+    <Option descr="3150-1 Collision Avoidance"/>
+    <Option descr="3119-1 RobotStudio Connect"/>
+    <Option descr="3120-2 FlexPendant Essential App Package"/>
+    <Option descr="3151-1 FlexPendant Program Package"/>
+    <Option descr="3121-1 RW Add-In Prepared"/>
+    <Option descr="3114-1 Multitasking"/>
+    <Option descr="3043-3 SafeMove Collaborative"/>
+    <Option descr="Safe Move Plug and Play"/>
+    <Option descr="3044-2 Keyless Mode Switch, 2 modes"/>
+    <Option descr="3089-1 SafeMove Add-In Support"/>
+    <Option descr="Leadthrough"/>
+    <Option descr="No Category 0"/>
+  </ControlModule>
+  <DriveModule>
+    <Name>Robot1</Name>
+    <Option descr="E10"/>
+    <Option descr="E10 Type A"/>
+    <Option descr="System without axis computer"/>
+    <Option descr="Integrated IO"/>
+    <Option descr="Main computer M28.05"/>
+    <Option descr="B2"/>
+    <Option descr="Simple fan control"/>
+    <Option descr="Motor Commutation"/>
+    <Option descr="Service Info System"/>
+    <Option descr="PoWa Rev Update Helper"/>
+  </DriveModule>
+  <AdditionalOption>
+    <Name>FlexPendantSoftwareUpdate</Name>
+    <Option descr="FlexPendant App Package"/>
+  </AdditionalOption>
+  <AdditionalOption>
+    <Name>Robots</Name>
+    <Option descr="CRB 1920 Base"/>
+    <Option descr="CRB 1920-20/1.67"/>
+  </AdditionalOption>
+  <AdditionalOption>
+    <Name>CollaborativeSpeedControl</Name>
+    <Option descr="3051-1 Profisafe Package"/>
+    <Option descr="Collaborative Speed Control Base"/>
+  </AdditionalOption>
+  <AdditionalOption>
+    <Name>PoWaASI</Name>
+    <Option descr="PoWa ASI"/>
+  </AdditionalOption>
+  <AdditionalOption>
+    <Name>Wizard</Name>
+    <Option descr="Wizard"/>
+  </AdditionalOption>
+</SystemProperties>

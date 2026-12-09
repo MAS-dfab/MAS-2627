@@ -1,0 +1,81 @@
+MODULE InternalSpeedHandling_User(SYSMODULE)
+    
+    ! ***************************************************************************************************
+    ! Module:       InternalSpeedHandling
+    ! Author:       ABB
+    ! Date:         2021/11
+    ! Purpose:      Speed Handling Functionality, 
+    !               this Code -Limits the Speed / -Stops the robot,
+    !               as a reaction to signals.
+    !               NOTE:: This code is not a safety feature, it trys to 
+    !                       Limit the Speed OR Stop the Robot,
+    !                       BEFORE SafeMove Supervises the Robot, respectively
+    !                       for the ToolSpeed (TSP) OR StandStill (SST).
+    !                       If not successfull, SaveMove must violate.
+    ! Naming Conventions:
+    !               -> ISH_ ... InternalSpeedHandling
+    !               -> b_   ... bool
+    !               -> n_   ... num
+    ! Limitations:  ->  TASK dependent Data Names used by the InternalSpeedHandling ('ReservedNames')
+    !                   mustn't exist in the Task where this Module is used:
+    !                   ReservedNames: 
+    !                       +) ISH_InternalSpeedHandling_Main (PROC)
+    !                       +) ISH_InternalSpeedHandling_User (PROC)
+    !                       +) ISH_b_FunctionalityIsUsed (bool)
+    !                       +) ISH_b_ErrorLogShownIsUsed (bool)
+    !                       +) ISH_b_TPinformationIsUsed (bool)
+    !                       +) ISH_n_Speed_In_WarningArea_mm_s (num)
+    !               ->  A handling Procedure covers scenarios where the SafeSignals are interrupted
+    !                   during Startup. If the ProtectingArea is interrupted, this handling blocks
+    !                   the further execution of this TASK. If a user wants to ensure that a 
+    !                   specific handling is applied before this can happen, 
+    !                   the required logic can be written into the RAPID Procedure::
+    !                   'ISH_InternalSpeedHandling_User' (Module: InternalSpeedHandling_User).
+    !                   This Procedure is delivered empty and is executed before SafeSignals are checked.
+    !                   
+    !
+    ! ***************************************************************************************************
+    
+    ! ***************************************************************************************************
+    
+    
+    
+    ! ***************************************************************************************************
+    ! * USER INTERFACE DATA * USER INTERFACE DATA * USER INTERFACE DATA * USER INTERFACE DATA 
+    ! ***************************************************************************************************
+    
+    ! REMINDER::
+    ! This is just the Interface for the Internal SpeedHandling, 
+    ! in addition, the SafeMove Parameters must be set correctly!
+    ! Following Global-SafeMove-Signals need to be configured::
+    !   -> AtUser_MODE_IsNot_Cooperation
+    !   -> AtUser_MODE_IsNot_IntermitCollab
+    !   -> AtUser_Period_ms_Until_SST
+    !   -> AtUser_Period_ms_Until_TSP
+    
+    ! DEFAULT is 250 mm/s, change according to the TSP max velocity set in SafeMove Configuration
+    TASK PERS num    ISH_n_Speed_In_WarningArea_mm_s := 250; 
+    ! DEFAULT is TRUE, set to FALSE to disable the InternalSpeedHandling completely
+    TASK PERS bool   ISH_b_FunctionalityIsUsed := TRUE; 
+    ! DEFAULT is TRUE, set to FALSE if you don't want to get Logs from the InternalSpeedHandling
+    TASK PERS bool   ISH_b_ErrorLogShownIsUsed := TRUE; 
+    ! DEFAULT is TRUE, set to FALSE if you don't want to get TPWrite notifications from the InternalSpeedHandling displayed
+    TASK PERS bool   ISH_b_TPinformationIsUsed := TRUE;  
+    ! DEFAULT is microscan3a and microscan3b, please check if they matched the scanner device names configured with IOE tool 
+    TASK PERS string Scanner1:="microscan3a";
+    TASK PERS string Scanner2:="microscan3b";
+    LOCAL PERS tooldata t_cal := [TRUE,[[0,0,0],[1,0,0,0]],[1,[0,0,0],[1,0,0,0],0,0,0]];   
+    
+    
+    ! ***************************************************************************************************
+    ! * LOCAL DATA DEFINITIONS * LOCAL DATA DEFINITIONS * LOCAL DATA DEFINITIONS * LOCAL DATA DEFINITIONS 
+    ! ***************************************************************************************************
+    
+    PROC ISH_InternalSpeedHandling_User()
+        ! User can add Code here, this Code is executed 
+        ! before checking the Status of the SafetySignals
+        
+        RETURN;
+    ENDPROC
+    
+ENDMODULE

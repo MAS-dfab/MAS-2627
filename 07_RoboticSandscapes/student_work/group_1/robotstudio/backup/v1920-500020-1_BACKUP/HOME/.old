@@ -1,0 +1,59 @@
+MODULE WIZBLOCK(SYSMODULE)
+
+    VAR speeddata vOri:=[100,30,0,0];
+
+    
+    PROC Vac(\switch OPEN|switch CLOSE)
+        IF Present(OPEN) THEN
+            Set doVacOn;
+            WaitTime 0.4;
+            IF IIO_di1=0 THEN
+                TPWrite "Vacuum not OK!";
+                Reset doVacOn;
+            ELSE
+                IWatch intPartDropped;
+            ENDIF
+                
+        ELSE
+            Reset doVacOn;
+            Set doVacRelease;
+            WaitTime 0.4;
+            Reset doVacRelease;
+            Reset doVacOn;
+            ISleep intPartDropped;
+        ENDIF
+    ENDPROC
+
+    PROC Pick(robtarget Position,num ZOffs,speeddata Speed,PERS tooldata Tool)
+        IF Tool=tGrip Vac\Open;
+        MoveJ Offs(Position,0,0,ZOffs),Speed,z10,Tool;
+        MoveL Offs(Position,0,0,25),Speed,z10,Tool;
+        MoveL Position,v20,fine,Tool;
+        Vac\OPEN;
+        WaitTime 0.2;
+        MoveL Offs(Position,0,0,ZOffs),Speed,z10,Tool;
+    ENDPROC
+
+    PROC Place(robtarget Position,num ZOffs,speeddata Speed,PERS tooldata Tool)
+        MoveJ Offs(Position,0,0,ZOffs),Speed,z10,Tool;
+        MoveL Offs(Position,0,0,10),Speed,z10,Tool;
+        MoveL Position,v20,fine,Tool;
+        Vac\CLOSE;
+        WaitTime 0.2;
+        MoveL Offs(Position,0,0,ZOffs),Speed,z10,Tool;
+    ENDPROC
+    
+    PROC StationPrePos(robtarget Position, speeddata Speed)
+        MoveJ Position,Speed,z10,tVac\WObj:=wobj0;
+    ENDPROC
+    
+    PROC Orientation(robtarget Position, num nRX, num nRY, num nRZ)
+        MoveL RelTool(Position,0,0,0,\Rx:=nRX\Ry:=nRY\Rz:=nRZ),vOri,fine,tVac\WObj:=wobj0;
+    ENDPROC
+    
+    TRAP PartDropped
+        Reset doVacOn;
+        stop;
+    ENDTRAP
+    
+ENDMODULE

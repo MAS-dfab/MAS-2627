@@ -1,0 +1,1672 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<ISO15745Profile xmlns="http://www.profibus.com/GSDML/2003/11/DeviceProfile" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.profibus.com/GSDML/2003/11/DeviceProfile ..\xsd\GSDML-DeviceProfile-V2.41.xsd">
+  <ProfileHeader>
+    <ProfileIdentification>PROFINET Device Profile</ProfileIdentification>
+    <ProfileRevision>1.00</ProfileRevision>
+    <ProfileName>Device Profile for PROFINET Devices</ProfileName>
+    <ProfileSource>PROFIBUS Nutzerorganisation e. V. (PNO)</ProfileSource>
+    <ProfileClassID>Device</ProfileClassID>
+    <ISO15745Reference>
+      <ISO15745Part>4</ISO15745Part>
+      <ISO15745Edition>1</ISO15745Edition>
+      <ProfileTechnology>GSDML</ProfileTechnology>
+    </ISO15745Reference>
+  </ProfileHeader>
+  <ProfileBody>
+    <DeviceIdentity VendorID="0x0101" DeviceID="0x2202">
+      <InfoText TextId="IDT_DeviceInfo"/>
+      <VendorName Value="SICK AG"/>
+    </DeviceIdentity>
+    <DeviceFunction>
+      <Family MainFamily="Sensors" ProductFamily="Safety Laser Scanners"/>
+    </DeviceFunction>
+    <ApplicationProcess>
+      <DeviceAccessPointList>
+        <DeviceAccessPointItem PNIO_Version="V2.41" DNS_CompatibleName="microScan3" ObjectUUID_LocalIndex="1" MinDeviceInterval="32" NameOfStationNotTransferable="false" ID="DIM 1" ModuleIdentNumber="0x00000001" DeviceAccessSupported="true" NumberOfDeviceAccessAR="1" CheckDeviceID_Allowed="true" PhysicalSlots="0..2" FixedInSlots="0" AddressAssignment="DCP;LOCAL" ImplementationType="netX" LLDP_NoD_Supported="true" MaxSupportedRecordSize="32768" MultipleWriteSupported="true" PROFIenergyASE_Supported="true" RequiredSchemaVersion="V2.31" ResetToFactoryModes="2" AutoConfigurationSupported="false" CIR_Supported="false" IO_SupervisorSupported="false" ParameterizationSpeedupSupported="false" PrmBeginPrmEndSequenceSupported="false" RemoteApplicationTimeout="300" SharedDeviceSupported="false" SharedInputSupported="false" IOXS_Required="true">
+          <ModuleInfo>
+            <Name TextId="IDT_DeviceName"/>
+            <InfoText TextId="IDT_DeviceInfo"/>
+            <VendorName Value="SICK AG"/>
+            <HardwareRelease Value="10300"/>
+            <SoftwareRelease Value="R1.76.0"/>
+          </ModuleInfo>
+          <CertificationInfo ConformanceClass="C" NetloadClass="III" ApplicationClass="FunctionalSafety;EnergySaving"/>
+          <SubslotList>
+            <SubslotItem SubslotNumber="32768" TextId="IDT_X1"/>
+            <SubslotItem SubslotNumber="32769" TextId="IDT_X1P1"/>
+            <SubslotItem SubslotNumber="32770" TextId="IDT_X1P2"/>
+          </SubslotList>
+          <IOConfigData MaxInputLength="36" MaxOutputLength="24"/>
+          <UseableModules>
+            <ModuleItemRef ModuleItemTarget="IDM_MS3PN_12_PS2v61" AllowedInSlots="1" UsedInSlots="1"/>
+            <ModuleItemRef ModuleItemTarget="IDM_MS3PN_12_PS2v61_iPar" AllowedInSlots="1"/>
+            <ModuleItemRef ModuleItemTarget="IDM_MS3PN_12_PS2v4" AllowedInSlots="1"/>
+            <ModuleItemRef ModuleItemTarget="IDM_MS3PN_12_PS2v4_iPar" AllowedInSlots="1"/>
+            <ModuleItemRef ModuleItemTarget="IDM_MS3PN_12_PNIO" AllowedInSlots="2"/>
+            <ModuleItemRef ModuleItemTarget="IDM_MS3PN_6_PS2v61" AllowedInSlots="1"/>
+            <ModuleItemRef ModuleItemTarget="IDM_MS3PN_6_PS2v61_iPar" AllowedInSlots="1"/>
+            <ModuleItemRef ModuleItemTarget="IDM_MS3PN_6_PS2v4" AllowedInSlots="1"/>
+            <ModuleItemRef ModuleItemTarget="IDM_MS3PN_6_PS2v4_iPar" AllowedInSlots="1"/>
+            <ModuleItemRef ModuleItemTarget="IDM_MS3PN_6_PNIO" AllowedInSlots="2"/>
+          </UseableModules>
+          <VirtualSubmoduleList>
+            <VirtualSubmoduleItem ID="DIM 1" SubmoduleIdentNumber="0x00000001" Writeable_IM_Records="1 2 3" MayIssueProcessAlarm="false" FixedInSubslots="1" IM5_Supported="true" Max_iParameterSize="0" PROFIsafeSupported="false">
+              <IOData/>
+              <ModuleInfo>
+                <Name TextId="IDT_DeviceName"/>
+                <InfoText TextId="IDT_DeviceInfo"/>
+              </ModuleInfo>
+              <PROFIenergy ProfileVersion="V1.2" EntityClass="Class1" EntitySubclass="Subclass1" DynamicTimeAndEnergyValues="false" PESAP_uses_PROFIenergyASE="true">
+                <EnergySavingModeList>
+                  <EnergySavingModeItem ID="1" TimeToPause="0" RTTO="0" TimeMinLengthOfStay="0" PowerConsumption="0.0" EnergyConsumptionToPause="0" EnergyConsumptionToOperation="0.0"/>
+                  <EnergySavingModeItem ID="255" TimeToPause="0" RTTO="0" TimeMinLengthOfStay="0" PowerConsumption="0.0" EnergyConsumptionToPause="0" EnergyConsumptionToOperation="0.0"/>
+                </EnergySavingModeList>
+              </PROFIenergy>
+            </VirtualSubmoduleItem>
+          </VirtualSubmoduleList>
+          <SystemDefinedSubmoduleList>
+            <InterfaceSubmoduleItem ID="IDS_1I" SubslotNumber="32768" TextId="IDT_Interface_1" SubmoduleIdentNumber="0x00008000" SupportedRT_Classes="RT_CLASS_1;RT_CLASS_3" SupportedProtocols="LLDP;SNMP" DCP_BoundarySupported="true" DelayMeasurementSupported="true" NetworkComponentDiagnosisSupported="true" PTP_BoundarySupported="true" DCP_HelloSupported="false" IM5_Supported="false" IsochroneModeSupported="false" MaxFrameStartTime="1600" MinNRT_Gap="960" MulticastBoundarySupported="false" ParameterizationDisallowed="false" PDEV_CombinedObjectSupported="false" UsesStaticARP_CacheEntries="false">
+              <General>
+                <DCP_FlashOnceSignalUnit TextId="IDT_DCP_SignalUnit"/>
+              </General>
+              <RT_Class3Properties MaxNumberIR_FrameData="256" MaxBridgeDelay="5500" ForwardingMode="Relative" StartupMode="Legacy;Advanced" MaxDFP_Frames="0"/>
+              <SynchronisationMode PeerToPeerJitter="50" SupportedRole="SyncSlave" SupportedSyncProtocols="PTCP" T_PLL_MAX="1000"/>
+              <ApplicationRelations NumberOfAR="1" StartupMode="Legacy;Advanced" NumberOfAdditionalInputCR="0" NumberOfAdditionalMulticastProviderCR="0" NumberOfAdditionalOutputCR="0" NumberOfMulticastConsumerCR="0" PullModuleAlarmSupported="false">
+                <TimingProperties SendClock="32 64 128" ReductionRatio="1 2 4 8 16 32 64 128 256 512"/>
+                <RT_Class3TimingProperties SendClock="8 16 32 64 128" ReductionRatio="1 2 4 8 16"/>
+              </ApplicationRelations>
+              <MediaRedundancy SupportedRole="Client" AdditionalProtocolsSupported="false" MaxMRP_Instances="1" MRPD_Supported="false" MRT_Supported="false"/> <!-- Using MaxMRP_Instances forces the IO-Controller to issue PDxxxMRPDatayyy
+                in V1.1 instead of V1.0! -->
+            </InterfaceSubmoduleItem>
+            <PortSubmoduleItem ID="IDS_1P1" SubslotNumber="32769" TextId="IDT_Port1" SubmoduleIdentNumber="0x00008001" IsDefaultRingport="true" CheckMAUTypeDifferenceSupported="true" MAUTypes="16" CheckMAUTypeSupported="true" LinkStateDiagnosisCapability="Up+Down" MaxPortRxDelay="340" MaxPortTxDelay="92" PortDeactivationSupported="true" IM5_Supported="false" ParameterizationDisallowed="false" SupportsRingportConfig="false">
+              <MAUTypeList ExtensionSupported="false">
+                <MAUTypeItem Value="16" AdjustSupported="true" Extension="0"/>
+              </MAUTypeList>
+            </PortSubmoduleItem>
+            <PortSubmoduleItem ID="IDS_1P2" SubslotNumber="32770" TextId="IDT_Port2" SubmoduleIdentNumber="0x00008002" IsDefaultRingport="true" CheckMAUTypeDifferenceSupported="true" MAUTypes="16" CheckMAUTypeSupported="true" LinkStateDiagnosisCapability="Up+Down" MaxPortRxDelay="340" MaxPortTxDelay="92" PortDeactivationSupported="true" IM5_Supported="false" ParameterizationDisallowed="false" SupportsRingportConfig="false">
+              <MAUTypeList ExtensionSupported="false">
+                <MAUTypeItem Value="16" AdjustSupported="true" Extension="0"/>
+              </MAUTypeList>
+            </PortSubmoduleItem>
+          </SystemDefinedSubmoduleList>
+          <Graphics>
+            <GraphicItemRef GraphicItemTarget="IDG_1" Type="DeviceSymbol"/>
+          </Graphics>
+        </DeviceAccessPointItem>
+      </DeviceAccessPointList>
+      <ModuleList>
+        <ModuleItem ID="IDM_MS3PN_12_PS2v61" ModuleIdentNumber="0x00000002">
+          <ModuleInfo CategoryRef="IDC_Safety_Module_2v61">
+            <Name TextId="IDT_MS3PN_12_PS2v61"/>
+            <InfoText TextId="IDT_MS3PN_12_PS2v61_Info"/>
+          </ModuleInfo>
+          <VirtualSubmoduleList>
+            <VirtualSubmoduleItem ID="IDS_MS3PN_12_PS2v61" SubmoduleIdentNumber="0x00000002" PROFIsafeSupported="true" MayIssueProcessAlarm="false" FixedInSubslots="1" IM5_Supported="false" Max_iParameterSize="0">
+              <IOData F_IO_StructureDescCRC="1386822868" F_IO_StructureDescVersion="2">
+                <Input Consistency="All items consistency">
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_RunModeactive"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_StandbymodeActive"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_ContaminationWarning"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ContaminationError"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_ReferenceContourStatus"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_ManipulationStatus"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_SafeCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_SafeCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_SafeCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_SafeCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_SafeCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_SafeCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_SafeCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_SafeCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_NonsafeCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_NonsafeCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_NonsafeCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_NonsafeCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_NonsafeCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_NonsafeCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_NonsafeCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_NonsafeCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_ResetRequiredCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_ResetRequiredCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_ResetRequiredCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ResetRequiredCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_ResetRequiredCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_ResetRequiredCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_ResetRequiredCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_ResetRequiredCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Current_Monitoring_Case_No01" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Current_Monitoring_Case_No02" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Current_Monitoring_Case_No03" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Current_Monitoring_Case_No04" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_ApplicationError"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_DeviceError"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem TextId="IDT_DATA_Safety" DataType="F_MessageTrailer5Byte" Subordinate="false"/>
+                </Input>
+                <Output Consistency="All items consistency">
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Outputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_TriggerRunMode"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_StopAlarmdetection"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ActivateStandbyMode"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Monitoring_Case_No01" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Monitoring_Case_No02" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Monitoring_Case_No03" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Monitoring_Case_No04" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Outputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_TriggerResetCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_TriggerResetCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_TriggerResetCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_TriggerResetCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_TriggerResetCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_TriggerResetCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_TriggerResetCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_TriggerResetCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Outputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_TriggerDeviceRebootWithoutNetwork"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_TriggerDeviceRebootWithNetwork"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem TextId="IDT_DATA_Safety" DataType="F_MessageTrailer5Byte" Subordinate="false"/>
+                </Output>
+              </IOData>
+              <RecordDataList>
+                <F_ParameterRecordDataItem F_ParamDescCRC="12761" Index="256" ChangeableWithBump="false" TransferSequence="0">
+                  <F_Check_iPar AllowedValues="Check NoCheck" Changeable="false" DefaultValue="NoCheck" Visible="false"/>
+                  <F_SIL DefaultValue="SIL2" AllowedValues="SIL1 SIL2 NoSIL" Changeable="true"/>
+                  <F_CRC_Length DefaultValue="4-Byte-CRC" AllowedValues="4-Byte-CRC" Visible="true" Changeable="false"/>
+                  <F_CRC_Seed AllowedValues="CRC-Seed24/32" Changeable="false" DefaultValue="CRC-Seed24/32" Visible="true"/>
+                  <F_Passivation DefaultValue="Device/Module" AllowedValues="Device/Module" Changeable="false" Visible="true"/>
+                  <F_Block_ID DefaultValue="0" AllowedValues="0" Changeable="false" Visible="true"/>
+                  <F_Par_Version AllowedValues="1" Changeable="false" DefaultValue="1" Visible="true"/>
+                  <F_Source_Add AllowedValues="1..65534" Changeable="true" DefaultValue="1" Visible="true"/>
+                  <F_Dest_Add AllowedValues="1..65534" Changeable="true" DefaultValue="1" Visible="true"/>
+                  <F_WD_Time DefaultValue="150" AllowedValues="1..65535" Changeable="true" Visible="true"/>
+                  <F_Par_CRC DefaultValue="31597" AllowedValues="0..65535" Changeable="true" Visible="true"/>
+                </F_ParameterRecordDataItem>
+              </RecordDataList>
+              <ModuleInfo>
+                <Name TextId="IDT_MS3PN_12_PS2v61"/>
+                <InfoText TextId="IDT_MS3PN_12_PS2v61_Info"/>
+              </ModuleInfo>
+            </VirtualSubmoduleItem>
+          </VirtualSubmoduleList>
+        </ModuleItem>
+        <ModuleItem ID="IDM_MS3PN_12_PS2v61_iPar" ModuleIdentNumber="0x00000022">
+          <ModuleInfo CategoryRef="IDC_Safety_Module_2v61">
+            <Name TextId="IDT_MS3PN_12_PS2v61_iPar"/>
+            <InfoText TextId="IDT_MS3PN_12_PS2v61_iPar_Info"/>
+          </ModuleInfo>
+          <VirtualSubmoduleList>
+            <VirtualSubmoduleItem ID="IDS_MS3PN_12_PS2v61_iPar" SubmoduleIdentNumber="0x00000022" PROFIsafeSupported="true" MayIssueProcessAlarm="false" FixedInSubslots="1" IM5_Supported="false" Max_iParameterSize="0">
+              <IOData F_IO_StructureDescCRC="1386822868" F_IO_StructureDescVersion="2">
+                <Input Consistency="All items consistency">
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_RunModeactive"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_StandbymodeActive"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_ContaminationWarning"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ContaminationError"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_ReferenceContourStatus"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_ManipulationStatus"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_SafeCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_SafeCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_SafeCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_SafeCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_SafeCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_SafeCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_SafeCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_SafeCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_NonsafeCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_NonsafeCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_NonsafeCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_NonsafeCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_NonsafeCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_NonsafeCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_NonsafeCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_NonsafeCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_ResetRequiredCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_ResetRequiredCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_ResetRequiredCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ResetRequiredCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_ResetRequiredCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_ResetRequiredCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_ResetRequiredCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_ResetRequiredCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Current_Monitoring_Case_No01" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Current_Monitoring_Case_No02" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Current_Monitoring_Case_No03" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Current_Monitoring_Case_No04" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_ApplicationError"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_DeviceError"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem TextId="IDT_DATA_Safety" DataType="F_MessageTrailer5Byte" Subordinate="false"/>
+                </Input>
+                <Output Consistency="All items consistency">
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Outputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_TriggerRunMode"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_StopAlarmdetection"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ActivateStandbyMode"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Monitoring_Case_No01" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Monitoring_Case_No02" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Monitoring_Case_No03" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Monitoring_Case_No04" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Outputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_TriggerResetCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_TriggerResetCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_TriggerResetCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_TriggerResetCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_TriggerResetCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_TriggerResetCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_TriggerResetCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_TriggerResetCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Outputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_TriggerDeviceRebootWithoutNetwork"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_TriggerDeviceRebootWithNetwork"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem TextId="IDT_DATA_Safety" DataType="F_MessageTrailer5Byte" Subordinate="false"/>
+                </Output>
+              </IOData>
+              <RecordDataList>
+                <F_ParameterRecordDataItem F_ParamDescCRC="28435" F_SupportedParameters="F_iPar_CRC" Index="256" ChangeableWithBump="false" TransferSequence="0">
+                  <F_Check_iPar AllowedValues="NoCheck" Changeable="false" DefaultValue="NoCheck" Visible="false"/>
+                  <F_SIL DefaultValue="SIL2" AllowedValues="SIL1 SIL2 NoSIL" Changeable="true"/>
+                  <F_CRC_Length DefaultValue="4-Byte-CRC" AllowedValues="4-Byte-CRC" Visible="true" Changeable="false"/>
+                  <F_CRC_Seed AllowedValues="CRC-Seed24/32" Changeable="false" DefaultValue="CRC-Seed24/32" Visible="true"/>
+                  <F_Passivation DefaultValue="Device/Module" AllowedValues="Device/Module" Changeable="false" Visible="true"/>
+                  <F_Block_ID DefaultValue="1" AllowedValues="1" Changeable="false" Visible="true"/>
+                  <F_Par_Version AllowedValues="1" Changeable="false" DefaultValue="1" Visible="true"/>
+                  <F_Source_Add AllowedValues="1..65534" Changeable="true" DefaultValue="1" Visible="true"/>
+                  <F_Dest_Add AllowedValues="1..65534" Changeable="true" DefaultValue="1" Visible="true"/>
+                  <F_WD_Time DefaultValue="150" AllowedValues="1..65535" Changeable="true" Visible="true"/>
+                  <F_Par_CRC DefaultValue="48007" AllowedValues="0..65535" Changeable="true" Visible="true"/>
+                  <F_iPar_CRC DefaultValue="0" AllowedValues="0..4294967295" Changeable="true" Visible="true"/>
+                </F_ParameterRecordDataItem>
+              </RecordDataList>
+              <ModuleInfo>
+                <Name TextId="IDT_MS3PN_12_PS2v61_iPar"/>
+                <InfoText TextId="IDT_MS3PN_12_PS2v61_iPar_Info"/>
+              </ModuleInfo>
+            </VirtualSubmoduleItem>
+          </VirtualSubmoduleList>
+        </ModuleItem>
+        <ModuleItem ID="IDM_MS3PN_12_PS2v4" ModuleIdentNumber="0x00000012">
+          <ModuleInfo CategoryRef="IDC_Safety_Module_2v4">
+            <Name TextId="IDT_MS3PN_12_PS2v4"/>
+            <InfoText TextId="IDT_MS3PN_12_PS2v4_Info"/>
+          </ModuleInfo>
+          <VirtualSubmoduleList>
+            <VirtualSubmoduleItem ID="IDS_MS3PN_12_PS2v4" SubmoduleIdentNumber="0x00000012" PROFIsafeSupported="true" MayIssueProcessAlarm="false" FixedInSubslots="1" IM5_Supported="false" Max_iParameterSize="0">
+              <IOData F_IO_StructureDescCRC="3952942356" F_IO_StructureDescVersion="2">
+                <Input Consistency="All items consistency">
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_RunModeactive"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_StandbymodeActive"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_ContaminationWarning"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ContaminationError"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_ReferenceContourStatus"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_ManipulationStatus"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_SafeCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_SafeCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_SafeCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_SafeCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_SafeCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_SafeCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_SafeCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_SafeCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_NonsafeCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_NonsafeCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_NonsafeCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_NonsafeCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_NonsafeCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_NonsafeCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_NonsafeCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_NonsafeCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_ResetRequiredCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_ResetRequiredCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_ResetRequiredCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ResetRequiredCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_ResetRequiredCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_ResetRequiredCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_ResetRequiredCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_ResetRequiredCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Current_Monitoring_Case_No01" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Current_Monitoring_Case_No02" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Current_Monitoring_Case_No03" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Current_Monitoring_Case_No04" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_ApplicationError"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_DeviceError"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem TextId="IDT_DATA_Safety" DataType="F_MessageTrailer4Byte" Subordinate="false"/>
+                </Input>
+                <Output Consistency="All items consistency">
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Outputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_TriggerRunMode"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_StopAlarmdetection"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ActivateStandbyMode"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Monitoring_Case_No01" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Monitoring_Case_No02" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Monitoring_Case_No03" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Monitoring_Case_No04" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Outputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_TriggerResetCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_TriggerResetCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_TriggerResetCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_TriggerResetCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_TriggerResetCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_TriggerResetCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_TriggerResetCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_TriggerResetCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Outputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_TriggerDeviceRebootWithoutNetwork"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_TriggerDeviceRebootWithNetwork"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem TextId="IDT_DATA_Safety" DataType="F_MessageTrailer4Byte" Subordinate="false"/>
+                </Output>
+              </IOData>
+              <RecordDataList>
+                <F_ParameterRecordDataItem F_ParamDescCRC="10124" Index="256" ChangeableWithBump="false" TransferSequence="0">
+                  <F_Check_iPar AllowedValues="Check NoCheck" Changeable="false" DefaultValue="NoCheck" Visible="false"/>
+                  <F_SIL DefaultValue="SIL2" AllowedValues="SIL1 SIL2 NoSIL" Changeable="true"/>
+                  <F_CRC_Length DefaultValue="3-Byte-CRC" AllowedValues="3-Byte-CRC" Visible="true" Changeable="false"/>
+                  <F_Block_ID DefaultValue="0" AllowedValues="0" Changeable="false" Visible="true"/>
+                  <F_Par_Version AllowedValues="1" Changeable="false" DefaultValue="1" Visible="true"/>
+                  <F_Source_Add AllowedValues="1..65534" Changeable="true" DefaultValue="1" Visible="true"/>
+                  <F_Dest_Add AllowedValues="1..65534" Changeable="true" DefaultValue="1" Visible="true"/>
+                  <F_WD_Time DefaultValue="150" AllowedValues="1..65535" Changeable="true" Visible="true"/>
+                  <F_Par_CRC DefaultValue="55023" AllowedValues="0..65535" Changeable="true" Visible="true"/>
+                </F_ParameterRecordDataItem>
+              </RecordDataList>
+              <ModuleInfo>
+                <Name TextId="IDT_MS3PN_12_PS2v4"/>
+                <InfoText TextId="IDT_MS3PN_12_PS2v4_Info"/>
+              </ModuleInfo>
+            </VirtualSubmoduleItem>
+          </VirtualSubmoduleList>
+        </ModuleItem>
+        <ModuleItem ID="IDM_MS3PN_12_PS2v4_iPar" ModuleIdentNumber="0x00000032">
+          <ModuleInfo CategoryRef="IDC_Safety_Module_2v4">
+            <Name TextId="IDT_MS3PN_12_PS2v4_iPar"/>
+            <InfoText TextId="IDT_MS3PN_12_PS2v4_iPar_Info"/>
+          </ModuleInfo>
+          <VirtualSubmoduleList>
+            <VirtualSubmoduleItem ID="IDS_MS3PN_12_PS2v4_iPar" SubmoduleIdentNumber="0x00000032" PROFIsafeSupported="true" MayIssueProcessAlarm="false" FixedInSubslots="1" IM5_Supported="false" Max_iParameterSize="0">
+              <IOData F_IO_StructureDescCRC="3952942356" F_IO_StructureDescVersion="2">
+                <Input Consistency="All items consistency">
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_RunModeactive"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_StandbymodeActive"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_ContaminationWarning"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ContaminationError"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_ReferenceContourStatus"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_ManipulationStatus"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_SafeCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_SafeCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_SafeCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_SafeCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_SafeCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_SafeCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_SafeCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_SafeCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_NonsafeCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_NonsafeCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_NonsafeCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_NonsafeCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_NonsafeCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_NonsafeCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_NonsafeCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_NonsafeCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_ResetRequiredCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_ResetRequiredCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_ResetRequiredCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ResetRequiredCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_ResetRequiredCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_ResetRequiredCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_ResetRequiredCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_ResetRequiredCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+               <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Current_Monitoring_Case_No01" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Current_Monitoring_Case_No02" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Current_Monitoring_Case_No03" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Current_Monitoring_Case_No04" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_ApplicationError"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_DeviceError"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem TextId="IDT_DATA_Safety" DataType="F_MessageTrailer4Byte" Subordinate="false"/>
+                </Input>
+                <Output Consistency="All items consistency">
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Outputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_TriggerRunMode"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_StopAlarmdetection"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ActivateStandbyMode"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Monitoring_Case_No01" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Monitoring_Case_No02" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Monitoring_Case_No03" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Monitoring_Case_No04" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Outputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_TriggerResetCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_TriggerResetCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_TriggerResetCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_TriggerResetCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_TriggerResetCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_TriggerResetCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_TriggerResetCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_TriggerResetCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Outputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_TriggerDeviceRebootWithoutNetwork"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_TriggerDeviceRebootWithNetwork"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem TextId="IDT_DATA_Safety" DataType="F_MessageTrailer4Byte" Subordinate="false"/>
+                </Output>
+              </IOData>
+              <RecordDataList>
+                <F_ParameterRecordDataItem F_ParamDescCRC="60137" F_SupportedParameters="F_iPar_CRC" Index="256" ChangeableWithBump="false" TransferSequence="0">
+                  <F_Check_iPar AllowedValues="Check NoCheck" Changeable="false" DefaultValue="NoCheck" Visible="false"/>
+                  <F_SIL DefaultValue="SIL2" AllowedValues="SIL1 SIL2 NoSIL" Changeable="true"/>
+                  <F_CRC_Length DefaultValue="3-Byte-CRC" AllowedValues="3-Byte-CRC" Visible="true" Changeable="false"/>
+                  <F_Block_ID DefaultValue="1" AllowedValues="1" Changeable="false" Visible="true"/>
+                  <F_Par_Version AllowedValues="1" Changeable="false" DefaultValue="1" Visible="true"/>
+                  <F_Source_Add AllowedValues="1..65534" Changeable="true" DefaultValue="1" Visible="true"/>
+                  <F_Dest_Add AllowedValues="1..65534" Changeable="true" DefaultValue="1" Visible="true"/>
+                  <F_WD_Time DefaultValue="150" AllowedValues="1..65535" Changeable="true" Visible="true"/>
+                  <F_Par_CRC DefaultValue="5637" AllowedValues="0..65535" Changeable="true" Visible="true"/>
+                  <F_iPar_CRC DefaultValue="0" AllowedValues="0..4294967295" Changeable="true" Visible="true"/>
+                </F_ParameterRecordDataItem>
+              </RecordDataList>
+              <ModuleInfo>
+                <Name TextId="IDT_MS3PN_12_PS2v4_iPar"/>
+                <InfoText TextId="IDT_MS3PN_12_PS2v4_iPar_Info"/>
+              </ModuleInfo>
+            </VirtualSubmoduleItem>
+          </VirtualSubmoduleList>
+        </ModuleItem>
+        <ModuleItem ID="IDM_MS3PN_6_PS2v61" ModuleIdentNumber="0x00000102">
+          <ModuleInfo CategoryRef="IDC_Safety_Module_2v61">
+            <Name TextId="IDT_MS3PN_6_PS2v61"/>
+            <InfoText TextId="IDT_MS3PN_6_PS2v61_Info"/>
+          </ModuleInfo>
+          <VirtualSubmoduleList>
+            <VirtualSubmoduleItem ID="IDS_MS3PN_6_PS2v61" SubmoduleIdentNumber="0x00000102" PROFIsafeSupported="true" MayIssueProcessAlarm="false" FixedInSubslots="1" IM5_Supported="false" Max_iParameterSize="0">
+              <IOData F_IO_StructureDescCRC="3286752082" F_IO_StructureDescVersion="2">
+                <Input Consistency="All items consistency">
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_RunModeactive"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_StandbymodeActive"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_ContaminationWarning"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ContaminationError"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_ReferenceContourStatus"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_ManipulationStatus"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_SafeCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_SafeCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_SafeCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_SafeCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_SafeCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_SafeCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_SafeCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_SafeCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_NonsafeCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_NonsafeCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_NonsafeCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_NonsafeCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_NonsafeCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_NonsafeCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_NonsafeCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_NonsafeCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_ResetRequiredCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_ResetRequiredCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_ResetRequiredCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ResetRequiredCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_ResetRequiredCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_ResetRequiredCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_ResetRequiredCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_ResetRequiredCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Current_Monitoring_Case_No01" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_ApplicationError"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_DeviceError"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem TextId="IDT_DATA_Safety" DataType="F_MessageTrailer5Byte" Subordinate="false"/>
+                </Input>
+                <Output Consistency="All items consistency">
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Outputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_TriggerRunMode"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_StopAlarmdetection"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ActivateStandbyMode"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Monitoring_Case_No" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Outputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_TriggerResetCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_TriggerResetCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_TriggerResetCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_TriggerResetCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_TriggerResetCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_TriggerResetCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_TriggerResetCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_TriggerResetCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Outputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_TriggerDeviceRebootWithoutNetwork"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_TriggerDeviceRebootWithNetwork"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem TextId="IDT_DATA_Safety" DataType="F_MessageTrailer5Byte" Subordinate="false"/>
+                </Output>
+              </IOData>
+              <RecordDataList>
+                <F_ParameterRecordDataItem F_ParamDescCRC="12761" Index="256" ChangeableWithBump="false" TransferSequence="0">
+                  <F_Check_iPar AllowedValues="Check NoCheck" Changeable="false" DefaultValue="NoCheck" Visible="false"/>
+                  <F_SIL DefaultValue="SIL2" AllowedValues="SIL1 SIL2 NoSIL" Changeable="true"/>
+                  <F_CRC_Length DefaultValue="4-Byte-CRC" AllowedValues="4-Byte-CRC" Visible="true" Changeable="false"/>
+                  <F_CRC_Seed AllowedValues="CRC-Seed24/32" Changeable="false" DefaultValue="CRC-Seed24/32" Visible="true"/>
+                  <F_Passivation DefaultValue="Device/Module" AllowedValues="Device/Module" Changeable="false" Visible="true"/>
+                  <F_Block_ID DefaultValue="0" AllowedValues="0" Changeable="false" Visible="true"/>
+                  <F_Par_Version AllowedValues="1" Changeable="false" DefaultValue="1" Visible="true"/>
+                  <F_Source_Add AllowedValues="1..65534" Changeable="true" DefaultValue="1" Visible="true"/>
+                  <F_Dest_Add AllowedValues="1..65534" Changeable="true" DefaultValue="1" Visible="true"/>
+                  <F_WD_Time DefaultValue="150" AllowedValues="1..65535" Changeable="true" Visible="true"/>
+                  <F_Par_CRC DefaultValue="31597" AllowedValues="0..65535" Changeable="true" Visible="true"/>
+                </F_ParameterRecordDataItem>
+              </RecordDataList>
+              <ModuleInfo>
+                <Name TextId="IDT_MS3PN_6_PS2v61"/>
+                <InfoText TextId="IDT_MS3PN_6_PS2v61_Info"/>
+              </ModuleInfo>
+            </VirtualSubmoduleItem>
+          </VirtualSubmoduleList>
+        </ModuleItem>
+        <ModuleItem ID="IDM_MS3PN_6_PS2v61_iPar" ModuleIdentNumber="0x00000122">
+          <ModuleInfo CategoryRef="IDC_Safety_Module_2v61">
+            <Name TextId="IDT_MS3PN_6_PS2v61_iPar"/>
+            <InfoText TextId="IDT_MS3PN_6_PS2v61_iPar_Info"/>
+          </ModuleInfo>
+          <VirtualSubmoduleList>
+            <VirtualSubmoduleItem ID="IDS_MS3PN_6_PS2v61_iPar" SubmoduleIdentNumber="0x00000122" PROFIsafeSupported="true" MayIssueProcessAlarm="false" FixedInSubslots="1" IM5_Supported="false" Max_iParameterSize="0">
+              <IOData F_IO_StructureDescCRC="3286752082" F_IO_StructureDescVersion="2">
+                <Input Consistency="All items consistency">
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_RunModeactive"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_StandbymodeActive"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_ContaminationWarning"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ContaminationError"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_ReferenceContourStatus"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_ManipulationStatus"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_SafeCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_SafeCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_SafeCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_SafeCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_SafeCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_SafeCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_SafeCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_SafeCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_NonsafeCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_NonsafeCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_NonsafeCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_NonsafeCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_NonsafeCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_NonsafeCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_NonsafeCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_NonsafeCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_ResetRequiredCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_ResetRequiredCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_ResetRequiredCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ResetRequiredCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_ResetRequiredCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_ResetRequiredCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_ResetRequiredCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_ResetRequiredCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Current_Monitoring_Case_No01" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_ApplicationError"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_DeviceError"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem TextId="IDT_DATA_Safety" DataType="F_MessageTrailer5Byte" Subordinate="false"/>
+                </Input>
+                <Output Consistency="All items consistency">
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Outputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_TriggerRunMode"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_StopAlarmdetection"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ActivateStandbyMode"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Monitoring_Case_No" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Outputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_TriggerResetCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_TriggerResetCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_TriggerResetCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_TriggerResetCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_TriggerResetCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_TriggerResetCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_TriggerResetCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_TriggerResetCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Outputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_TriggerDeviceRebootWithoutNetwork"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_TriggerDeviceRebootWithNetwork"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem TextId="IDT_DATA_Safety" DataType="F_MessageTrailer5Byte" Subordinate="false"/>
+                </Output>
+              </IOData>
+              <RecordDataList>
+                <F_ParameterRecordDataItem F_ParamDescCRC="28435" F_SupportedParameters="F_iPar_CRC" Index="256" ChangeableWithBump="false" TransferSequence="0">
+                  <F_Check_iPar AllowedValues="Check NoCheck" Changeable="false" DefaultValue="NoCheck" Visible="false"/>
+                  <F_SIL DefaultValue="SIL2" AllowedValues="SIL1 SIL2 NoSIL" Changeable="true"/>
+                  <F_CRC_Length DefaultValue="4-Byte-CRC" AllowedValues="4-Byte-CRC" Visible="true" Changeable="false"/>
+                  <F_CRC_Seed AllowedValues="CRC-Seed24/32" Changeable="false" DefaultValue="CRC-Seed24/32" Visible="true"/>
+                  <F_Passivation DefaultValue="Device/Module" AllowedValues="Device/Module" Changeable="false" Visible="true"/>
+                  <F_Block_ID DefaultValue="1" AllowedValues="1" Changeable="false" Visible="true"/>
+                  <F_Par_Version AllowedValues="1" Changeable="false" DefaultValue="1" Visible="true"/>
+                  <F_Source_Add AllowedValues="1..65534" Changeable="true" DefaultValue="1" Visible="true"/>
+                  <F_Dest_Add AllowedValues="1..65534" Changeable="true" DefaultValue="1" Visible="true"/>
+                  <F_WD_Time DefaultValue="150" AllowedValues="1..65535" Changeable="true" Visible="true"/>
+                  <F_Par_CRC DefaultValue="48007" AllowedValues="0..65535" Changeable="true" Visible="true"/>
+                  <F_iPar_CRC DefaultValue="0" AllowedValues="0..4294967295" Changeable="true" Visible="true"/>
+                </F_ParameterRecordDataItem>
+              </RecordDataList>
+              <ModuleInfo>
+                <Name TextId="IDT_MS3PN_6_PS2v61_iPar"/>
+                <InfoText TextId="IDT_MS3PN_6_PS2v61_iPar_Info"/>
+              </ModuleInfo>
+            </VirtualSubmoduleItem>
+          </VirtualSubmoduleList>
+        </ModuleItem>
+        <ModuleItem ID="IDM_MS3PN_6_PS2v4" ModuleIdentNumber="0x00000112">
+          <ModuleInfo CategoryRef="IDC_Safety_Module_2v4">
+            <Name TextId="IDT_MS3PN_6_PS2v4"/>
+            <InfoText TextId="IDT_MS3PN_6_PS2v4_Info"/>
+          </ModuleInfo>
+          <VirtualSubmoduleList>
+            <VirtualSubmoduleItem ID="IDS_MS3PN_6_PS2v4" SubmoduleIdentNumber="0x00000112" PROFIsafeSupported="true" MayIssueProcessAlarm="false" FixedInSubslots="1" IM5_Supported="false" Max_iParameterSize="0">
+              <IOData F_IO_StructureDescCRC="2060712594" F_IO_StructureDescVersion="2">
+                <Input Consistency="All items consistency">
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_RunModeactive"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_StandbymodeActive"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_ContaminationWarning"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ContaminationError"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_ReferenceContourStatus"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_ManipulationStatus"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_SafeCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_SafeCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_SafeCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_SafeCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_SafeCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_SafeCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_SafeCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_SafeCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_NonsafeCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_NonsafeCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_NonsafeCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_NonsafeCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_NonsafeCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_NonsafeCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_NonsafeCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_NonsafeCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_ResetRequiredCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_ResetRequiredCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_ResetRequiredCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ResetRequiredCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_ResetRequiredCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_ResetRequiredCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_ResetRequiredCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_ResetRequiredCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Current_Monitoring_Case_No01" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_ApplicationError"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_DeviceError"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem TextId="IDT_DATA_Safety" DataType="F_MessageTrailer4Byte" Subordinate="false"/>
+                </Input>
+                <Output Consistency="All items consistency">
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Outputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_TriggerRunMode"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_StopAlarmdetection"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ActivateStandbyMode"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Monitoring_Case_No" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Outputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_TriggerResetCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_TriggerResetCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_TriggerResetCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_TriggerResetCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_TriggerResetCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_TriggerResetCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_TriggerResetCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_TriggerResetCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Outputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_TriggerDeviceRebootWithoutNetwork"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_TriggerDeviceRebootWithNetwork"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem TextId="IDT_DATA_Safety" DataType="F_MessageTrailer4Byte" Subordinate="false"/>
+                </Output>
+              </IOData>
+              <RecordDataList>
+                <F_ParameterRecordDataItem F_ParamDescCRC="10124" Index="256" ChangeableWithBump="false" TransferSequence="0">
+                  <F_Check_iPar AllowedValues="Check NoCheck" Changeable="false" DefaultValue="NoCheck" Visible="false"/>
+                  <F_SIL DefaultValue="SIL2" AllowedValues="SIL1 SIL2 NoSIL" Changeable="true"/>
+                  <F_CRC_Length DefaultValue="3-Byte-CRC" AllowedValues="3-Byte-CRC" Visible="true" Changeable="false"/>
+                  <F_Block_ID DefaultValue="0" AllowedValues="0" Changeable="false" Visible="true"/>
+                  <F_Par_Version AllowedValues="1" Changeable="false" DefaultValue="1" Visible="true"/>
+                  <F_Source_Add AllowedValues="1..65534" Changeable="true" DefaultValue="1" Visible="true"/>
+                  <F_Dest_Add AllowedValues="1..65534" Changeable="true" DefaultValue="1" Visible="true"/>
+                  <F_WD_Time DefaultValue="150" AllowedValues="1..65535" Changeable="true" Visible="true"/>
+                  <F_Par_CRC DefaultValue="55023" AllowedValues="0..65535" Changeable="true" Visible="true"/>
+                </F_ParameterRecordDataItem>
+              </RecordDataList>
+              <ModuleInfo>
+                <Name TextId="IDT_MS3PN_6_PS2v4"/>
+                <InfoText TextId="IDT_MS3PN_6_PS2v4_Info"/>
+              </ModuleInfo>
+            </VirtualSubmoduleItem>
+          </VirtualSubmoduleList>
+        </ModuleItem>
+        <ModuleItem ID="IDM_MS3PN_6_PS2v4_iPar" ModuleIdentNumber="0x00000132">
+          <ModuleInfo CategoryRef="IDC_Safety_Module_2v4">
+            <Name TextId="IDT_MS3PN_6_PS2v4_iPar"/>
+            <InfoText TextId="IDT_MS3PN_6_PS2v4_iPar_Info"/>
+          </ModuleInfo>
+          <VirtualSubmoduleList>
+            <VirtualSubmoduleItem ID="IDS_MS3PN_6_PS2v4_iPar" SubmoduleIdentNumber="0x00000132" PROFIsafeSupported="true" MayIssueProcessAlarm="false" FixedInSubslots="1" IM5_Supported="false" Max_iParameterSize="0">
+              <IOData F_IO_StructureDescCRC="2060712594" F_IO_StructureDescVersion="2">
+                <Input Consistency="All items consistency">
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_RunModeactive"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_StandbymodeActive"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_ContaminationWarning"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ContaminationError"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_ReferenceContourStatus"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_ManipulationStatus"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_SafeCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_SafeCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_SafeCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_SafeCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_SafeCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_SafeCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_SafeCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_SafeCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_NonsafeCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_NonsafeCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_NonsafeCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_NonsafeCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_NonsafeCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_NonsafeCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_NonsafeCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_NonsafeCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_ResetRequiredCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_ResetRequiredCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_ResetRequiredCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ResetRequiredCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_ResetRequiredCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_ResetRequiredCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_ResetRequiredCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_ResetRequiredCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Current_Monitoring_Case_No01" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_ApplicationError"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_DeviceError"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem TextId="IDT_DATA_Safety" DataType="F_MessageTrailer4Byte" Subordinate="false"/>
+                </Input>
+                <Output Consistency="All items consistency">
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Outputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_TriggerRunMode"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_StopAlarmdetection"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ActivateStandbyMode"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Monitoring_Case_No" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Outputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_TriggerResetCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_TriggerResetCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_TriggerResetCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_TriggerResetCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_TriggerResetCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_TriggerResetCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_TriggerResetCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_TriggerResetCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Outputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_TriggerDeviceRebootWithoutNetwork"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_TriggerDeviceRebootWithNetwork"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem TextId="IDT_DATA_Safety" DataType="F_MessageTrailer4Byte" Subordinate="false"/>
+                </Output>
+              </IOData>
+              <RecordDataList>
+                <F_ParameterRecordDataItem F_ParamDescCRC="60137" F_SupportedParameters="F_iPar_CRC" Index="256" ChangeableWithBump="false" TransferSequence="0">
+                  <F_Check_iPar AllowedValues="Check NoCheck" Changeable="false" DefaultValue="NoCheck" Visible="false"/>
+                  <F_SIL DefaultValue="SIL2" AllowedValues="SIL1 SIL2 NoSIL" Changeable="true"/>
+                  <F_CRC_Length DefaultValue="3-Byte-CRC" AllowedValues="3-Byte-CRC" Visible="true" Changeable="false"/>
+                  <F_Block_ID DefaultValue="1" AllowedValues="1" Changeable="false" Visible="true"/>
+                  <F_Par_Version AllowedValues="1" Changeable="false" DefaultValue="1" Visible="true"/>
+                  <F_Source_Add AllowedValues="1..65534" Changeable="true" DefaultValue="1" Visible="true"/>
+                  <F_Dest_Add AllowedValues="1..65534" Changeable="true" DefaultValue="1" Visible="true"/>
+                  <F_WD_Time DefaultValue="150" AllowedValues="1..65535" Changeable="true" Visible="true"/>
+                  <F_Par_CRC DefaultValue="5637" AllowedValues="0..65535" Changeable="true" Visible="true"/>
+                  <F_iPar_CRC DefaultValue="0" AllowedValues="0..4294967295" Changeable="true" Visible="true"/>
+                </F_ParameterRecordDataItem>
+              </RecordDataList>
+              <ModuleInfo>
+                <Name TextId="IDT_MS3PN_6_PS2v4_iPar"/>
+                <InfoText TextId="IDT_MS3PN_6_PS2v4_iPar_Info"/>
+              </ModuleInfo>
+            </VirtualSubmoduleItem>
+          </VirtualSubmoduleList>
+        </ModuleItem>
+        <ModuleItem ID="IDM_MS3PN_12_PNIO" ModuleIdentNumber="0x00000042">
+          <ModuleInfo CategoryRef="IDC_Non_Safe_PNIO">
+            <Name TextId="IDT_MS3PN_12_PNIO"/>
+            <InfoText TextId="IDT_MS3PN_12_PNIO_Info"/>
+          </ModuleInfo>
+          <VirtualSubmoduleList>
+            <VirtualSubmoduleItem ID="IDS_MS3PN_12_PNIO" SubmoduleIdentNumber="0x00000042" PROFIsafeSupported="false" MayIssueProcessAlarm="false" FixedInSubslots="1" IM5_Supported="false" Max_iParameterSize="0">
+              <IOData>
+                <Input Consistency="All items consistency">
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_RunModeactive"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_StandbymodeActive"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_ContaminationWarning"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ContaminationError"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_ReferenceContourStatus"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_ManipulationStatus"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_StatusSafeCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_StatusSafeCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_StatusSafeCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_StatusSafeCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_StatusSafeCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_StatusSafeCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_StatusSafeCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_StatusSafeCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_StatusNonsafeCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_StatusNonsafeCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_StatusNonsafeCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_StatusNonsafeCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_StatusNonsafeCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_StatusNonsafeCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_StatusNonsafeCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_StatusNonsafeCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_ResetRequiredCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_ResetRequiredCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_ResetRequiredCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ResetRequiredCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_ResetRequiredCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_ResetRequiredCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_ResetRequiredCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_ResetRequiredCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Reserved" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Current_Monitoring_Case_No01" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Current_Monitoring_Case_No02" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Current_Monitoring_Case_No03" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Current_Monitoring_Case_No04" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_ApplicationError"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_DeviceError"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                </Input>
+              </IOData>
+              <ModuleInfo>
+                <Name TextId="IDT_MS3PN_12_PNIO"/>
+                <InfoText TextId="IDT_MS3PN_12_PNIO_Info"/>
+              </ModuleInfo>
+            </VirtualSubmoduleItem>
+          </VirtualSubmoduleList>
+        </ModuleItem>
+        <ModuleItem ID="IDM_MS3PN_6_PNIO" ModuleIdentNumber="0x00000142">
+          <ModuleInfo CategoryRef="IDC_Non_Safe_PNIO">
+            <Name TextId="IDT_MS3PN_6_PNIO"/>
+            <InfoText TextId="IDT_MS3PN_6_PNIO_Info"/>
+          </ModuleInfo>
+          <VirtualSubmoduleList>
+            <VirtualSubmoduleItem ID="IDS_MS3PN_6_PNIO" SubmoduleIdentNumber="0x00000142" PROFIsafeSupported="false" MayIssueProcessAlarm="false" FixedInSubslots="1" IM5_Supported="false" Max_iParameterSize="0">
+              <IOData>
+                <Input Consistency="All items consistency">
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_RunModeactive"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_StandbymodeActive"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_ContaminationWarning"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ContaminationError"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_ReferenceContourStatus"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_ManipulationStatus"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_StatusSafeCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_StatusSafeCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_StatusSafeCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_StatusSafeCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_StatusSafeCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_StatusSafeCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_StatusSafeCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_StatusSafeCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_StatusNonsafeCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_StatusNonsafeCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_StatusNonsafeCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_StatusNonsafeCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_StatusNonsafeCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_StatusNonsafeCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_StatusNonsafeCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_StatusNonsafeCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_ResetRequiredCutOffPath01"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_ResetRequiredCutOffPath02"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_ResetRequiredCutOffPath03"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_ResetRequiredCutOffPath04"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_ResetRequiredCutOffPath05"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_ResetRequiredCutOffPath06"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_ResetRequiredCutOffPath07"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_ResetRequiredCutOffPath08"/>
+                  </DataItem>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Current_Monitoring_Case_No01" Subordinate="false"/>
+                  <DataItem DataType="Unsigned8" UseAsBits="true" TextId="IDT_DATA_Inputs" Subordinate="false">
+                    <BitDataItem BitOffset="0" TextId="IDT_DATA_ApplicationError"/>
+                    <BitDataItem BitOffset="1" TextId="IDT_DATA_DeviceError"/>
+                    <BitDataItem BitOffset="2" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="3" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="4" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="5" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="6" TextId="IDT_DATA_Reserved"/>
+                    <BitDataItem BitOffset="7" TextId="IDT_DATA_Reserved"/>
+                  </DataItem>             </Input>
+              </IOData>
+              <ModuleInfo>
+                <Name TextId="IDT_MS3PN_12_PNIO"/>
+                <InfoText TextId="IDT_MS3PN_12_PNIO_Info"/>
+              </ModuleInfo>
+            </VirtualSubmoduleItem>
+          </VirtualSubmoduleList>
+        </ModuleItem>
+      </ModuleList>
+      <ChannelDiagList>
+        <ChannelDiagItem ErrorType="64">
+          <Name TextId="IDT_Diag_0x40"/>
+          <Help TextId="IDT_Diag_0x40help"/>
+        </ChannelDiagItem>
+        <ChannelDiagItem ErrorType="65">
+          <Name TextId="IDT_Diag_0x41"/>
+          <Help TextId="IDT_Diag_0x41help"/>
+        </ChannelDiagItem>
+        <ChannelDiagItem ErrorType="66">
+          <Name TextId="IDT_Diag_0x42"/>
+          <Help TextId="IDT_Diag_0x42help"/>
+        </ChannelDiagItem>
+        <ChannelDiagItem ErrorType="67">
+          <Name TextId="IDT_Diag_0x43"/>
+          <Help TextId="IDT_Diag_0x43help"/>
+        </ChannelDiagItem>
+        <ChannelDiagItem ErrorType="68">
+          <Name TextId="IDT_Diag_0x44"/>
+          <Help TextId="IDT_Diag_0x44help"/>
+        </ChannelDiagItem>
+        <ChannelDiagItem ErrorType="69">
+          <Name TextId="IDT_Diag_0x45"/>
+          <Help TextId="IDT_Diag_0x45help"/>
+        </ChannelDiagItem>
+        <ChannelDiagItem ErrorType="70">
+          <Name TextId="IDT_Diag_0x46"/>
+          <Help TextId="IDT_Diag_0x46help"/>
+        </ChannelDiagItem>
+        <ChannelDiagItem ErrorType="71">
+          <Name TextId="IDT_Diag_0x47"/>
+          <Help TextId="IDT_Diag_0x47help"/>
+        </ChannelDiagItem>
+        <ChannelDiagItem ErrorType="72">
+          <Name TextId="IDT_Diag_0x48"/>
+          <Help TextId="IDT_Diag_0x48help"/>
+        </ChannelDiagItem>
+        <ChannelDiagItem ErrorType="75">
+          <Name TextId="IDT_Diag_0x4B"/>
+          <Help TextId="IDT_Diag_0x4Bhelp"/>
+        </ChannelDiagItem>
+        <ChannelDiagItem ErrorType="76">
+          <Name TextId="IDT_Diag_0x4C"/>
+          <Help TextId="IDT_Diag_0x4Chelp"/>
+        </ChannelDiagItem>
+        <ChannelDiagItem ErrorType="77">
+          <Name TextId="IDT_Diag_0x4D"/>
+          <Help TextId="IDT_Diag_0x4Dhelp"/>
+        </ChannelDiagItem>
+        <ChannelDiagItem ErrorType="78">
+          <Name TextId="IDT_Diag_0x4E"/>
+          <Help TextId="IDT_Diag_0x4Ehelp"/>
+        </ChannelDiagItem>
+        <ChannelDiagItem ErrorType="256">
+          <Name TextId="IDT_Diag_0x100"/>
+          <Help TextId="IDT_Diag_0x100help"/>
+        </ChannelDiagItem>
+        <ChannelDiagItem ErrorType="257">
+          <Name TextId="IDT_Diag_0x101"/>
+          <Help TextId="IDT_Diag_0x101help"/>
+        </ChannelDiagItem>
+        <ChannelDiagItem ErrorType="258">
+          <Name TextId="IDT_Diag_0x102"/>
+          <Help TextId="IDT_Diag_0x102help"/>
+        </ChannelDiagItem>
+        <ChannelDiagItem ErrorType="259">
+          <Name TextId="IDT_Diag_0x103"/>
+          <Help TextId="IDT_Diag_0x103help"/>
+        </ChannelDiagItem>
+        <ChannelDiagItem ErrorType="260">
+          <Name TextId="IDT_Diag_0x104"/>
+          <Help TextId="IDT_Diag_0x104help"/>
+        </ChannelDiagItem>
+        <ChannelDiagItem ErrorType="261">
+          <Name TextId="IDT_Diag_0x105"/>
+          <Help TextId="IDT_Diag_0x105help"/>
+        </ChannelDiagItem>
+        <ChannelDiagItem ErrorType="262">
+          <Name TextId="IDT_Diag_0x106"/>
+          <Help TextId="IDT_Diag_0x106help"/>
+        </ChannelDiagItem>
+        <ChannelDiagItem ErrorType="263">
+          <Name TextId="IDT_Diag_0x107"/>
+          <Help TextId="IDT_Diag_0x107help"/>
+        </ChannelDiagItem>
+      </ChannelDiagList>
+      <GraphicsList>
+        <GraphicItem ID="IDG_1" GraphicFile="GSDML-0101-2202-microScan3"/>
+      </GraphicsList>
+      <CategoryList>
+        <CategoryItem ID="IDC_Safety_Module_2v4" TextId="IDT_DATA_Safety_Module_2v4"/>
+        <CategoryItem ID="IDC_Safety_Module_2v61" TextId="IDT_DATA_Safety_Module_2v61"/>
+        <CategoryItem ID="IDC_Non_Safe_PNIO" TextId="IDT_DATA_Non_Safe_PNIO"/>
+      </CategoryList>
+      <ExternalTextList>
+        <PrimaryLanguage>
+          <Text TextId="IDT_X1" Value="X1"/>
+          <Text TextId="IDT_X1P1" Value="XF1"/>
+          <Text TextId="IDT_X1P2" Value="XF2"/>
+          <Text TextId="IDT_Interface_1" Value="Interface 1"/>
+          <Text TextId="IDT_Port1" Value="Port 1"/>
+          <Text TextId="IDT_Port2" Value="Port 2"/>
+          <Text TextId="IDT_DATA_Safety_Module_2v4" Value="mS3 PROFIsafe V2.4 I/O-modules"/>
+          <Text TextId="IDT_DATA_Safety_Module_2v61" Value="mS3 PROFIsafe V2.6.1 I/O-modules"/>
+          <Text TextId="IDT_DATA_Non_Safe_PNIO" Value="mS3 PROFINET non-safe I/O-modules"/>
+          <Text TextId="IDT_DATA_Safety" Value="Safety"/>
+          <Text TextId="IDT_Diag_0x40" Value="Mismatch of failsafe destination address (F_Dest_Add)"/>
+          <Text TextId="IDT_Diag_0x40help" Value="Check the PROFIsafe parameters of the module."/>
+          <Text TextId="IDT_Diag_0x41" Value="Failsafe destination address not valid (F_Dest_Add)"/>
+          <Text TextId="IDT_Diag_0x41help" Value="Check the PROFIsafe parameters of the module."/>
+          <Text TextId="IDT_Diag_0x42" Value="Failsafe source address not valid or mismatch (F_Source_Add)"/>
+          <Text TextId="IDT_Diag_0x42help" Value="Check the PROFIsafe parameters of the module."/>
+          <Text TextId="IDT_Diag_0x43" Value="Failsafe watchdog time value is set to invalid value 0 ms (F_WD_Time)"/>
+          <Text TextId="IDT_Diag_0x43help" Value="Check the PROFIsafe parameters of the module."/>
+          <Text TextId="IDT_Diag_0x44" Value="Parameter F_SIL exceeds SIL of specific device application"/>
+          <Text TextId="IDT_Diag_0x44help" Value="Check the PROFIsafe parameters of the module."/>
+          <Text TextId="IDT_Diag_0x45" Value="Parameter F_CRC_Length does not match the generated values"/>
+          <Text TextId="IDT_Diag_0x45help" Value="Check the PROFIsafe parameters of the module."/>
+          <Text TextId="IDT_Diag_0x46" Value="Version of F-Parameter set incorrect"/>
+          <Text TextId="IDT_Diag_0x46help" Value="Check the PROFIsafe parameters of the module."/>
+          <Text TextId="IDT_Diag_0x47" Value="Data inconsistent in received F-Parameter block (CRC1 error)"/>
+          <Text TextId="IDT_Diag_0x47help" Value="Rebuild and load the safety program."/>
+          <Text TextId="IDT_Diag_0x48" Value="Device specific or unspecified diagnosis information"/>
+          <Text TextId="IDT_Diag_0x48help" Value="See manual."/>
+          <Text TextId="IDT_Diag_0x4B" Value="Inconsistent iParameters (iParCRC error)"/>
+          <Text TextId="IDT_Diag_0x4Bhelp" Value="Check the set iParCRC or use a different scanner module if you don't want to use iParCRC."/>
+          <Text TextId="IDT_Diag_0x4C" Value="F_Block_ID not supported"/>
+          <Text TextId="IDT_Diag_0x4Chelp" Value="Check the PROFIsafe parameters of the module."/>
+          <Text TextId="IDT_Diag_0x4D" Value="PROFIsafe transmission error: data inconsistent (CRC2 error)"/>
+          <Text TextId="IDT_Diag_0x4Dhelp" Value="Check the wiring for damages and electro magnetic interference (EMC)."/>
+          <Text TextId="IDT_Diag_0x4E" Value="PROFIsafe transmission error: timeout (F_WD_Time elapsed)"/>
+          <Text TextId="IDT_Diag_0x4Ehelp" Value="Consider increasing the watchdog time-out setting in the PROFIsafe configuration."/>
+          <Text TextId="IDT_Diag_0x100" Value="Fault in application of the safety laser scanner"/>
+          <Text TextId="IDT_Diag_0x100help" Value="Check configuration, activation, and the machine process."/>
+          <Text TextId="IDT_Diag_0x101" Value="Internal fault in the safety laser scanner"/>
+          <Text TextId="IDT_Diag_0x101help" Value="Perform a device restart. If this does not rectify the error, replace the safety laser scanner."/>
+          <Text TextId="IDT_Diag_0x102" Value="Contamination warning"/>
+          <Text TextId="IDT_Diag_0x102help" Value="Check the optics cover for damage. Clean the optics cover."/>
+          <Text TextId="IDT_Diag_0x103" Value="Contamination error"/>
+          <Text TextId="IDT_Diag_0x103help" Value="All safety outputs are in the OFF state. Check the optics cover for damage. Clean the optics cover."/>
+          <Text TextId="IDT_Diag_0x104" Value="Tamper protection (Reference Contour field)"/>
+          <Text TextId="IDT_Diag_0x104help" Value="The safety laser scanner does not detect a contour in the set tolerance band. All safety outputs are in the OFF state."/>
+          <Text TextId="IDT_Diag_0x105" Value="Tamper protection"/>
+          <Text TextId="IDT_Diag_0x105help" Value="The safety laser scanner does not detect a contour in an area of at least 90° (maximum measuring range 40 m). All safety outputs in the OFF state."/>
+          <Text TextId="IDT_Diag_0x106" Value="Faulty configuration"/>
+          <Text TextId="IDT_Diag_0x106help" Value="Reconfigure the device."/>
+          <Text TextId="IDT_Diag_0x107" Value="PROFIsafe communication inactive"/>
+          <Text TextId="IDT_Diag_0x107help" Value="Start re-integration or increase watchdog timeout value."/>
+          <Text TextId="IDT_DeviceName" Value="microScan3"/>
+          <Text TextId="IDT_DeviceInfo" Value="Safety Laser Scanner microScan3 PROFINET"/>
+
+          <!--Eingabemodule -->
+          <Text TextId="IDT_DATA_Inputs" Value="Inputs"/>
+
+          <Text TextId="IDT_DATA_RunModeactive" Value="RunModeactive"/>
+          <Text TextId="IDT_DATA_StandbymodeActive" Value="StandbymodeActive"/>
+          <Text TextId="IDT_DATA_ContaminationWarning" Value="ContaminationWarning"/>
+          <Text TextId="IDT_DATA_ContaminationError" Value="ContaminationError"/>
+          <Text TextId="IDT_DATA_ReferenceContourStatus" Value="ReferenceContourStatus"/>
+          <Text TextId="IDT_DATA_ManipulationStatus" Value="ManipulationStatus"/>
+          <Text TextId="IDT_DATA_SafeCutOffPath01" Value="SafeCutOffPath01"/>
+          <Text TextId="IDT_DATA_SafeCutOffPath02" Value="SafeCutOffPath02"/>
+          <Text TextId="IDT_DATA_SafeCutOffPath03" Value="SafeCutOffPath03"/>
+          <Text TextId="IDT_DATA_SafeCutOffPath04" Value="SafeCutOffPath04"/>
+          <Text TextId="IDT_DATA_SafeCutOffPath05" Value="SafeCutOffPath05"/>
+          <Text TextId="IDT_DATA_SafeCutOffPath06" Value="SafeCutOffPath06"/>
+          <Text TextId="IDT_DATA_SafeCutOffPath07" Value="SafeCutOffPath07"/>
+          <Text TextId="IDT_DATA_SafeCutOffPath08" Value="SafeCutOffPath08"/>
+          <Text TextId="IDT_DATA_StatusSafeCutOffPath01" Value="StatusSafeCutOffPath01"/>
+          <Text TextId="IDT_DATA_StatusSafeCutOffPath02" Value="StatusSafeCutOffPath02"/>
+          <Text TextId="IDT_DATA_StatusSafeCutOffPath03" Value="StatusSafeCutOffPath03"/>
+          <Text TextId="IDT_DATA_StatusSafeCutOffPath04" Value="StatusSafeCutOffPath04"/>
+          <Text TextId="IDT_DATA_StatusSafeCutOffPath05" Value="StatusSafeCutOffPath05"/>
+          <Text TextId="IDT_DATA_StatusSafeCutOffPath06" Value="StatusSafeCutOffPath06"/>
+          <Text TextId="IDT_DATA_StatusSafeCutOffPath07" Value="StatusSafeCutOffPath07"/>
+          <Text TextId="IDT_DATA_StatusSafeCutOffPath08" Value="StatusSafeCutOffPath08"/>
+          <Text TextId="IDT_DATA_NonsafeCutOffPath01" Value="NonsafeCutOffPath01"/>
+          <Text TextId="IDT_DATA_NonsafeCutOffPath02" Value="NonsafeCutOffPath02"/>
+          <Text TextId="IDT_DATA_NonsafeCutOffPath03" Value="NonsafeCutOffPath03"/>
+          <Text TextId="IDT_DATA_NonsafeCutOffPath04" Value="NonsafeCutOffPath04"/>
+          <Text TextId="IDT_DATA_NonsafeCutOffPath05" Value="NonsafeCutOffPath05"/>
+          <Text TextId="IDT_DATA_NonsafeCutOffPath06" Value="NonsafeCutOffPath06"/>
+          <Text TextId="IDT_DATA_NonsafeCutOffPath07" Value="NonsafeCutOffPath07"/>
+          <Text TextId="IDT_DATA_NonsafeCutOffPath08" Value="NonsafeCutOffPath08"/>
+          <Text TextId="IDT_DATA_StatusNonsafeCutOffPath01" Value="StatusNonsafeCutOffPath01"/>
+          <Text TextId="IDT_DATA_StatusNonsafeCutOffPath02" Value="StatusNonsafeCutOffPath02"/>
+          <Text TextId="IDT_DATA_StatusNonsafeCutOffPath03" Value="StatusNonsafeCutOffPath03"/>
+          <Text TextId="IDT_DATA_StatusNonsafeCutOffPath04" Value="StatusNonsafeCutOffPath04"/>
+          <Text TextId="IDT_DATA_StatusNonsafeCutOffPath05" Value="StatusNonsafeCutOffPath05"/>
+          <Text TextId="IDT_DATA_StatusNonsafeCutOffPath06" Value="StatusNonsafeCutOffPath06"/>
+          <Text TextId="IDT_DATA_StatusNonsafeCutOffPath07" Value="StatusNonsafeCutOffPath07"/>
+          <Text TextId="IDT_DATA_StatusNonsafeCutOffPath08" Value="StatusNonsafeCutOffPath08"/>
+          <Text TextId="IDT_DATA_ResetRequiredCutOffPath01" Value="ResetRequiredCutOffPath01"/>
+          <Text TextId="IDT_DATA_ResetRequiredCutOffPath02" Value="ResetRequiredCutOffPath02"/>
+          <Text TextId="IDT_DATA_ResetRequiredCutOffPath03" Value="ResetRequiredCutOffPath03"/>
+          <Text TextId="IDT_DATA_ResetRequiredCutOffPath04" Value="ResetRequiredCutOffPath04"/>
+          <Text TextId="IDT_DATA_ResetRequiredCutOffPath05" Value="ResetRequiredCutOffPath05"/>
+          <Text TextId="IDT_DATA_ResetRequiredCutOffPath06" Value="ResetRequiredCutOffPath06"/>
+          <Text TextId="IDT_DATA_ResetRequiredCutOffPath07" Value="ResetRequiredCutOffPath07"/>
+          <Text TextId="IDT_DATA_ResetRequiredCutOffPath08" Value="ResetRequiredCutOffPath08"/>
+          <Text TextId="IDT_DATA_Current_Monitoring_Case_No01" Value="Current Monitoring Case No01"/>
+          <Text TextId="IDT_DATA_Current_Monitoring_Case_No02" Value="Current Monitoring Case No02"/>
+          <Text TextId="IDT_DATA_Current_Monitoring_Case_No03" Value="Current Monitoring Case No03"/>
+          <Text TextId="IDT_DATA_Current_Monitoring_Case_No04" Value="Current Monitoring Case No04"/>
+          <Text TextId="IDT_DATA_ApplicationError" Value="ApplicationError"/>
+          <Text TextId="IDT_DATA_DeviceError" Value="DeviceError"/>
+
+          <!--Ausgabemodule -->
+          <Text TextId="IDT_DATA_Outputs" Value="Outputs"/>
+
+          <Text TextId="IDT_DATA_TriggerRunMode" Value="TriggerRunMode"/>
+          <Text TextId="IDT_DATA_StopAlarmdetection" Value="StopAlarmdetection"/>
+          <Text TextId="IDT_DATA_ActivateStandbyMode" Value="ActivateStandbyMode"/>
+          <Text TextId="IDT_DATA_Monitoring_Case_No" Value="Monitoring Case No"/>
+          <Text TextId="IDT_DATA_Monitoring_Case_No01" Value="Monitoring Case No1"/>
+          <Text TextId="IDT_DATA_Monitoring_Case_No02" Value="Monitoring Case No2"/>
+          <Text TextId="IDT_DATA_Monitoring_Case_No03" Value="Monitoring Case No3"/>
+          <Text TextId="IDT_DATA_Monitoring_Case_No04" Value="Monitoring Case No4"/>
+          <Text TextId="IDT_DATA_TriggerResetCutOffPath01" Value="TriggerResetCutOffPath01"/>
+          <Text TextId="IDT_DATA_TriggerResetCutOffPath02" Value="TriggerResetCutOffPath02"/>
+          <Text TextId="IDT_DATA_TriggerResetCutOffPath03" Value="TriggerResetCutOffPath03"/>
+          <Text TextId="IDT_DATA_TriggerResetCutOffPath04" Value="TriggerResetCutOffPath04"/>
+          <Text TextId="IDT_DATA_TriggerResetCutOffPath05" Value="TriggerResetCutOffPath05"/>
+          <Text TextId="IDT_DATA_TriggerResetCutOffPath06" Value="TriggerResetCutOffPath06"/>
+          <Text TextId="IDT_DATA_TriggerResetCutOffPath07" Value="TriggerResetCutOffPath07"/>
+          <Text TextId="IDT_DATA_TriggerResetCutOffPath08" Value="TriggerResetCutOffPath08"/>
+          <Text TextId="IDT_DATA_TriggerDeviceRebootWithoutNetwork" Value="TriggerDeviceRebootWithoutNetwork"/>
+          <Text TextId="IDT_DATA_TriggerDeviceRebootWithNetwork" Value="TriggerDeviceRebootWithNetwork"/>
+
+          <Text TextId="IDT_DATA_Reserved" Value="Reserved"/>
+
+          <Text TextId="IDT_MS3PN_12_PS2v4" Value="mS3 12Byte In/Out PROFIsafe V2.4"/>
+          <Text TextId="IDT_MS3PN_12_PS2v4_Info" Value="mS3 12Byte in/output module for PROFIsafe V2.4"/>
+          <Text TextId="IDT_MS3PN_12_PS2v61" Value="mS3 12Byte In/Out PROFIsafe V2.6.1"/>
+          <Text TextId="IDT_MS3PN_12_PS2v61_Info" Value="mS3 12Byte in/output module for PROFIsafe V2.6.1"/>
+          <Text TextId="IDT_MS3PN_6_PS2v4" Value="mS3 6Byte In/Out PROFIsafe V2.4"/>
+          <Text TextId="IDT_MS3PN_6_PS2v4_Info" Value="mS3 6Byte in/output module for PROFIsafe V2.4"/>
+          <Text TextId="IDT_MS3PN_6_PS2v61" Value="mS3 6Byte In/Out PROFIsafe V2.6.1"/>
+          <Text TextId="IDT_MS3PN_6_PS2v61_Info" Value="mS3 6Byte in/output module for PROFIsafe V2.6.1"/>
+          <Text TextId="IDT_MS3PN_12_PS2v4_iPar" Value="mS3 12Byte In/Out PROFIsafe V2.4 iParCRC"/>
+          <Text TextId="IDT_MS3PN_12_PS2v4_iPar_Info" Value="mS3 12Byte in/output module for PROFIsafe V2.4 iParCRC"/>
+          <Text TextId="IDT_MS3PN_12_PS2v61_iPar" Value="mS3 12Byte In/Out PROFIsafe V2.6.1 iParCRC"/>
+          <Text TextId="IDT_MS3PN_12_PS2v61_iPar_Info" Value="mS3 12Byte in/output module for PROFIsafe V2.6.1 iParCRC"/>
+          <Text TextId="IDT_MS3PN_6_PS2v4_iPar" Value="mS3 6Byte In/Out PROFIsafe V2.4 iParCRC"/>
+          <Text TextId="IDT_MS3PN_6_PS2v4_iPar_Info" Value="mS3 6Byte in/output module for PROFIsafe V2.4 iParCRC"/>
+          <Text TextId="IDT_MS3PN_6_PS2v61_iPar" Value="mS3 6Byte In/Out PROFIsafe V2.6.1 iParCRC"/>
+          <Text TextId="IDT_MS3PN_6_PS2v61_iPar_Info" Value="mS3 6Byte in/output module for PROFIsafe V2.6.1 iParCRC"/>
+          <Text TextId="IDT_MS3PN_12_PNIO" Value="mS3 12Byte In/Out Non-Safe PNIO Data"/>
+          <Text TextId="IDT_MS3PN_12_PNIO_Info" Value="mS3 12Byte in/output module for Non-Safe PNIO Data"/>
+          <Text TextId="IDT_MS3PN_6_PNIO" Value="mS3 6Byte In/Out Non-Safe PNIO Data"/>
+          <Text TextId="IDT_MS3PN_6_PNIO_Info" Value="mS3 6Byte in/output module for Non-Safe PNIO Data"/>          
+
+          <Text TextId="IDT_DCP_SignalUnit" Value="The mS3 will indicate the DCP signal request at its display."/>
+
+        </PrimaryLanguage>
+        <Language xml:lang="de">
+          <Text TextId="IDT_X1" Value="X1"/>
+          <Text TextId="IDT_X1P1" Value="XF1"/>
+          <Text TextId="IDT_X1P2" Value="XF2"/>
+          <Text TextId="IDT_Interface_1" Value="Interface 1"/>
+          <Text TextId="IDT_Port1" Value="Port 1"/>
+          <Text TextId="IDT_Port2" Value="Port 2"/>
+          <Text TextId="IDT_DATA_Safety_Module_2v4" Value="mS3 PROFIsafe V2.4 I/O-Module"/>
+          <Text TextId="IDT_DATA_Safety_Module_2v61" Value="mS3 PROFIsafe V2.6.1 I/O-Module"/>
+          <Text TextId="IDT_DATA_Non_Safe_PNIO" Value="mS3 PROFINET non-safe I/O-modules"/>
+          <Text TextId="IDT_DATA_Safety" Value="Safety"/>
+          <Text TextId="IDT_Diag_0x40" Value="Falsche fehlersichere Zieladresse (F_Dest_Add) eingestellt"/>
+          <Text TextId="IDT_Diag_0x40help" Value="Überprüfen Sie die PROFIsafe-Parameter des Moduls."/>
+          <Text TextId="IDT_Diag_0x41" Value="Ungültige fehlersichere Zieladresse (F_Dest_Add) eingestellt"/>
+          <Text TextId="IDT_Diag_0x41help" Value="Überprüfen Sie die PROFIsafe-Parameter des Moduls."/>
+          <Text TextId="IDT_Diag_0x42" Value="Ungültige oder falsche fehlersichere Quelladresse (F_Source_Add) eingestellt"/>
+          <Text TextId="IDT_Diag_0x42help" Value="Überprüfen Sie die PROFIsafe-Parameter des Moduls."/>
+          <Text TextId="IDT_Diag_0x43" Value="Die fehlersichere Überwachungszeit (F_WD_Time) wurde auf unzulässigen Wert 0 ms eingestellt"/>
+          <Text TextId="IDT_Diag_0x43help" Value="Überprüfen Sie die PROFIsafe Parameter des Moduls."/>
+          <Text TextId="IDT_Diag_0x44" Value="Der eingestellte Parameter F_SIL überschreitet die maximale SIL des Gerätes"/>
+          <Text TextId="IDT_Diag_0x44help" Value="Überprüfen Sie die PROFIsafe Parameter des Moduls."/>
+          <Text TextId="IDT_Diag_0x45" Value="Der eingestellte Parameter F_CRC_Length stimmt nicht mit der Länge der empfangenen CRC-Werte überein"/>
+          <Text TextId="IDT_Diag_0x45help" Value="Überprüfen Sie die PROFIsafe Parameter des Moduls."/>
+          <Text TextId="IDT_Diag_0x46" Value="F-Parameter-Version falsch eingestellt"/>
+          <Text TextId="IDT_Diag_0x46help" Value="Überprüfen Sie die PROFIsafe Parameter des Moduls."/>
+          <Text TextId="IDT_Diag_0x47" Value="Inkonsistenter F-Parameter-Block empfangen (CRC1-Fehler)"/>
+          <Text TextId="IDT_Diag_0x47help" Value="Generieren und laden Sie das Sicherheitsprogramm neu."/>
+          <Text TextId="IDT_Diag_0x48" Value="Gerätespezifische oder unspezifizierte Diagnosemeldung"/>
+          <Text TextId="IDT_Diag_0x48help" Value="Mehr Informationen in der Betriebsanleitung."/>
+          <Text TextId="IDT_Diag_0x4B" Value="iParameter inkonsistent (iParCRC-Fehler)"/>
+          <Text TextId="IDT_Diag_0x4Bhelp" Value="Überprüfen Sie die eingestellte iParCRC oder verwenden Sie ein anderes Scanner-Modul ohne iParCRC-Überprüfung."/>
+          <Text TextId="IDT_Diag_0x4C" Value="F_Block_ID nicht unterstützt"/>
+          <Text TextId="IDT_Diag_0x4Chelp" Value="Überprüfen Sie die PROFIsafe-Parameter des Moduls."/>
+          <Text TextId="IDT_Diag_0x4D" Value="PROFIsafe Übertragungsfehler: Daten inkonsistent (CRC2 Fehler)"/>
+          <Text TextId="IDT_Diag_0x4Dhelp" Value="Überprüfen Sie die Verdrahtung auf Schäden und mögliche elektromagnetische Störungen (EMV)."/>
+          <Text TextId="IDT_Diag_0x4E" Value="PROFIsafe Übertragungsfehler: Überwachungszeit (F_WD_Time abgelaufen)"/>
+          <Text TextId="IDT_Diag_0x4Ehelp" Value="Erhöhen Sie ggf. die eingestellte Watchdogzeit in den PROFIsafe-Parametern."/>
+          <Text TextId="IDT_Diag_0x100" Value="Fehler in der Anwendung des Sicherheits-Laserscanners"/>
+          <Text TextId="IDT_Diag_0x100help" Value="Überprüfen Sie die Konfiguration, Ansteuerung und den Prozess der Maschine."/>
+          <Text TextId="IDT_Diag_0x101" Value="Interner Fehler im Sicherheits-Laserscanner"/>
+          <Text TextId="IDT_Diag_0x101help" Value="Führen Sie einen Geräteneustart durch. Wenn der Fehler danach nicht behoben ist, ersetzen Sie den Sicherheits-Laserscanner."/>
+          <Text TextId="IDT_Diag_0x102" Value="Verschmutzungswarnung"/>
+          <Text TextId="IDT_Diag_0x102help" Value="Prüfen Sie die Optikhaube auf Beschädigungen. Reinigen Sie die Optikhaube."/>
+          <Text TextId="IDT_Diag_0x103" Value="Verschmutzungsfehler"/>
+          <Text TextId="IDT_Diag_0x103help" Value="Alle Sicherheitsausgänge im AUS-Zustand. Prüfen Sie die Optikhaube auf Beschädigungen. Reinigen Sie die Optikhaube."/>
+          <Text TextId="IDT_Diag_0x104" Value="Manipulationsschutz (Referenzkonturfeld)"/>
+          <Text TextId="IDT_Diag_0x104help" Value="Der Sicherheits-Laserscanner erkennt im eingestellten Toleranzband des Referenzkonturfelds keine Kontur. Alle Sicherheitsausgänge im AUS-Zustand."/>
+          <Text TextId="IDT_Diag_0x105" Value="Manipulationsschutz"/>
+          <Text TextId="IDT_Diag_0x105help" Value="Der Sicherheits-Laserscanner erkennt in einem Bereich von mindestens 90° keine Kontur (Messbereich maximal 40 m). Alle Sicherheitsausgänge im AUS-Zustand."/>
+          <Text TextId="IDT_Diag_0x106" Value="Konfiguration fehlerhaft"/>
+          <Text TextId="IDT_Diag_0x106help" Value="Konfigurieren Sie das Gerät neu."/>
+          <Text TextId="IDT_Diag_0x107" Value="PROFIsafe-Kommunikation inaktiv"/>
+          <Text TextId="IDT_Diag_0x107help" Value="Führen Sie eine Re-Integration durch oder ändern Sie die Watchdog-Zeit."/>
+          <Text TextId="IDT_DeviceName" Value="microScan3"/>
+          <Text TextId="IDT_DeviceInfo" Value="Sicherheits-Laserscanner microScan3 PROFINET"/>
+
+          <!--Eingabemodule -->
+          <Text TextId="IDT_DATA_Inputs" Value="Inputs"/>
+
+          <Text TextId="IDT_DATA_RunModeactive" Value="RunModeactive"/>
+          <Text TextId="IDT_DATA_StandbymodeActive" Value="StandbymodeActive"/>
+          <Text TextId="IDT_DATA_ContaminationWarning" Value="ContaminationWarning"/>
+          <Text TextId="IDT_DATA_ContaminationError" Value="ContaminationError"/>
+          <Text TextId="IDT_DATA_ReferenceContourStatus" Value="ReferenceContourStatus"/>
+          <Text TextId="IDT_DATA_ManipulationStatus" Value="ManipulationStatus"/>
+          <Text TextId="IDT_DATA_SafeCutOffPath01" Value="SafeCutOffPath01"/>
+          <Text TextId="IDT_DATA_SafeCutOffPath02" Value="SafeCutOffPath02"/>
+          <Text TextId="IDT_DATA_SafeCutOffPath03" Value="SafeCutOffPath03"/>
+          <Text TextId="IDT_DATA_SafeCutOffPath04" Value="SafeCutOffPath04"/>
+          <Text TextId="IDT_DATA_SafeCutOffPath05" Value="SafeCutOffPath05"/>
+          <Text TextId="IDT_DATA_SafeCutOffPath06" Value="SafeCutOffPath06"/>
+          <Text TextId="IDT_DATA_SafeCutOffPath07" Value="SafeCutOffPath07"/>
+          <Text TextId="IDT_DATA_SafeCutOffPath08" Value="SafeCutOffPath08"/>
+           <Text TextId="IDT_DATA_StatusSafeCutOffPath01" Value="StatusSafeCutOffPath01"/>
+          <Text TextId="IDT_DATA_StatusSafeCutOffPath02" Value="StatusSafeCutOffPath02"/>
+          <Text TextId="IDT_DATA_StatusSafeCutOffPath03" Value="StatusSafeCutOffPath03"/>
+          <Text TextId="IDT_DATA_StatusSafeCutOffPath04" Value="StatusSafeCutOffPath04"/>
+          <Text TextId="IDT_DATA_StatusSafeCutOffPath05" Value="StatusSafeCutOffPath05"/>
+          <Text TextId="IDT_DATA_StatusSafeCutOffPath06" Value="StatusSafeCutOffPath06"/>
+          <Text TextId="IDT_DATA_StatusSafeCutOffPath07" Value="StatusSafeCutOffPath07"/>
+          <Text TextId="IDT_DATA_StatusSafeCutOffPath08" Value="StatusSafeCutOffPath08"/>
+          <Text TextId="IDT_DATA_NonsafeCutOffPath01" Value="NonsafeCutOffPath01"/>
+          <Text TextId="IDT_DATA_NonsafeCutOffPath02" Value="NonsafeCutOffPath02"/>
+          <Text TextId="IDT_DATA_NonsafeCutOffPath03" Value="NonsafeCutOffPath03"/>
+          <Text TextId="IDT_DATA_NonsafeCutOffPath04" Value="NonsafeCutOffPath04"/>
+          <Text TextId="IDT_DATA_NonsafeCutOffPath05" Value="NonsafeCutOffPath05"/>
+          <Text TextId="IDT_DATA_NonsafeCutOffPath06" Value="NonsafeCutOffPath06"/>
+          <Text TextId="IDT_DATA_NonsafeCutOffPath07" Value="NonsafeCutOffPath07"/>
+          <Text TextId="IDT_DATA_NonsafeCutOffPath08" Value="NonsafeCutOffPath08"/>
+          <Text TextId="IDT_DATA_StatusNonsafeCutOffPath01" Value="StatusNonsafeCutOffPath01"/>
+          <Text TextId="IDT_DATA_StatusNonsafeCutOffPath02" Value="StatusNonsafeCutOffPath02"/>
+          <Text TextId="IDT_DATA_StatusNonsafeCutOffPath03" Value="StatusNonsafeCutOffPath03"/>
+          <Text TextId="IDT_DATA_StatusNonsafeCutOffPath04" Value="StatusNonsafeCutOffPath04"/>
+          <Text TextId="IDT_DATA_StatusNonsafeCutOffPath05" Value="StatusNonsafeCutOffPath05"/>
+          <Text TextId="IDT_DATA_StatusNonsafeCutOffPath06" Value="StatusNonsafeCutOffPath06"/>
+          <Text TextId="IDT_DATA_StatusNonsafeCutOffPath07" Value="StatusNonsafeCutOffPath07"/>
+          <Text TextId="IDT_DATA_StatusNonsafeCutOffPath08" Value="StatusNonsafeCutOffPath08"/>
+          <Text TextId="IDT_DATA_ResetRequiredCutOffPath01" Value="ResetRequiredCutOffPath01"/>
+          <Text TextId="IDT_DATA_ResetRequiredCutOffPath02" Value="ResetRequiredCutOffPath02"/>
+          <Text TextId="IDT_DATA_ResetRequiredCutOffPath03" Value="ResetRequiredCutOffPath03"/>
+          <Text TextId="IDT_DATA_ResetRequiredCutOffPath04" Value="ResetRequiredCutOffPath04"/>
+          <Text TextId="IDT_DATA_ResetRequiredCutOffPath05" Value="ResetRequiredCutOffPath05"/>
+          <Text TextId="IDT_DATA_ResetRequiredCutOffPath06" Value="ResetRequiredCutOffPath06"/>
+          <Text TextId="IDT_DATA_ResetRequiredCutOffPath07" Value="ResetRequiredCutOffPath07"/>
+          <Text TextId="IDT_DATA_ResetRequiredCutOffPath08" Value="ResetRequiredCutOffPath08"/>
+          <Text TextId="IDT_DATA_Current_Monitoring_Case_No01" Value="Current Monitoring Case No01"/>
+          <Text TextId="IDT_DATA_Current_Monitoring_Case_No02" Value="Current Monitoring Case No02"/>
+          <Text TextId="IDT_DATA_Current_Monitoring_Case_No03" Value="Current Monitoring Case No03"/>
+          <Text TextId="IDT_DATA_Current_Monitoring_Case_No04" Value="Current Monitoring Case No04"/>
+          <Text TextId="IDT_DATA_ApplicationError" Value="ApplicationError"/>
+          <Text TextId="IDT_DATA_DeviceError" Value="DeviceError"/>
+
+          <!--Ausgabemodule -->
+          <Text TextId="IDT_DATA_Outputs" Value="Outputs"/>
+
+          <Text TextId="IDT_DATA_TriggerRunMode" Value="TriggerRunMode"/>
+          <Text TextId="IDT_DATA_StopAlarmdetection" Value="StopAlarmdetection"/>
+          <Text TextId="IDT_DATA_ActivateStandbyMode" Value="ActivateStandbyMode"/>
+          <Text TextId="IDT_DATA_Monitoring_Case_No" Value="Monitoring Case No"/>
+       <Text TextId="IDT_DATA_Monitoring_Case_No01" Value="Monitoring Case No1"/>
+          <Text TextId="IDT_DATA_Monitoring_Case_No02" Value="Monitoring Case No2"/>
+          <Text TextId="IDT_DATA_Monitoring_Case_No03" Value="Monitoring Case No3"/>
+          <Text TextId="IDT_DATA_Monitoring_Case_No04" Value="Monitoring Case No4"/>
+          <Text TextId="IDT_DATA_TriggerResetCutOffPath01" Value="TriggerResetCutOffPath01"/>
+          <Text TextId="IDT_DATA_TriggerResetCutOffPath02" Value="TriggerResetCutOffPath02"/>
+          <Text TextId="IDT_DATA_TriggerResetCutOffPath03" Value="TriggerResetCutOffPath03"/>
+          <Text TextId="IDT_DATA_TriggerResetCutOffPath04" Value="TriggerResetCutOffPath04"/>
+          <Text TextId="IDT_DATA_TriggerResetCutOffPath05" Value="TriggerResetCutOffPath05"/>
+          <Text TextId="IDT_DATA_TriggerResetCutOffPath06" Value="TriggerResetCutOffPath06"/>
+          <Text TextId="IDT_DATA_TriggerResetCutOffPath07" Value="TriggerResetCutOffPath07"/>
+          <Text TextId="IDT_DATA_TriggerResetCutOffPath08" Value="TriggerResetCutOffPath08"/>
+          <Text TextId="IDT_DATA_TriggerDeviceRebootWithoutNetwork" Value="TriggerDeviceRebootWithoutNetwork"/>
+          <Text TextId="IDT_DATA_TriggerDeviceRebootWithNetwork" Value="TriggerDeviceRebootWithNetwork"/>
+
+          <Text TextId="IDT_DATA_Reserved" Value="Reserved"/>
+
+          <Text TextId="IDT_MS3PN_12_PS2v4" Value="mS3 12Byte In/Out PROFIsafe V2.4"/>
+          <Text TextId="IDT_MS3PN_12_PS2v4_Info" Value="mS3 12Byte In/Output Modul für PROFIsafe V2.4"/>
+          <Text TextId="IDT_MS3PN_12_PS2v61" Value="mS3 12Byte In/Out PROFIsafe V2.6.1"/>
+          <Text TextId="IDT_MS3PN_12_PS2v61_Info" Value="mS3 12Byte In/Output Modul für PROFIsafe V2.6.1"/>
+          <Text TextId="IDT_MS3PN_6_PS2v4" Value="mS3 6Byte In/Out PROFIsafe V2.4"/>
+          <Text TextId="IDT_MS3PN_6_PS2v4_Info" Value="mS3 6Byte In/Output Modul für PROFIsafe V2.4"/>
+          <Text TextId="IDT_MS3PN_6_PS2v61" Value="mS3 6Byte In/Out PROFIsafe V2.6.1"/>
+          <Text TextId="IDT_MS3PN_6_PS2v61_Info" Value="mS3 6Byte In/Output Modul für PROFIsafe V2.6.1"/>
+          <Text TextId="IDT_MS3PN_12_PS2v4_iPar" Value="mS3 12Byte In/Out PROFIsafe V2.4 iParCRC"/>
+          <Text TextId="IDT_MS3PN_12_PS2v4_iPar_Info" Value="mS3 12Byte In/Output Modul für PROFIsafe V2.4 iParCRC"/>
+          <Text TextId="IDT_MS3PN_12_PS2v61_iPar" Value="mS3 12Byte In/Out PROFIsafe V2.6.1 iParCRC"/>
+          <Text TextId="IDT_MS3PN_12_PS2v61_iPar_Info" Value="mS3 12Byte In/Output Modul für PROFIsafe V2.6.1 iParCRC"/>
+          <Text TextId="IDT_MS3PN_6_PS2v4_iPar" Value="mS3 6Byte In/Out PROFIsafe V2.4 iParCRC"/>
+          <Text TextId="IDT_MS3PN_6_PS2v4_iPar_Info" Value="mS3 6Byte In/Output Modul für PROFIsafe V2.4 iParCRC"/>
+          <Text TextId="IDT_MS3PN_6_PS2v61_iPar" Value="mS3 6Byte In/Out PROFIsafe V2.6.1 iParCRC"/>
+          <Text TextId="IDT_MS3PN_6_PS2v61_iPar_Info" Value="mS3 6Byte In/Output Modul für PROFIsafe V2.6.1 iParCRC"/>
+          <Text TextId="IDT_MS3PN_12_PNIO" Value="mS3 12Byte In/Out Non-Safe PNIO Data"/>
+          <Text TextId="IDT_MS3PN_12_PNIO_Info" Value="mS3 12Byte In/Output Modul für Non-Safe PNIO Data"/>
+          <Text TextId="IDT_MS3PN_6_PNIO" Value="mS3 6Byte In/Out Non-Safe PNIO Data"/>
+          <Text TextId="IDT_MS3PN_6_PNIO_Info" Value="mS3 6Byte In/Output Modul für Non-Safe PNIO Data"/>
+
+          <Text TextId="IDT_DCP_SignalUnit" Value="Der mS3 zeigt die DCP-Signalisierungsanfrage am Display an."/>
+
+        </Language>
+      </ExternalTextList>
+    </ApplicationProcess>
+  </ProfileBody>
+</ISO15745Profile>

@@ -1,0 +1,129 @@
+#
+# Generated backup file, do not edit.
+#
+# Originally at: C:/RobotStudio/Projects/Robotic_Sandscapes_Group01/Virtual Controllers/v1920-500020-1/TEMP/backup.679327
+# 2026-12-08  16:53:24
+#
+>>SYSTEM_ID:
+VIRTUAL_CONTROLLER
+
+>>PRODUCTS_ID:
+RobotOS Version: 21.0.1
+RobotControl Version: 8.2.1
+FlexPendantSoftwareUpdate Version: 2.3.2
+Robots Version: 2.2.1
+CollaborativeSpeedControl Version: 1.4.1
+PoWaASI Version: 1.0.3
+Wizard Version: 1.7.3
+
+  RobotControl Base
+  English
+  3020-1 PROFINET Controller
+  3023-1 PROFIsafe Controller
+  3024-2 EtherNet/IP Adapter
+  3101-1/2/3/4 Absolute Accuracy
+  3106-1 World Zones
+  3113-1 Path Recovery
+  3108-1 SoftMove
+  3107-1 Collision Detection
+  3150-1 Collision Avoidance
+  3119-1 RobotStudio Connect
+  3120-2 FlexPendant Essential App Package
+  3151-1 FlexPendant Program Package
+  3121-1 RW Add-In Prepared
+  3114-1 Multitasking
+  3043-3 SafeMove Collaborative
+  Safe Move Plug and Play
+  3044-2 Keyless Mode Switch, 2 modes
+  3089-1 SafeMove Add-In Support
+  Leadthrough
+  No Category 0
+  E10
+  E10 Type A
+  System without axis computer
+  Integrated IO
+  Main computer M28.05
+  B2
+  Simple fan control
+  Motor Commutation
+  Service Info System
+  PoWa Rev Update Helper
+  FlexPendant App Package
+  CRB 1920 Base
+  CRB 1920-20/1.67
+  3051-1 Profisafe Package
+  Collaborative Speed Control Base
+  PoWa ASI
+  Wizard
+
+>>HOME:
+All public files and directories
+
+>>SYSPAR:
+SYS.cfg
+SIO.cfg
+PROC.cfg
+MMC.cfg
+MOC.cfg
+EIO.cfg
+
+
+
+>>TASK2: (T_ROB1,Wizard,)
+PROGMOD/Wizard_LoadData.modx @ 
+SYSMOD/InternalSpeedHandling.sysx @ HIDDEN
+SYSMOD/RRC_DataRecord.sysx @ 
+SYSMOD/RRC_Base_DataTask_Rob.sysx @ 
+SYSMOD/RRC_Base_Feedback_Rob.sysx @ 
+SYSMOD/RRC_Base_Instructions_Rob.sysx @ 
+SYSMOD/RRC_Base_Utilities_Rob.sysx @ 
+SYSMOD/RRC_Control_Rob.sysx @ 
+SYSMOD/RRC_DataTask_Rob.sysx @ 
+SYSMOD/RRC_Helper_Rob.sysx @ 
+SYSMOD/RRC_UserInteraction_Rob.sysx @ 
+PROGMOD/Calib_t_cali.modx @ 
+SYSMOD/RRC_DataGlobal.sysx @ 
+SYSMOD/InternalSpeedHandling_User.sysx @ 
+SYSMOD/Wizard_Params.sysx @ 
+PROGMOD/MAS_Sand_Scoop.modx @ 
+PROGMOD/RRC_Main.modx @ 
+PROGMOD/RRC_User.modx @ 
+
+
+>>TASK4: (T_CTRL,,)
+SYSMOD/RRC_DataRecord.sysx @ 
+SYSMOD/RRC_UserInteraction.sysx @ 
+PROGMOD/RRC_Main.modx @ 
+SYSMOD/RRC_Base_Feedback_Ctrl.sysx @ 
+SYSMOD/RRC_Base_Instructions_Ctrl.sysx @ 
+SYSMOD/RRC_Config_Ctrl.sysx @ 
+SYSMOD/RRC_Control_Ctrl.sysx @ 
+SYSMOD/RRC_DataGlobal_Ctrl.sysx @ 
+SYSMOD/RRC_DataTask_Ctrl.sysx @ 
+SYSMOD/RRC_EULA_Ctrl.sysx @ 
+SYSMOD/RRC_Helper_Ctrl.sysx @ 
+SYSMOD/RRC_Scan_Ctrl.sysx @ 
+
+>>TASK5: (T_RX,,)
+SYSMOD/RRC_Control_Rx.sysx @ 
+SYSMOD/RRC_DataTask_Rx.sysx @ 
+SYSMOD/RRC_Log_Rx.sysx @ 
+SYSMOD/RRC_Receiver_Rx.sysx @ 
+SYSMOD/RRC_License_RW8.sysx @ 
+SYSMOD/RRC_DataRecord.sysx @ 
+SYSMOD/RRC_DataGlobal.sysx @ 
+SYSMOD/RRC_UserInteraction.sysx @ 
+PROGMOD/RRC_Main.modx @ 
+
+>>TASK6: (T_TX,,)
+SYSMOD/RRC_License_RW8.sysx @ 
+SYSMOD/RRC_DataRecord.sysx @ 
+SYSMOD/RRC_Control_Tx.sysx @ 
+SYSMOD/RRC_DataTask_Tx.sysx @ 
+SYSMOD/RRC_Transmitter_Tx.sysx @ 
+SYSMOD/RRC_DataGlobal.sysx @ 
+SYSMOD/RRC_UserInteraction.sysx @ 
+PROGMOD/RRC_Main.modx @ 
+
+
+>>EOF:

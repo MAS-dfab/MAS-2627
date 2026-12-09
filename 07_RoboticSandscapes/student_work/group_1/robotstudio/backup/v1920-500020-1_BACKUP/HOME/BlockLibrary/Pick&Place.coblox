@@ -1,0 +1,509 @@
+{
+  "name": "Pick&Place",
+  "colour": 222,
+  "customData": [],
+  "translationInfo": {
+    "defaultLangSelector": "de",
+    "langsToBeTranslated": [],
+    "translatedNames": {
+      "de": {
+        "translatedName": "Pick&Place"
+      }
+    }
+  },
+  "blocks": [
+    {
+      "blockType": "Vac_*1",
+      "instructionName": "Vac",
+      "blockDefinition": {
+        "initJson": {
+          "type": "Vac_*1",
+          "message0": "Grip  %1  ",
+          "args0": [
+            {
+              "type": "field_dropdown",
+              "name": "Drop",
+              "options": [
+                [
+                  "Open",
+                  "\\OPEN"
+                ],
+                [
+                  "Close",
+                  "\\CLOSE"
+                ]
+              ]
+            }
+          ],
+          "previousStatement": null,
+          "nextStatement": null,
+          "colour": "#295acc",
+          "tooltip": "",
+          "helpUrl": "",
+          "blockinformation": {
+            "description": "",
+            "webappname": "",
+            "additionalinformation": ""
+          },
+          "bindIf": false,
+          "expandOptParams": false
+        },
+        "selectedDPItem": {
+          "Drop": "\\OPEN"
+        }
+      },
+      "optBlockDefinition": {},
+      "blockGenerator": "function(block) {\n  var Drop = block.getFieldValue('Drop');\n let instrName = block.type.split(\"_*\");\n var _res = (Drop=='disable'? '' :Drop+',');\n _res = (typeof _res).toLowerCase()=='string'?_res.substr(-1)== ','? _res.slice(0,-1):_res:_res;\n  var code = \"ID:\" + block.id + \" \" + instrName[0]+ \" \" + _res + \";\\n\";\n  return code;\n}",
+      "sortedFields": [
+        {
+          "type": "shown",
+          "fieldName": "Drop"
+        }
+      ],
+      "inputBCArray": [
+        {
+          "text": "Grip ",
+          "type": 0,
+          "label": "field_static"
+        },
+        {
+          "text": "Drop",
+          "type": 1,
+          "label": "field_dropdown"
+        },
+        {
+          "text": " ",
+          "type": 0,
+          "label": "field_static"
+        }
+      ],
+      "addedFields": [
+        {
+          "text": "Drop",
+          "label": "field_dropdown",
+          "defaultValue": {
+            "defaultOption": "op_1",
+            "options": [
+              {
+                "value": "\\OPEN",
+                "shownValue": "Open",
+                "hiddenValue": "op_1"
+              },
+              {
+                "value": "\\CLOSE",
+                "shownValue": "Close",
+                "hiddenValue": "op_2"
+              }
+            ]
+          },
+          "bOptional": false
+        }
+      ],
+      "hasOptionalBlock": false,
+      "defaultLang": "de",
+      "allBCofLangs": {}
+    },
+    {
+      "blockType": "Pick_*1",
+      "instructionName": "Pick",
+      "blockDefinition": {
+        "initJson": {
+          "type": "Pick_*1",
+          "message0": "Grip part at  %1  PrePosition  %2  Speed  %3  tool   %4  ",
+          "args0": [
+            {
+              "type": "field_coblox_variable",
+              "name": "Location_1",
+              "varType": "Location"
+            },
+            {
+              "type": "field_number",
+              "name": "Number_1",
+              "value": "150"
+            },
+            {
+              "type": "field_dropdown",
+              "name": "MOVE_SPEED",
+              "varType": "speed",
+              "options": [
+                [
+                  "quickly",
+                  "QUICK"
+                ]
+              ]
+            },
+            {
+              "type": "field_coblox_variable",
+              "name": "TOOL_TYPE",
+              "varType": "ToolData",
+              "options": "tool0"
+            }
+          ],
+          "previousStatement": null,
+          "nextStatement": null,
+          "colour": "#295acc",
+          "tooltip": "Vorpos, bzw. Vorposition bedeutet, dass die Greifposition mit einer programmierten Höhe, dem Z-Offset angefahren wird.",
+          "helpUrl": "",
+          "blockinformation": {
+            "description": "Vorpos, bzw. Vorposition bedeutet, dass die Greifposition mit einer programmierten Höhe, dem Z-Offset angefahren wird.",
+            "webappname": "",
+            "additionalinformation": ""
+          },
+          "bindIf": false,
+          "expandOptParams": false
+        },
+        "selectedDPItem": {
+          "MOVE_SPEED": "QUICK",
+          "TOOL_TYPE": "tool0"
+        }
+      },
+      "optBlockDefinition": {},
+      "blockGenerator": "function(block) {\n  var Location_1 = block.getFieldValue('Location_1');\n  var Number_1 = block.getFieldValue('Number_1');\n  var MOVE_SPEED = block.getFieldValue('MOVE_SPEED');\n  var speed = window.vm.$store.getters['variable/getCustomSpeedData'][MOVE_SPEED] || MOVE_SPEED;\n  MOVE_SPEED = speed;\n  var TOOL_TYPE = block.getFieldValue('TOOL_TYPE');\n let instrName = block.type.split(\"_*\");\n var _res = Location_1 + \",\" + Number_1 + \",\" + MOVE_SPEED + \",\" + TOOL_TYPE;\n _res = (typeof _res).toLowerCase()=='string'?_res.substr(-1)== ','? _res.slice(0,-1):_res:_res;\n  var code = \"ID:\" + block.id + \" \" + instrName[0]+ \" \" + _res + \";\\n\";\n  return code;\n}",
+      "sortedFields": [
+        {
+          "type": "shown",
+          "fieldName": "Location_1"
+        },
+        {
+          "type": "shown",
+          "fieldName": "Number_1"
+        },
+        {
+          "type": "shown",
+          "fieldName": "MOVE_SPEED"
+        },
+        {
+          "type": "shown",
+          "fieldName": "TOOL_TYPE"
+        }
+      ],
+      "inputBCArray": [
+        {
+          "text": "Grip part at ",
+          "type": 0,
+          "label": "field_static"
+        },
+        {
+          "text": "Location_1",
+          "type": 1,
+          "label": "field_location"
+        },
+        {
+          "text": " PrePosition ",
+          "type": 0,
+          "label": "field_static"
+        },
+        {
+          "text": "Number_1",
+          "type": 1,
+          "label": "field_number"
+        },
+        {
+          "text": " Speed ",
+          "type": 0,
+          "label": "field_static"
+        },
+        {
+          "text": "MOVE_SPEED",
+          "type": 1,
+          "label": "field_dropdown_speed"
+        },
+        {
+          "text": " tool  ",
+          "type": 0,
+          "label": "field_static"
+        },
+        {
+          "text": "TOOL_TYPE",
+          "type": 1,
+          "label": "field_dropdown_tool"
+        },
+        {
+          "text": " ",
+          "type": 0,
+          "label": "field_static"
+        }
+      ],
+      "addedFields": [
+        {
+          "text": "Location_1",
+          "label": "field_location",
+          "defaultValue": "somewhere",
+          "bOptional": false
+        },
+        {
+          "text": "Number_1",
+          "label": "field_number",
+          "defaultValue": "150",
+          "bOptional": false
+        },
+        {
+          "text": "MOVE_SPEED",
+          "label": "field_dropdown_speed",
+          "defaultValue": "speed",
+          "bOptional": false
+        },
+        {
+          "text": "TOOL_TYPE",
+          "label": "field_dropdown_tool",
+          "defaultValue": "tool",
+          "bOptional": false
+        }
+      ],
+      "hasOptionalBlock": false,
+      "defaultLang": "de",
+      "allBCofLangs": {}
+    },
+    {
+      "blockType": "Place_*2",
+      "instructionName": "Place",
+      "blockDefinition": {
+        "initJson": {
+          "type": "Place_*2",
+          "message0": "Place part at  %1  PrePos  %2  Speed  %3  Tool  %4  ",
+          "args0": [
+            {
+              "type": "field_coblox_variable",
+              "name": "Location_1",
+              "varType": "Location"
+            },
+            {
+              "type": "field_number",
+              "name": "Number_1",
+              "value": "150"
+            },
+            {
+              "type": "field_dropdown",
+              "name": "MOVE_SPEED",
+              "varType": "speed",
+              "options": [
+                [
+                  "quickly",
+                  "QUICK"
+                ]
+              ]
+            },
+            {
+              "type": "field_coblox_variable",
+              "name": "TOOL_TYPE",
+              "varType": "ToolData",
+              "options": "tool0"
+            }
+          ],
+          "previousStatement": null,
+          "nextStatement": null,
+          "colour": "#295acc",
+          "tooltip": "Vorpos, bzw. Vorposition bedeutet, dass die Ablegeposition mit einer programmierten Höhe, dem Z-Offset angefahren wird.",
+          "helpUrl": "",
+          "blockinformation": {
+            "description": "Vorpos, bzw. Vorposition bedeutet, dass die Ablegeposition mit einer programmierten Höhe, dem Z-Offset angefahren wird.",
+            "webappname": "",
+            "additionalinformation": ""
+          },
+          "bindIf": false,
+          "expandOptParams": false
+        },
+        "selectedDPItem": {
+          "MOVE_SPEED": "QUICK",
+          "TOOL_TYPE": "tool0"
+        }
+      },
+      "optBlockDefinition": {},
+      "blockGenerator": "function(block) {\n  var Location_1 = block.getFieldValue('Location_1');\n  var Number_1 = block.getFieldValue('Number_1');\n  var MOVE_SPEED = block.getFieldValue('MOVE_SPEED');\n  var speed = window.vm.$store.getters['variable/getCustomSpeedData'][MOVE_SPEED] || MOVE_SPEED;\n  MOVE_SPEED = speed;\n  var TOOL_TYPE = block.getFieldValue('TOOL_TYPE');\n let instrName = block.type.split(\"_*\");\n var _res = Location_1 + \",\" + Number_1 + \",\" + MOVE_SPEED + \",\" + TOOL_TYPE;\n _res = (typeof _res).toLowerCase()=='string'?_res.substr(-1)== ','? _res.slice(0,-1):_res:_res;\n  var code = \"ID:\" + block.id + \" \" + instrName[0]+ \" \" + _res + \";\\n\";\n  return code;\n}",
+      "sortedFields": [
+        {
+          "type": "shown",
+          "fieldName": "Location_1"
+        },
+        {
+          "type": "shown",
+          "fieldName": "Number_1"
+        },
+        {
+          "type": "shown",
+          "fieldName": "MOVE_SPEED"
+        },
+        {
+          "type": "shown",
+          "fieldName": "TOOL_TYPE"
+        }
+      ],
+      "inputBCArray": [
+        {
+          "text": "Place part at ",
+          "type": 0,
+          "label": "field_static"
+        },
+        {
+          "text": "Location_1",
+          "type": 1,
+          "label": "field_location"
+        },
+        {
+          "text": " PrePos ",
+          "type": 0,
+          "label": "field_static"
+        },
+        {
+          "text": "Number_1",
+          "type": 1,
+          "label": "field_number"
+        },
+        {
+          "text": " Speed ",
+          "type": 0,
+          "label": "field_static"
+        },
+        {
+          "text": "MOVE_SPEED",
+          "type": 1,
+          "label": "field_dropdown_speed"
+        },
+        {
+          "text": " Tool ",
+          "type": 0,
+          "label": "field_static"
+        },
+        {
+          "text": "TOOL_TYPE",
+          "type": 1,
+          "label": "field_dropdown_tool"
+        },
+        {
+          "text": " ",
+          "type": 0,
+          "label": "field_static"
+        }
+      ],
+      "addedFields": [
+        {
+          "text": "Location_1",
+          "label": "field_location",
+          "defaultValue": "somewhere",
+          "bOptional": false
+        },
+        {
+          "text": "Number_1",
+          "label": "field_number",
+          "defaultValue": "150",
+          "bOptional": false
+        },
+        {
+          "text": "MOVE_SPEED",
+          "label": "field_dropdown_speed",
+          "defaultValue": "speed",
+          "bOptional": false
+        },
+        {
+          "text": "TOOL_TYPE",
+          "label": "field_dropdown_tool",
+          "defaultValue": "tool",
+          "bOptional": false
+        }
+      ],
+      "hasOptionalBlock": false,
+      "defaultLang": "de",
+      "allBCofLangs": {}
+    },
+    {
+      "blockType": "StationPrePos_*2",
+      "instructionName": "StationPrePos",
+      "blockDefinition": {
+        "initJson": {
+          "type": "StationPrePos_*2",
+          "message0": "Move to StationPrePos  %1   with Speed  %2  ",
+          "args0": [
+            {
+              "type": "field_coblox_variable",
+              "name": "Location_1",
+              "varType": "Location"
+            },
+            {
+              "type": "field_dropdown",
+              "name": "MOVE_SPEED",
+              "varType": "speed",
+              "options": [
+                [
+                  "quickly",
+                  "QUICK"
+                ]
+              ]
+            }
+          ],
+          "previousStatement": null,
+          "nextStatement": null,
+          "colour": "#295acc",
+          "tooltip": "",
+          "helpUrl": "",
+          "blockinformation": {
+            "description": "",
+            "webappname": "",
+            "additionalinformation": ""
+          },
+          "bindIf": false,
+          "expandOptParams": false
+        },
+        "selectedDPItem": {
+          "MOVE_SPEED": "QUICK"
+        }
+      },
+      "optBlockDefinition": {},
+      "blockGenerator": "function(block) {\n  var Location_1 = block.getFieldValue('Location_1');\n  var MOVE_SPEED = block.getFieldValue('MOVE_SPEED');\n  var speed = window.vm.$store.getters['variable/getCustomSpeedData'][MOVE_SPEED] || MOVE_SPEED;\n  MOVE_SPEED = speed;\n let instrName = block.type.split(\"_*\");\n var _res = Location_1 + \",\" + MOVE_SPEED;\n _res = (typeof _res).toLowerCase()=='string'?_res.substr(-1)== ','? _res.slice(0,-1):_res:_res;\n  var code = \"ID:\" + block.id + \" \" + instrName[0]+ \" \" + _res + \";\\n\";\n  return code;\n}",
+      "sortedFields": [
+        {
+          "type": "shown",
+          "fieldName": "Location_1"
+        },
+        {
+          "type": "shown",
+          "fieldName": "MOVE_SPEED"
+        }
+      ],
+      "inputBCArray": [
+        {
+          "text": "Move to StationPrePos ",
+          "type": 0,
+          "label": "field_static"
+        },
+        {
+          "text": "Location_1",
+          "type": 1,
+          "label": "field_location"
+        },
+        {
+          "text": "  with Speed ",
+          "type": 0,
+          "label": "field_static"
+        },
+        {
+          "text": "MOVE_SPEED",
+          "type": 1,
+          "label": "field_dropdown_speed"
+        },
+        {
+          "text": " ",
+          "type": 0,
+          "label": "field_static"
+        }
+      ],
+      "addedFields": [
+        {
+          "text": "Location_1",
+          "label": "field_location",
+          "defaultValue": "somewhere",
+          "bOptional": false
+        },
+        {
+          "text": "MOVE_SPEED",
+          "label": "field_dropdown_speed",
+          "defaultValue": "speed",
+          "bOptional": false
+        }
+      ],
+      "hasOptionalBlock": false,
+      "defaultLang": "de",
+      "allBCofLangs": {}
+    }
+  ],
+  "version": "1.5.1"
+}
