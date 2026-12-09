@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 import compas_rrc as rrc
+from compas.geometry import Vector
 
 
 def pick_up_stick(abb, speed=None, *, restore_tool=None):
@@ -20,13 +21,14 @@ def pick_up_stick(abb, speed=None, *, restore_tool=None):
         if kind == "joint":
             if (len(step["joints"]) != 6 or
                     step["external_axes"] != [9e9] * 6 or
-                    step["zone"] != "fine" or
+                    
                     step["tool"] != "t_MAS_testpoint"):
                 raise ValueError(f"Unsupported motion at step {step['number']}")
             commands.append(rrc.MoveToJoints(
                 step["joints"], step["external_axes"],
                 step["speed"] if speed is None else speed,
-                rrc.Zone.FINE, feedback_level=rrc.FeedbackLevel.DONE
+                getattr(rrc.Zone, step["zone"].upper()),
+                feedback_level=rrc.FeedbackLevel.DONE
             ))
         elif kind == "do":
             commands.append(rrc.SetDigital(step["signal"], step["value"]))
@@ -38,7 +40,32 @@ def pick_up_stick(abb, speed=None, *, restore_tool=None):
     abb.send_and_wait(rrc.SetTool("t_MAS_testpoint"))
     for step, command in zip(steps, commands):
         print(f"Pickup step {step['number']}: {step['type']}", flush=True)
-        abb.send_and_wait(command)
+        if step["type"] == "joint" and step["zone"] != "fine":
+            abb.send(command)
+        else:
+            abb.send_and_wait(command)
+
+    if restore_tool is not None:
+        abb.send_and_wait(rrc.SetTool(restore_tool))
+
+
+def put_stick(abb, frame, speed=50, safe_height=100.0, *, restore_tool=None):
+    """Place the held stick at `frame` and open the gripper.
+
+    Moves above the frame, goes straight down, opens the gripper (doUnitC141Out1 = 1), goes straight up.
+    restore_tool optionally reselects the tool for subsequent frame moves.
+    """
+    above = frame.translated(Vector(0, 0, safe_height))  # same as SandOperation.above()
+
+    abb.send_and_wait(rrc.SetTool("t_MAS_Sticks"))
+    abb.send_and_wait(rrc.SetWorkObject("ob_MAS_sandbox"))
+
+    abb.send_and_wait(rrc.MoveToFrame(above, speed, rrc.Zone.FINE, rrc.Motion.JOINT))
+    abb.send_and_wait(rrc.MoveToFrame(frame, speed, rrc.Zone.FINE, rrc.Motion.LINEAR))
+    abb.send_and_wait(rrc.WaitTime(0.5))
+    abb.send_and_wait(rrc.SetDigital("doUnitC141Out1", 1))
+    abb.send_and_wait(rrc.WaitTime(0.5))
+    abb.send_and_wait(rrc.MoveToFrame(above, speed, rrc.Zone.FINE, rrc.Motion.LINEAR))
 
     if restore_tool is not None:
         abb.send_and_wait(rrc.SetTool(restore_tool))

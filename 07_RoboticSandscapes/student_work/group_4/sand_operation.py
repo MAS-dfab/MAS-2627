@@ -84,18 +84,20 @@ class Zen(SandOperation):
 class Compaction(SandOperation):
     """Presses the flat head of the shovel straight down into the sand and lifts it out again."""
 
-    def __init__(self, frame, depth=20.0, **kwargs):
+    def __init__(self, frame, depth=0, rotation = 0, **kwargs):
         super().__init__(frame, **kwargs)
         self.depth = depth  # mm, how far the head presses below the frame
+        self.rotation = rotation  # degrees, how far the tool rotates around the frame z-axis
 
     def params(self):
-        return {"depth": self.depth}
+        return {"depth": self.depth, "rotation": self.rotation}
 
     def get_frames(self):
-        press_frame = self.frame.translated(self.frame.zaxis * self.depth)
-        press_frame = press_frame.rotated(math.radians(-30), press_frame.xaxis, press_frame.point)  # tilt a little to compact more sand
-        drag_frame = press_frame.translated(self.frame.xaxis * 10.0)  # drag a little along the frame x-axis to compact more sand
-        return [self.above(self.frame), press_frame, drag_frame, self.above(self.frame)]
+        rotated_frame = self.frame.rotated(math.radians(self.rotation), self.frame.zaxis, self.frame.point)
+        press_frame = rotated_frame.translated(rotated_frame.zaxis * self.depth)
+        # press_frame = press_frame.rotated(math.radians(30), press_frame.yaxis, press_frame.point)  # tilt a little to compact more sand
+        # drag_frame = press_frame.translated(self.frame.xaxis * 10.0)  # drag a little along the frame x-axis to compact more sand
+        return [self.above(rotated_frame), press_frame, self.above(rotated_frame)]
 
 
 class Excavation(SandOperation):
