@@ -137,7 +137,7 @@ def defaults():
                 nx=3, ny=3, yaw=0., mount_yaw=90., edge_clearance=8.,
                 start_z=10., min_z=-60., contact_force=5., probe_speed=4.,
                 probe_timeout=35., probe_force_cap=15., sweep_force_cap=25.,
-                spacing=20., axis=0, sweep_speed=20., entry_speed=3., level_offset=0.,
+                spacing=20., axis=0, sweep_speed=20., entry_speed=3., redistribute_extra=1., level_offset=0.,
                 max_cut=3., clearance=30., approach_speed=25., accel=50.,
                 tolerance=2., verify_extra=1,plan_mode=0,finish_mode=0,preview_source=0,report_box_z=1)
 
@@ -185,6 +185,8 @@ def validated_settings(settings):
         raise ValueError('Timeout <= 120 s, acceleration <= 150 mm/s2, extra checks on/off.')
     if s['clearance'] < 10 or abs(s['level_offset']) > 15 or s['sweep_force_cap'] > 50:
         raise ValueError('Clearance >= 10 mm, level offset within +/-15 mm, force cap <= 50 N.')
+    if not 0 <= s['redistribute_extra'] <= 3:
+        raise ValueError('Redistribute extra bite must be 0..3 mm.')
     import ipaddress
     ipaddress.ip_address(str(s['robot_ip']))
     return s
@@ -376,6 +378,30 @@ def serpentine_path(allowed,axis,level,spacing,reverse=False):
     return path,pitch
 
 
+def redistribution_ramp(points,entry_z,cut_z):
+    """Enter while translating along the existing safe route, not by a plunge.
+
+    Both heights are inferred from the original Survey; this is an open-loop
+    toolpath. A force cap still aborts if changed sand resists the planned path.
+    """
+    lengths=[math.dist(a[:2],b[:2]) for a,b in zip(points,points[1:])]
+    total=sum(lengths)
+    if total<5:raise ValueError('Redistribution route is too short for a ramp.')
+    ramp=min(total*.65,max(30.,4.*max(0,entry_z-cut_z)))
+    result=[points[0][:2]+[entry_z]];distance=0.;end_index=None
+    for a,b,length in zip(points,points[1:],lengths):
+        if length<1e-7:continue
+        if distance < ramp <= distance+length:
+            t=(ramp-distance)/length
+            result.append([a[k]+(b[k]-a[k])*t for k in range(2)]+[cut_z]);end_index=len(result)-1
+        distance+=length
+        z=entry_z+(cut_z-entry_z)*min(1.,distance/ramp)
+        point=b[:2]+[z]
+        if math.dist(result[-1],point)>1e-7:result.append(point)
+    if end_index is None:raise ValueError('Cannot construct redistribution ramp.')
+    return result,end_index,ramp
+
+
 def plan_flatten_phases(s,work,allowed,probe,results,target,pitch,clearance):
     highest=max(p['local_xyz'][2] for p in results['points'])
     stages=max(1,int(math.ceil(max(0,highest-target)/s['max_cut'])))
@@ -419,7 +445,18 @@ def plan_flatten_phases(s,work,allowed,probe,results,target,pitch,clearance):
                 ordered.append(closest);remaining.remove(closest)
             points=[planned[p['index']]+[level] for p in ordered]+[planned[sink_index]+[level]]
             if sum(math.dist(a,b) for a,b in zip(points,points[1:]))<5:continue
-            add('redistribute',level,points,source_index=ordered[0]['index'],source_indices=[p['index'] for p in ordered],sink_index=sink_index)
+            # Extra bite lowers only redistribution, never the finishing target.
+            # The original Survey sets the entry estimate; no contact probe runs here.
+            cut_level=max(target,level-s['redistribute_extra'])
+            surface=ordered[0]['local_xyz'][2]
+            entry_z=max(cut_level,surface+2.)
+            route,ramp_end,ramp_length=redistribution_ramp(points,entry_z,cut_level)
+            add('redistribute',cut_level,route,source_index=ordered[0]['index'],
+                source_indices=[p['index'] for p in ordered],sink_index=sink_index,
+                nominal_level=level,survey_entry_height=surface,entry_height=entry_z,
+                extra_bite=s['redistribute_extra'],ramp_end_index=ramp_end,
+                ramp_length_mm=ramp_length,
+                ramp_speed=min(s['sweep_speed'],s['entry_speed']*math.hypot(ramp_length,entry_z-cut_level)/max(.001,entry_z-cut_level)))
             if len(phases)>64:raise ValueError('Too many redistribution routes. Increase Pass depth or reduce the survey grid.')
     # Start the finishing pass from the higher sampled side where possible.
     axis=s['axis'];mid=(allowed[axis*2]+allowed[axis*2+1])/2
@@ -439,7 +476,7 @@ def tool_preview_transform(frame,tcp,mount_yaw):
 
 def continuation_key(settings):
     # Speed, display and preview choices do not alter the target geometry.
-    fields=('level_offset','max_cut','axis','spacing','finish_mode')
+    fields=('level_offset','max_cut','redistribute_extra','axis','spacing','finish_mode')
     return digest({k:settings[k] for k in fields})
 
 
@@ -466,7 +503,7 @@ def check_material_action(action,job,results):
         if action!='flatten' or not redistribution_complete(results,job['settings']):
             raise ValueError('This Survey has already been used or the operation was interrupted. Run Survey again.')
     if not action_phases(job,action):
-        raise ValueError('No redistribution routes are needed at this target. Use Flatten + Verify directly.')
+        raise ValueError('No redistribution routes are needed at this target. Use Flatten, then Verify separately directly.')
 
 
 def make_job(settings, model, results=None,plan_sweep=True):
@@ -515,7 +552,7 @@ def make_job(settings, model, results=None,plan_sweep=True):
         job['sweep'] = dict(source_id=results['id'], source_token=result_token(results), requested_level=requested,
                             level=level,clearance=clearance,pitch=pitch,phases=phases,
                             estimated_seconds=duration,layer_levels=sorted(set(p['level'] for p in phases),reverse=True))
-        job['status_message'] = ('Redistribution complete. Review the finishing path, then Flatten + Verify.' if results.get('used_for_sweep') else 'Survey ready. Choose Redistribute, or go directly to Flatten + Verify.')
+        job['status_message'] = ('Redistribution complete. Review the finishing path, then Flatten, then Verify separately.' if results.get('used_for_sweep') else 'Survey ready. Choose Redistribute, or go directly to Flatten, then Verify separately.')
     elif stats and results.get('used_for_sweep'):
         job['status_message'] = 'Survey already used, interrupted, or target geometry changed after redistribution. Run Survey again.'
     elif stats and results.get('simulated'):
@@ -654,11 +691,10 @@ def final_report_text(plan,records):
     return text
 
 
-def run_final_verification(client,urc,job,path,progress=None):
+def run_final_verification(client,urc,job,path,progress=None,resume=False):
     original=read_json(result_path(path));check_job=copy.deepcopy(job);check_job['probe']=final_samples(job)
-    meta=dict(kind='final_five',source_survey_id=original['id'],source_sweep_id=original.get('used_for_sweep'),
-              target_level=job['sweep']['level'],robot_coordinate_system='robot_base',units='mm')
-    report=run_measurement(client,urc,check_job,path,progress=progress,phase='final_five',metadata=meta)
+    meta=verification_metadata(job,original)
+    report=run_measurement(client,urc,check_job,path,progress=progress,phase='final_five',metadata=meta,resume=resume)
     for p in report['points']:
         if p['status']=='ok':
             expected=local_to_world(as_frame(job['work']),p['local_xyz'][:2]+[job['sweep']['level']])
@@ -905,13 +941,13 @@ def guarded_path(client,urc,phase,s):
         frame=as_frame(value)
         last=client.send(command(73,[v/1000 for v in frame.point]+list(frame.axis_angle_vector)+[blend/1000]))
     last.result(timeout=15.)
-    deadline=max(30.,phase['length_mm']/s['sweep_speed']*2+20.)
+    deadline=max(30.,phase['length_mm']/phase.get('speed_mm_s',s['sweep_speed'])*2+20.)
     request=urc.GetFrame();request.code=74
-    request.params=[s['sweep_speed']/1000,s['accel']/1000,s['sweep_force_cap'],deadline]+[0.]*6
+    request.params=[phase.get('speed_mm_s',s['sweep_speed'])/1000,s['accel']/1000,s['sweep_force_cap'],deadline]+[0.]*6
     request.parse_result=lambda values:list(values)
     values=client.send_and_wait(request,timeout=deadline+5.)
     if len(values)!=6 or not all(math.isfinite(float(v)) for v in values):raise RuntimeError('Invalid continuous-path response.')
-    if int(values[0])==-3:raise RuntimeError('Flatten force limit reached. Motion stopped on the controller.')
+    if int(values[0])==-3:raise RuntimeError('Contact path force limit reached. Motion stopped; a new Survey is required after interrupted material work.')
     if int(values[0])!=1:raise RuntimeError('Continuous path stopped or timed out.')
 
 
@@ -1036,7 +1072,7 @@ def archive_result(path, value, label):
         atomic_json(archive,value)
 
 
-def run_measurement(client, urc, job, path, one=False, remeasure=False,progress=None,phase=None,metadata=None):
+def run_measurement(client, urc, job, path, one=False, remeasure=False,progress=None,phase=None,metadata=None,resume=False):
     s, work = job['settings'], as_frame(job['work'])
     old = read_json(path) if Path(path).exists() else None
     if remeasure and (not old or old.get('survey_key') != job['survey_key'] or not old.get('used_for_sweep')):
@@ -1045,19 +1081,27 @@ def run_measurement(client, urc, job, path, one=False, remeasure=False,progress=
         a=job['allowed'];local=[(a[0]+a[1])/2,(a[2]+a[3])/2,s['start_z']]
         selected=[dict(index=1,local_start=local,frame=frame_data(target_frame(work,local,s['yaw'])))]
     else:selected=job['probe']
-    if not one:
+    retained=resume_selection(job,old,selected,metadata) if resume else []
+    if not one and not resume:
         archive_result(path,old,'survey')
     output = dict(schema=SCHEMA,id=uuid.uuid4().hex,created_at=stamp(),survey_key=job['survey_key'],
                   status='in_progress',phase=phase or ('contact_test' if one else ('after' if remeasure else 'before')),
                   points=[],simulated=False)
     output.update(metadata or {})
+    if resume:
+        output=copy.deepcopy(old);output.update(status='in_progress',points=retained,simulated=False,
+            restarted_at=stamp(),restart_count=old.get('restart_count',0)+1)
+        for key in ('error','finished_at','statistics','robot_base_z_mm','meets_tolerance'):output.pop(key,None)
+        output.update(metadata or {})
     if remeasure:
         output['before_statistics'] = old.get('statistics')
         output['before_points']=copy.deepcopy(old.get('points',[]))
     atomic_json(path,output)
     try:
         enter_clearance(client,urc,job,s['start_z'])
+        completed={p['index'] for p in output['points']}
         for sample in selected:
+            if sample['index'] in completed:continue
             if progress:progress('Start check: center contact' if one else 'Contact survey {} / {}'.format(sample['index'],len(job['probe'])),
                                  point=sample['index'],total=1 if one else len(job['probe']))
             print('MEASURE point {} / {} at local XY {}'.format(sample['index'],len(job['probe']),sample['local_start'][:2]),flush=True)
@@ -1090,11 +1134,11 @@ def run_measurement(client, urc, job, path, one=False, remeasure=False,progress=
                      elapsed_s=time.monotonic()-before,baseline_noise=statistics.pstdev(baseline))
             if sample.get('label'):row['label']=sample['label']
             row['robot_z_mm']=point[2] if status=='ok' else None
-            output['points'].append(row);atomic_json(path,output)
+            output['points'].append(row);output['points'].sort(key=lambda p:p['index']);atomic_json(path,output)
             print('  {}: local Z {:.2f} mm, normal force {:.2f} N'.format(status,local[2],row['normal_force']),flush=True)
             if status in ('force_limit','lateral_drift','invalid'):
                 raise RuntimeError('Probe stopped: '+status)
-        output['status']='test_complete' if one else ('complete' if all(p['status']=='ok' for p in output['points']) else 'incomplete')
+        output['status']='test_complete' if one else ('complete' if len(output['points'])==len(selected) and all(p['status']=='ok' for p in output['points']) else 'incomplete')
         if output['status']=='complete':
             output['statistics']=measurement_stats(output,job['survey_key'])[0]
         output['finished_at']=stamp();atomic_json(path,output)
@@ -1108,13 +1152,25 @@ def run_measurement(client, urc, job, path, one=False, remeasure=False,progress=
         raise
 
 
+def guarded_redistribution(client,urc,phase,s):
+    split=phase['ramp_end_index']
+    for first,last,speed in ((0,split,phase['ramp_speed']),(split,len(phase['frames'])-1,s['sweep_speed'])):
+        if first==last:continue
+        piece=copy.deepcopy(phase)
+        piece['frames']=phase['frames'][first:last+1]
+        piece['blends']=phase['blends'][first:last+1];piece['blends'][0]=piece['blends'][-1]=0.
+        piece['length_mm']=sum(math.dist(a[0],b[0]) for a,b in zip(piece['frames'],piece['frames'][1:]))
+        piece['speed_mm_s']=speed
+        guarded_path(client,urc,piece,s)
+
+
 def run_sweep(client,urc,job,results,path,progress=None,action='flatten'):
     s=job['settings'];sweep=job['sweep']
     check_material_action(action,job,results)
     phases=action_phases(job,action)
     report=dict(id=uuid.uuid4().hex,action=action,created_at=stamp(),source_id=results['id'],
                 source_token=result_token(results),continuation_key=continuation_key(s),
-                status='in_progress',phases_done=0,total_phases=len(phases),
+                survey_key=job['survey_key'],status='in_progress',phases_done=0,total_phases=len(phases),
                 requested_level=sweep['requested_level'],applied_level=sweep['level'],
                 layer_levels=sorted(set(p['level'] for p in phases),reverse=True))
     report_path=Path(path).with_name('redistribution_report.json' if action=='redistribute' else 'sweep_report.json')
@@ -1138,7 +1194,11 @@ def run_sweep(client,urc,job,results,path,progress=None,action='flatten'):
             if progress:progress('Slow vertical entry | {:.1f} mm/s'.format(s['entry_speed']),movement='vertical_entry')
             guarded_line(client,urc,as_frame(phase['frames'][0]),s,speed=s['entry_speed'],label='Vertical entry')
             if progress:progress(message+' | sweep {:.1f} mm/s'.format(s['sweep_speed']),movement='horizontal_sweep')
-            guarded_path(client,urc,phase,s)
+            if phase['kind']=='redistribute':
+                if progress:progress('Survey-based moving entry ramp; no probing',movement='moving_entry_ramp')
+                guarded_redistribution(client,urc,phase,s)
+            else:
+                guarded_path(client,urc,phase,s)
             if progress:progress('Retracting to clearance',movement='retract')
             guarded_line(client,urc,as_frame(phase['exit']),s,speed=s['approach_speed'],label='Retract')
             report['phases_done']=index+1;atomic_json(report_path,report)
@@ -1199,7 +1259,8 @@ def safe_read(path):
 def read_records(directory):
     folder=data_directory(directory)
     return dict(start=safe_read(folder/'start_test.json'),measurements=safe_read(folder/'height_measurements.json'),
-                final=safe_read(folder/'final_verification.json'),session=poll_session(directory))
+                final=safe_read(folder/'final_verification.json'),sweep=safe_read(folder/'sweep_report.json'),
+                session=poll_session(directory))
 
 
 def readiness(job,records):
@@ -1208,15 +1269,73 @@ def readiness(job,records):
                            len(report.get('points',[]))==1 and report['points'][0]['status']=='ok'))
 
 
+def verification_job(job,records):
+    survey=records.get('measurements') or {};report=records.get('sweep') or {}
+    if survey.get('survey_key')!=job['survey_key'] or survey.get('simulated'):
+        raise ValueError('Verify requires the same physical Survey and calibration.')
+    if not (report.get('action')=='flatten' and report.get('status')=='complete'
+            and report.get('source_id')==survey.get('id') and report.get('id')==survey.get('used_for_sweep')):
+        raise ValueError('Complete Flatten before running the final five-point Verify.')
+    result=copy.deepcopy(job)
+    result['sweep']=dict(level=report['applied_level'],source_id=survey['id'],source_token=result_token(survey))
+    return result
+
+
+def resume_selection(job,old,selected,metadata=None):
+    if not old or old.get('schema')!=SCHEMA or old.get('survey_key')!=job['survey_key']:
+        raise ValueError('Restart requires unchanged TCP, calibration, grid and probe settings. Use Survey to start afresh.')
+    if old.get('simulated') or old.get('used_for_sweep'):
+        raise ValueError('Cannot restart measurements already used for material work. Run a new Survey.')
+    if old.get('status') in ('complete','test_complete'):
+        raise ValueError('These measurements are already complete; no points remain.')
+    if metadata:
+        for key in ('kind','source_survey_id','source_sweep_id','target_level'):
+            if old.get(key)!=metadata.get(key):raise ValueError('Final-check source changed. Run Verify afresh.')
+    planned={p['index']:p for p in selected};seen=set();kept=[];work=as_frame(job['work']);s=job['settings']
+    for point in old.get('points',[]):
+        i=point.get('index')
+        if i not in planned or i in seen:raise ValueError('Saved measurement indices are inconsistent. Run a fresh measurement.')
+        seen.add(i)
+        if point.get('status')!='ok':continue
+        local=vector3(point['local_xyz']);world=vector3(point['world_xyz']);force=float(point['normal_force'])
+        if not (math.dist(local,world_to_local(work,world))<=.01 and math.dist(local[:2],planned[i]['local_start'][:2])<=1.
+                and s['min_z']-.5<=local[2]<=s['start_z']+.5 and math.isfinite(force)
+                and s['contact_force']<=force<=s['probe_force_cap']):
+            raise ValueError('A saved contact is inconsistent with the measurement settings.')
+        if planned[i].get('label') and point.get('label')!=planned[i]['label']:
+            raise ValueError('Final-check corner labels changed.')
+        kept.append(copy.deepcopy(point))
+    if len(kept)==len(selected):raise ValueError('All contacts have already been saved; no points remain.')
+    return sorted(kept,key=lambda p:p['index'])
+
+
+def verification_metadata(job,original):
+    return dict(kind='final_five',source_survey_id=original['id'],source_sweep_id=original.get('used_for_sweep'),
+                target_level=job['sweep']['level'],robot_coordinate_system='robot_base',units='mm')
+
+
+def restart_action(job,records,state):
+    action=state.get('action')
+    if action=='survey':
+        resume_selection(job,records.get('measurements'),job['probe'])
+    elif action=='verify':
+        chosen=verification_job(job,records)
+        resume_selection(chosen,records.get('final'),final_samples(chosen),verification_metadata(chosen,records['measurements']))
+    else:
+        raise ValueError('Restart continues incomplete Survey or Verify points. After interrupted redistribution/flattening, run a new Survey.')
+    return action
+
+
 def require_action(action,job,records):
     if job.get('preview_only'):raise ValueError('EXAMPLE PREVIEW ONLY: this job cannot control the robot.')
     if action=='start':return
-    if action not in ('survey','redistribute','flatten'):raise ValueError('Unknown action.')
+    if action not in ('survey','redistribute','flatten','verify'):raise ValueError('Unknown action.')
     if not readiness(job,records)['start']:raise ValueError('Run Start check with the current tool and probe settings first.')
     if action in ('redistribute','flatten') and job['settings']['preview_source']==1:
         raise ValueError('Example preview is selected. Select Measured preview and review the real path before Redistribute or Flatten.')
     if action in ('redistribute','flatten'):
         check_material_action(action,job,records.get('measurements'))
+    if action=='verify':verification_job(job,records)
 
 
 def process_alive(pid):
@@ -1310,17 +1429,20 @@ def launch_action(directory,job,action,popen=None):
         if state.get('status')=='unavailable':raise ValueError('Wait for status-file access to recover before starting.')
         if state.get('status') in ('starting','running','stopping'):
             raise ValueError('A job is running. Finish or stop it before starting another.')
-        records=read_records(directory);require_action(action,job,records)
+        records=read_records(directory);resume=action=='restart'
+        if resume:action=restart_action(job,records,state)
+        require_action(action,job,records)
         run_id=uuid.uuid4().hex;folder.mkdir(parents=True,exist_ok=True)
         job_path=folder/('job_'+run_id+'.json');write_job(job_path,job)
         log_path=folder/('run_'+run_id+'.log')
         heartbeat(directory,run_id)
         state=dict(id=run_id,status='starting',action=action,message='Preparing job',pid=0,
                    started_epoch=time.time(),created_at=stamp(),log=str(log_path),progress={},
-                   robot_ip=job['settings']['robot_ip'],job_file=str(job_path),plan_key=job['plan_key'])
+                   robot_ip=job['settings']['robot_ip'],job_file=str(job_path),plan_key=job['plan_key'],resume=resume)
         atomic_json(folder/'session.json',state)
         command=[python_executable(directory),str(directory/'flatten_robot.py'),'--gui-worker',action,
                  '--job',str(job_path),'--workspace',str(directory),'--run-id',run_id]
+        if resume:command.append('--resume')
         try:
             with log_path.open('w',encoding='utf-8') as log:
                 handle=popen(command,cwd=str(directory),stdout=log,stderr=subprocess.STDOUT,
@@ -1401,7 +1523,8 @@ def add_verification(client,urc,job,path,progress=None):
 
 def worker_main(argv):
     parser=argparse.ArgumentParser()
-    parser.add_argument('--gui-worker',required=True,choices=['start','survey','redistribute','flatten'])
+    parser.add_argument('--gui-worker',required=True,choices=['start','survey','redistribute','flatten','verify'])
+    parser.add_argument('--resume',action='store_true')
     parser.add_argument('--job',required=True);parser.add_argument('--workspace',required=True);parser.add_argument('--run-id',required=True)
     args=parser.parse_args(argv);directory=Path(args.workspace);folder=data_directory(directory)
     state_path=folder/'session.json';stop_event=threading.Event();finish_watch=threading.Event();state_lock=threading.RLock()
@@ -1419,6 +1542,8 @@ def worker_main(argv):
         job,results=load_valid_job(args.job,require_sweep=args.gui_worker in ('redistribute','flatten'))
         with RobotMutex(job['settings']['robot_ip']):
             records=read_records(directory);require_action(args.gui_worker,job,records)
+            if args.gui_worker=='verify':job=verification_job(job,records)
+            if args.resume:restart_action(job,records,dict(action=args.gui_worker))
             def watch():
                 last_heartbeat=time.time()
                 while not finish_watch.wait(.15):
@@ -1465,16 +1590,16 @@ def worker_main(argv):
                 answer=run_measurement(client,urc,job,folder/'start_test.json',one=True,progress=report)
                 if not all(p['status']=='ok' for p in answer['points']):raise RuntimeError('No contact detected. Check Start height and Lower limit.')
             elif args.gui_worker=='survey':
-                answer=run_measurement(client,urc,job,path,progress=report)
-                if answer['status']!='complete':raise RuntimeError('Some samples did not contact. Review the red points.')
+                answer=run_measurement(client,urc,job,path,progress=report,resume=args.resume)
+                if answer['status']!='complete':raise RuntimeError('Some points are incomplete. Review the cause, then press Restart to retry missing contacts.')
+            elif args.gui_worker=='verify':
+                report('Checking four safe-area corners and the center.',phase='final_five')
+                after=run_final_verification(client,urc,job,folder/'final_verification.json',progress=report,resume=args.resume)
+                if after['status']!='complete':raise RuntimeError('Final verification is incomplete. Press Restart to retry missing points.')
             else:
                 run_sweep(client,urc,job,results,path,progress=report,action=args.gui_worker)
-                if args.gui_worker=='flatten':
-                    report('Flatten complete. Checking four safe-area corners and the center.',phase='final_five')
-                    after=run_final_verification(client,urc,job,folder/'final_verification.json',progress=report)
-                    if after['status']!='complete':raise RuntimeError('Final five-point verification is incomplete. Review FINAL ROBOT Z.')
-                else:
-                    report('Redistribution complete. Review the finishing preview, then press Flatten + Verify.')
+                report('Flatten complete. Press Verify for the final five-point measurement.' if args.gui_worker=='flatten'
+                       else 'Redistribution complete. Review the finishing preview, then press Flatten.')
             finish_watch.set();watcher.join(timeout=1.)
             client.close(timeout=5.);connected=False
             state['status']='complete';report('Complete. Results refresh automatically.')
@@ -1508,6 +1633,7 @@ def main(argv=None):
 
 def debug_cli(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--resume',action='store_true')
     parser.add_argument('--job',required=True);parser.add_argument('--check',action='store_true')
     args=parser.parse_args(argv);job,results=load_valid_job(args.job)
     print_check(job,results);return 0
