@@ -158,6 +158,7 @@ python MY/send_to_robot_abb_test.py
 | Socket closed, with no move running | Usually Stop, Manual or PP to Main was pressed | Start RRC again. If needed: `docker restart abb-driver` |
 | `No module named compas_rrc` | Wrong Python | Use the `mas26_t1` environment |
 | `no force readings` | The robot stopped the force job | Event log: `GetForce failed ERRNO` |
+| Real robot: all four tasks at `RRC Main`, never `RRC-Connected` (10 Dec, PoWa) | Docker down or `abb-driver` gave up; wrong `robot_ip` or no `up -d` after editing; network (port, laptop not in 192.168.125.x, VPN); `b_RRC_AutoIPAddress` TRUE on the real robot; a task not really running or `T_ROB1` waiting in the speed control START routine (scanner zone); another client connected | Full table and check order: `MY/conversations/Handover.md` 4.1 |
 
 ### Disconnecting
 1. Make sure no move is running.
@@ -240,6 +241,8 @@ The comment lines in the module do not affect the robot. Keep them, they help pe
 ---
 
 # PART B: Where the project stands
+
+> **Newer state (9-10 December): read `MY/conversations/Handover.md` first.** Project moved to the ABB PoWa CRB 1920; stamping with three heads ran on the real PoWa on 9 Dec (`out_stamps_3.json`); open items in its section 6. From 10 Dec the owner works on the back end (sender, settings, tests, `src/sand_operation_abb.py`) and leaves `sand_design_stamping.gh` alone until announced. The B0 below is the 7 December state.
 
 ## B0. Pick up here (end of sessions 5-6, 7 December 2026)
 

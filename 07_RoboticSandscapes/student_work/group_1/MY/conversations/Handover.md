@@ -1,7 +1,7 @@
 # Handover / 인수인계 — Group 1, Robotic Sandscapes: stamping on the ABB PoWa CRB 1920
 
-State: 9 December 2026, evening, after commit `936e912` and the **first real stamping run** (64 stamps, three heads, 15:11). Paths start from `07_RoboticSandscapes/student_work/group_1/`.
-기준: 2026년 12월 9일 저녁, 커밋 `936e912`와 **첫 실제 스탬핑 실행**(스탬프 64개, 헤드 3개, 15:11) 이후. 모든 경로는 `07_RoboticSandscapes/student_work/group_1/` 기준입니다.
+State: 9 December 2026, evening, after commit `936e912` and the **first real stamping run** (64 stamps, three heads, 15:11); 10 December: RRC troubleshooting (4.1) and who works on what (section 1) added. Paths start from `07_RoboticSandscapes/student_work/group_1/`.
+기준: 2026년 12월 9일 저녁, 커밋 `936e912`와 **첫 실제 스탬핑 실행**(스탬프 64개, 헤드 3개, 15:11) 이후; 12월 10일: RRC 문제 해결(4.1)과 역할 분담(1장) 추가. 모든 경로는 `07_RoboticSandscapes/student_work/group_1/` 기준입니다.
 
 This file is for teammates who **use** the files: design a stamp pattern, export it, and run it on the robot. Background and history: `MY/conversations/progress_debrief.md`; day log: `MY/log/project_log.md`.
 이 파일은 파일을 **사용하는** 팀원을 위한 것입니다: 스탬프 패턴 디자인, 내보내기, 로봇 실행. 배경과 기록: `MY/conversations/progress_debrief.md`; 일별 기록: `MY/log/project_log.md`.
@@ -33,12 +33,14 @@ Tested (**Fake robot**, a copy with only that line removed): `out_stamps_3.json`
 - **Main files:** `sand_design_stamping.gh` (design), `send_to_robot_abb.py` (the one sender, also for head changes), `data/settings.json` (robot numbers), `src/sand_operation_abb.py` (motion library), heads in `tools/single/`.
 - **The robot numbers are RobotStudio's.** The box frame and `t_Stamp` in `settings.json` and on the real controller come from the RobotStudio station. A corner check on the real PoWa has not been done (the user accepted this risk). The first real run went well, but **do the open items in section 6A before relying on positions to the millimetre.**
 - Carving is paused. The carving file is kept as a backup in `MY/sand_design.gh`.
+- **Who works on what (from 10 Dec):** the file owner does **not** touch `sand_design_stamping.gh` until they announce it. They work on the **back end**: everything after the GH has written the JSON (`send_to_robot_abb.py`, `data/settings.json`, `tests/`) and the motion library `src/sand_operation_abb.py`. Note: the GH components also load `src/sand_operation_abb.py`, so library changes reach the GH at its next solve. Keep class names, `params` and `to_dict` / `from_dict` compatible, and test every library change on an existing export (`out_stamps_3.json`) with the fake robot.
 
 **KO.**
 - **스탬핑 워크플로가 실제 로봇에서 작동합니다.** 12월 9일 전체 작업 `data/out_stamps_3.json`이 PoWa에서 실행되었습니다: 헤드 3개로 Press 스탬프 64개(육각형 6, 마름모 12, 삼각형 46), 툴 교체 자세에서 헤드 교체 2회, 기록된 타깃 320개 모두 작업 파일과 일치(**실제 로봇**).
 - **주요 파일:** `sand_design_stamping.gh`(디자인), `send_to_robot_abb.py`(헤드 교체까지 하는 하나뿐인 송신기), `data/settings.json`(로봇 숫자), `src/sand_operation_abb.py`(동작 라이브러리), 헤드는 `tools/single/`.
 - **로봇 숫자는 RobotStudio 값입니다.** `settings.json`과 실제 컨트롤러의 박스 좌표계와 `t_Stamp`는 RobotStudio 스테이션에서 온 값입니다. 실제 PoWa에서 코너 체크는 하지 않았습니다(사용자가 위험을 감수하기로 함). 첫 실제 실행은 잘 되었지만, **밀리미터 단위 위치를 믿기 전에 6A 항목을 끝내세요.**
 - 카빙은 멈춘 상태입니다. 카빙 파일은 백업으로 `MY/sand_design.gh`에 있습니다.
+- **역할 분담(12월 10일부터):** 파일 담당자는 별도로 알리기 전까지 `sand_design_stamping.gh`를 **건드리지 않습니다**. 담당자는 **백엔드**를 작업합니다: GH가 JSON을 만든 이후의 모든 것(`send_to_robot_abb.py`, `data/settings.json`, `tests/`)과 동작 라이브러리 `src/sand_operation_abb.py`. 참고: GH 컴포넌트도 `src/sand_operation_abb.py`를 불러오므로, 라이브러리 변경은 다음 계산 때 GH에도 반영됩니다. 클래스 이름, `params`, `to_dict` / `from_dict` 호환을 유지하고, 라이브러리를 바꿀 때마다 기존 내보내기 파일(`out_stamps_3.json`)로 가짜 로봇 테스트를 하세요.
 
 ---
 
@@ -105,6 +107,24 @@ Always with the instructor's OK and the emergency stop in reach. **Ctrl+C does n
 **RobotStudio instead of the real robot / 실제 로봇 대신 RobotStudio:** `robot_ip` → `host.docker.internal` and `up -d`; in the virtual controller `b_RRC_AutoIPAddress` TRUE and `ISH_b_FunctionalityIsUsed := FALSE` (**virtual only**; on the real PoWa the speed control routine stays on). The sender prints `Target: robotstudio` and names the log `_robotstudio`.
 `robot_ip` → `host.docker.internal` 후 `up -d`; 가상 컨트롤러에서 `b_RRC_AutoIPAddress` TRUE, `ISH_b_FunctionalityIsUsed := FALSE`(**가상에서만**; 실제 PoWa에서는 속도 제어 루틴을 켜 둠). 송신기는 `Target: robotstudio`를 출력하고 로그 이름에 `_robotstudio`를 붙입니다.
 
+### 4.1 RRC stays at "Main", never "RRC-Connected" / RRC가 "Main"에서 멈추고 "RRC-Connected"가 안 될 때
+
+**EN.** `RRC Main` means RRC runs on the controller and waits. `RRC-Connected` appears only when the `abb-driver` Docker container on the laptop reaches the controller on ports 30101 / 30201 (no Python script needed). So the cause is almost always on the laptop / network side, or the address RRC listens on. Nothing below moves the robot.
+**KO.** `RRC Main`은 RRC가 컨트롤러에서 실행 중이며 기다린다는 뜻입니다. `RRC-Connected`는 노트북의 `abb-driver` Docker 컨테이너가 포트 30101 / 30201로 컨트롤러에 연결될 때만 나타납니다(Python 스크립트는 필요 없음). 따라서 원인은 거의 항상 노트북 / 네트워크 쪽이거나 RRC가 듣는 주소입니다. 아래 항목은 로봇을 움직이지 않습니다.
+
+| # | Cause / 원인 | Check / 확인 | Fix / 해결 |
+|---|---|---|---|
+| 1 | Docker not running, or `abb-driver` gave up / exited / Docker가 안 돌거나 `abb-driver`가 포기·종료 | `docker ps` (ros-master, ros-bridge, abb-driver); `docker logs abb-driver` shows `Cannot connect ... 30101` | `docker compose -f docker/docker-compose.yml up -d`; with RRC at Main: `docker restart abb-driver` |
+| 2 | Wrong `robot_ip` (still `host.docker.internal` from RobotStudio), or the file was edited without `up -d` again / 잘못된 `robot_ip` 또는 수정 후 `up -d` 안 함 | `docker inspect abb-driver --format "{{.Config.Cmd}}"` must show `robot_ip:=192.168.125.1` | Fix the active line in `docker/docker-compose.yml` (only one without `#`), `up -d` |
+| 3 | Network: cable not in the service / management port, laptop not in `192.168.125.x`, Wi-Fi / VPN on the same range, firewall / 네트워크: 케이블, 주소, Wi-Fi / VPN, 방화벽 | `ping 192.168.125.1` | Right port, wired only, VPN off |
+| 4 | RRC listens on another address: `b_RRC_AutoIPAddress` left TRUE (e.g. the RobotStudio backup was restored onto the real robot) / RRC가 다른 주소 사용 | Event Log: `Actual IP Address:` must be `192.168.125.1` | Instructor: `T_CTRL` → `RRC_Config_Ctrl`: `b_RRC_AutoIPAddress` FALSE, `st_RRC_IP_AddressMan` `"192.168.125.1"`, PP to Main, Play |
+| 5 | Tasks selected but not running, or `T_ROB1` waiting in the collaborative speed control START routine (someone in the scanner zone) / 태스크가 선택만 되고 실행 안 됨, 또는 스캐너 구역에 사람 | Each of the four tasks shows Running, not Stopped | PP to Main for all four, Auto, motors on, Play; clear the scanner zone |
+| 6 | Another client holds the connection (another laptop's Docker, old containers) / 다른 클라이언트가 연결 중 | Ask who else is connected | `docker compose ... down` there, then restart RRC (PP to Main, Play) |
+| 7 | Not waited long enough: ports open a few seconds after `RRC Main` / 충분히 기다리지 않음 | – | Wait about 30 s before changing anything |
+
+Check order / 확인 순서: Event Log IP → `ping` → `docker ps` → `docker inspect` → `docker logs abb-driver` → `docker restart abb-driver`. More: guide A3-A5 and A8 (written for the GoFa; the address and ports are the same on the PoWa). Not tested here; collected from the compose file, the guide and earlier sessions.
+더 보기: 가이드 A3-A5, A8(GoFa 기준이지만 주소와 포트는 PoWa에서도 같음). 여기서 테스트하지 않음; compose 파일, 가이드, 이전 세션에서 정리.
+
 ---
 
 ## 5. Current numbers / 현재 값
@@ -159,7 +179,7 @@ Always with the instructor's OK and the emergency stop in reach. **Ctrl+C does n
 | C5 | `CLAUDE.md` and `AGENTS.md` name `sand_design.gh` as the GH file: change to `sand_design_stamping.gh` (carving backup: `MY/sand_design.gh`). / AI 규칙 파일의 GH 이름 갱신. |
 | C6 | `abb_robot_guide_and_progress.md`: B0 still at 7 Dec, Part A still describes the GoFa (address, "tool down" pose, A9 `wobj0` numbers). Update for the PoWa. / 가이드 PoWa용 갱신. |
 | C7 | `.gitignore`: 32 backup files are tracked (12 new today). Add `*.3dmbak`, `*.satbak`, `*.stpbak`, `*.rhl` and `git rm --cached` them. / 백업 파일 git 제외. |
-| C8 | GH canvas tidy-up (step 6f: group numbering and layout); check the `TEAM HANDOFF` panel text still fits the one-sender workflow. / GH 정리. |
+| C8 | GH canvas tidy-up (step 6f: group numbering and layout); check the `TEAM HANDOFF` panel text still fits the one-sender workflow. **On hold:** the owner does not touch the GH file until they announce it (section 1). / GH 정리. **보류:** 담당자가 알릴 때까지 GH 파일 작업 없음(1장). |
 
 ### 6D. Later / 나중에
 

@@ -332,6 +332,8 @@ Full job per head: hexagon 6 stamps 4.5 s each (planned 3.3), rhombus 12 stamps 
 
 Handover for teammates: `MY/conversations/Handover.md` (use of the files, open items). `MY/conversations/progress_debrief.md` updated to 9 Dec.
 
+**Late (10 Dec, no robot work):** a teammate's RRC start stayed at "Main" without "RRC-Connected"; the causes and a check order were added to `Handover.md` 4.1 (not tested; from the compose file, the guide and earlier sessions). **Decision (user):** no changes to `sand_design_stamping.gh` until the user announces it; work moves to the back end (sender, settings, tests) and `src/sand_operation_abb.py`.
+
 ---
 
 ## Suggested extra data (start logging when it applies)

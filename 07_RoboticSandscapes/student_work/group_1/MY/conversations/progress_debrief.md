@@ -24,12 +24,14 @@ State: 9 December 2026, evening (after commit `936e912` and the first real stamp
 - **Stamping works on the real PoWa.** The full job `data/out_stamps_3.json` ran in the sand: 64 Press stamps with three heads (hexagon `stamp_1`, rhombus `stamp_5`, triangle `stamp_4`), two head changes at the tool-change pose, every logged target equal to the job; 6.75 min of moves vs 4.94 planned (1.37×).
 - **Main files now:** `sand_design_stamping.gh` (based on JW's shared-vertex fabric pattern, cleaned to our style), the **one sender** `send_to_robot_abb.py` (also stops for head changes), `data/settings.json`. The carving file moved to `MY/sand_design.gh` as a backup.
 - **Robot numbers:** box frame and `t_Stamp` are the **RobotStudio** numbers, loaded on the real controller as well; no corner check on the PoWa yet; heads not weighed. **The committed sender has a stray line `bs` that stops it: delete it first** (`Handover.md` section 0).
+- **From 10 December:** the file owner leaves `sand_design_stamping.gh` alone until they announce otherwise, and works on the back end (`send_to_robot_abb.py`, `settings.json`, `tests/`) and `src/sand_operation_abb.py`. Library changes reach the GH too, so they must stay compatible with existing exports. RRC troubleshooting ("stays at Main"): `Handover.md` 4.1.
 - The 8 December notes below are kept for the history.
 
 **KO, 12월 9일 (현재).**
 - **실제 PoWa에서 스탬핑이 작동합니다.** 전체 작업 `data/out_stamps_3.json`이 모래에서 실행되었습니다: 헤드 3개(육각형 `stamp_1`, 마름모 `stamp_5`, 삼각형 `stamp_4`)로 Press 스탬프 64개, 툴 교체 자세에서 헤드 교체 2회, 기록된 모든 타깃이 작업과 일치; 동작 시간 6.75분 vs 계획 4.94분(1.37배).
 - **현재 주요 파일:** `sand_design_stamping.gh`(JW의 꼭짓점 공유 패브릭 패턴 기반, 우리 스타일로 정리), **하나뿐인 송신기** `send_to_robot_abb.py`(헤드 교체에서도 멈춤), `data/settings.json`. 카빙 파일은 백업으로 `MY/sand_design.gh`로 옮김.
 - **로봇 숫자:** 박스 좌표계와 `t_Stamp`는 **RobotStudio** 값이며 실제 컨트롤러에도 같은 값이 들어감; PoWa 코너 체크 아직 없음; 헤드 무게 미측정. **커밋된 송신기에 실행을 막는 `bs` 한 줄이 있음: 먼저 지우기**(`Handover.md` 0장).
+- **12월 10일부터:** 파일 담당자는 별도로 알릴 때까지 `sand_design_stamping.gh`를 건드리지 않고, 백엔드(`send_to_robot_abb.py`, `settings.json`, `tests/`)와 `src/sand_operation_abb.py`를 작업합니다. 라이브러리 변경은 GH에도 반영되므로 기존 내보내기 파일과 호환되어야 합니다. RRC 문제 해결("Main에서 멈춤"): `Handover.md` 4.1.
 - 아래 12월 8일 내용은 기록으로 남겨 둡니다.
 
 **EN, 8 December.**
