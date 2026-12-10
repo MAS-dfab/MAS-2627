@@ -14,14 +14,12 @@ import compas_urc as urc
 
 from sand_operation03_N import Sequence
 
-# Reads data/out_operations_test03.json (already in robot-base coordinates + with TCP)
-# and sends it to the robot with compas_urc
-# Units: mm, mm/s
-
 CONFIG_FILE = os.path.join(HERE, "config03_N.json")
-OPERATIONS_FILE = os.path.join(HERE, "data", "out_operations_N02.json")
+OPERATIONS_FILE = os.path.join(HERE, "data", "out_operations_N03.json")
 
-ACCEL = 1000.0   # mm/s2
+ACCEL = 1000.0        # mm/s2
+GRIPPER_PIN = 0       # DO0 on the UR controller (0V / 24V)
+GRIPPER_WAIT = 0.4    # seconds to wait for gripper open/close actuation
 
 
 def load_config():
@@ -32,7 +30,6 @@ def load_sequence_with_tcps():
     data = json_load(OPERATIONS_FILE)
     sequence = Sequence.from_dict(data)
 
-    # Restore the TCP frame saved inside each operation dict in the JSON
     for operation, op_data in zip(sequence.operations, data["operations"]):
         if "tcp" in op_data and op_data["tcp"] is not None:
             pt, xaxis, yaxis = op_data["tcp"]
@@ -40,7 +37,27 @@ def load_sequence_with_tcps():
         elif operation.TCP is None:
             raise ValueError(f"No TCP found in {OPERATIONS_FILE} for {operation.__class__.__name__}")
 
+        if "io" in op_data:
+            operation.io = op_data["io"]
+
     return sequence
+
+
+def frames_equal(f1, f2, tol=1e-4):
+    """Checks if two frames are identical in position and orientation."""
+    if f1 is None or f2 is None:
+        return False
+    return (
+        f1.point.distance_to_point(f2.point) <= tol
+        and (f1.xaxis - f2.xaxis).length <= tol
+        and (f1.yaxis - f2.yaxis).length <= tol
+    )
+
+
+def set_gripper_io(ur, io_state):
+    """Sets DO0 (pin 0) to True (1 = closed / 24V) or False (0 = open / 0V)."""
+    ur.send(urc.SetDigital(GRIPPER_PIN, bool(io_state)))
+    ur.send(urc.WaitTime(GRIPPER_WAIT))
 
 
 def main():
@@ -52,26 +69,46 @@ def main():
     ur.connect()
     try:
         tool = None
-        last_ids = []  # sequence id of the last instruction of each operation, to show progress
+        current_io = None
+        last_sent_frame = None
+        last_ids = []
+
         for operation in sequence.operations:
-            if operation.TCP != tool:   # set or update TCP if it changes between operations
+            if operation.TCP != tool:
                 tool = operation.TCP
                 ur.send(urc.SetTool(urc.Tool(tool, name=operation.__class__.__name__)))
-            for frame in operation.get_frames():
-                # Frames are already in robot-base coordinates from Grasshopper
-                ur.send(urc.MoveToFrame(frame, operation.speed, ACCEL, 1.2, urc.Motion.LINEAR))
+
+            steps = operation.get_steps()
+            for idx, (frame, step_speed, step_io) in enumerate(steps):
+                io_will_change = (step_io is not None and step_io != current_io)
+                is_last = (idx == len(steps) - 1)
+
+                if not frames_equal(frame, last_sent_frame):
+                    radius = 0.0 if (is_last or io_will_change) else 1.2
+                    ur.send(urc.MoveToFrame(frame, step_speed, ACCEL, radius, urc.Motion.LINEAR))
+                    last_sent_frame = frame
+
+                if io_will_change:
+                    set_gripper_io(ur, step_io)
+                    current_io = step_io
+
             last_ids.append(ur.counter)
 
+        print(f"Sent {ur.counter} instructions total.")
         while True:
-            # print feedback on what percentage of the sequence is done, and which operation is currently executing
             try:
                 ur.wait_all(timeout=1.0)
                 break
             except urc.TimeoutException:
-                done = sum(1 for last_id in last_ids if last_id <= ur.executed)  # operations finished
+                done = sum(1 for last_id in last_ids if last_id <= ur.executed)
                 current = sequence.operations[min(done, len(sequence) - 1)]
-                print("{:.1f}%  operation {} of {}: {}".format(
-                    100.0 * ur.executed / ur.counter, done + 1, len(sequence), current.__class__.__name__
+                print("{:.1f}% ({}/{})  operation {} of {}: {}".format(
+                    100.0 * ur.executed / ur.counter,
+                    ur.executed,
+                    ur.counter,
+                    done + 1,
+                    len(sequence),
+                    current.__class__.__name__
                 ))
         print("all {} operations done".format(len(sequence)))
         ur.close()
