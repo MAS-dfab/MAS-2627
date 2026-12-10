@@ -19,7 +19,7 @@ from sand_operation_abb import Sequence, CarvePath
 
 # FILE VARIABLES -------------------------------------------------------------------------------------------------------
 SETTINGS = json_load(os.path.join(ROOT, "data", "settings.json"))   # settings.json is the master settings/config file
-JOB = os.path.join(ROOT, "data", "out_stamps_3.json")           # change this file name for a new exported json
+JOB = os.path.join(ROOT, "data", "out_stamping_gradient.json")           # change this file name for a new exported json
 LOGS = os.path.join(ROOT, "data", "logs")                           # one CSV file per run
 COMPOSE = os.path.join(ROOT, "docker", "docker-compose.yml")        # its active robot_ip line says where the commands go
 

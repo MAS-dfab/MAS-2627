@@ -17,7 +17,7 @@ class SandOperation:
             roll: float, degrees, the whole tool turned about its own axis (to keep it off the walls)
     """
     TCP = "t_Stamp"     # name of the tool data on the robot (data/settings.json, tcps)
-    HOVER = 8.0         # mm above the sand, along the tool axis, before and after pressing
+    HOVER = 8.0         # vertical mm above the sand; approach and retreat follow the tool axis
     RETURN = "retrace"  # "retrace": back through the poses to the first one, then up; "lift": up from the last one
 
     def __init__(self, frame, speed=5.0, travel_z=50.0, roll=0.0):
@@ -38,9 +38,10 @@ class SandOperation:
         return {}
 
     def hover(self, surface, pose):
-        # the pose pulled back along its own axis until it is HOVER mm above the sand
+        # pull back along the same tilted axis to the requested height above the sand
         cosine = pose.zaxis.dot(surface.zaxis)
-        return Frame(surface.point - pose.zaxis * (self.HOVER / cosine), pose.xaxis, pose.yaxis)
+        height = getattr(self, "hover_height", self.HOVER)
+        return Frame(surface.point - pose.zaxis * (height / cosine), pose.xaxis, pose.yaxis)
 
     def get_targets(self):
         # (frame, speed, kind) for every target; kind: "travel" (at travel_z), "hover" (just above the sand), "work" (in the sand)
@@ -88,7 +89,7 @@ class SandOperation:
 class Stamp(SandOperation):
     """Holds every stamp value; the subclasses only use the ones they need."""
 
-    def __init__(self, frame, depth=1.0, tilt=0.0, extra_depth=0.0, shift=0.0, shift_direction=90.0, twist=0.0, plate_angle=5.0, stamp_shape=None, **kwargs):
+    def __init__(self, frame, depth=1.0, tilt=0.0, extra_depth=0.0, shift=0.0, shift_direction=90.0, twist=0.0, plate_angle=5.0, stamp_shape=None, hover_height=None, **kwargs):
         # kwargs passes speed, travel_z and roll on to SandOperation
         super().__init__(frame, **kwargs)
         self.depth = depth                      # mm, first press, measured straight down from the sand
@@ -101,12 +102,17 @@ class Stamp(SandOperation):
         if stamp_shape not in (None, "hexagon", "rhombus", "triangle"):
             raise ValueError("Stamp shape must be hexagon, rhombus or triangle.")
         self.stamp_shape = stamp_shape          # physical head; separate from its calibrated TCP name
+        self.hover_height = self.HOVER if hover_height is None else float(hover_height)
+        if not math.isfinite(self.hover_height) or self.hover_height < 0:
+            raise ValueError("Hover height must be finite and nonnegative.")
 
     def params(self):
         values = {"depth": self.depth, "tilt": self.tilt, "extra_depth": self.extra_depth, "shift": self.shift,
                   "shift_direction": self.shift_direction, "twist": self.twist, "plate_angle": self.plate_angle}
         if self.stamp_shape is not None:
             values["stamp_shape"] = self.stamp_shape
+        if self.hover_height != self.HOVER:
+            values["hover_height"] = self.hover_height
         return values
 
     def pose(self, surface, depth, tilt, twist=0.0):
