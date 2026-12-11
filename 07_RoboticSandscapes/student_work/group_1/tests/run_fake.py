@@ -22,7 +22,7 @@ from compas.geometry import Frame
 spec = importlib.util.spec_from_file_location("sender", os.path.join(ROOT, "send_to_robot_abb.py"))
 sender = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sender)
-sender.JOB = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(ROOT, "data", "out_operations_3.json")
+sender.JOB = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(ROOT, "data", "out_stamping_gradient.json")
 sender.LOGS = os.path.join(tempfile.gettempdir(), "sand_fake_robot_logs")
 if not (len(sys.argv) > 2 and sys.argv[2] == "real"):
     sender.TCPS = {name: dict(entry, on_robot=True) for name, entry in sender.TCPS.items()}
@@ -40,6 +40,13 @@ except SystemExit as stop:
 
 # 3. Checks: every move goes to its planned target, no move into the sand at travel speed
 moves = [c for c in fake_rrc.LOG if c[0] == "move"]
+# the light ring after each SetGroup, kept only when all LEDs share one colour that differs from the last one
+leds, ring = {}, []
+for c in fake_rrc.LOG:
+    if c[0] == "SetGroup":
+        leds[c[1][0]] = c[1][1]
+        if len(set(leds.values())) == 1 and len(leds) == len(sender.SETTINGS["lights"]["signals"]) and (not ring or ring[-1] != c[1][1]):
+            ring.append(c[1][1])
 operations = sender.Sequence.from_dict(json.load(open(sender.JOB))).operations
 targets = [t for op in operations for t in op.get_targets()]
 print(json.dumps(dict(
@@ -54,5 +61,7 @@ print(json.dumps(dict(
     travel_speed_into_sand=sum(1 for m, t in zip(moves, targets) if t[2] == "work" and abs(m[4] - sender.TRAVEL_SPEED) < 1e-9),
     largest_gap_to_target_mm=max((sum((a - b) ** 2 for a, b in zip(m[2], t[0].point)) ** 0.5 for m, t in zip(moves, targets)), default=None),
     lowest_target=min((m[2][2] for m in moves), default=None),
+    ring=ring,
+    rapid_errors=[c[1:] for c in fake_rrc.LOG if c[0] == "RAPID error"],
     log_folder=sender.LOGS,
 ), indent=1))

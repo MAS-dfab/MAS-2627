@@ -32,6 +32,7 @@ class GetFrame(_Instr): pass
 class Debug(_Instr): pass
 class MoveToJoints(_Instr): pass
 class GetJoints(_Instr): pass
+class SetGroup(_Instr): pass
 
 class RobotJoints:
     def __init__(self, *values):
@@ -91,6 +92,9 @@ class AbbClient:
             # no kinematics here: the joints are only recorded (the sender comes back to where it left, so the flange stays)
             STATE["joints"] = list(instr.args[0].values)
             LOG.append(("joints", STATE["joints"], instr.args[2], instr.args[3]))
+        elif name == "SetGroup" and not 0 <= instr.args[1] <= 8388608:
+            # RAPID passes the value as a num: SetGO stops the program above 2^23 ("illegal value")
+            LOG.append(("RAPID error", name, instr.args))
         else:
             LOG.append((name, instr.args))
         return _Future()

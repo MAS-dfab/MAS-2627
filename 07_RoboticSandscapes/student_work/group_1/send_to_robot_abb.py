@@ -1,7 +1,10 @@
+import colorsys
 import csv
+import itertools
 import math
 import os
 import sys
+import threading
 import time
 
 from compas.data import json_load
@@ -44,11 +47,33 @@ SWAP_JOINTS = SETTINGS.get("swap_joints")                   # degrees J1-J6: the
 ROBOT_IP = next((l.split(":=")[1].split("#")[0].strip() for l in open(COMPOSE, encoding="utf-8") if "robot_ip:=" in l and not l.strip().startswith("#")), "unknown") if os.path.isfile(COMPOSE) else "unknown"
 TARGET = "robotstudio" if ROBOT_IP in ("host.docker.internal", "127.0.0.1") else "unknown" if ROBOT_IP == "unknown" else "real" # printed before go and written into the log name
 SWAP_Z = SETTINGS["swap_z"]                                # mm above the wall top (box z): the robot lifts to here before a tool change
+LIGHTS = SETTINGS["lights"]                                # PoWa light ring: signal names and colours (0xBBGGRR); enabled false = no light commands
+MAX_COLOUR = 8388608                                       # RRC sends the colour as a RAPID num: SetGO stops the program above 2^23
 
-# the physical tool an operation needs: its stamp head (hexagon, rhombus, triangle stamp) or the tool of its tool data
+# the physical tool an operat/      on needs: its stamp head (hexagon, rhombus, triangle stamp) or the tool of its tool data
 def tool_label(operation):
     shape = getattr(operation, "stamp_shape", None)
     return f"{shape} stamp" if shape else TCPS[operation.TCP]["tool"]
+
+# the ring colour (0xBBGGRR) after `done` of `total` operations of one head: start -> end by hue, in LIGHTS["steps"] equal steps
+def progress_colour(done, total):
+    step = math.floor(LIGHTS["steps"] * done / total) / LIGHTS["steps"]
+    start, end = (colorsys.rgb_to_hsv(*[(colour >> shift & 255) / 255 for shift in (0, 8, 16)]) for colour in (LIGHTS["start"], LIGHTS["end"]))
+    r, g, b = colorsys.hsv_to_rgb(*[a + (e - a) * step for a, e in zip(start, end)])
+    return round(r * 255) | round(g * 255) << 8 | round(b * 255) << 16
+
+# sets the whole light ring to one colour; queued with the moves, so it changes when the robot gets there
+def set_ring(abb, colour):
+    if LIGHTS["enabled"]:
+        for name in LIGHTS["signals"]:
+            abb.send(rrc.SetGroup(name, colour))
+
+# blinks the ring between colour and off until stop is set; runs only while the robot stands still, so each change shows at once
+def blink_ring(abb, colour, stop):
+    on = True
+    while not stop.wait(LIGHTS["blink"]):
+        on = not on
+        set_ring(abb, colour if on else 0)
 
 # the job, checked before connecting: every TCP on the robot, every target inside the box and above its floor
 def load_operations():
@@ -65,6 +90,9 @@ def load_operations():
                 raise SystemExit(f"operation {i} ({type(operation).__name__}): target {x:.1f}, {y:.1f}, {z:.1f} is outside the box or below its floor")
     if len({tool_label(op) for op in operations}) > 1 and not SWAP_JOINTS:
         raise SystemExit("this job changes tools: jog the robot to a tool-change pose and put its joints into swap_joints in data/settings.json first")
+    colours = [progress_colour(k, LIGHTS["steps"]) for k in range(LIGHTS["steps"] + 1)] + [LIGHTS["tool_change"], LIGHTS["hand_back"]]
+    if LIGHTS["enabled"] and max(colours) > MAX_COLOUR:
+        raise SystemExit(f"a light colour is above {MAX_COLOUR} (blue over 127): RAPID would stop the program; change lights in data/settings.json")
     return operations
 
 # (frame, speed, zone) for every target; the robot moves straight between them
@@ -116,12 +144,15 @@ def check_stored(abb, name):
 
 def run(abb, operations, log):
     log.writerow(["operation", "type", "tcp", "move", "x", "y", "z", "speed", "zone (-1 = fine)", "planned_s", "actual_s"])
-    tool, tcp, previous = tool_label(operations[0]), None, None
+    sizes = iter([len(list(group)) for _, group in itertools.groupby(operations, tool_label)])   # operations per head, in job order
+    tool, tcp, previous, total, done = tool_label(operations[0]), None, None, next(sizes), 0
+    set_ring(abb, progress_colour(0, total))
     motion = rrc.Motion.JOINT if JOINT_FIRST else rrc.Motion.LINEAR
     for number, operation in enumerate(operations, start=1):
-        # 1. Another tool or head: lift straight up to the swap height, joint move to the tool-change pose, wait for "go", then back the same way. Another TCP: switch to it
+        # 1. Another tool or head: ring orange, lift straight up to the swap height, joint move to the tool-change pose, wait for "go" (ring blinking), then back the same way. Another TCP: switch to it
         if tool_label(operation) != tool:
             tool = tool_label(operation)
+            set_ring(abb, LIGHTS["tool_change"])
             up = Frame([previous.point.x, previous.point.y, max(SWAP_Z, previous.point.z)], previous.xaxis, previous.yaxis)
             speed, override = get_speed(previous, up, TRAVEL_SPEED)
             abb.send(rrc.SetMaxSpeed(override, MAX_SPEED))
@@ -131,9 +162,20 @@ def run(abb, operations, log):
             abb.send(rrc.SetMaxSpeed(100, MAX_SPEED)) # full speed: the tip travels about 1 m, so the wrist turns at about 20 deg/s, under TURN_SPEED
             print("\nmoving to the tool-change pose")
             abb.send_and_wait(rrc.MoveToJoints(rrc.RobotJoints(*SWAP_JOINTS), axes, TRAVEL_SPEED, rrc.Zone.FINE, rrc.FeedbackLevel.DONE), timeout=120)   # full speed: about 5-8 s each way (RobotStudio estimate)
-            if input(f"Tool change: mount the {tool}, step away, then type go: ").strip() != "go":
+            stop = threading.Event()
+            blinker = threading.Thread(target=blink_ring, args=(abb, LIGHTS["tool_change"], stop), daemon=True)
+            blinker.start()
+            try:
+                answer = input(f"Tool change: mount the {tool}, step away, then type go: ")
+            finally:
+                stop.set()
+                blinker.join()
+            set_ring(abb, LIGHTS["tool_change"])
+            if answer.strip() != "go":
                 raise SystemExit(f"stopped at the tool change: nothing for the {tool} was sent")
             abb.send_and_wait(rrc.MoveToJoints(joints, axes, TRAVEL_SPEED, rrc.Zone.FINE, rrc.FeedbackLevel.DONE), timeout=120)
+            total, done = next(sizes), 0
+            set_ring(abb, progress_colour(0, total))
         if operation.TCP != tcp:
             tcp = operation.TCP
             abb.send(rrc.SetTool(tcp))
@@ -160,6 +202,10 @@ def run(abb, operations, log):
                     log.writerow(row + [round(now - last, 2)])
                     last = now
                 pending = []
+        # 3. Light ring: one step closer to the end colour when this head's progress reaches the next step
+        done += 1
+        if progress_colour(done, total) != progress_colour(done - 1, total):
+            set_ring(abb, progress_colour(done, total))
         print(f"\roperation {number} of {len(operations)} done ({type(operation).__name__}, {tcp})   ", end="", flush=True)
     print(f"\nall {len(operations)} operations done")
 
