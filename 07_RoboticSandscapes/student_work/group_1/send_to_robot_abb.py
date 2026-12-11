@@ -9,7 +9,7 @@ from compas.geometry import Frame, Transformation
 
 import compas_rrc as rrc
 
-# Reads data/out_operations.json (made by the sand design GH) and sends it to the ABB robot with compas_rrc
+# Reads the job named in JOB (exported by the sand design GH) and sends it to the ABB robot with compas_rrc
 # Units: mm, mm/s, degrees. Targets are in the work object ob_MAS_Sandbox; tool data is stored on the robot and used by name
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -24,9 +24,9 @@ LOGS = os.path.join(ROOT, "data", "logs")                           # one CSV fi
 COMPOSE = os.path.join(ROOT, "docker", "docker-compose.yml")        # its active robot_ip line says where the commands go
 
 # SETTING VARIABLES -------------------------------------------------------------------------------------------------------
-WOBJ = SETTINGS["wobj"]["name"]                             
-TCPS = SETTINGS["tcps"]                                     
-BOX = SETTINGS["box"]
+WOBJ = SETTINGS["wobj"]["name"]                            # work object name on the pendant (the sand box)
+TCPS = SETTINGS["tcps"]                                    # tool data on the pendant, by name, with the numbers checked before go                    
+BOX = SETTINGS["box"]                                      # inside size and depth of the box: every target must lie inside
 ONE_MOVE = SETTINGS["one_move"]                            # True: wait for every move, False: send a whole operation at once
 JOINT_FIRST = SETTINGS["joint_first"]                      # True: the very first move is a joint move
 TRAVEL_SPEED = SETTINGS["travel_speed"]                    # mm/s, every move to or from the travel height
@@ -36,14 +36,16 @@ ACCEL = SETTINGS["accel"]                                  # % of the robot's ma
 MAX_SPEED = SETTINGS["max_speed"]                          # mm/s
 TURN_SPEED = SETTINGS["turn_speed"]                        # degrees/s, the tool never turns faster than this
 LIFT = SETTINGS["lift"]                                    # mm added to every target's z: 150 = a test run in the air, 0 = the real job
-COUNT = SETTINGS["count"]                                  # send only the first COUNT operations, 0 = all                                  # send only the first COUNT operations, 0 = all         # degrees/s, the tool never turns faster than this
+COUNT = SETTINGS["count"]                                  # send only the first COUNT operations, 0 = all                                  
+# send only the first COUNT operations, 0 = all         
+# degrees/s, the tool never turns faster than this
+# send only the first COUNT operations, 0 = all
 RRC_TURN_SPEED = 500                                       # degrees/s, fixed in RRC on the robot
-STORED_TOLERANCE = 1.0    
-SWAP_JOINTS = SETTINGS.get("swap_joints") 
-# where this run goes: the active (not commented) robot_ip line of docker-compose.yml; host.docker.internal = RobotStudio
+STORED_TOLERANCE = 1.0                                     # mm and degrees: robot's tool + work object vs data/settings.json
+SWAP_JOINTS = SETTINGS.get("swap_joints")                  # printed before go and written into the log name
 ROBOT_IP = next((l.split(":=")[1].split("#")[0].strip() for l in open(COMPOSE, encoding="utf-8") if "robot_ip:=" in l and not l.strip().startswith("#")), "unknown") if os.path.isfile(COMPOSE) else "unknown"
 TARGET = "robotstudio" if ROBOT_IP in ("host.docker.internal", "127.0.0.1") else "unknown" if ROBOT_IP == "unknown" else "real"                # degrees J1-J6: the robot waits here (flange near horizontal) for a tool or head change; jogged on the robot
-SWAP_Z = SETTINGS["swap_z"]                                # mm above the wall top (box z): the robot waits up here for a tool change                                 # mm and degrees: robot's tool + work object vs data/settings.json
+SWAP_Z = SETTINGS["swap_z"]                                # mm above the wall top (box z): the robot lifts to here before a tool change
 
 # the physical tool an operation needs: its stamp head (hexagon, rhombus, triangle stamp) or the tool of its tool data
 def tool_label(operation):
@@ -116,7 +118,6 @@ def check_stored(abb, name):
 
 def run(abb, operations, log):
     log.writerow(["operation", "type", "tcp", "move", "x", "y", "z", "speed", "zone (-1 = fine)", "planned_s", "actual_s"])
-    # adds 
     tool, tcp, previous = tool_label(operations[0]), None, None
     motion = rrc.Motion.JOINT if JOINT_FIRST else rrc.Motion.LINEAR
     for number, operation in enumerate(operations, start=1):
@@ -131,7 +132,7 @@ def run(abb, operations, log):
             joints, axes = abb.send_and_wait(rrc.GetJoints(), timeout=10)
             abb.send(rrc.SetMaxSpeed(100, MAX_SPEED)) # full speed: the tip travels about 1 m, so the wrist turns at about 20 deg/s, under TURN_SPEED
             print("\nmoving to the tool-change pose")
-            abb.send_and_wait(rrc.MoveToJoints(rrc.RobotJoints(*SWAP_JOINTS), axes, TRAVEL_SPEED, rrc.Zone.FINE, rrc.FeedbackLevel.DONE), timeout=120)   # slow joint move: can take a minute or more
+            abb.send_and_wait(rrc.MoveToJoints(rrc.RobotJoints(*SWAP_JOINTS), axes, TRAVEL_SPEED, rrc.Zone.FINE, rrc.FeedbackLevel.DONE), timeout=120)   # full speed: about 5-8 s each way (RobotStudio estimate)
             if input(f"Tool change: mount the {tool}, step away, then type go: ").strip() != "go":
                 raise SystemExit(f"stopped at the tool change: nothing for the {tool} was sent")
             abb.send_and_wait(rrc.MoveToJoints(joints, axes, TRAVEL_SPEED, rrc.Zone.FINE, rrc.FeedbackLevel.DONE), timeout=120)

@@ -6,12 +6,12 @@ This file is for Codex. `CLAUDE.md` holds the same rules for Claude Code. They a
 ## 0. Read first / 먼저 읽기
 1. `MY/conversations/progress_debrief.md` (what the system is, how inputs are added, the style).
 2. `MY/conversations/abb_robot_guide_and_progress.md`, sections B0 (where things stand), B8 (rules), B10 (style), C2 (pitfalls).
-3. The code you are asked about: `sand_design.gh` (Grasshopper), `src/sand_operation_abb.py` (motion library), `send_to_robot_abb.py` (sender), `data/settings.json`.
+3. The code you are asked about: `sand_design_stamping.gh` (Grasshopper; carving backup `MY/sand_design.gh`), `src/sand_operation_abb.py` (motion library), `send_to_robot_abb.py` (sender), `data/settings.json`.
 
 ## 1. Strict rules / 엄격한 규칙
 
 **EN**
-1. **Propose, never edit.** Do not change existing files yourself: not `sand_design.gh`, `src/`, `send_to_robot_abb.py`, `data/settings.json`, `tools/`, the guide, or anything else. Show the change; the person makes it. This rule has no exceptions, also not for "small" or "obvious" fixes.
+1. **Propose, never edit.** Do not change existing files yourself:  not `sand_design_stamping.gh`, `MY/sand_design.gh`, `src/`, `send_to_robot_abb.py`, `data/settings.json`, `tools/`, the guide, or anything else. Show the change; the person makes it. This rule has no exceptions, also not for "small" or "obvious" fixes.
 2. **New files only when the person asks for one**, and then outside the existing code (for example a draft in a scratch folder, or a new file they named).
 3. **Never contact the real robot.** Never run `send_to_robot_abb.py` or `MY/send_to_robot_abb_test.py` against a robot, never start Docker for the robot, never change `robot_ip`. Testing = the fake robot (`python tests/run_fake.py`) or code run in memory.
 4. **Never change `JW/`** (a teammate's folder; reference only).
@@ -21,7 +21,7 @@ This file is for Codex. `CLAUDE.md` holds the same rules for Claude Code. They a
 8. **Never claim something works without testing it.** Say exactly what was tested and how (fake robot, in memory, not tested).
 
 **KO**
-1. **제안만 하고, 직접 수정하지 않기.** 기존 파일을 직접 바꾸지 마세요: `sand_design.gh`, `src/`, `send_to_robot_abb.py`, `data/settings.json`, `tools/`, 가이드 등 모두. 변경 내용을 보여 주고, 사람이 직접 수정합니다. "작은" 또는 "당연한" 수정도 예외 없음.
+1. **제안만 하고, 직접 수정하지 않기.** 기존 파일을 직접 바꾸지 마세요: `sand_design_stamping.gh`, `MY/sand_design.gh`, `src/`, `send_to_robot_abb.py`, `data/settings.json`, `tools/`, 가이드 등 모두. 변경 내용을 보여 주고, 사람이 직접 수정합니다. "작은" 또는 "당연한" 수정도 예외 없음.
 2. **새 파일은 사람이 요청할 때만**, 기존 코드 밖에 만들기 (예: 임시 폴더의 초안, 또는 사람이 지정한 새 파일).
 3. **실제 로봇에 절대 연결하지 않기.** `send_to_robot_abb.py`나 `MY/send_to_robot_abb_test.py`를 로봇에 실행하지 말고, 로봇용 Docker를 시작하지 말고, `robot_ip`를 바꾸지 마세요. 테스트 = 가짜 로봇(`python tests/run_fake.py`) 또는 메모리에서 실행한 코드.
 4. **`JW/`는 절대 바꾸지 않기** (팀원 폴더, 참고용).
