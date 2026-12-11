@@ -1,17 +1,18 @@
 {
-  "id": "19d7db75e72d4d7e9a64f1f35c0cbb70",
+  "id": "829f26f8e9dc4905ba1bd2d94ebd1e6f",
   "action": "flatten",
-  "created_at": "2026-12-04T15:26:51+00:00",
-  "source_id": "c73141e212614effba73ad404bc08565",
-  "source_token": "18ebae11939f172dd579c3c9ef39a7274216294afb9fd5166f5015955a593b1b",
-  "continuation_key": "91befd0feb4a56177f00a9a1e3f8f7b4dca56755b44b02b47a0ab0395ae4b3e1",
+  "created_at": "2026-12-10T09:04:00+00:00",
+  "source_id": "23c6e5bc2bcf47a99c6a5aaa8757b383",
+  "source_token": "df5874e8a98120b11b7fe697c7bb3b0cb9aa910d2fb25e8b41e0d8e4cc4dd94b",
+  "continuation_key": "c71077cae0a45f306d953616891afd2c84ba9ab9634083bdb60511b049b4487c",
+  "survey_key": "f75a41739943e5d2bd28119e1b1619c1cd18ef43bde452d84e38083f63eb4bab",
   "status": "complete",
   "phases_done": 2,
   "total_phases": 2,
-  "requested_level": -43.51263199023936,
-  "applied_level": -43.51263199023936,
+  "requested_level": -36.54956013079513,
+  "applied_level": -36.54956013079513,
   "layer_levels": [
-    -43.51263199023936
+    -36.54956013079513
   ],
-  "finished_at": "2026-12-04T15:33:39+00:00"
+  "finished_at": "2026-12-10T09:10:38+00:00"
 }

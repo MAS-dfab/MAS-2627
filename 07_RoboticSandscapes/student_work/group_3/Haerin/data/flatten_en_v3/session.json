@@ -1,48 +1,40 @@
 {
-  "id": "d033c75a4acc454588914b6f4a1b2cef",
-  "status": "error",
-  "action": "redistribute",
-  "message": "Vertical entry force limit reached (cap 25.0 N; stop sample 25.3 N). Motion stopped; run Survey again.",
-  "pid": 29948,
-  "started_epoch": 1796662197.7576485,
-  "created_at": "2026-12-07T16:49:57+00:00",
-  "log": "C:\\Users\\kokak\\Documents\\GitHub_HR\\MAS-2627\\07_RoboticSandscapes\\student_work\\group_3\\Haerin\\data\\flatten_en_v3\\run_d033c75a4acc454588914b6f4a1b2cef.log",
+  "id": "d62f1f7d307d434481759eda7e2e32ec",
+  "status": "complete",
+  "action": "flatten",
+  "message": "Complete. Results refresh automatically.",
+  "pid": 26044,
+  "started_epoch": 1796893437.825081,
+  "created_at": "2026-12-10T09:03:57+00:00",
+  "log": "C:\\Users\\kokak\\Documents\\GitHub_HR\\MAS-2627\\07_RoboticSandscapes\\student_work\\group_3\\Haerin\\data\\flatten_en_v3\\run_d62f1f7d307d434481759eda7e2e32ec.log",
   "progress": {
-    "phase": "redistribute",
-    "stage": 3,
-    "total": 3,
-    "stage_level": -43.108877351944884,
-    "final_level": -45.71219441549588,
-    "movement": "vertical_entry"
+    "phase": "finish_Y",
+    "stage": 2,
+    "total": 2,
+    "stage_level": -36.54956013079513,
+    "final_level": -36.54956013079513,
+    "movement": "retract"
   },
   "robot_ip": "192.168.10.10",
-  "job_file": "C:\\Users\\kokak\\Documents\\GitHub_HR\\MAS-2627\\07_RoboticSandscapes\\student_work\\group_3\\Haerin\\data\\flatten_en_v3\\job_d033c75a4acc454588914b6f4a1b2cef.json",
-  "plan_key": "94756f62ea39abddfdb426f72074551fed8c7929243c2df8e4163c8f7115f825",
-  "updated_at": "2026-12-07T16:52:18+00:00",
+  "job_file": "C:\\Users\\kokak\\Documents\\GitHub_HR\\MAS-2627\\07_RoboticSandscapes\\student_work\\group_3\\Haerin\\data\\flatten_en_v3\\job_d62f1f7d307d434481759eda7e2e32ec.json",
+  "plan_key": "8eb142bbbdb5438dfb1481e1720193acb07c6a4245a47c6e8e60c074e66b5aa5",
+  "resume": false,
+  "updated_at": "2026-12-10T09:10:38+00:00",
   "live_frame": [
     [
-      325.04891003282023,
-      -731.8010273431671,
-      35.882391482164074
+      149.29648062721915,
+      -400.84443968701623,
+      109.63952531863004
     ],
     [
-      -0.0014912904559436502,
-      0.9999780308147149,
-      0.006458633036593103
+      -0.0015126723183185309,
+      0.9999746652897057,
+      0.00695561652181576
     ],
     [
-      0.9999924788794294,
-      0.0015143734090470708,
-      -0.0035705542640483965
+      0.9999923345566816,
+      0.0015377458564173703,
+      -0.0036008562258170334
     ]
-  ],
-  "live_force": [
-    -0.34472405679486723,
-    1.7189402694938152,
-    20.319673065096183,
-    0.0014424894613330793,
-    0.15371979127722996,
-    -0.7600832047662801
-  ],
-  "error": "Vertical entry force limit reached (cap 25.0 N; stop sample 25.3 N). Motion stopped; run Survey again."
+  ]
 }
