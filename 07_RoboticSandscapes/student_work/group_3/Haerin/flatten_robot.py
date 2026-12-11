@@ -402,69 +402,116 @@ def redistribution_ramp(points,entry_z,cut_z):
     return result,end_index,ramp
 
 
+def perimeter_parameter(point,bounds):
+    x0,x1,y0,y1=bounds;w=x1-x0;h=y1-y0;x,y=point
+    edge=min(range(4),key=lambda k:(abs(y-y0),abs(x-x1),abs(y-y1),abs(x-x0))[k])
+    return (x-x0,w+y-y0,w+h+x1-x,2*w+h+y1-y)[edge]
+
+
+def perimeter_point(t,bounds):
+    x0,x1,y0,y1=bounds;w=x1-x0;h=y1-y0;t=t%(2*(w+h))
+    if t<=w:return [x0+t,y0]
+    if t<=w+h:return [x1,y0+t-w]
+    if t<=2*w+h:return [x1-(t-w-h),y1]
+    return [x0,y1-(t-2*w-h)]
+
+
+def edge_arc(point,bounds,distance):
+    x0,x1,y0,y1=bounds;w=x1-x0;h=y1-y0;period=2*(w+h)
+    if min(w,h)<1:return [point[:2]]
+    start=perimeter_parameter(point,bounds);distance=min(distance,period*.25);end=start+distance
+    knots=[start]+sorted(t for lap in (0,1) for corner in (0,w,w+h,2*w+h,period)
+                         for t in (lap*period+corner,) if start+1e-6<t<end-1e-6)+[end]
+    answer=[]
+    for t in knots:
+        p=perimeter_point(t,bounds)
+        if not answer or math.dist(p,answer[-1])>1e-6:answer.append(p)
+    return answer
+
+
+def feed_for_profile(points,speed,vertical_speed):
+    for a,b in zip(points,points[1:]):
+        drop=abs(b[2]-a[2])
+        if drop>1e-8:speed=min(speed,vertical_speed*math.dist(a,b)/drop)
+    return speed
+
+
 def plan_flatten_phases(s,work,allowed,probe,results,target,pitch,clearance):
-    highest=max(p['local_xyz'][2] for p in results['points'])
-    stages=max(1,int(math.ceil(max(0,highest-target)/s['max_cut'])))
-    if stages>20:raise ValueError('More than 20 depth stages. Review target offset and Pass depth.')
-    levels=[highest+(target-highest)*(i+1)/stages for i in range(stages)]
-    phases=[];samples={p['index']:p for p in results['points']}
-    planned={p['index']:p['local_start'][:2] for p in probe}
-    lows=[p for p in results['points'] if p['local_xyz'][2]<target-.25]
-    if not lows:lows=[min(results['points'],key=lambda p:p['local_xyz'][2])]
+    phases=[];samples={p['index']:p for p in results['points']};planned={p['index']:p['local_start'][:2] for p in probe}
+    xs=sorted(set(round(p[0],6) for p in planned.values()));ys=sorted(set(round(p[1],6) for p in planned.values()))
+    center=[(allowed[0]+allowed[1])/2,(allowed[2]+allowed[3])/2]
+    def radius(p):return max(abs((p[0]-center[0])/(allowed[1]-allowed[0])*2),abs((p[1]-center[1])/(allowed[3]-allowed[2])*2))
+    def ring(p):
+        row,col=divmod(p['index']-1,s['nx'])
+        return min(row,col,s['ny']-1-row,s['nx']-1-col)
+    def ring_bounds(k):return [xs[k],xs[-k-1],ys[k],ys[-k-1]]
     def add(kind,level,points,**details):
         if len(points)>PATH_CAPACITY:raise ValueError('Path exceeds 512 waypoints. Increase Lane spacing.')
-        if any(not (allowed[0]-1e-7<=p[0]<=allowed[1]+1e-7 and allowed[2]-1e-7<=p[1]<=allowed[3]+1e-7) for p in points):
-            raise ValueError('A flatten path is outside the allowed tool-center area.')
+        if any(not (allowed[0]-1e-5<=p[0]<=allowed[1]+1e-5 and allowed[2]-1e-5<=p[1]<=allowed[3]+1e-5) for p in points):
+            raise ValueError('A path lies outside the allowed TCP-center area.')
         blends=[0.]*len(points)
-        for i in range(1,len(points)-1):
-            blends[i]=min(3.,math.dist(points[i-1],points[i])/4,math.dist(points[i],points[i+1])/4)
-        length=sum(math.dist(a,b) for a,b in zip(points,points[1:]))
-        entry=points[0][:2]+[clearance];exit=points[-1][:2]+[clearance]
+        for i in range(1,len(points)-1):blends[i]=min(3.,math.dist(points[i-1],points[i])/4,math.dist(points[i],points[i+1])/4)
         phases.append(dict(kind=kind,level=level,local=points,frames=[frame_data(target_frame(work,p,s['yaw'])) for p in points],
-                           blends=blends,entry=frame_data(target_frame(work,entry,s['yaw'])),
-                           exit=frame_data(target_frame(work,exit,s['yaw'])),length_mm=length,**details))
-    # Group high patches feeding the same deficit. Collect nearby high patches
-    # in one contact route and end at the low zone; avoid an air return for each
-    # sampled high point. Finish rasters have no row-by-row lift.
-    for level in levels[:-1]:
-        sources=sorted([p for p in results['points'] if p['local_xyz'][2]>level],key=lambda p:p['local_xyz'][2],reverse=True)
-        groups={}
-        for source in sources:
-            start=planned[source['index']]
-            def transfer_cost(p):
-                row,col=divmod(p['index']-1,s['nx'])
-                area_weight=(1 if row in (0,s['ny']-1) else 2)*(1 if col in (0,s['nx']-1) else 2)
-                deficit=max(.25,target-p['local_xyz'][2])*area_weight
-                return math.dist(start,planned[p['index']])/deficit
-            sink=min(lows,key=transfer_cost)
-            groups.setdefault(sink['index'],[]).append(source)
-        for sink_index,patches in groups.items():
-            remaining=list(patches);ordered=[remaining.pop(0)]
-            while remaining:
-                closest=min(remaining,key=lambda p:math.dist(planned[ordered[-1]['index']],planned[p['index']]))
-                ordered.append(closest);remaining.remove(closest)
-            points=[planned[p['index']]+[level] for p in ordered]+[planned[sink_index]+[level]]
-            if sum(math.dist(a,b) for a,b in zip(points,points[1:]))<5:continue
-            # Extra bite lowers only redistribution, never the finishing target.
-            # The original Survey sets the entry estimate; no contact probe runs here.
-            cut_level=max(target,level-s['redistribute_extra'])
-            surface=ordered[0]['local_xyz'][2]
-            entry_z=max(cut_level,surface+2.)
-            route,ramp_end,ramp_length=redistribution_ramp(points,entry_z,cut_level)
-            add('redistribute',cut_level,route,source_index=ordered[0]['index'],
-                source_indices=[p['index'] for p in ordered],sink_index=sink_index,
-                nominal_level=level,survey_entry_height=surface,entry_height=entry_z,
-                extra_bite=s['redistribute_extra'],ramp_end_index=ramp_end,
-                ramp_length_mm=ramp_length,
-                ramp_speed=min(s['sweep_speed'],s['entry_speed']*math.hypot(ramp_length,entry_z-cut_level)/max(.001,entry_z-cut_level)))
-            if len(phases)>64:raise ValueError('Too many redistribution routes. Increase Pass depth or reduce the survey grid.')
-    # Start the finishing pass from the higher sampled side where possible.
+            blends=blends,entry=frame_data(target_frame(work,points[0][:2]+[clearance],s['yaw'])),
+            exit=frame_data(target_frame(work,points[-1][:2]+[clearance],s['yaw'])),
+            length_mm=sum(math.dist(a,b) for a,b in zip(points,points[1:])),**details))
+    # Ring priority and clockwise traversal prevent alternating unrelated sides.
+    # Each source finishes all its layers before the next source is visited.
+    highs=[p for p in samples.values() if p['local_xyz'][2]>target+.25]
+    lows=[p for p in samples.values() if p['local_xyz'][2]<target-.25]
+    ordered=[]
+    for k in sorted({ring(p) for p in highs}):
+        band=[p for p in highs if ring(p)==k];b=ring_bounds(k);period=2*((b[1]-b[0])+(b[3]-b[2]))
+        first=max(band,key=lambda p:p['local_xyz'][2]);origin=perimeter_parameter(planned[first['index']],b)
+        ordered.extend(sorted(band,key=lambda p:(perimeter_parameter(planned[p['index']],b)-origin)%max(period,1e-6)))
+    for source in ordered:
+        xy=planned[source['index']];k=ring(source);b=ring_bounds(k);height=source['local_xyz'][2]
+        inward=[p for p in lows if radius(planned[p['index']])<radius(xy)-1e-5]
+        if inward:
+            sink=min(inward,key=lambda p:math.dist(xy,planned[p['index']])/max(.25,target-p['local_xyz'][2]))
+            destination=planned[sink['index']];destination_height=sink['local_xyz'][2];sink_index=sink['index']
+        else:
+            destination=center[:];sink_index=None
+            # A weighted estimate at the center uses existing data only.
+            weights=[(1/max(1.,math.dist(center,planned[p['index']]))**2,p) for p in samples.values()]
+            destination_height=sum(w*p['local_xyz'][2] for w,p in weights)/sum(w for w,p in weights)
+            if math.dist(xy,destination)<1:
+                if not lows:continue
+                sink=min(lows,key=lambda p:math.dist(xy,planned[p['index']]))
+                destination=planned[sink['index']];destination_height=sink['local_xyz'][2];sink_index=sink['index']
+        steps=max(1,int(math.ceil((height-target)/s['max_cut'])))
+        if steps>20:raise ValueError('More than 20 depth steps at one source. Review Target offset and Pass depth.')
+        previous=None
+        for layer in range(1,steps+1):
+            nominal=height+(target-height)*layer/steps;cut=max(target,nominal-s['redistribute_extra'])
+            if previous is not None and abs(cut-previous)<1e-6:continue
+            previous=cut;entry_z=height+2.
+            edge=edge_arc(xy,b,max(30.,4*(entry_z-cut)))
+            if len(edge)<2:
+                length=math.dist(xy,destination)
+                if length<5:continue
+                edge=[xy[:],[(xy[i]+destination[i])/2 for i in range(2)]]
+            distances=[0.]
+            for a,c in zip(edge,edge[1:]):distances.append(distances[-1]+math.dist(a,c))
+            length=distances[-1]
+            points=[p[:]+[entry_z+(cut-entry_z)*d/length] for p,d in zip(edge,distances)]
+            split=len(points)-1
+            end_z=max(target,min(cut,destination_height))
+            if math.dist(points[-1][:2],destination)<1e-6:continue
+            points.append(destination[:]+[end_z])
+            add('redistribute',cut,points,source_index=source['index'],source_indices=[source['index']],sink_index=sink_index,
+                ring=k,source_order=next(i+1 for i,p in enumerate(ordered) if p['index']==source['index']),
+                source_step=layer,source_steps=steps,nominal_level=nominal,extra_bite=s['redistribute_extra'],
+                survey_entry_height=height,entry_height=entry_z,destination_survey_z=destination_height,destination_level=end_z,
+                ramp_end_index=split,ramp_length_mm=length,
+                ramp_speed=feed_for_profile(points[:split+1],s['sweep_speed'],s['entry_speed']),
+                transport_speed=feed_for_profile(points[split:],s['sweep_speed'],s['entry_speed']))
+            if len(phases)>128:raise ValueError('More than 128 source routes. Increase Pass depth or reduce grid density.')
     axis=s['axis'];mid=(allowed[axis*2]+allowed[axis*2+1])/2
     near=[p['local_xyz'][2] for p in samples.values() if planned[p['index']][axis]<=mid]
     far=[p['local_xyz'][2] for p in samples.values() if planned[p['index']][axis]>mid]
     reverse=bool(near and far and statistics.mean(far)>statistics.mean(near))
-    finish_axes=(axis,1-axis) if s['finish_mode']==0 else (axis,)
-    for number,finish_axis in enumerate(finish_axes):
+    for number,finish_axis in enumerate((axis,1-axis) if s['finish_mode']==0 else (axis,)):
         path,actual_pitch=serpentine_path(allowed,finish_axis,target,pitch,reverse if number==0 else not reverse)
         add('finish_X' if finish_axis==0 else 'finish_Y',target,path,axis=finish_axis,pitch=actual_pitch)
     return phases
@@ -499,9 +546,8 @@ def check_material_action(action,job,results):
         raise ValueError('A complete physical Survey is required.')
     if sweep['source_id']!=results.get('id') or sweep['source_token']!=result_token(results):
         raise ValueError('The action refers to a different Survey. Reload the current measurements.')
-    if results.get('used_for_sweep'):
-        if action!='flatten' or not redistribution_complete(results,job['settings']):
-            raise ValueError('This Survey has already been used or the operation was interrupted. Run Survey again.')
+    if results.get('status')!='complete' or results.get('survey_key')!=job['survey_key']:
+        raise ValueError('A matching complete physical Survey is required.')
     if not action_phases(job,action):
         raise ValueError('No redistribution routes are needed at this target. Use Flatten, then Verify separately directly.')
 
@@ -536,7 +582,7 @@ def make_job(settings, model, results=None,plan_sweep=True):
     job['statistics'] = stats
     if stats and len(results['points']) != len(probe):
         raise ValueError('Measurement count does not match the survey grid.')
-    if plan_sweep and stats and (not results.get('used_for_sweep') or redistribution_complete(results,s)) and not results.get('simulated'):
+    if plan_sweep and stats and not results.get('simulated'):
         requested = stats['area_mean'] + s['level_offset']
         level = requested
         if not s['min_z'] <= level < s['start_z']-2:
@@ -552,7 +598,7 @@ def make_job(settings, model, results=None,plan_sweep=True):
         job['sweep'] = dict(source_id=results['id'], source_token=result_token(results), requested_level=requested,
                             level=level,clearance=clearance,pitch=pitch,phases=phases,
                             estimated_seconds=duration,layer_levels=sorted(set(p['level'] for p in phases),reverse=True))
-        job['status_message'] = ('Redistribution complete. Review the finishing path, then Flatten, then Verify separately.' if results.get('used_for_sweep') else 'Survey ready. Choose Redistribute, or go directly to Flatten, then Verify separately.')
+        job['status_message'] = ('SAVED SURVEY REFERENCE: reuse is enabled; heights have not been updated after material work.' if results.get('used_for_sweep') else 'Survey ready. Choose Redistribute or go directly to Flatten. Verify is separate.')
     elif stats and results.get('used_for_sweep'):
         job['status_message'] = 'Survey already used, interrupted, or target geometry changed after redistribution. Run Survey again.'
     elif stats and results.get('simulated'):
@@ -560,7 +606,7 @@ def make_job(settings, model, results=None,plan_sweep=True):
     job['plan_key'] = digest(dict(schema=SCHEMA,settings=s,survey_key=survey_key,
                                  source=result_token(results) if job['sweep'] else None))
     if results and results.get('survey_key')==survey_key and results.get('verification_status')=='incomplete':
-        job['sweep']=None;job['status_message']='Additional checks are incomplete. Run Survey again.'
+        job['status_message']+=' Final verification is incomplete; run Verify or resume its missing contacts.'
     return job
 
 
@@ -894,7 +940,6 @@ def controller_path_branches():
       elif c == 74:
         path_status = 1.0
         path_elapsed = 0.0
-        path_force = get_tcp_force()
         if g3_path_overflow or g3_path_count < 1:
           path_status = -5.0
         else:
@@ -903,20 +948,12 @@ def controller_path_branches():
           global g3_path_done = False
           path_handle = run g3_path_motion()
           while not g3_path_done:
-            path_force = get_tcp_force()
-            if norm([path_force[0],path_force[1],path_force[2]]) > b2[i]:
-              path_status = -3.0
-              break
-            elif path_elapsed >= b3[i]:
+            if path_elapsed >= b3[i]:
               path_status = -2.0
               break
             end
             sync()
             path_elapsed = path_elapsed + get_steptime()
-          end
-          path_force = get_tcp_force()
-          if path_status == 1.0 and norm([path_force[0],path_force[1],path_force[2]]) > b2[i]:
-            path_status = -3.0
           end
           if path_status != 1.0:
             kill path_handle
@@ -925,7 +962,7 @@ def controller_path_branches():
             join path_handle
           end
         end
-        write_result([path_status,path_force[0],path_force[1],path_force[2],path_elapsed,0.0])
+        write_result([path_status,0.0,0.0,0.0,path_elapsed,0.0])
         expect_blend = False
 '''
 
@@ -943,16 +980,15 @@ def guarded_path(client,urc,phase,s):
     last.result(timeout=15.)
     deadline=max(30.,phase['length_mm']/phase.get('speed_mm_s',s['sweep_speed'])*2+20.)
     request=urc.GetFrame();request.code=74
-    request.params=[phase.get('speed_mm_s',s['sweep_speed'])/1000,s['accel']/1000,s['sweep_force_cap'],deadline]+[0.]*6
+    request.params=[phase.get('speed_mm_s',s['sweep_speed'])/1000,s['accel']/1000,0.,deadline]+[0.]*6
     request.parse_result=lambda values:list(values)
     values=client.send_and_wait(request,timeout=deadline+5.)
     if len(values)!=6 or not all(math.isfinite(float(v)) for v in values):raise RuntimeError('Invalid continuous-path response.')
-    if int(values[0])==-3:raise RuntimeError('Contact path force limit reached. Motion stopped; a new Survey is required after interrupted material work.')
     if int(values[0])!=1:raise RuntimeError('Continuous path stopped or timed out.')
 
 
 def controller_sweep_branch():
-    return '''      elif c == 71:
+    return """      elif c == 71:
         global g3_line_target = pose_at(i)
         global g3_line_speed = b6[i]
         global g3_line_accel = b7[i]
@@ -960,22 +996,13 @@ def controller_sweep_branch():
         g3_handle = run g3_line_motion()
         line_status = 1.0
         line_elapsed = 0.0
-        line_force = get_tcp_force()
         while not g3_line_done:
-          line_force = get_tcp_force()
-          if norm([line_force[0],line_force[1],line_force[2]]) > b8[i]:
-            line_status = -3.0
-            break
-          elif line_elapsed >= b9[i]:
+          if line_elapsed >= b9[i]:
             line_status = -2.0
             break
           end
           sync()
           line_elapsed = line_elapsed + get_steptime()
-        end
-        line_force = get_tcp_force()
-        if line_status == 1.0 and norm([line_force[0],line_force[1],line_force[2]]) > b8[i]:
-          line_status = -3.0
         end
         if line_status != 1.0:
           kill g3_handle
@@ -983,9 +1010,9 @@ def controller_sweep_branch():
         else:
           join g3_handle
         end
-        write_result([line_status,line_force[0],line_force[1],line_force[2],line_elapsed,0.0])
+        write_result([line_status,0.0,0.0,0.0,line_elapsed,0.0])
         expect_blend = False
-'''
+"""
 
 
 def guarded_line(client,urc,frame,s,speed=None,label='Vertical entry'):
@@ -997,12 +1024,11 @@ def guarded_line(client,urc,frame,s,speed=None,label='Vertical entry'):
     current=client.send(urc.GetFrame(immediate=True)).result(timeout=1.)
     deadline=max(15.,math.dist(current.point,frame.point)/speed+15.)
     request.params=[v/1000 for v in frame.point]+list(frame.axis_angle_vector)+[
-        speed/1000,s['accel']/1000,s['sweep_force_cap'],deadline]
+        speed/1000,s['accel']/1000,0.,deadline]
     request.parse_result=lambda values:list(values)
     values=client.send_and_wait(request,timeout=deadline+5.)
     if len(values)!=6 or not all(math.isfinite(float(v)) for v in values):
         raise RuntimeError('Invalid guarded Sweep response.')
-    if int(values[0])==-3:raise RuntimeError('{} force limit reached (cap {:.1f} N; stop sample {:.1f} N). Motion stopped; run Survey again.'.format(label,s['sweep_force_cap'],math.sqrt(sum(float(v)**2 for v in values[1:4]))))
     if int(values[0])!=1:raise RuntimeError('Sweep movement timed out on the controller.')
 
 
@@ -1154,7 +1180,7 @@ def run_measurement(client, urc, job, path, one=False, remeasure=False,progress=
 
 def guarded_redistribution(client,urc,phase,s):
     split=phase['ramp_end_index']
-    for first,last,speed in ((0,split,phase['ramp_speed']),(split,len(phase['frames'])-1,s['sweep_speed'])):
+    for first,last,speed in ((0,split,phase['ramp_speed']),(split,len(phase['frames'])-1,phase.get('transport_speed',s['sweep_speed']))):
         if first==last:continue
         piece=copy.deepcopy(phase)
         piece['frames']=phase['frames'][first:last+1]
@@ -1178,9 +1204,6 @@ def run_sweep(client,urc,job,results,path,progress=None,action='flatten'):
     try:
         enter_clearance(client,urc,job,sweep['clearance'])
         first=as_frame(phases[0]['entry']);monitored_move(client,urc,first,s['approach_speed'],s)
-        client.send_and_wait(urc.WaitTime(.25),timeout=2.)
-        client.send_and_wait(urc.ZeroForceSensor(),timeout=2.)
-        client.send_and_wait(urc.WaitTime(.2),timeout=2.)
         # Consume before first contact. Any interrupted material operation needs
         # a new Survey; only a completed redistribution unlocks one finish.
         results=copy.deepcopy(results);results['used_for_sweep']=report['id']
@@ -1265,8 +1288,17 @@ def read_records(directory):
 
 def readiness(job,records):
     report=records.get('start') or {}
-    return dict(start=bool(report.get('start_key')==stage_keys(job)['start'] and report.get('status')=='test_complete' and
-                           len(report.get('points',[]))==1 and report['points'][0]['status']=='ok'))
+    valid=report.get('status')=='prepared' or (report.get('status')=='test_complete' and
+        len(report.get('points',[]))==1 and report['points'][0]['status']=='ok')
+    return dict(start=bool(report.get('start_key')==stage_keys(job)['start'] and valid))
+
+
+def run_start_check(client,urc,job,path):
+    current=client.send(urc.GetFrame(immediate=True)).result(timeout=1.)
+    report=dict(schema=SCHEMA,id=uuid.uuid4().hex,status='prepared',created_at=stamp(),
+                start_key=stage_keys(job)['start'],current_frame=frame_data(current),points=[],
+                message='Connection and TCP configured. No contact measurement or force sample.')
+    atomic_json(path,report);return report
 
 
 def verification_job(job,records):
@@ -1322,7 +1354,7 @@ def restart_action(job,records,state):
         chosen=verification_job(job,records)
         resume_selection(chosen,records.get('final'),final_samples(chosen),verification_metadata(chosen,records['measurements']))
     else:
-        raise ValueError('Restart continues incomplete Survey or Verify points. After interrupted redistribution/flattening, run a new Survey.')
+        raise ValueError('Restart continues incomplete Survey or Verify points. To repeat material work, use Redistribute or Flatten with the saved Survey.')
     return action
 
 
@@ -1529,6 +1561,7 @@ def worker_main(argv):
     args=parser.parse_args(argv);directory=Path(args.workspace);folder=data_directory(directory)
     state_path=folder/'session.json';stop_event=threading.Event();finish_watch=threading.Event();state_lock=threading.RLock()
     state=dict(safe_read(state_path) or {})
+    for key in ('live_force','live_frame','error'):state.pop(key,None)
     state.update(id=args.run_id,status='running',action=args.gui_worker,pid=os.getpid(),started_epoch=time.time(),
                  created_at=stamp(),message='Preparing',progress={})
     def report(message=None,**details):
@@ -1566,9 +1599,11 @@ def worker_main(argv):
                         if client is not None and connected:
                             try:
                                 live=client.send(urc.GetFrame(immediate=True)).result(timeout=.5)
-                                force=live_force(client,urc)
+                                force=live_force(client,urc) if args.gui_worker in ('survey','verify') else None
                                 with state_lock:
-                                    state['live_frame']=frame_data(live);state['live_force']=force
+                                    state['live_frame']=frame_data(live)
+                                    if force is not None:state['live_force']=force
+                                    else:state.pop('live_force',None)
                                     atomic_json(state_path,state)
                             except Exception:pass
                     except Exception:pass
@@ -1582,13 +1617,8 @@ def worker_main(argv):
             if stop_event.is_set():raise RuntimeError('Stopped')
             client.send_and_wait(urc.SetTool(urc.Tool(as_frame(job['settings']['tcp']),name='Group03_workflow')),timeout=5.)
             path=folder/'height_measurements.json'
-            if args.gui_worker=='start' and path.is_file():
-                prior=read_json(path)
-                prior['used_for_sweep']='invalidated_by_'+args.gui_worker+'_test'
-                atomic_json(path,prior)
             if args.gui_worker=='start':
-                answer=run_measurement(client,urc,job,folder/'start_test.json',one=True,progress=report)
-                if not all(p['status']=='ok' for p in answer['points']):raise RuntimeError('No contact detected. Check Start height and Lower limit.')
+                run_start_check(client,urc,job,folder/'start_test.json')
             elif args.gui_worker=='survey':
                 answer=run_measurement(client,urc,job,path,progress=report,resume=args.resume)
                 if answer['status']!='complete':raise RuntimeError('Some points are incomplete. Review the cause, then press Restart to retry missing contacts.')

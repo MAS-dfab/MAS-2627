@@ -1,0 +1,78 @@
+{
+  "schema": "group03-flatten-en-v3",
+  "id": "e78a5313d44a44be887cd25b3615707d",
+  "created_at": "2026-12-04T15:33:39+00:00",
+  "survey_key": "1d8a2ef929d1946ff90ffe0c05cd63d3cf19e1984b686dc599cdf75bda0294f0",
+  "status": "aborted",
+  "phase": "final_five",
+  "points": [
+    {
+      "index": 1,
+      "status": "ok",
+      "world_xyz": [
+        464.34325556378866,
+        -731.5298667318305,
+        32.67393846958856
+      ],
+      "local_xyz": [
+        40.14284437313365,
+        37.935172665992866,
+        -43.99672475189453
+      ],
+      "normal_force": 5.210861048278313,
+      "travel_mm": 54.0142269498077,
+      "elapsed_s": 16.5470000000023,
+      "baseline_noise": 0.12838045859514338,
+      "label": "C1",
+      "robot_z_mm": 32.67393846958856
+    },
+    {
+      "index": 2,
+      "status": "ok",
+      "world_xyz": [
+        463.7944571402299,
+        -400.06136937087115,
+        38.37171801938108
+      ],
+      "local_xyz": [
+        371.6428050990219,
+        37.98231533675727,
+        -40.54644497437737
+      ],
+      "normal_force": 5.06775952499918,
+      "travel_mm": 50.56740150937612,
+      "elapsed_s": 15.437000000001717,
+      "baseline_noise": 0.23103732796947057,
+      "label": "C2",
+      "robot_z_mm": 38.37171801938108
+    },
+    {
+      "index": 3,
+      "status": "ok",
+      "world_xyz": [
+        254.9566033778982,
+        -400.4148424308974,
+        46.50300799754571
+      ],
+      "local_xyz": [
+        371.66838492072867,
+        246.84851180801633,
+        -33.17058561615107
+      ],
+      "normal_force": 5.339748404609868,
+      "travel_mm": 43.151434800611675,
+      "elapsed_s": 13.2029999999977,
+      "baseline_noise": 0.1129445535738997,
+      "label": "C3",
+      "robot_z_mm": 46.50300799754571
+    }
+  ],
+  "simulated": false,
+  "kind": "final_five",
+  "source_survey_id": "c73141e212614effba73ad404bc08565",
+  "source_sweep_id": "19d7db75e72d4d7e9a64f1f35c0cbb70",
+  "target_level": -43.51263199023936,
+  "robot_coordinate_system": "robot_base",
+  "units": "mm",
+  "error": "Timeout: GetFrame(seq=233) not executed yet"
+}

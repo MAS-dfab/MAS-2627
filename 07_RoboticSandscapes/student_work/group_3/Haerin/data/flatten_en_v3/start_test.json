@@ -1,32 +1,26 @@
 {
   "schema": "group03-flatten-en-v3",
-  "id": "66e7fd348d8a4e53a49cd838eb2fe826",
-  "created_at": "2026-12-07T16:43:07+00:00",
-  "survey_key": "1d8a2ef929d1946ff90ffe0c05cd63d3cf19e1984b686dc599cdf75bda0294f0",
-  "status": "test_complete",
-  "phase": "contact_test",
-  "points": [
-    {
-      "index": 1,
-      "status": "ok",
-      "world_xyz": [
-        359.5496982837381,
-        -565.7956703627984,
-        22.02379480950893
-      ],
-      "local_xyz": [
-        205.9633688807091,
-        142.4282623208306,
-        -56.14937548723011
-      ],
-      "normal_force": 5.154505399823641,
-      "travel_mm": 66.16247314972715,
-      "elapsed_s": 20.140999999995984,
-      "baseline_noise": 0.13228576162498443,
-      "robot_z_mm": 22.02379480950893
-    }
+  "id": "e566e4cc0afe4690a31f9978f66d8615",
+  "status": "prepared",
+  "created_at": "2026-12-10T08:48:39+00:00",
+  "start_key": "d0975d0dba242fc7ca810fbcb1cd95d96b4817bced41a97a45063f00a3128995",
+  "current_frame": [
+    [
+      69.64322658592688,
+      -579.2627800764225,
+      88.09001202908837
+    ],
+    [
+      0.46593863175918404,
+      0.8839954118545992,
+      0.03812221471002685
+    ],
+    [
+      0.8847811218398458,
+      -0.4658752732360761,
+      -0.01107231787096543
+    ]
   ],
-  "simulated": false,
-  "finished_at": "2026-12-07T16:43:30+00:00",
-  "start_key": "e93165e464bd7a9db5a24bad442726ccd5c39a7cd676c9b9443c080a970d056c"
+  "points": [],
+  "message": "Connection and TCP configured. No contact measurement or force sample."
 }
