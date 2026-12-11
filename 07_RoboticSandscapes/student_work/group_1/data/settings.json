@@ -6,8 +6,8 @@
     "_wobj": "The sand box frame on the robot. Origin = near right top inside corner, seen from the robot. x away from the robot (short side), y to the left (long side), z up.",
     "wobj": {
         "name": "ob_MAS_Sandbox",
-        "point": [343.61, 869.42, 714.72],
-        "quaternion": [0.710397282, 0.005022754, -0.003689456, 0.703773303]
+        "point": [344.36, 866.16, 711.53],
+        "quaternion": [0.709399146,0.004575412,-0.003168727,0.704784986]
     },
 
     "_box": "The real sand box, in the wobj frame above. Measured outside 453 x 651 mm with 26 mm walls, so inside 401 x 599 mm. depth = top edge to floor.",
