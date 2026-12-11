@@ -11,7 +11,7 @@ This file is for Codex. `CLAUDE.md` holds the same rules for Claude Code. They a
 ## 1. Strict rules / 엄격한 규칙
 
 **EN**
-1. **Propose, never edit.** Do not change existing files yourself:  not `sand_design_stamping.gh`, `MY/sand_design.gh`, `src/`, `send_to_robot_abb.py`, `data/settings.json`, `tools/`, the guide, or anything else. Show the change; the person makes it. This rule has no exceptions, also not for "small" or "obvious" fixes.
+1. **Propose, never edit.** Do not change existing files yourself: not `sand_design_stamping.gh`, `MY/sand_design.gh`, `src/`, `send_to_robot_abb.py`, `data/settings.json`, `tools/`, the guide, or anything else. Show the change; the person makes it. This rule has no exceptions, also not for "small" or "obvious" fixes.
 2. **New files only when the person asks for one**, and then outside the existing code (for example a draft in a scratch folder, or a new file they named).
 3. **Never contact the real robot.** Never run `send_to_robot_abb.py` or `MY/send_to_robot_abb_test.py` against a robot, never start Docker for the robot, never change `robot_ip`. Testing = the fake robot (`python tests/run_fake.py`) or code run in memory.
 4. **Never change `JW/`** (a teammate's folder; reference only).

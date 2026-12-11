@@ -6,7 +6,7 @@ This file is for Claude Code. `AGENTS.md` holds the same rules for Codex. They a
 ## 0. Read first / 먼저 읽기
 1. `MY/conversations/progress_debrief.md` (what the system is, how inputs are added, the style).
 2. `MY/conversations/abb_robot_guide_and_progress.md`, sections B0 (where things stand), B8 (rules), B10 (style), C2 (pitfalls).
-3. The code you are asked about: `sand_design_stamping.gh` (Grasshopper; carving backup `MY/sand_design.gh`) `src/sand_operation_abb.py` (motion library), `send_to_robot_abb.py` (sender), `data/settings.json`.
+3. The code you are asked about: `sand_design_stamping.gh` (Grasshopper; carving backup `MY/sand_design.gh`), `src/sand_operation_abb.py` (motion library), `send_to_robot_abb.py` (sender), `data/settings.json`.
 
 ## 1. Strict rules / 엄격한 규칙
 
