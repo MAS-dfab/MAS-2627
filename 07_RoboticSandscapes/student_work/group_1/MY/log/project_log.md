@@ -51,6 +51,7 @@ Paths start from `07_RoboticSandscapes/student_work/group_1/`.
 | 7 Dec | 6 | RobotStudio full job, tools stored, **first carving in sand**, JW merge, tool change, 45° slicers | Real robot, RobotStudio | 797 (5) | 20 |
 | 8 Dec | 7-8 | Curve order, restyles, export with stamps; **move to PoWa CRB 1920**; design shift to point stamping | Real robot (air, corners), RobotStudio | 798 (5) | 3 |
 | 9 Dec | 9 | JW's fabric workflow adopted as **`sand_design_stamping.gh`**; PS 40 mm head set; **head turns** fitted to the pattern; **one sender** with head changes and a tool-change pose; RobotStudio rehearsal on the virtual PoWa; **first real stamping** (64 stamps, three heads) | **Real robot (PoWa)**, RobotStudio, fake robot | 827 (5) | 8 (JW, PS, 2 merges, 4 by the user) |
+| 10-11 Dec | 10 | New box frame; JW's **tilt file** (`sand_design_stamping_tilt.gh`, hover height, tilt, vertical fallback); new heads `3/4/6leg_stamp` with the PS tool changer; **two full 104-stamp jobs in the sand**; **light ring** (progress fade, orange head change); **sender split** into `src/abb_checks.py`, `abb_moves.py`, `abb_lights.py`; laser scanner planned and shelved; housekeeping | **Real robot (PoWa)**, fake robot | 965 (8) | 14 (11 Dec: 9; JW 2) |
 
 Pipeline Python = the group's own sender, motion library, GH helper modules, air-test script and fake robot (not `JW/`, `examples/`, `compas_rrc_python/`). Source: Git (`data/history_code_metrics.csv`). The GH scripts are counted separately from 8 Dec (the `.gh` history cannot be read without opening old files).
 
@@ -333,6 +334,64 @@ Full job per head: hexagon 6 stamps 4.5 s each (planned 3.3), rhombus 12 stamps 
 Handover for teammates: `MY/conversations/Handover.md` (use of the files, open items). `MY/conversations/progress_debrief.md` updated to 9 Dec.
 
 **Late (10 Dec, no robot work):** a teammate's RRC start stayed at "Main" without "RRC-Connected"; the causes and a check order were added to `Handover.md` 4.1 (not tested; from the compose file, the guide and earlier sessions). **Decision (user):** no changes to `sand_design_stamping.gh` until the user announces it; work moves to the back end (sender, settings, tests) and `src/sand_operation_abb.py`.
+
+---
+
+## 10-11 Dec, session 10: tilt file, box frame, light ring, sender split
+
+Full session record (decisions, learnings, pitfalls, open items): `MY/conversations/conversation_03.md`.
+
+**Morning: open items and clean-up (user edits, Claude's proposals)**
+- Handover 6 reviewed. **Decisions (user):** keep `out_stamps_1/2.json` in `data/`; delete the outdated `t_Stamp` `_note`; robot items A3-A7 for 11 Dec; head weights only after the final head models; C2 (fake-robot pairing) later; the guide must cover **both** GoFa and PoWa.
+- Sender comments cleaned (C3): **Fake robot** and a parse comparison show the same code as before. `CLAUDE.md` / `AGENTS.md` now name `sand_design_stamping.gh` (C5). The `bs` line was already gone (deleted 10 Dec); Handover section 0 updated.
+- Deleting the `_note` left a **trailing comma** in `settings.json` (`"blade_angle": 0,}`): invalid JSON, which stops the sender, the GH Box component and the fake robot. Found by the **Fake robot** check, fixed by the user before any run.
+
+**New box frame (Git `fc7766e`, 11:06; Real robot test by the user):** `ob_MAS_Sandbox` [344.36, 866.16, 711.53], q [0.709399146, 0.004575412, −0.003168727, 0.704784986], taught in the RobotStudio station and written into `settings.json` and `robotstudio/backup/MAS_Sand_Scoop_real_new.modx`. Against 9 Dec (**In memory**): 0.18° turn, wall-top corners 4.6-6.2 mm away in the robot base, **about 3.4 mm lower**, so the same sand now reads about 3.4 mm higher in box z. The module file matches `settings.json` digit for digit. The RobotStudio package `Robotic_Sandscapes_01.rspag` holds `b_RRC_AutoIPAddress := TRUE` and `ISH_b_FunctionalityIsUsed := FALSE` (virtual only): **never restore it onto the real robot**; only the module line was changed there. The user reported the real test worked.
+
+**JW's tilt file (Git `a3fe12d` 00:47, `9bea49d` 14:11; `MY/conversations/STAMP_TILT_UPDATE_2026-12-11.md`):** `sand_design_stamping_tilt.gh` with Curve / Attractor modes, **Tilt mode** (centre / outer depth and angle), **hover height** above the sand (library: per-stamp `hover_height`, default 8 mm), outside-in / inside-out order per head, **vertical fallback** for rejected tilted stamps. Export `out_stamping_gradient.json`: 104 Press, 46 triangles → 46 rhombi → 12 hexagons, two head changes.
+
+**New heads (user, PS):** `tools/single/3leg_stamp`, `4leg_stamp`, `6leg_stamp` (triangle, rhombus, hexagon) include the PS tool changer from model z 0; pads end at **z 135** (**In memory**, rhino3dm), so `t_Stamp` and `tool_changer` 0 still fit. `3leg_stamp.3dm` also holds 5 loose curves. **Decision (user):** the load stays **1 kg** at [0, 0, 48.7] (the robot's value; heads printed at 25 % infill). `settings.json` still has 0.8 kg at [0, 0, 27.3] (no code reads it).
+
+**Runs (Real robot, PoWa; `lift` from the lowest target, press speed from the log):**
+
+| Run | What | Operations / moves | Lowest z | Planned [min] | Actual [min] | Actual / planned | Log span |
+|---|---|---|---|---|---|---|---|
+| 14:50 | Full job in the sand, press 10 mm/s | 104 / 520 | −58.2 | 42.88 | 53.34 | 1.24 | 58:46 |
+| 16:25 | Full job in the sand, press 20 mm/s | 104 / 520 | −58.2 | 23.71 | 30.10 | 1.27 | 40:03 |
+| 19:59 | Light test, `lift` 150 (stopped at stamp 2: robot repainted the ring) | 2 / 8 | 91.8 | 0.47 | 0.60 | 1.29 | 0:43 |
+| 20:02 | Light test, `lift` 150 | 1 / 2 | 205.0 | 0.03 | 0.05 | 1.38 | 0:07 |
+| 20:03 | Light test, `lift` 150 | 6 / 27 | 91.8 | 0.71 | 0.92 | 1.29 | 0:59 |
+| 20:06 | Light test, `lift` 150 | 5 / 23 | 91.8 | 0.64 | 0.82 | 1.28 | 0:52 |
+| 20:08 | Light test, `lift` 150 | 10 / 50 | 91.8 | 1.38 | 1.78 | 1.29 | 1:48 |
+| 20:13 | Light test, `lift` 150, light control off | 29 / 141 | 91.8 | 3.89 | 4.97 | 1.28 | 5:01 |
+
+Per stamp in the two full jobs: triangle 32.2 / 18.4 s, rhombus 30.6 / 17.1 s, hexagon 25.8 / 14.3 s (10 / 20 mm/s; planned 25.9 / 14.3, 24.6 / 13.7, 20.7 / 11.3). Hover is now 80 mm above the sand (sand Z −25), so each press travels about 113 mm at press speed. Actual / planned stays at 1.24-1.29 on the real PoWa (9 Dec: 1.37). The accel of each run is not in the log (`settings.json` today: 30 %).
+
+**Laser scanner (planned, shelved by the user):** Baumer **OADM 13U6475/S35A** (50-350 mm, 0-10 V, class 2 laser, M8: BN +V, WH teach-in, BU 0 V, BK analog). The PoWa's internal I/O file defines `ASI_C1_PIN6_Input` (12-bit), and flange connector C1 pin 6 is set up as an analog voltage input (it read 18 with nothing connected, **Real robot**). Stage plan in `conversation_03.md`.
+
+**Light ring (Real robot tests by the user, code proposed by Claude, edited by the user):**
+- The 10 LEDs are group outputs `PoWaAsiLed1RGB` … `PoWaAsiLed10RGB` (24 bits, access All), defined in the robot software (`Robots_2.2.1/.../POWA_ASI_EIO_Internal.cfg`), not in the user `EIO.cfg`.
+- Found on the robot: colour = **0xBBGGRR**; RRC sends the value as a RAPID `num`, so **above 8388608 RAPID stops** ("illegal value in argument value"); 0 = off; LED 1 right of the CUSTOM button, clockwise; orange = 20735; the robot **repaints the ring at every move** unless its light control is off (**ASI Setting** app → Light → Enabled off).
+- Built: `lights` block in `settings.json`; fake robot knows `SetGroup` and reports `ring` / `rapid_errors`; the ring fades red → green per head in 10 steps, orange from the lift before a head change, blinking while it waits for `go`, green at the end or on any stop. **All tests passed on the real robot** with the light control off (user).
+
+**Sender split (user copied Claude's tested files):** `send_to_robot_abb.py` 246 → **151** lines; `src/abb_lights.py` (Ring class), `src/abb_checks.py` (checks), `src/abb_moves.py` (moves). **Fake robot:** the full command list of every case is identical to the sender before each step (20 cases for steps 1-2, 30 cases for step 3 including the carving job `out_operations_3.json`; lights on/off; `go`, slow `go`, `no`, cancel, Ctrl+C); the six safety checks stop with the same messages; `log_metrics.py` gives the same per-operation table. Not yet run on RobotStudio or the real robot after the split.
+
+**Housekeeping (Git `8a73148`, 23:33, user):** old backups to `MY/backups/`, models to `MY/models/3dm`, `MY/models/gh` (incl. the carving backup `sand_design.gh`, `json_reader.gh`), `MY/models/python` (air test, `test_light_ring.py`, `robot_setup.md`); PS's library copy to `PS/`. Two paths broke: `log_metrics.py` still lists `MY/send_to_robot_abb_test.py` (today's metrics were made with that one path corrected in memory), and the air test now looks for `MY/models/data/settings.json` (it cannot start). Fixes in `conversation_03.md`.
+
+**GH review (In memory, bridge, read only):** the open `sand_design_stamping_tilt.gh` uses only `Sequence` and `Press` (with `Stamp` / `SandOperation`) from the library. `Rock`, `PressShift`, `Twist`, `PlateRock`, the carve stations and `CarvePath` are needed only by old jobs, the carving backup GH and `abb_moves.py`. `settings.json` entries no current code reads: `t_Compaction`, `t_Excavation`, all `mass` / `cog`; `air_test` only for the air test; slicer entries and `drag_zone` only for carving (GoFa numbers). Backups first: `MY/backups/backup_before_gh_review_2026-12-11/`. Waiting on the user's decisions (carving, shovel, air test).
+
+**Metrics:** GH snapshot `data/2026-12-11_stamping_tilt_gh_parameters.json` / `_gh_components.csv`: 150 objects, 173 wires, 11 scripts, 1,311 script lines, **20.2 s** total script solve time in the last solve. Key inputs now: sand Z −25, press depth 15-25 (tilt off) / centre 5 - outer 35 mm with tilt 0-35° (tilt on, active), hover 80 mm, speed 40 mm/s, wall clearance **2 mm** (was 5), min above floor 5 mm, heads `3leg` / `4leg` / `6leg_stamp`. Python (`data/2026-12-11_code_metrics.csv`): library 351, sender 151, checks 43, moves 47, lights 79, air test 113, fake robot 67 + 114 lines. Job plan `data/2026-12-11_job_out_stamping_gradient.csv`: 104 operations, 51.8 m, 14.0 min planned at the GH's current speed.
+
+**To fill in (user):**
+
+| Item | Value |
+|---|---|
+| Accel and purpose of each 11 Dec run (14:50 / 16:25 full jobs; the six light tests) | outstanding |
+| Sand level measured with the new frame (GH −25), and how it was levelled | outstanding |
+| Imprint depths and photos of the 14:50 / 16:25 jobs | outstanding |
+| How the new box frame was made (RobotStudio teach? corner check on the real PoWa?) for `settings.json` `_source` | outstanding |
+| Time per head change with the new tool changer | outstanding |
+| Real module saved by the team (A4) | outstanding |
 
 ---
 

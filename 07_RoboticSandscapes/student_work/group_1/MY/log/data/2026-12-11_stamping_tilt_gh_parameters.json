@@ -1,0 +1,745 @@
+{
+ "summary": {
+  "date": "2026-12-11",
+  "file": "C:\\Users\\micha\\Dropbox\\MY_Projects\\100_ETH\\REPOS\\CLONED\\MAS-2627\\07_RoboticSandscapes\\student_work\\group_1\\sand_design_stamping_tilt.gh",
+  "objects": 150,
+  "wires": 173,
+  "object_types": {
+   "GH_Panel": 26,
+   "GH_CustomPreviewComponent": 23,
+   "GH_ColourSwatch": 24,
+   "GH_NumberSlider": 28,
+   "ScriptComponent": 12,
+   "GH_Group": 17,
+   "GH_ButtonObject": 1,
+   "GH_GraphMapper": 2,
+   "Component_Range": 1,
+   "GH_BooleanToggle": 5,
+   "GH_ValueList": 5,
+   "GH_TextTag3DComponent": 2,
+   "Param_Point": 2,
+   "Param_GenericObject": 1,
+   "Param_Curve": 1
+  },
+  "script_components": 11,
+  "script_lines": 1311,
+  "solve_ms_scripts": 20208.1
+ },
+ "inputs": [
+  {
+   "name": "TEAM HANDOFF",
+   "type": "GH_Panel",
+   "groups": [
+    "07 STAMP JOB + EXPORT"
+   ],
+   "value": "1. Share sand_design_stamping_gradient.gh with src/sand_operation_abb.py (adjustable hover).\r\n2. Export out_stamping_gradient.json; select that JOB in send_to_robot_abb.py.\r\n3. Stamp tool order selects Hexagon -> Rhombus -> Triangle or Triangle -> Rhombus -> Hexagon; at most two manual changes.\r\n4. Radial order runs Outside -> Inside or Inside -> Outside within each head.\r\n5. Cloth fullness and Relief display scale affect the estimated preview only. Tool checks cover walls/floor; material response is not calibrated.\r\n6. Vertical fallback retries rejected tilted stamps at zero tilt with a nearby radial depth; it repeats full-tool checks. Dark dashed borders and V numbers mark replacements."
+  },
+  {
+   "name": "Triangle model [.3dm]",
+   "type": "GH_Panel",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "value": "tools/single/3leg_stamp.3dm"
+  },
+  {
+   "name": "DISPLAY",
+   "type": "GH_Panel",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": "Colours/opacity: double-click each swatch.\r\nVisibility: right-click each Custom Preview.\r\nFaces are flat pattern diagrams, not a prediction of stretched fabric."
+  },
+  {
+   "name": "Plane display size [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": 8.0,
+   "min": 1.0,
+   "max": 50.0,
+   "decimals": 1
+  },
+  {
+   "name": "PATTERN / ordered gradient",
+   "type": "GH_Panel",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN"
+   ],
+   "value": "Hexagon -> 2 rhombi + 2 triangles -> 1 rhombus + 4 triangles -> 6 triangles.\r\nCurve / Attractors provides the field; Pattern graph and transition centre / width shape it.\r\nTriangle side matches the stamp pin spacing. H + R mode divides each changing hexagon into 3 rhombi."
+  },
+  {
+   "name": "MODELS / one physical head per file",
+   "type": "GH_Panel",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "value": "One centred head per file in tools/single (tool data t_Stamp in\r\n  settings.json).<br>Stamp tools turns each head so its pads sit on the\r\n  pattern corners."
+  },
+  {
+   "name": "Preview target",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "value": 12.0,
+   "min": 0.0,
+   "max": 1000.0,
+   "decimals": 0
+  },
+  {
+   "name": "01 Travel plane above walls [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "value": 13.5,
+   "min": 1.0,
+   "max": 200.0,
+   "decimals": 1
+  },
+  {
+   "name": "Rhombus model [.3dm]",
+   "type": "GH_Panel",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "value": "tools/single/4leg_stamp.3dm"
+  },
+  {
+   "name": "Hexagon model [.3dm]",
+   "type": "GH_Panel",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "value": "tools/single/6leg_stamp.3dm"
+  },
+  {
+   "name": "Min above floor [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "03 STAMP VALUES",
+    ""
+   ],
+   "value": 5.0,
+   "min": 0.0,
+   "max": 70.0,
+   "decimals": 1
+  },
+  {
+   "name": "MOTION / depth and tilt",
+   "type": "GH_Panel",
+   "groups": [
+    "03 STAMP VALUES"
+   ],
+   "value": "Tilt OFF: original Depth panel and Motion graph use the selected shape source.\r\nTilt ON: use Centre / Outer depth and tilt below; Motion graph maps radial distance.\r\nPress holds its angle during insertion and retraces the same path."
+  },
+  {
+   "name": "Motion graph / depth + speed",
+   "type": "GH_GraphMapper",
+   "groups": [
+    "03 STAMP VALUES"
+   ],
+   "graph": "GH_BezierGraph",
+   "x": [
+    0.0,
+    1.0
+   ],
+   "y": [
+    0.0,
+    1.0
+   ],
+   "samples_at_0_25_50_75_100": [
+    0.0,
+    0.1284,
+    0.4704,
+    0.8422,
+    1.0
+   ]
+  },
+  {
+   "name": "Speed END [mm/s]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "03 STAMP VALUES"
+   ],
+   "value": 40.0,
+   "min": 0.1,
+   "max": 50.0,
+   "decimals": 1
+  },
+  {
+   "name": "Speed START [mm/s]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "03 STAMP VALUES"
+   ],
+   "value": 40.0,
+   "min": 0.1,
+   "max": 50.0,
+   "decimals": 1
+  },
+  {
+   "name": "Press depth [mm] / start,end",
+   "type": "GH_Panel",
+   "groups": [
+    "03 STAMP VALUES"
+   ],
+   "value": "15,25"
+  },
+  {
+   "name": "Pattern graph / shape transition",
+   "type": "GH_GraphMapper",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN"
+   ],
+   "graph": "GH_BezierGraph",
+   "x": [
+    0.0,
+    1.0
+   ],
+   "y": [
+    0.0,
+    1.0
+   ],
+   "samples_at_0_25_50_75_100": [
+    0.0,
+    0.3395,
+    0.4871,
+    0.6577,
+    1.0
+   ]
+  },
+  {
+   "name": "Pattern edge margin [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN"
+   ],
+   "value": 30.0,
+   "min": 0.0,
+   "max": 100.0,
+   "decimals": 1
+  },
+  {
+   "name": "Wall clearance [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "value": 2.0,
+   "min": 0.0,
+   "max": 30.0,
+   "decimals": 1
+  },
+  {
+   "name": "Triangle side [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN"
+   ],
+   "value": 40.0,
+   "min": 1.0,
+   "max": 100.0,
+   "decimals": 1
+  },
+  {
+   "name": "Sand / fabric level Z [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "01 BOX / measured settings",
+    ""
+   ],
+   "value": -25.0,
+   "min": -73.0,
+   "max": 0.0,
+   "decimals": 1
+  },
+  {
+   "name": "Count Y [parent hexagons]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN"
+   ],
+   "value": 7.0,
+   "min": 1.0,
+   "max": 30.0,
+   "decimals": 0
+  },
+  {
+   "name": "Count X [parent hexagons]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN"
+   ],
+   "value": 5.0,
+   "min": 1.0,
+   "max": 30.0,
+   "decimals": 0
+  },
+  {
+   "name": "Toggle",
+   "type": "GH_BooleanToggle",
+   "groups": [],
+   "value": true
+  },
+  {
+   "name": "Transition width [%]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN"
+   ],
+   "value": 100.0,
+   "min": 1.0,
+   "max": 100.0,
+   "decimals": 0
+  },
+  {
+   "name": "Transition centre [%]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN"
+   ],
+   "value": 69.0,
+   "min": 0.0,
+   "max": 100.0,
+   "decimals": 0
+  },
+  {
+   "name": "Stamp order [axis]",
+   "type": "GH_ValueList",
+   "groups": [
+    "04 STAMP PLANES + OPERATIONS"
+   ],
+   "selected": [
+    "X first / horizontal rows"
+   ],
+   "options": [
+    "X first / horizontal rows",
+    "Y first / vertical columns"
+   ]
+  },
+  {
+   "name": "Show stamp order",
+   "type": "GH_BooleanToggle",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": true
+  },
+  {
+   "name": "Order preview gap [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": 140.0,
+   "min": 0.0,
+   "max": 500.0,
+   "decimals": 0
+  },
+  {
+   "name": "Order text size [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": 6.0,
+   "min": 1.0,
+   "max": 10.0,
+   "decimals": 1
+  },
+  {
+   "name": "Show fabric / sand surface",
+   "type": "GH_BooleanToggle",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": true
+  },
+  {
+   "name": "Surface detail",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": 4.0,
+   "min": 2.0,
+   "max": 8.0,
+   "decimals": 0
+  },
+  {
+   "name": "Relief display scale [x]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": 1.0,
+   "min": 0.0,
+   "max": 10.0,
+   "decimals": 1
+  },
+  {
+   "name": "file_name",
+   "type": "GH_Panel",
+   "groups": [
+    "07 STAMP JOB + EXPORT"
+   ],
+   "value": "out_stamping_gradient.json"
+  },
+  {
+   "name": "Y Start [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN"
+   ],
+   "value": 0.0,
+   "min": 0.0,
+   "max": 599.0,
+   "decimals": 1
+  },
+  {
+   "name": "X Start [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN"
+   ],
+   "value": 10.0,
+   "min": 0.0,
+   "max": 401.0,
+   "decimals": 1
+  },
+  {
+   "name": "X End [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN"
+   ],
+   "value": 390.0,
+   "min": 0.0,
+   "max": 401.0,
+   "decimals": 1
+  },
+  {
+   "name": "Y End [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN"
+   ],
+   "value": 599.0,
+   "min": 0.0,
+   "max": 599.0,
+   "decimals": 1
+  },
+  {
+   "name": "",
+   "type": "GH_Panel",
+   "groups": [],
+   "value": "300~599.0"
+  },
+  {
+   "name": "Pattern mode",
+   "type": "GH_ValueList",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN"
+   ],
+   "selected": [
+    "1. Hexagon -> Rhombus -> Triangle"
+   ],
+   "options": [
+    "1. Hexagon -> Rhombus -> Triangle",
+    "2. Hexagon -> Rhombus"
+   ]
+  },
+  {
+   "name": "Shape source",
+   "type": "GH_ValueList",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN"
+   ],
+   "selected": [
+    "Attractors"
+   ],
+   "options": [
+    "Curve",
+    "Attractors"
+   ]
+  },
+  {
+   "name": "Hexagon attractors / Set Multiple Points",
+   "type": "Param_Point",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN",
+    "Hexagon attractors"
+   ],
+   "referenced_items": 1,
+   "items_now": 1,
+   "wired": false
+  },
+  {
+   "name": "Triangle attractors / Set Multiple Points",
+   "type": "Param_Point",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN",
+    "Triangle attractors"
+   ],
+   "referenced_items": 4,
+   "items_now": 4,
+   "wired": false
+  },
+  {
+   "name": "SHAPE SOURCE",
+   "type": "GH_Panel",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN"
+   ],
+   "value": "Curve: existing guide start -> end.\r\nAttractors: nearest Hexagon point vs nearest Triangle point.\r\nEach input accepts one or several points (right-click > Set Multiple Points).\r\nPattern graph, transition centre/width and both pattern modes remain active."
+  },
+  {
+   "name": "Tilt mode",
+   "type": "GH_BooleanToggle",
+   "groups": [
+    "03 STAMP VALUES"
+   ],
+   "value": true
+  },
+  {
+   "name": "Centre depth [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "03 STAMP VALUES",
+    ""
+   ],
+   "value": 5.0,
+   "min": 0.0,
+   "max": 100.0,
+   "decimals": 1
+  },
+  {
+   "name": "Outer depth [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "03 STAMP VALUES",
+    ""
+   ],
+   "value": 35.0,
+   "min": 0.0,
+   "max": 100.0,
+   "decimals": 1
+  },
+  {
+   "name": "Centre tilt [deg]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "03 STAMP VALUES",
+    ""
+   ],
+   "value": 0.0,
+   "min": -45.0,
+   "max": 45.0,
+   "decimals": 1
+  },
+  {
+   "name": "Outer tilt [deg]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "03 STAMP VALUES",
+    ""
+   ],
+   "value": 35.0,
+   "min": -45.0,
+   "max": 45.0,
+   "decimals": 1
+  },
+  {
+   "name": "TILT MODE",
+   "type": "GH_Panel",
+   "groups": [
+    "03 STAMP VALUES"
+   ],
+   "value": "OFF: selected Curve/Attractors -> Motion graph -> vertical depth.\r\nON: centre-to-outer distance -> Motion graph -> depth + tilt.\r\nPositive tilt presses inward; negative outward. Exact centre stays vertical.\r\nDepth is vertical TCP penetration. Tilt also shifts contact points sideways."
+  },
+  {
+   "name": "Radial order / Tilt ON",
+   "type": "GH_ValueList",
+   "groups": [
+    "04 STAMP PLANES + OPERATIONS",
+    ""
+   ],
+   "selected": [
+    "Outside -> Inside"
+   ],
+   "options": [
+    "Outside -> Inside",
+    "Inside -> Outside"
+   ]
+  },
+  {
+   "name": "Data",
+   "type": "Param_GenericObject",
+   "groups": [],
+   "referenced_items": 0,
+   "items_now": 520,
+   "wired": true
+  },
+  {
+   "name": "02 Hover plane above sand [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "value": 80.0,
+   "min": 0.0,
+   "max": 200.0,
+   "decimals": 1
+  },
+  {
+   "name": "PLANE 2 / HOVER",
+   "type": "GH_Panel",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "value": "02 Hover = CYAN middle plane; vertical TCP height above sand. 03 Press stays fixed.\r\n01 Travel stays above 02; if 02 reaches the travel height, 01 also rises and the planes overlap.\r\nHeight is measured at the TCP, not the lowest tilted pin. Custom height is stored in JSON."
+  },
+  {
+   "name": "Cloth fullness [%]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": 65.0,
+   "min": 0.0,
+   "max": 100.0,
+   "decimals": 0
+  },
+  {
+   "name": "Stamp tool order",
+   "type": "GH_ValueList",
+   "groups": [
+    "04 STAMP PLANES + OPERATIONS",
+    ""
+   ],
+   "selected": [
+    "Triangle -> Rhombus -> Hexagon"
+   ],
+   "options": [
+    "Hexagon -> Rhombus -> Triangle",
+    "Triangle -> Rhombus -> Hexagon"
+   ]
+  },
+  {
+   "name": "Crv",
+   "type": "Param_Curve",
+   "groups": [],
+   "referenced_items": 0,
+   "items_now": 0,
+   "wired": false
+  },
+  {
+   "name": "Vertical fallback for rejected stamps",
+   "type": "GH_BooleanToggle",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK",
+    ""
+   ],
+   "value": true
+  }
+ ],
+ "results": [
+  {
+   "name": "PLANE COUNTS",
+   "type": "GH_Panel",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "text": "104 work planes | 520 robot target planes, including approach and retreat"
+  },
+  {
+   "name": "PATTERN RESULT",
+   "type": "GH_Panel",
+   "groups": [
+    "02 SHARED-VERTEX PATTERN"
+   ],
+   "text": "Stamps: 104 inside the area, 0 outside; H / R / T: 12 / 46 / 46; parent hexagons used 35 of 35 (5 x 7).\nArea X 10-390, Y 0-599 mm, edge margin 30 mm. Triangle side 40 mm, grid 320.0 x 519.6 mm, 117 shared pins.\nAttractors: 1 Hexagon / 4 Triangle; nearest XY distances.\nMode: HEXAGON -> 2R+2T -> 1R+4T -> 6T."
+  },
+  {
+   "name": "TOOL + TRAVEL CHECK",
+   "type": "GH_Panel",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "text": "Hexagon: 6/6 pads, tip 0.00 mm error, turned -0.0 deg onto the pattern.\nRhombus: 4/4 pads, tip 0.00 mm error, turned -90.0 deg onto the pattern.\nTriangle: 3/3 pads, tip 0.00 mm error, turned -60.0 deg onto the pattern.\n104 stamps / 520 targets / 0 rejected / travel Z 155.4 mm\nTilt ON: full TCP-local mesh; continuous translation sweeps clipped at wall top Z=0; floor checked.\nTravel uses maximum full-tool TCP radius 141.9 mm + clearance, bounding all between-stamp rotations.\nHexagon: 12 kept, 0 rejected\nRhombus: 46 kept, 0 rejected\nTriangle: 46 kept, 0 rejected\nVertical fallback: 33 recovered of 33 original rejections; 0 still rejected.\nDepth donor: closest original accepted radius, then closest XY. Full-tool checks repeated."
+  },
+  {
+   "name": "PREVIEW / geometry, not physics",
+   "type": "GH_Panel",
+   "groups": [
+    "06 FABRIC CONTACT PREVIEW"
+   ],
+   "text": "104 accepted stamps / 329 contact locations / 9720 mesh faces.\nContinuous shape estimate; fullness 65%, relief x1.\nPosed nominal pins and rounded crowns; box rim stays at the initial sand level.\nNo calibrated fabric tension, sand flow, volume conservation or rebound. Robot targets are unchanged."
+  },
+  {
+   "name": "JOB / EXPORT STATUS",
+   "type": "GH_Panel",
+   "groups": [
+    "07 STAMP JOB + EXPORT"
+   ],
+   "text": "Tool order: Triangle -> Rhombus -> Hexagon\nOne ordered job: H 12, R 46, T 46 | 2 head changes.\nC:\\Users\\micha\\Dropbox\\MY_Projects\\100_ETH\\REPOS\\CLONED\\MAS-2627\\07_RoboticSandscapes\\student_work\\group_1\\data\\out_stamping_gradient.json\nVertical replacements: 33.\nReady; export only when Save is pressed. Use send_to_robot_abb.py; heads run Triangle -> Rhombus -> Hexagon."
+  },
+  {
+   "name": "ORDER / all three stamps",
+   "type": "GH_Panel",
+   "groups": [
+    "04 STAMP PLANES + OPERATIONS"
+   ],
+   "text": "104 stamps, Triangle -> Rhombus -> Hexagon; boundary layers outside-in.\nNearest available neighbour within each layer; head changes only between shape groups."
+  },
+  {
+   "name": "STAMP RESULT",
+   "type": "GH_Panel",
+   "groups": [
+    "04 STAMP PLANES + OPERATIONS"
+   ],
+   "text": "H 12 / R 46 / T 46: 104 stamps, 520 targets, 2 head changes.\nHover: 80.0 mm vertically above sand; follows the same tilted approach axis."
+  },
+  {
+   "name": "status",
+   "type": "GH_Panel",
+   "groups": [],
+   "text": "listening on http://127.0.0.1:8765"
+  },
+  {
+   "name": "ORDER PREVIEW / stamps numbered from 1",
+   "type": "GH_Panel",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "text": "104 stamps: TRIANGLE 46 -> RHOMBUS 46 -> HEXAGON 12 | 2 head changes | VERTICAL 33 dashed. V marks a checked vertical replacement; bold dashed edges border those cells."
+  },
+  {
+   "name": "FABRIC / SAND - conceptual preview",
+   "type": "GH_Panel",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "text": "104 accepted stamps / 329 contact locations / 9720 mesh faces.\nContinuous shape estimate; fullness 65%, relief x1.\nPosed nominal pins and rounded crowns; box rim stays at the initial sand level.\nNo calibrated fabric tension, sand flow, volume conservation or rebound. Robot targets are unchanged."
+  },
+  {
+   "name": "Model ready",
+   "type": "GH_Panel",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "text": "True"
+  },
+  {
+   "name": "Turns",
+   "type": "GH_Panel",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "text": "{'hexagon': 0.0, 'rhombus': -90.0, 'triangle': -60.0}"
+  }
+ ]
+}

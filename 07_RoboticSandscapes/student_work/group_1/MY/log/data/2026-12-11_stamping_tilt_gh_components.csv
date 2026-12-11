@@ -1,0 +1,12 @@
+name,groups,inputs,outputs,solve_ms,lines,code_lines,comment_lines,functions,classes
+Preview geometry,08 PREVIEW / colours + visibility,4,6,49.0,25,18,4,1,0
+Fabric contact preview,06 FABRIC CONTACT PREVIEW,10,7,368.1,117,107,5,0,0
+Stamp job + export,07 STAMP JOB + EXPORT,13,3,26.4,67,63,2,0,0
+Travel + check / stamps,05 STAMP TOOL + TRAVEL CHECK,15,6,8311.9,458,376,30,19,0
+Stamp tools,05 STAMP TOOL + TRAVEL CHECK,7,5,1857.0,159,140,10,3,0
+Stamp operations,04 STAMP PLANES + OPERATIONS,9,2,9022.0,53,42,6,0,0
+Stamp values,03 STAMP VALUES,11,5,24.3,35,31,2,0,0
+Stamp centre planes + order,04 STAMP PLANES + OPERATIONS,5,9,280.1,124,109,8,0,0
+Shared-vertex pattern,02 SHARED-VERTEX PATTERN,19,11,74.4,176,154,10,5,0
+Box,01 BOX / measured settings,0,5,142.8,20,14,3,0,0
+Stamp order diagram,08 PREVIEW / colours + visibility,8,8,52.1,77,70,3,0,0
