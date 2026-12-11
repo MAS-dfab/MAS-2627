@@ -11,7 +11,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 GROUP = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))   # group_1
 DATA = os.path.join(os.path.dirname(HERE), "data")
 DATE = time.strftime("%Y-%m-%d")
-CODE = ["src/sand_operation_abb.py", "send_to_robot_abb.py", "MY/send_to_robot_abb_test.py", "tests/run_fake.py", "tests/fake_rrc.py"]
+CODE = ["src/sand_operation_abb.py", "send_to_robot_abb.py", "src/abb_checks.py", 
+        "src/abb_moves.py", "src/abb_lights.py","MY/send_to_robot_abb_test.py", 
+        "tests/run_fake.py", "tests/fake_rrc.py"]
 
 # DEFINITIONS
 def write(name, rows):

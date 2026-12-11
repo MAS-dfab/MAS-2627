@@ -1,7 +1,7 @@
 # Handover / 인수인계 — Group 1, Robotic Sandscapes: stamping on the ABB PoWa CRB 1920
 
-State: 9 December 2026, evening, after commit `936e912` and the **first real stamping run** (64 stamps, three heads, 15:11); 10 December: RRC troubleshooting (4.1) and who works on what (section 1) added. Paths start from `07_RoboticSandscapes/student_work/group_1/`.
-기준: 2026년 12월 9일 저녁, 커밋 `936e912`와 **첫 실제 스탬핑 실행**(스탬프 64개, 헤드 3개, 15:11) 이후; 12월 10일: RRC 문제 해결(4.1)과 역할 분담(1장) 추가. 모든 경로는 `07_RoboticSandscapes/student_work/group_1/` 기준입니다.
+State: 9 December 2026, evening, after commit `936e912` and the **first real stamping run** (64 stamps, three heads, 15:11); 10 December: RRC troubleshooting (4.1) and who works on what (section 1) added. 11 December: light ring (4.2) and the sender's helper files (section 2) added. Paths start from `07_RoboticSandscapes/student_work/group_1/`.
+기준: 2026년 12월 9일 저녁, 커밋 `936e912`와 **첫 실제 스탬핑 실행**(스탬프 64개, 헤드 3개, 15:11) 이후; 12월 10일: RRC 문제 해결(4.1)과 역할 분담(1장) 추가. 12월 11일: 라이트 링(4.2)과 송신기 보조 파일(2장) 추가. 모든 경로는 `07_RoboticSandscapes/student_work/group_1/` 기준입니다.
 
 This file is for teammates who **use** the files: design a stamp pattern, export it, and run it on the robot. Background and history: `MY/conversations/progress_debrief.md`; day log: `MY/log/project_log.md`.
 이 파일은 파일을 **사용하는** 팀원을 위한 것입니다: 스탬프 패턴 디자인, 내보내기, 로봇 실행. 배경과 기록: `MY/conversations/progress_debrief.md`; 일별 기록: `MY/log/project_log.md`.
@@ -12,17 +12,8 @@ This file is for teammates who **use** the files: design a stamp pattern, export
 
 ## 0. Fix this first / 먼저 고칠 것
 
-**EN.** `send_to_robot_abb.py` as committed (`936e912`) **does not start**: a stray line `bs` sits under the file variables, and Python stops there with `NameError: name 'bs' is not defined`. The real run at 15:11 was made before that line got in. Delete the line, so the block reads:
-**KO.** 커밋된(`936e912`) `send_to_robot_abb.py`는 **실행되지 않습니다**: 파일 변수 아래에 잘못 들어간 `bs` 한 줄이 있어 Python이 `NameError: name 'bs' is not defined`로 멈춥니다. 15:11의 실제 실행은 이 줄이 들어가기 전이었습니다. 그 줄을 지워 블록이 다음과 같이 되게 하세요:
-
-```python
-COMPOSE = os.path.join(ROOT, "docker", "docker-compose.yml")        # its active robot_ip line says where the commands go
-
-# SETTING VARIABLES -------------------------------------------------------------------------------------------------------
-```
-
-Tested (**Fake robot**, a copy with only that line removed): `out_stamps_3.json` runs through, 64 of 64 operations, prompts hexagon → rhombus → triangle, lowest target z −59.87. `MY/log/scripts/log_metrics.py` also fails until the line is gone (it loads the sender).
-테스트(**가짜 로봇**, 그 줄만 지운 사본): `out_stamps_3.json` 64개 작업 모두 완료, 헤드 안내 육각형 → 마름모 → 삼각형, 최저 타깃 z −59.87. `MY/log/scripts/log_metrics.py`도 이 줄이 지워질 때까지 실패합니다(송신기를 불러오기 때문).
+**EN.** Nothing at the moment. The stray `bs` line in `send_to_robot_abb.py` (commit `936e912`) was deleted on 10 Dec; the sender and `MY/log/scripts/log_metrics.py` run again (fake robot).
+**KO.** 현재 없음. `send_to_robot_abb.py`의 잘못 들어간 `bs` 줄(커밋 `936e912`)은 12월 10일에 삭제되었고, 송신기와 `MY/log/scripts/log_metrics.py`가 다시 실행됩니다(가짜 로봇).
 
 ---
 
@@ -49,9 +40,10 @@ Tested (**Fake robot**, a copy with only that line removed): `out_stamps_3.json`
 | File / 파일 | Use / 용도 | Note / 참고 |
 |---|---|---|
 | `sand_design_stamping.gh` | **Design and export** / **디자인과 내보내기** | Based on JW's fabric workflow; groups 01-08 (section 3) / JW의 패브릭 워크플로 기반; 그룹 01-08(3장) |
-| `send_to_robot_abb.py` | **The only sender** (stamps, carving, head changes) / **유일한 송신기** | `JOB` line = the job to run; fix section 0 first / `JOB` 줄 = 실행할 작업; 먼저 0장 수정 |
+| `send_to_robot_abb.py` | **The only sender** (stamps, carving, head changes) / **유일한 송신기** | `JOB` line = the job to run / `JOB` 줄 = 실행할 작업 |
 | `data/settings.json` | Robot numbers, run options / 로봇 숫자, 실행 옵션 | The robot is the master: change numbers on the robot first, then here / 로봇이 기준: 로봇에서 먼저 바꾸고 여기에 |
 | `src/sand_operation_abb.py` | Motion classes (`Press` etc.), `stamp_shape` | Loaded by the GH and the sender / GH와 송신기가 불러옴 |
+| `src/abb_checks.py`, `src/abb_moves.py`, `src/abb_lights.py` | Helpers of the sender: safety checks, robot moves, light ring / 송신기 보조 파일: 안전 검사, 로봇 이동, 라이트 링 | Loaded only by the sender, not by the GH; they never read `settings.json` themselves (the sender passes the values in) / 송신기만 불러옴(GH는 아님); `settings.json`을 직접 읽지 않음(송신기가 값을 넘겨줌) |
 | `tools/single/stamp_1`, `stamp_5`, `stamp_4` (.3dm + .sat) | Heads in use: hexagon, rhombus, triangle (40 mm set) / 사용 중인 헤드: 육각형, 마름모, 삼각형(40 mm 세트) | Models turned +30° on 9 Dec to match how the heads are bolted / 9일에 실제 장착 방향에 맞게 +30° 회전 |
 | `data/out_stamps_3.json` | **The job that ran on the real robot** / **실제 로봇에서 실행된 작업** | Re-exported at 15:08 under the same name (sand Z −32, depth 12-28 mm) / 15:08에 같은 이름으로 다시 내보냄 |
 | `tests/run_fake.py` | Fake robot test before every real run / 실제 실행 전 가짜 로봇 테스트 | Nothing is sent anywhere / 아무것도 보내지 않음 |
@@ -96,13 +88,13 @@ Always with the instructor's OK and the emergency stop in reach. **Ctrl+C does n
 | 3 | In `send_to_robot_abb.py`, set the `JOB` line to the new file and **save (Ctrl+S)**. | `send_to_robot_abb.py`의 `JOB` 줄을 새 파일로 바꾸고 **저장(Ctrl+S)**. |
 | 4 | Fake robot, from `group_1` in the `mas26_t1` environment: `python tests/run_fake.py data/<file>.json real`. Must end with "all N operations done", one prompt per head, and a lowest target above the floor limit. (Ignore `travel_speed_into_sand` and `largest_gap_to_target_mm` for jobs with head changes: the joint moves shift the test's pairing; see 6C.) | 가짜 로봇(`group_1`, `mas26_t1` 환경): `python tests/run_fake.py data/<file>.json real`. "all N operations done", 헤드마다 안내 하나, 바닥 제한 위의 최저 타깃이어야 함. (헤드 교체가 있는 작업에서는 `travel_speed_into_sand`와 `largest_gap_to_target_mm`는 무시: 관절 이동 때문에 테스트의 짝이 어긋남; 6C 참고.) |
 | 5 | Docker: the active `robot_ip` line in `docker/docker-compose.yml` must be `192.168.125.1` (real). `docker compose -f docker/docker-compose.yml up -d`, then `docker ps` (ros-master, ros-bridge, abb-driver). | Docker: `docker/docker-compose.yml`의 활성 `robot_ip` 줄이 `192.168.125.1`(실제)이어야 함. `up -d` 후 `docker ps` 확인. |
-| 6 | Pendant: four tasks on (`T_ROB1`, `T_CTRL`, `T_RX`, `T_TX`), PP to Main, Auto, motors on, Play. Keep the **scanner zone clear** (collaborative speed control waits while someone is in it). Wait for `RRC-Connected`. On the real robot `b_RRC_AutoIPAddress` stays **FALSE**. | 펜던트: 네 태스크 켜기, PP to Main, Auto, 모터 on, Play. **스캐너 구역을 비우기**(사람이 있으면 협동 속도 제어가 기다림). `RRC-Connected` 기다리기. 실제 로봇에서 `b_RRC_AutoIPAddress`는 **FALSE** 유지. |
+| 6 | Pendant: four tasks on (`T_ROB1`, `T_CTRL`, `T_RX`, `T_TX`), PP to Main, Auto, motors on, Play. Keep the **scanner zone clear** (collaborative speed control waits while someone is in it). Wait for `RRC-Connected`. On the real robot `b_RRC_AutoIPAddress` stays **FALSE**.  Light ring in use (4.2): **ASI Setting** app → Light → **Enabled off**.| 펜던트: 네 태스크 켜기, PP to Main, Auto, 모터 on, Play. **스캐너 구역을 비우기**(사람이 있으면 협동 속도 제어가 기다림). `RRC-Connected` 기다리기. 실제 로봇에서 `b_RRC_AutoIPAddress`는 **FALSE** 유지. 라이트 링 사용 시(4.2): **ASI Setting** 앱 → Light → **Enabled off**.|
 | 7 | Mount the **hexagon** head (always the same holes: the models assume the heads sit turned 30° anticlockwise, seen facing the flange). | **육각형** 헤드 장착(항상 같은 구멍: 모델은 플랜지를 마주 보았을 때 반시계 30° 돌아간 장착을 가정). |
 | 8 | `python send_to_robot_abb.py`. Check the printout: `Target: real`, the job name, and the check line **robot vs settings.json 0.00 mm, 0.00 deg** (it stops above 1 mm / 1°). First time with a new job: type `no` (nothing moves). | `python send_to_robot_abb.py`. 출력 확인: `Target: real`, 작업 이름, 확인 줄 **0.00 mm, 0.00 deg**(1 mm / 1° 넘으면 멈춤). 새 작업은 처음에 `no` 입력(움직이지 않음). |
 | 9 | Test run: `settings.json` `"lift": 150` (whole job 150 mm in the air) and `"count": N` (only the first N stamps); type `go`. Then `lift` 50, then `lift` 0. **Set both back to 0** for the real job. | 테스트: `settings.json`의 `"lift": 150`(전체 작업을 150 mm 위에서), `"count": N`(처음 N개만); `go`. 그다음 `lift` 50, `lift` 0. 실제 작업 전 **둘 다 0으로**. |
 | 10 | **Head change:** after the last stamp of a head the robot lifts to 150 mm above the wall top, makes a joint move to the change pose **[135, 10, 10, 0, −20, 0]** (beside the left wall, flange horizontal, about 5-8 s), and asks: "Tool change: mount the rhombus stamp, step away, then type go". Change the head, step out of the cell, type `go`. Anything else stops the run (nothing for the next head is sent). | **헤드 교체:** 한 헤드의 마지막 스탬프 후 로봇이 벽 윗면 위 150 mm로 올라가고, 교체 자세 **[135, 10, 10, 0, −20, 0]**(왼쪽 벽 옆, 플랜지 수평, 약 5-8초)로 관절 이동한 뒤 묻습니다: "Tool change: mount the rhombus stamp, step away, then type go". 헤드를 바꾸고 셀 밖으로 나온 뒤 `go`. 다른 입력은 실행을 멈춤. |
 | 11 | After the run: the log is `data/logs/run_<date>_<time>_real.csv` (not in git). Note sand level, photos, imprint depths, stops (section 6B) and pass the log on for the day log. | 실행 후: 로그는 `data/logs/run_<날짜>_<시간>_real.csv`(git 제외). 모래 높이, 사진, 자국 깊이, 정지 기록(6B) 후 로그 전달. |
-| 12 | Stop: no move running → Stop on the pendant, Manual, motors off → `docker compose -f docker/docker-compose.yml down`. | 종료: 움직임 없음 확인 → 펜던트 Stop, Manual, 모터 off → `docker compose ... down`. |
+| 12 | Stop: no move running → Stop on the pendant, Manual, motors off → `docker compose -f docker/docker-compose.yml down`. If the light ring was used: **ASI Setting** → Light → **Enabled on** again (the robot's status colours come back).| 종료: 움직임 없음 확인 → 펜던트 Stop, Manual, 모터 off → `docker compose ... down`. 라이트 링을 썼다면: **ASI Setting** → Light → **Enabled on**으로 되돌리기(로봇 상태 색이 돌아옴).|
 
 **RobotStudio instead of the real robot / 실제 로봇 대신 RobotStudio:** `robot_ip` → `host.docker.internal` and `up -d`; in the virtual controller `b_RRC_AutoIPAddress` TRUE and `ISH_b_FunctionalityIsUsed := FALSE` (**virtual only**; on the real PoWa the speed control routine stays on). The sender prints `Target: robotstudio` and names the log `_robotstudio`.
 `robot_ip` → `host.docker.internal` 후 `up -d`; 가상 컨트롤러에서 `b_RRC_AutoIPAddress` TRUE, `ISH_b_FunctionalityIsUsed := FALSE`(**가상에서만**; 실제 PoWa에서는 속도 제어 루틴을 켜 둠). 송신기는 `Target: robotstudio`를 출력하고 로그 이름에 `_robotstudio`를 붙입니다.
@@ -126,7 +118,20 @@ Check order / 확인 순서: Event Log IP → `ping` → `docker ps` → `docker
 더 보기: 가이드 A3-A5, A8(GoFa 기준이지만 주소와 포트는 PoWa에서도 같음). 여기서 테스트하지 않음; compose 파일, 가이드, 이전 세션에서 정리.
 
 ---
+**EN.** With `"enabled": true` in the `lights` block of `data/settings.json`, the sender shows the job on the light ring at the flange (10 LEDs, signals `PoWaAsiLed1RGB` to `PoWaAsiLed10RGB`). The robot normally paints its own status colours into the same LEDs at every move, so its light control must be **off** during the job (pendant: **ASI Setting** app → Light → **Enabled off**) and **on** again afterwards. While it is off the ring shows **no robot status** (no red for errors, no yellow for collaborative running): tell people in the cell. Tested on the real PoWa, 11 Dec.
+**KO.** `data/settings.json`의 `lights` 블록에서 `"enabled": true`이면 송신기가 플랜지의 라이트 링(LED 10개, 신호 `PoWaAsiLed1RGB` ~ `PoWaAsiLed10RGB`)에 작업 상태를 표시합니다. 로봇은 평소 움직일 때마다 같은 LED에 자체 상태 색을 칠하므로, 작업 중에는 로봇의 라이트 제어를 **끄고**(펜던트: **ASI Setting** 앱 → Light → **Enabled off**) 작업 후 다시 **켜야** 합니다. 꺼져 있는 동안 링은 **로봇 상태를 보여 주지 않습니다**(오류 빨강, 협동 운전 노랑 없음): 셀 안의 사람들에게 알리세요. 12월 11일 실제 PoWa에서 테스트.
 
+| Ring / 링 | Means / 의미 |
+|---|---|
+| Red → orange → yellow → green, in 10 steps | Progress of the current head: red = start, green = last stamp / 현재 헤드 진행: 빨강 = 시작, 초록 = 마지막 스탬프 |
+| Steady orange | Lifting, or moving to / from the tool-change pose / 들어 올리거나 툴 교체 자세로 이동 중 |
+| Blinking orange | Waiting at the tool-change pose: change the head, step away, type `go` / 툴 교체 자세에서 대기: 헤드 교체, 물러난 뒤 `go` |
+| Green at the end | Job done, or stopped (`no`, Ctrl+C, error) / 작업 완료 또는 정지(`no`, Ctrl+C, 오류) |
+
+- **EN.** Colours are whole numbers 0xBBGGRR (blue byte first): red 255, green 65280, orange 20735. RRC sends them as a RAPID `num`, so each must be at most 8388608 (blue at most 127), else RAPID stops with "illegal value in argument value"; the sender checks this before connecting. `enabled: false` = no light commands at all. Code: `src/abb_lights.py`.
+- **KO.** 색은 0xBBGGRR 정수(파랑 바이트가 먼저): 빨강 255, 초록 65280, 주황 20735. RRC가 RAPID `num`으로 보내므로 각 값은 8388608 이하(파랑 127 이하)여야 하며, 넘으면 RAPID가 "illegal value in argument value"로 멈춥니다; 송신기가 연결 전에 확인합니다. `enabled: false` = 라이트 명령 없음. 코드: `src/abb_lights.py`.
+
+---
 ## 5. Current numbers / 현재 값
 
 | Item / 항목 | Value / 값 | Source / 출처 |
@@ -149,7 +154,7 @@ Check order / 확인 순서: Event Log IP → `ping` → `docker ps` → `docker
 
 | # | Item / 항목 | Who / 누구 | How / 방법 |
 |---|---|---|---|
-| A1 | **Delete the stray `bs` line** in `send_to_robot_abb.py` (section 0). Blocks the sender and the log script. / 송신기의 `bs` 줄 삭제(0장). | user / 사용자 | Edit, save, then the fake robot (step 4) |
+| A1 | ~~Delete the stray `bs` line in `send_to_robot_abb.py`~~ **Done 10 Dec.** / 완료(12월 10일). | user / 사용자 | – |
 | A2 | **Delete or rename `data/out_stamps_1.json` and `out_stamps_2.json`** (old head orientation). From now on, export under a new name each time: `out_stamps_3.json` was overwritten at 15:08, so the 14:55 and 15:02 real logs belong to an earlier version of that file (sand −35, depth 20). / 이전 방향 파일 삭제; 매번 새 이름으로 내보내기. | user | – |
 | A3 | **Corner check on the real PoWa** with `t_Stamp` in `ob_MAS_Sandbox` (guide A9): inside corners (0, 0), (401, 0), (0, 599), (401, 599), first at a safe height, then at z 0. Within 2-3 mm: keep the frame (wall clearance 5 mm covers it). Further off: teach the frame again on the real robot (3 points), then copy it into RobotStudio and `settings.json`. / 실제 PoWa 코너 체크. | user + instructor | pendant, Manual |
 | A4 | **Save the real controller's `MAS_Sand_Scoop` module** (RobotStudio → One Click Connect → check it is the **real** controller → RAPID → `T_ROB1` → Save Module As) next to the virtual one, so we know what is really stored. / 실제 컨트롤러 모듈 저장. | user | guide A10 (no write access needed) |
