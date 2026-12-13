@@ -21,16 +21,16 @@ This file is for teammates who **use** the files: design a stamp pattern, export
 
 **EN.**
 - **The stamping workflow works on the real robot.** On 9 Dec the full job `data/out_stamps_3.json` ran on the PoWa: 64 Press stamps with three heads (6 hexagon, 12 rhombus, 46 triangle), two head changes at the tool-change pose, all 320 logged targets equal to the job file (**Real robot**).
-- **Main files:** `sand_design_stamping.gh` (design), `send_to_robot_abb.py` (the one sender, also for head changes), `data/settings.json` (robot numbers), `src/sand_operation_abb.py` (motion library), heads in `tools/single/`.
+- **Main files:** `sand_design_stamping_tilt.gh` (design; `sand_design_stamping.gh` stays as the fallback), `send_to_robot_abb.py` (the one sender, also for head changes), `data/settings.json` (robot numbers), `src/sand_operation_abb.py` (motion library), heads in `tools/single/`.
 - **The robot numbers are RobotStudio's.** The box frame and `t_Stamp` in `settings.json` and on the real controller come from the RobotStudio station. A corner check on the real PoWa has not been done (the user accepted this risk). The first real run went well, but **do the open items in section 6A before relying on positions to the millimetre.**
-- Carving is paused. The carving file is kept as a backup in `MY/sand_design.gh`.
+- Carving is paused. The carving file is kept as a backup in `MY/models/gh/sand_design.gh`.
 - **Who works on what (from 10 Dec):** the file owner does **not** touch `sand_design_stamping.gh` until they announce it. They work on the **back end**: everything after the GH has written the JSON (`send_to_robot_abb.py`, `data/settings.json`, `tests/`) and the motion library `src/sand_operation_abb.py`. Note: the GH components also load `src/sand_operation_abb.py`, so library changes reach the GH at its next solve. Keep class names, `params` and `to_dict` / `from_dict` compatible, and test every library change on an existing export (`out_stamps_3.json`) with the fake robot.
 
 **KO.**
 - **스탬핑 워크플로가 실제 로봇에서 작동합니다.** 12월 9일 전체 작업 `data/out_stamps_3.json`이 PoWa에서 실행되었습니다: 헤드 3개로 Press 스탬프 64개(육각형 6, 마름모 12, 삼각형 46), 툴 교체 자세에서 헤드 교체 2회, 기록된 타깃 320개 모두 작업 파일과 일치(**실제 로봇**).
-- **주요 파일:** `sand_design_stamping.gh`(디자인), `send_to_robot_abb.py`(헤드 교체까지 하는 하나뿐인 송신기), `data/settings.json`(로봇 숫자), `src/sand_operation_abb.py`(동작 라이브러리), 헤드는 `tools/single/`.
+- **주요 파일:** `sand_design_stamping_tilt.gh`(디자인; `sand_design_stamping.gh`는 대체용), `send_to_robot_abb.py`(헤드 교체까지 하는 하나뿐인 송신기), `data/settings.json`(로봇 숫자), `src/sand_operation_abb.py`(동작 라이브러리), 헤드는 `tools/single/`.
 - **로봇 숫자는 RobotStudio 값입니다.** `settings.json`과 실제 컨트롤러의 박스 좌표계와 `t_Stamp`는 RobotStudio 스테이션에서 온 값입니다. 실제 PoWa에서 코너 체크는 하지 않았습니다(사용자가 위험을 감수하기로 함). 첫 실제 실행은 잘 되었지만, **밀리미터 단위 위치를 믿기 전에 6A 항목을 끝내세요.**
-- 카빙은 멈춘 상태입니다. 카빙 파일은 백업으로 `MY/sand_design.gh`에 있습니다.
+- 카빙은 멈춘 상태입니다. 카빙 파일은 백업으로 `MY/models/gh/sand_design.gh`에 있습니다.
 - **역할 분담(12월 10일부터):** 파일 담당자는 별도로 알리기 전까지 `sand_design_stamping.gh`를 **건드리지 않습니다**. 담당자는 **백엔드**를 작업합니다: GH가 JSON을 만든 이후의 모든 것(`send_to_robot_abb.py`, `data/settings.json`, `tests/`)과 동작 라이브러리 `src/sand_operation_abb.py`. 참고: GH 컴포넌트도 `src/sand_operation_abb.py`를 불러오므로, 라이브러리 변경은 다음 계산 때 GH에도 반영됩니다. 클래스 이름, `params`, `to_dict` / `from_dict` 호환을 유지하고, 라이브러리를 바꿀 때마다 기존 내보내기 파일(`out_stamps_3.json`)로 가짜 로봇 테스트를 하세요.
 
 ---
@@ -39,18 +39,18 @@ This file is for teammates who **use** the files: design a stamp pattern, export
 
 | File / 파일 | Use / 용도 | Note / 참고 |
 |---|---|---|
-| `sand_design_stamping.gh` | **Design and export** / **디자인과 내보내기** | Based on JW's fabric workflow; groups 01-08 (section 3) / JW의 패브릭 워크플로 기반; 그룹 01-08(3장) |
+| `sand_design_stamping_tilt.gh` | **Design and export** (main since 11 Dec) / **디자인과 내보내기**(12월 11일부터 주 파일) | JW's tilt version: hover height, tilt mode, vertical fallback (`JW/conversations/STAMP_TILT_UPDATE_2026-12-11.md`); `sand_design_stamping.gh` stays as the fallback / JW의 틸트 버전; `sand_design_stamping.gh`는 대체용 |
 | `send_to_robot_abb.py` | **The only sender** (stamps, carving, head changes) / **유일한 송신기** | `JOB` line = the job to run / `JOB` 줄 = 실행할 작업 |
 | `data/settings.json` | Robot numbers, run options / 로봇 숫자, 실행 옵션 | The robot is the master: change numbers on the robot first, then here / 로봇이 기준: 로봇에서 먼저 바꾸고 여기에 |
 | `src/sand_operation_abb.py` | Motion classes (`Press` etc.), `stamp_shape` | Loaded by the GH and the sender / GH와 송신기가 불러옴 |
 | `src/abb_checks.py`, `src/abb_moves.py`, `src/abb_lights.py` | Helpers of the sender: safety checks, robot moves, light ring / 송신기 보조 파일: 안전 검사, 로봇 이동, 라이트 링 | Loaded only by the sender, not by the GH; they never read `settings.json` themselves (the sender passes the values in) / 송신기만 불러옴(GH는 아님); `settings.json`을 직접 읽지 않음(송신기가 값을 넘겨줌) |
-| `tools/single/stamp_1`, `stamp_5`, `stamp_4` (.3dm + .sat) | Heads in use: hexagon, rhombus, triangle (40 mm set) / 사용 중인 헤드: 육각형, 마름모, 삼각형(40 mm 세트) | Models turned +30° on 9 Dec to match how the heads are bolted / 9일에 실제 장착 방향에 맞게 +30° 회전 |
-| `data/out_stamps_3.json` | **The job that ran on the real robot** / **실제 로봇에서 실행된 작업** | Re-exported at 15:08 under the same name (sand Z −32, depth 12-28 mm) / 15:08에 같은 이름으로 다시 내보냄 |
+| `tools/single/3leg_stamp`, `4leg_stamp`, `6leg_stamp` (.3dm + .sat) | Heads in use: triangle, rhombus, hexagon / 사용 중인 헤드: 삼각형, 마름모, 육각형 | PS tool changer included in the model from z 0, pad tips at z 135 (`t_Stamp`, `tool_changer` 0) / PS 툴 체인저 포함(z 0부터), 패드 끝 z 135 |
+| `data/out_stamping_gradient.json` | **The current job** / **현재 작업** | 104 Press: 46 triangles → 46 rhombi → 12 hexagons. Ran in full on the real robot on 11 Dec (14:50, 16:25); re-exported 20:00 with press speed 40 mm/s, stamps unchanged / 프레스 104개: 삼각형 46 → 마름모 46 → 육각형 12. 12월 11일 실제 로봇에서 전체 실행(14:50, 16:25); 20:00에 누르기 속도 40 mm/s로 다시 내보냄, 스탬프는 같음 |
 | `tests/run_fake.py` | Fake robot test before every real run / 실제 실행 전 가짜 로봇 테스트 | Nothing is sent anywhere / 아무것도 보내지 않음 |
 | `docker/docker-compose.yml` | `robot_ip`: real (`192.168.125.1`, active now) or RobotStudio (`host.docker.internal`) | Restart Docker after changing it / 바꾼 뒤 Docker 재시작 |
 | `robotstudio/backup/MAS_Sand_Scoop_real_new.modx` | Tool data and box frame module (from the **virtual** PoWa) / 툴 데이터와 박스 모듈(**가상** PoWa에서) | Load only this module onto the real robot, never the whole RobotStudio backup / 실제 로봇에는 이 모듈만, RobotStudio 백업 전체는 절대 안 됨 |
 | **Do not run / 실행 금지:** `data/out_stamps_1.json`, `out_stamps_2.json` | Old head orientation: the pads would miss the corners / 이전 헤드 방향: 패드가 꼭짓점을 벗어남 | Delete or rename them / 지우거나 이름 변경 |
-| Reference only / 참고만: `sand_design_JW.gh`, `JW/` (incl. `send_to_robot_abb_JW.py`), `MY/sand_design.gh` (carving backup) | | Never change `JW/` / `JW/`는 절대 변경 금지 |
+| Reference only / 참고만: `sand_design_JW.gh`, `JW/` (incl. `send_to_robot_abb_JW.py`), `MY/models/gh/sand_design.gh` (carving; to be revived) | | Never change `JW/` / `JW/`는 절대 변경 금지 |
 
 ---
 

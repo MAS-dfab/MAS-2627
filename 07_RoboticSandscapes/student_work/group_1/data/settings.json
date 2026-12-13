@@ -1,7 +1,7 @@
 {
-    "_about": "The one reference file for the ABB setup. Read by the sand design (GH), send_to_robot_abb.py and MY/send_to_robot_abb_test.py. The robot is the master: copy numbers from MAS_Sand_Scoop on the robot into this file, never the other way round.",
+    "_about": "The one reference file for the ABB setup. Read by the sand design (GH) and send_to_robot_abb.py. The robot is the master: copy numbers from MAS_Sand_Scoop on the robot into this file, never the other way round.",
     "_units": "mm, mm/s, degrees, degrees/s, kg; accel in % of the robot's maximum; quaternion = [w, x, y, z], the same order as on the pendant",
-    "_source": "PoWa CRB 1920. wobj ob_MAS_Sandbox: taught in the RobotStudio station, loaded on the real PoWa and tested there, 11 Dec 2026. t_Stamp: RobotStudio station (robotstudio/backup/MAS_Sand_Scoop_real_new.modx), also on the real PoWa; load 1 kg at [0, 0, 48.7] kept on purpose (heads printed at 25% infill, not weighed). t_Carve, t_Carve45 and the shovel TCPs: GoFa numbers (3-8 Dec), not set up on the PoWa.",
+    "_source": "PoWa CRB 1920. wobj ob_MAS_Sandbox: taught in the RobotStudio station, loaded on the real PoWa and tested there, 11 Dec 2026. t_Stamp: RobotStudio station (robotstudio/backup/MAS_Sand_Scoop_real_new.modx), also on the real PoWa; load 1 kg at [0, 0, 48.7] kept on purpose (heads printed at 25% infill, not weighed). t_Carve, t_Carve45: GoFa numbers (3-8 Dec), not set up on the PoWa (kept for the carving file).",
 
     "_wobj": "The sand box frame on the robot. Origin = near right top inside corner, seen from the robot. x away from the robot (short side), y to the left (long side), z up.",
     "wobj": {
@@ -25,11 +25,7 @@
                     "_note": "All slicers (tools/slicer/slice_4-6, future slicers to the same spec): blade tip at z 135, blade along model x. Mounted turned 90 deg (blade along box y at joint 6 = 0), so TCP x = tool0 y: check in RobotStudio. Load: 0.7 kg Zimmer LWR50F + LWR50L, 0.1 kg printed tool, Zimmer centre of mass assumed at z 19.5."},
         "t_Carve45": {"tool": "slicer_45", "on_robot": true, "point": [0, 0, 189], "quaternion": [0.382683432, 0, 0, 0.923879533], "mass": 1, "cog": [0, 0, 48.7], "models": "tools/slicer_45", "blade_angle": 45,
                       "_note": "45 deg slicers (tools/slicer_45/slice_7-13): tip at model z 150 + 39 mm tool changer = 189; blade along the model's 45 deg diagonal, so TCP x = 90 deg mount turn + 45 = 135 deg about z (check in RobotStudio). Load estimated like t_Carve; weigh."},
-        "t_Stamp": {"tool": "stamp", "on_robot": true, "point": [-0.000495, -0.000249, 135], "quaternion": [1, 0, 0, 0], "mass": 0.8, "cog": [0, 0, 27.3], "models": "tools/single", "blade_angle": 0},
-        "t_Compaction": {"tool": "shovel", "on_robot": true, "point": [-11.326, 11.226, 165.106], "quaternion": [0.382683432, 0, 0, 0.923879533], "mass": 1, "cog": [0, 0, 50],
-                         "_note": "Old shovel, only for the air test until a new tool is on the robot."},
-        "t_Excavation": {"tool": "shovel", "on_robot": true, "point": [-29.201, 29.014, 165.106], "quaternion": [0.382683432, 0, 0, 0.923879533], "mass": 1, "cog": [0, 0, 50],
-                         "_note": "Old shovel, only for the air test until a new tool is on the robot."}
+        "t_Stamp": {"tool": "stamp", "on_robot": true, "point": [-0.000495, -0.000249, 135], "quaternion": [1, 0, 0, 0], "mass": 0.8, "cog": [0, 0, 27.3], "models": "tools/single", "blade_angle": 0}
     },
 
     "_tool_changer": "mm from the flange face to the face the tools are bolted to (Zimmer LWR50F + LWR50L); the tool models start there. Already included in the TCP points above.",
@@ -65,16 +61,5 @@
         "tool_change": 20735,
         "blink": 0.5,
         "hand_back": 65280
-    },
-
-    "_air_test": "MY/send_to_robot_abb_test.py. Runs once for each TCP in tcps, in this order. Tool numbers come from tcps above.",
-    "air_test": {
-        "tcps": ["t_Carve45"],
-        "lift": 50,
-        "tilt": 30,
-        "speed": 40,
-        "accel": 10,
-        "max_speed": 50,
-        "turn_speed": 5
     }
 }
