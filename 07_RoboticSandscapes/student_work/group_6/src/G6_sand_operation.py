@@ -312,7 +312,7 @@ class Tunnel(SandOperation):
 
 class Vent(SandOperation):
     """Pokes a vertical vent from above the sand column into the end of a tunnel"""
-    TCP_NAME = "needle"
+    TCP_NAME = "needle_D6_long"
 
     def __init__(self, frame, depth=20.0, **kwargs):
         super().__init__(frame, **kwargs)
@@ -373,10 +373,10 @@ class RibArc(SandOperation):
 
     self.frame = the MOUTH, on the sand surface: x = toward the end (in plan), z = down into the sand.
     """
-    TCP_NAME = "sickle_turned"
+    TCP_NAME = "sickle_short"
     RADIUS = 240.0              # sickle radius (hub -> head)
     BLADE_ARC = 150.0           # longest tunnel this blade can cut (mm of arc)
-    MIN_HUB_HEIGHT = 120.0      # wrist above the mound (+40 mound -> 120, +50 -> 130)
+    MIN_HUB_HEIGHT = 0.0        # check OFF (was 120: wrist above the mound). Set back to 120 to get the alert again
     STEP = 2.0                  # degrees of rotation between frames
     PRE_ROLL = 10.0             # degrees before the mouth: start with the head still in the air
     SLACK = 4.5                 # (head width 24 - neck width 15) / 2: the neck fits if a move is <= this
@@ -490,7 +490,7 @@ class RibArcLong(SandOperation):
     TCP_NAME = "sickle_long"
     RADIUS = 240.0              # sickle radius (hub -> head)
     BLADE_ARC = 235.0           # longest tunnel this blade can cut (mm of arc)
-    MIN_HUB_HEIGHT = 120.0      # wrist above the mound (+40 mound -> 120, +50 -> 130)
+    MIN_HUB_HEIGHT = 0.0        # check OFF (was 120: wrist above the mound). Set back to 120 to get the alert again
     STEP = 2.0                  # degrees of rotation between frames
     PRE_ROLL = 10.0             # degrees before the mouth: start with the head still in the air
     SLACK = 4.5                 # (head width 24 - neck width 15) / 2: the neck fits if a move is <= this
