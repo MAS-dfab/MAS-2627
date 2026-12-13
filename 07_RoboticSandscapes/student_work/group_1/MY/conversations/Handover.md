@@ -54,25 +54,45 @@ This file is for teammates who **use** the files: design a stamp pattern, export
 
 ---
 
-## 3. The stamping GH file / 스탬핑 GH 파일 (`sand_design_stamping.gh`)
+## 3. The stamping GH file / 스탬핑 GH 파일 (`sand_design_stamping_tilt.gh`)
 
 ```
 01 BOX ─> 02 SHARED-VERTEX PATTERN ─> 03 STAMP VALUES ─> 04 STAMP PLANES + OPERATIONS
    ─> 05 STAMP TOOL + TRAVEL CHECK ─> 07 STAMP JOB + EXPORT ─> data/<file_name> ─> send_to_robot_abb.py
-                                  └─> 06 FABRIC CONTACT PREVIEW, 08 PREVIEW (previews only / 미리보기만)
+                                  └─> 06 FABRIC CONTACT PREVIEW, 08 PREVIEW (previews only, not physics / 미리보기만, 물리 계산 아님)
 ```
 
-| Group / 그룹 | What you set / 설정하는 것 | Values of the job that ran / 실행된 작업 값 |
-|---|---|---|
-| 01 BOX | **Sand / fabric level Z [mm]**: measure it before each session / 매 세션 전에 측정 | −32 |
-| 02 SHARED-VERTEX PATTERN | Triangle side (tied to the head set: keep 40), Count X / Y, area X/Y Start/End, edge margin, Pattern graph + transition centre / width (hexagon → rhombi → triangles), optional guide curve / 삼각형 변(헤드 세트에 맞춤: 40 유지), 개수, 영역, 여백, 패턴 그래프, 선택: 가이드 커브 | side 40; area X 0-401, Y 0-280; 75 stamps in the area |
-| 03 STAMP VALUES | Press depth `start,end` [mm] below the sand, Speed START/END [mm/s], Motion graph, Min above floor [mm] / 누르기 깊이, 속도, 동작 그래프, 바닥 위 최소 | depth 12.1-27.9 mm, 20 mm/s, floor limit 10 mm |
-| 04 STAMP PLANES + OPERATIONS | Stamp order (X first / Y first) / 스탬프 순서 | hexagon → rhombus → triangle |
-| 05 STAMP TOOL + TRAVEL CHECK | One model per head (Hexagon / Rhombus / Triangle model panels), wall clearance, travel clearance / 헤드마다 모델 하나, 벽 여유, 이동 여유 | `stamp_1` / `stamp_5` / `stamp_4`; turns **0° / −90° / 60°**; wall clearance 5 mm; 11 stamps rejected near the walls → 64 |
-| 07 STAMP JOB + EXPORT | `file_name` (**a new name each time**), Export button / 매번 **새 이름** | `out_stamps_3.json` |
+Values = GH inputs on 11 Dec evening; they match `out_stamping_gradient.json`, the job that ran in full on 11 Dec (sand Z −25, hover 80, travel Z 155.4 in the file).
+값 = 12월 11일 저녁 GH 입력; 12월 11일 전체 실행된 `out_stamping_gradient.json`과 일치(파일의 모래 Z −25, 호버 80, 이동 Z 155.4).
 
-**EN.** Read the panels before you export: **TOOL + TRAVEL CHECK** must show every head with all pads fitting and the turns above, **JOB / EXPORT STATUS** must say "Ready to export". Stamp tools blocks the export if a head does not fit the pattern. When you add an input to a script component, GH resets the type hints of **all** its inputs to "ghdoc Object": set them back to **No Type Hint**.
-**KO.** 내보내기 전에 패널을 확인하세요: **TOOL + TRAVEL CHECK**에 모든 헤드의 패드가 맞고 위의 회전값이 보여야 하며, **JOB / EXPORT STATUS**에 "Ready to export"가 있어야 합니다. 헤드가 패턴에 맞지 않으면 Stamp tools가 내보내기를 막습니다. 스크립트 컴포넌트에 입력을 추가하면 GH가 **모든** 입력의 type hint를 "ghdoc Object"로 되돌립니다: 다시 **No Type Hint**로 설정하세요.
+| Group / 그룹 | What you set / 설정하는 것 | Values on 11 Dec / 12월 11일 값 |
+|---|---|---|
+| 01 BOX | **Sand / fabric level Z [mm]**: measure it before each session and after any box-frame change / 매 세션 전과 박스 좌표계 변경 후 측정 | −25 |
+| 02 SHARED-VERTEX PATTERN | Pattern mode; **Shape source**: Curve (guide start → end) or Attractors (Hexagon / Triangle points, several allowed); Triangle side (tied to the head set: keep 40); Count X / Y; area X/Y Start/End; edge margin; Pattern graph + transition centre / width / 패턴 모드; **형태 소스**: 커브(가이드 시작 → 끝) 또는 어트랙터(육각형 / 삼각형 점, 여러 개 가능); 삼각형 변(헤드 세트에 맞춤: 40 유지); 개수; 영역; 여백; 패턴 그래프 | Hexagon → Rhombus → Triangle; Attractors (1 hexagon, 4 triangle points); side 40; 5 × 7; X 10-390, Y 0-599; margin 30; 104 stamps (H 12 / R 46 / T 46) |
+| 03 STAMP VALUES | **Tilt mode** (3.1); tilt off: Press depth `start,end` [mm]; tilt on: Centre / Outer depth [mm] and tilt [deg]; Motion graph; Speed START / END [mm/s]; Min above floor [mm] / **틸트 모드**(3.1); 꺼짐: 누르기 깊이; 켜짐: 중심 / 바깥 깊이와 기울기; 동작 그래프; 속도; 바닥 위 최소 | Tilt on: depth 5 → 35 mm, tilt 0° → 35° (in the job: 5-33.2 mm, 0-32.9°); 40 mm/s; floor 5 mm |
+| 04 STAMP PLANES + OPERATIONS | Stamp tool order (head order); Radial order (tilt on); Stamp order axis / 헤드 순서; 방사 순서(틸트 켜짐); 순서 축 | Triangle → Rhombus → Hexagon; outside → inside; X first |
+| 05 STAMP TOOL + TRAVEL CHECK | Triangle / Rhombus / Hexagon model panels; **02 Hover plane above sand [mm]**; 01 Travel plane above walls [mm]; Wall clearance [mm]; **Vertical fallback** toggle / 헤드 모델 패널; **호버 높이**; 이동 높이; 벽 여유; **수직 대체** 토글 | `3leg` / `4leg` / `6leg_stamp`, turns −60° / −90° / 0°; hover 80; travel 13.5 (travel Z 155.4); wall clearance 2 mm (keep 5 until the corner check, 6A / 코너 체크 전에는 5 유지); fallback on: 0 rejected, 33 vertical replacements |
+| 07 STAMP JOB + EXPORT | `file_name` (**a new name each time**), Export button / 매번 **새 이름**, 내보내기 버튼 | `out_stamping_gradient.json` |
+
+### 3.1 What the tilt file adds / 틸트 파일에 추가된 것
+
+**EN.**
+- **Tilt mode.** Off: the shape source (Curve / Attractors) and the Motion graph give a vertical depth between the Press depth values. On: the distance from the centre outwards and the Motion graph give depth **and** tilt between the Centre and Outer values.
+- **Hover height.** Each press starts and ends at the hover height above the sand; approach and retreat follow the tilted tool axis. The whole hover distance runs at press speed: at 80 mm a press travels about 113 mm, so a lower hover makes a shorter job.
+- **Vertical fallback.** A tilted stamp that fails the wall / floor check is tried again straight down, with the depth of the accepted stamp at the nearest radius, and must pass the same checks. The previews show it dashed with a `V`.
+- **Order.** One job with the heads grouped (head changes only between shape groups); inside each group outside → inside (or the reverse), nearest neighbour next.
+
+**KO.**
+- **틸트 모드.** 꺼짐: 형태 소스(커브 / 어트랙터)와 동작 그래프가 누르기 깊이 범위 안의 수직 깊이를 정합니다. 켜짐: 중심에서 바깥까지의 거리와 동작 그래프가 중심 / 바깥 값 사이의 깊이**와** 기울기를 정합니다.
+- **호버 높이.** 누르기는 모래 위 호버 높이에서 시작하고 끝납니다; 접근과 후퇴는 기울어진 툴 축을 따릅니다. 호버 거리 전체를 누르기 속도로 이동합니다: 80 mm면 누를 때마다 약 113 mm를 이동하므로, 호버를 낮추면 작업이 짧아집니다.
+- **수직 대체.** 벽 / 바닥 검사를 통과하지 못한 기울어진 스탬프는 가장 가까운 반경의 통과 스탬프 깊이로 수직으로 다시 시도하며, 같은 검사를 통과해야 합니다. 미리보기에서 점선과 `V`로 표시됩니다.
+- **순서.** 헤드별로 묶인 하나의 작업(헤드 교체는 형태 그룹 사이에서만); 각 그룹 안에서는 바깥 → 안쪽(또는 반대), 가장 가까운 이웃 순.
+
+### 3.2 Before you export / 내보내기 전에
+
+**EN.** **TOOL + TRAVEL CHECK** must show every head with all pads fitting (`6/6`, `4/4`, `3/3`, tip error 0.00 mm) and the number rejected; **JOB / EXPORT STATUS** must say "Ready"; **ORDER PREVIEW** shows the stamp count and the head changes. The fabric / sand previews are shape estimates only (no fabric tension, sand flow or robot reach). After exporting under a new name, set the `JOB` line in `send_to_robot_abb.py` to it. When you add an input to a script component, GH resets the type hints of **all** its inputs to "ghdoc Object": set them back to **No Type Hint**.
+**KO.** **TOOL + TRAVEL CHECK**에 모든 헤드의 패드가 맞고(`6/6`, `4/4`, `3/3`, 끝 오차 0.00 mm) 거부된 개수가 보여야 하고, **JOB / EXPORT STATUS**에 "Ready"가 있어야 하며, **ORDER PREVIEW**에서 스탬프 수와 헤드 교체를 확인합니다. 패브릭 / 모래 미리보기는 형태 추정일 뿐입니다(패브릭 장력, 모래 흐름, 로봇 도달 범위 없음). 새 이름으로 내보낸 뒤 `send_to_robot_abb.py`의 `JOB` 줄을 그 이름으로 바꾸세요. 스크립트 컴포넌트에 입력을 추가하면 GH가 **모든** 입력의 type hint를 "ghdoc Object"로 되돌립니다: 다시 **No Type Hint**로 설정하세요.
+
 
 ---
 
