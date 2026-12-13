@@ -21,16 +21,16 @@ This file is for teammates who **use** the files: design a stamp pattern, export
 
 **EN.**
 - **The stamping workflow works on the real robot.** On 9 Dec the full job `data/out_stamps_3.json` ran on the PoWa: 64 Press stamps with three heads (6 hexagon, 12 rhombus, 46 triangle), two head changes at the tool-change pose, all 320 logged targets equal to the job file (**Real robot**).
-- **Main files:** `sand_design_stamping.gh` (design), `send_to_robot_abb.py` (the one sender, also for head changes), `data/settings.json` (robot numbers), `src/sand_operation_abb.py` (motion library), heads in `tools/single/`.
+- **Main files:** `sand_design_stamping_tilt.gh` (design; `sand_design_stamping.gh` stays as the fallback), `send_to_robot_abb.py` (the one sender, also for head changes), `data/settings.json` (robot numbers), `src/sand_operation_abb.py` (motion library), heads in `tools/single/`.
 - **The robot numbers are RobotStudio's.** The box frame and `t_Stamp` in `settings.json` and on the real controller come from the RobotStudio station. A corner check on the real PoWa has not been done (the user accepted this risk). The first real run went well, but **do the open items in section 6A before relying on positions to the millimetre.**
-- Carving is paused. The carving file is kept as a backup in `MY/sand_design.gh`.
+- Carving is paused. The carving file is kept as a backup in `MY/models/gh/sand_design.gh`.
 - **Who works on what (from 10 Dec):** the file owner does **not** touch `sand_design_stamping.gh` until they announce it. They work on the **back end**: everything after the GH has written the JSON (`send_to_robot_abb.py`, `data/settings.json`, `tests/`) and the motion library `src/sand_operation_abb.py`. Note: the GH components also load `src/sand_operation_abb.py`, so library changes reach the GH at its next solve. Keep class names, `params` and `to_dict` / `from_dict` compatible, and test every library change on an existing export (`out_stamps_3.json`) with the fake robot.
 
 **KO.**
 - **스탬핑 워크플로가 실제 로봇에서 작동합니다.** 12월 9일 전체 작업 `data/out_stamps_3.json`이 PoWa에서 실행되었습니다: 헤드 3개로 Press 스탬프 64개(육각형 6, 마름모 12, 삼각형 46), 툴 교체 자세에서 헤드 교체 2회, 기록된 타깃 320개 모두 작업 파일과 일치(**실제 로봇**).
-- **주요 파일:** `sand_design_stamping.gh`(디자인), `send_to_robot_abb.py`(헤드 교체까지 하는 하나뿐인 송신기), `data/settings.json`(로봇 숫자), `src/sand_operation_abb.py`(동작 라이브러리), 헤드는 `tools/single/`.
+- **주요 파일:** `sand_design_stamping_tilt.gh`(디자인; `sand_design_stamping.gh`는 대체용), `send_to_robot_abb.py`(헤드 교체까지 하는 하나뿐인 송신기), `data/settings.json`(로봇 숫자), `src/sand_operation_abb.py`(동작 라이브러리), 헤드는 `tools/single/`.
 - **로봇 숫자는 RobotStudio 값입니다.** `settings.json`과 실제 컨트롤러의 박스 좌표계와 `t_Stamp`는 RobotStudio 스테이션에서 온 값입니다. 실제 PoWa에서 코너 체크는 하지 않았습니다(사용자가 위험을 감수하기로 함). 첫 실제 실행은 잘 되었지만, **밀리미터 단위 위치를 믿기 전에 6A 항목을 끝내세요.**
-- 카빙은 멈춘 상태입니다. 카빙 파일은 백업으로 `MY/sand_design.gh`에 있습니다.
+- 카빙은 멈춘 상태입니다. 카빙 파일은 백업으로 `MY/models/gh/sand_design.gh`에 있습니다.
 - **역할 분담(12월 10일부터):** 파일 담당자는 별도로 알리기 전까지 `sand_design_stamping.gh`를 **건드리지 않습니다**. 담당자는 **백엔드**를 작업합니다: GH가 JSON을 만든 이후의 모든 것(`send_to_robot_abb.py`, `data/settings.json`, `tests/`)과 동작 라이브러리 `src/sand_operation_abb.py`. 참고: GH 컴포넌트도 `src/sand_operation_abb.py`를 불러오므로, 라이브러리 변경은 다음 계산 때 GH에도 반영됩니다. 클래스 이름, `params`, `to_dict` / `from_dict` 호환을 유지하고, 라이브러리를 바꿀 때마다 기존 내보내기 파일(`out_stamps_3.json`)로 가짜 로봇 테스트를 하세요.
 
 ---
@@ -39,40 +39,60 @@ This file is for teammates who **use** the files: design a stamp pattern, export
 
 | File / 파일 | Use / 용도 | Note / 참고 |
 |---|---|---|
-| `sand_design_stamping.gh` | **Design and export** / **디자인과 내보내기** | Based on JW's fabric workflow; groups 01-08 (section 3) / JW의 패브릭 워크플로 기반; 그룹 01-08(3장) |
+| `sand_design_stamping_tilt.gh` | **Design and export** (main since 11 Dec) / **디자인과 내보내기**(12월 11일부터 주 파일) | JW's tilt version: hover height, tilt mode, vertical fallback (`JW/conversations/STAMP_TILT_UPDATE_2026-12-11.md`); `sand_design_stamping.gh` stays as the fallback / JW의 틸트 버전; `sand_design_stamping.gh`는 대체용 |
 | `send_to_robot_abb.py` | **The only sender** (stamps, carving, head changes) / **유일한 송신기** | `JOB` line = the job to run / `JOB` 줄 = 실행할 작업 |
 | `data/settings.json` | Robot numbers, run options / 로봇 숫자, 실행 옵션 | The robot is the master: change numbers on the robot first, then here / 로봇이 기준: 로봇에서 먼저 바꾸고 여기에 |
 | `src/sand_operation_abb.py` | Motion classes (`Press` etc.), `stamp_shape` | Loaded by the GH and the sender / GH와 송신기가 불러옴 |
 | `src/abb_checks.py`, `src/abb_moves.py`, `src/abb_lights.py` | Helpers of the sender: safety checks, robot moves, light ring / 송신기 보조 파일: 안전 검사, 로봇 이동, 라이트 링 | Loaded only by the sender, not by the GH; they never read `settings.json` themselves (the sender passes the values in) / 송신기만 불러옴(GH는 아님); `settings.json`을 직접 읽지 않음(송신기가 값을 넘겨줌) |
-| `tools/single/stamp_1`, `stamp_5`, `stamp_4` (.3dm + .sat) | Heads in use: hexagon, rhombus, triangle (40 mm set) / 사용 중인 헤드: 육각형, 마름모, 삼각형(40 mm 세트) | Models turned +30° on 9 Dec to match how the heads are bolted / 9일에 실제 장착 방향에 맞게 +30° 회전 |
-| `data/out_stamps_3.json` | **The job that ran on the real robot** / **실제 로봇에서 실행된 작업** | Re-exported at 15:08 under the same name (sand Z −32, depth 12-28 mm) / 15:08에 같은 이름으로 다시 내보냄 |
+| `tools/single/3leg_stamp`, `4leg_stamp`, `6leg_stamp` (.3dm + .sat) | Heads in use: triangle, rhombus, hexagon / 사용 중인 헤드: 삼각형, 마름모, 육각형 | PS tool changer included in the model from z 0, pad tips at z 135 (`t_Stamp`, `tool_changer` 0) / PS 툴 체인저 포함(z 0부터), 패드 끝 z 135 |
+| `data/out_stamping_gradient.json` | **The current job** / **현재 작업** | 104 Press: 46 triangles → 46 rhombi → 12 hexagons. Ran in full on the real robot on 11 Dec (14:50, 16:25); re-exported 20:00 with press speed 40 mm/s, stamps unchanged / 프레스 104개: 삼각형 46 → 마름모 46 → 육각형 12. 12월 11일 실제 로봇에서 전체 실행(14:50, 16:25); 20:00에 누르기 속도 40 mm/s로 다시 내보냄, 스탬프는 같음 |
 | `tests/run_fake.py` | Fake robot test before every real run / 실제 실행 전 가짜 로봇 테스트 | Nothing is sent anywhere / 아무것도 보내지 않음 |
 | `docker/docker-compose.yml` | `robot_ip`: real (`192.168.125.1`, active now) or RobotStudio (`host.docker.internal`) | Restart Docker after changing it / 바꾼 뒤 Docker 재시작 |
 | `robotstudio/backup/MAS_Sand_Scoop_real_new.modx` | Tool data and box frame module (from the **virtual** PoWa) / 툴 데이터와 박스 모듈(**가상** PoWa에서) | Load only this module onto the real robot, never the whole RobotStudio backup / 실제 로봇에는 이 모듈만, RobotStudio 백업 전체는 절대 안 됨 |
 | **Do not run / 실행 금지:** `data/out_stamps_1.json`, `out_stamps_2.json` | Old head orientation: the pads would miss the corners / 이전 헤드 방향: 패드가 꼭짓점을 벗어남 | Delete or rename them / 지우거나 이름 변경 |
-| Reference only / 참고만: `sand_design_JW.gh`, `JW/` (incl. `send_to_robot_abb_JW.py`), `MY/sand_design.gh` (carving backup) | | Never change `JW/` / `JW/`는 절대 변경 금지 |
+| Reference only / 참고만: `sand_design_JW.gh`, `JW/` (incl. `send_to_robot_abb_JW.py`), `MY/models/gh/sand_design.gh` (carving; to be revived) | | Never change `JW/` / `JW/`는 절대 변경 금지 |
 
 ---
 
-## 3. The stamping GH file / 스탬핑 GH 파일 (`sand_design_stamping.gh`)
+## 3. The stamping GH file / 스탬핑 GH 파일 (`sand_design_stamping_tilt.gh`)
 
 ```
 01 BOX ─> 02 SHARED-VERTEX PATTERN ─> 03 STAMP VALUES ─> 04 STAMP PLANES + OPERATIONS
    ─> 05 STAMP TOOL + TRAVEL CHECK ─> 07 STAMP JOB + EXPORT ─> data/<file_name> ─> send_to_robot_abb.py
-                                  └─> 06 FABRIC CONTACT PREVIEW, 08 PREVIEW (previews only / 미리보기만)
+                                  └─> 06 FABRIC CONTACT PREVIEW, 08 PREVIEW (previews only, not physics / 미리보기만, 물리 계산 아님)
 ```
 
-| Group / 그룹 | What you set / 설정하는 것 | Values of the job that ran / 실행된 작업 값 |
-|---|---|---|
-| 01 BOX | **Sand / fabric level Z [mm]**: measure it before each session / 매 세션 전에 측정 | −32 |
-| 02 SHARED-VERTEX PATTERN | Triangle side (tied to the head set: keep 40), Count X / Y, area X/Y Start/End, edge margin, Pattern graph + transition centre / width (hexagon → rhombi → triangles), optional guide curve / 삼각형 변(헤드 세트에 맞춤: 40 유지), 개수, 영역, 여백, 패턴 그래프, 선택: 가이드 커브 | side 40; area X 0-401, Y 0-280; 75 stamps in the area |
-| 03 STAMP VALUES | Press depth `start,end` [mm] below the sand, Speed START/END [mm/s], Motion graph, Min above floor [mm] / 누르기 깊이, 속도, 동작 그래프, 바닥 위 최소 | depth 12.1-27.9 mm, 20 mm/s, floor limit 10 mm |
-| 04 STAMP PLANES + OPERATIONS | Stamp order (X first / Y first) / 스탬프 순서 | hexagon → rhombus → triangle |
-| 05 STAMP TOOL + TRAVEL CHECK | One model per head (Hexagon / Rhombus / Triangle model panels), wall clearance, travel clearance / 헤드마다 모델 하나, 벽 여유, 이동 여유 | `stamp_1` / `stamp_5` / `stamp_4`; turns **0° / −90° / 60°**; wall clearance 5 mm; 11 stamps rejected near the walls → 64 |
-| 07 STAMP JOB + EXPORT | `file_name` (**a new name each time**), Export button / 매번 **새 이름** | `out_stamps_3.json` |
+Values = GH inputs on 11 Dec evening; they match `out_stamping_gradient.json`, the job that ran in full on 11 Dec (sand Z −25, hover 80, travel Z 155.4 in the file).
+값 = 12월 11일 저녁 GH 입력; 12월 11일 전체 실행된 `out_stamping_gradient.json`과 일치(파일의 모래 Z −25, 호버 80, 이동 Z 155.4).
 
-**EN.** Read the panels before you export: **TOOL + TRAVEL CHECK** must show every head with all pads fitting and the turns above, **JOB / EXPORT STATUS** must say "Ready to export". Stamp tools blocks the export if a head does not fit the pattern. When you add an input to a script component, GH resets the type hints of **all** its inputs to "ghdoc Object": set them back to **No Type Hint**.
-**KO.** 내보내기 전에 패널을 확인하세요: **TOOL + TRAVEL CHECK**에 모든 헤드의 패드가 맞고 위의 회전값이 보여야 하며, **JOB / EXPORT STATUS**에 "Ready to export"가 있어야 합니다. 헤드가 패턴에 맞지 않으면 Stamp tools가 내보내기를 막습니다. 스크립트 컴포넌트에 입력을 추가하면 GH가 **모든** 입력의 type hint를 "ghdoc Object"로 되돌립니다: 다시 **No Type Hint**로 설정하세요.
+| Group / 그룹 | What you set / 설정하는 것 | Values on 11 Dec / 12월 11일 값 |
+|---|---|---|
+| 01 BOX | **Sand / fabric level Z [mm]**: measure it before each session and after any box-frame change / 매 세션 전과 박스 좌표계 변경 후 측정 | −25 |
+| 02 SHARED-VERTEX PATTERN | Pattern mode; **Shape source**: Curve (guide start → end) or Attractors (Hexagon / Triangle points, several allowed); Triangle side (tied to the head set: keep 40); Count X / Y; area X/Y Start/End; edge margin; Pattern graph + transition centre / width / 패턴 모드; **형태 소스**: 커브(가이드 시작 → 끝) 또는 어트랙터(육각형 / 삼각형 점, 여러 개 가능); 삼각형 변(헤드 세트에 맞춤: 40 유지); 개수; 영역; 여백; 패턴 그래프 | Hexagon → Rhombus → Triangle; Attractors (1 hexagon, 4 triangle points); side 40; 5 × 7; X 10-390, Y 0-599; margin 30; 104 stamps (H 12 / R 46 / T 46) |
+| 03 STAMP VALUES | **Tilt mode** (3.1); tilt off: Press depth `start,end` [mm]; tilt on: Centre / Outer depth [mm] and tilt [deg]; Motion graph; Speed START / END [mm/s]; Min above floor [mm] / **틸트 모드**(3.1); 꺼짐: 누르기 깊이; 켜짐: 중심 / 바깥 깊이와 기울기; 동작 그래프; 속도; 바닥 위 최소 | Tilt on: depth 5 → 35 mm, tilt 0° → 35° (in the job: 5-33.2 mm, 0-32.9°); 40 mm/s; floor 5 mm |
+| 04 STAMP PLANES + OPERATIONS | Stamp tool order (head order); Radial order (tilt on); Stamp order axis / 헤드 순서; 방사 순서(틸트 켜짐); 순서 축 | Triangle → Rhombus → Hexagon; outside → inside; X first |
+| 05 STAMP TOOL + TRAVEL CHECK | Triangle / Rhombus / Hexagon model panels; **02 Hover plane above sand [mm]**; 01 Travel plane above walls [mm]; Wall clearance [mm]; **Vertical fallback** toggle / 헤드 모델 패널; **호버 높이**; 이동 높이; 벽 여유; **수직 대체** 토글 | `3leg` / `4leg` / `6leg_stamp`, turns −60° / −90° / 0°; hover 80; travel 13.5 (travel Z 155.4); wall clearance 2 mm (keep 5 until the corner check, 6A / 코너 체크 전에는 5 유지); fallback on: 0 rejected, 33 vertical replacements |
+| 07 STAMP JOB + EXPORT | `file_name` (**a new name each time**), Export button / 매번 **새 이름**, 내보내기 버튼 | `out_stamping_gradient.json` |
+
+### 3.1 What the tilt file adds / 틸트 파일에 추가된 것
+
+**EN.**
+- **Tilt mode.** Off: the shape source (Curve / Attractors) and the Motion graph give a vertical depth between the Press depth values. On: the distance from the centre outwards and the Motion graph give depth **and** tilt between the Centre and Outer values.
+- **Hover height.** Each press starts and ends at the hover height above the sand; approach and retreat follow the tilted tool axis. The whole hover distance runs at press speed: at 80 mm a press travels about 113 mm, so a lower hover makes a shorter job.
+- **Vertical fallback.** A tilted stamp that fails the wall / floor check is tried again straight down, with the depth of the accepted stamp at the nearest radius, and must pass the same checks. The previews show it dashed with a `V`.
+- **Order.** One job with the heads grouped (head changes only between shape groups); inside each group outside → inside (or the reverse), nearest neighbour next.
+
+**KO.**
+- **틸트 모드.** 꺼짐: 형태 소스(커브 / 어트랙터)와 동작 그래프가 누르기 깊이 범위 안의 수직 깊이를 정합니다. 켜짐: 중심에서 바깥까지의 거리와 동작 그래프가 중심 / 바깥 값 사이의 깊이**와** 기울기를 정합니다.
+- **호버 높이.** 누르기는 모래 위 호버 높이에서 시작하고 끝납니다; 접근과 후퇴는 기울어진 툴 축을 따릅니다. 호버 거리 전체를 누르기 속도로 이동합니다: 80 mm면 누를 때마다 약 113 mm를 이동하므로, 호버를 낮추면 작업이 짧아집니다.
+- **수직 대체.** 벽 / 바닥 검사를 통과하지 못한 기울어진 스탬프는 가장 가까운 반경의 통과 스탬프 깊이로 수직으로 다시 시도하며, 같은 검사를 통과해야 합니다. 미리보기에서 점선과 `V`로 표시됩니다.
+- **순서.** 헤드별로 묶인 하나의 작업(헤드 교체는 형태 그룹 사이에서만); 각 그룹 안에서는 바깥 → 안쪽(또는 반대), 가장 가까운 이웃 순.
+
+### 3.2 Before you export / 내보내기 전에
+
+**EN.** **TOOL + TRAVEL CHECK** must show every head with all pads fitting (`6/6`, `4/4`, `3/3`, tip error 0.00 mm) and the number rejected; **JOB / EXPORT STATUS** must say "Ready"; **ORDER PREVIEW** shows the stamp count and the head changes. The fabric / sand previews are shape estimates only (no fabric tension, sand flow or robot reach). After exporting under a new name, set the `JOB` line in `send_to_robot_abb.py` to it. When you add an input to a script component, GH resets the type hints of **all** its inputs to "ghdoc Object": set them back to **No Type Hint**.
+**KO.** **TOOL + TRAVEL CHECK**에 모든 헤드의 패드가 맞고(`6/6`, `4/4`, `3/3`, 끝 오차 0.00 mm) 거부된 개수가 보여야 하고, **JOB / EXPORT STATUS**에 "Ready"가 있어야 하며, **ORDER PREVIEW**에서 스탬프 수와 헤드 교체를 확인합니다. 패브릭 / 모래 미리보기는 형태 추정일 뿐입니다(패브릭 장력, 모래 흐름, 로봇 도달 범위 없음). 새 이름으로 내보낸 뒤 `send_to_robot_abb.py`의 `JOB` 줄을 그 이름으로 바꾸세요. 스크립트 컴포넌트에 입력을 추가하면 GH가 **모든** 입력의 type hint를 "ghdoc Object"로 되돌립니다: 다시 **No Type Hint**로 설정하세요.
+
 
 ---
 
