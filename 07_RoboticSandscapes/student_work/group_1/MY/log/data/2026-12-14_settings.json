@@ -47,7 +47,7 @@
 
     "_swap_z": "send_to_robot_abb.py. mm above the wall top (box z) where the robot waits for a tool change, straight up from where the last curve ended.",
     "swap_z": 150,
-    "_swap_joints": "send_to_robot_abb.py. J1-J6 in degrees of the tool-change pose (flange near horizontal, beside the box); jogged on the robot. null = jobs with a tool or head change are refused.",
+    "_swap_joints": "send_to_robot_abb.py. J1-J6 in degrees of the tool-change pose (flange near horizontal, beside the box); jogged on the robot. The robot also parks here at the end of a completed job. null = jobs with a tool or head change are refused, and there is no park at the end.",
     "swap_joints": [135, 10, 10, 0, -20, 0],
 
     "_lights": "send_to_robot_abb.py. The PoWa light ring: 10 LEDs (group outputs on device PoWaAsi, LED 1 next to the CUSTOM button, numbers run clockwise seen facing the flange). Colour = 0xBBGGRR written as a whole number (tested 11 Dec); at most 8388608 or RAPID stops with 'illegal value', so blue only up to 127. The robot does not repaint the ring on stop / start: it keeps what is written. start -> end = the whole ring blends from red to green over each head group in steps; tool_change = orange from the lift before a head change until back over the box; hand_back = what is left on the ring at the end. enabled false = no light commands.",

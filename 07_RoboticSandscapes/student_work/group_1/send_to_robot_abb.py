@@ -36,7 +36,7 @@ ACCEL = SETTINGS["accel"]                                  # % of the robot's ma
 MAX_SPEED = SETTINGS["max_speed"]                          # mm/s
 LIFT = SETTINGS["lift"]                                    # mm added to every target's z: 150 = a test run in the air, 0 = the real job
 COUNT = SETTINGS["count"]                                  # send only the first COUNT operations, 0 = all
-SWAP_JOINTS = SETTINGS.get("swap_joints")                   # degrees J1-J6: the robot waits here (flange near horizontal) for a tool or head change; jogged on the robot
+SWAP_JOINTS = SETTINGS.get("swap_joints")                  # degrees J1-J6: the robot waits here (flange near horizontal) for a tool or head change; jogged on the robot
 # where this run goes: the active (not commented) robot_ip line of docker-compose.yml; host.docker.internal = RobotStudio
 ROBOT_IP = next((l.split(":=")[1].split("#")[0].strip() for l in open(COMPOSE, encoding="utf-8") if "robot_ip:=" in l and not l.strip().startswith("#")), "unknown") if os.path.isfile(COMPOSE) else "unknown"
 TARGET = "robotstudio" if ROBOT_IP in ("host.docker.internal", "127.0.0.1") else "unknown" if ROBOT_IP == "unknown" else "real" # printed before go and written into the log name
@@ -57,26 +57,41 @@ def load_operations():
     check_colours(LIGHTS)
     return operations
 
+# lift straight up to the swap height, then a joint move to the tool-change pose; returns the lifted frame and the joints it left from
+def to_change_pose(abb, previous):
+    # defines a frame above the previous frame as a safe spot
+    up = Frame([previous.point.x, previous.point.y, max(SWAP_Z, previous.point.z)], previous.xaxis, previous.yaxis)
+    # speed override from get_speed: the tool never turns faster than turn_speed (45 deg/s)
+    speed, override = get_speed(previous, up, TRAVEL_SPEED)
+    # ensures that tool movement does not exceed the previous travel speed
+    abb.send(rrc.SetMaxSpeed(override, MAX_SPEED))
+    # slow movement towards safe frame "up"
+    abb.send_and_wait(rrc.MoveToFrame(up, speed, rrc.Zone.FINE, rrc.Motion.LINEAR, rrc.FeedbackLevel.DONE), timeout=60)
+
+    joints, axes = abb.send_and_wait(rrc.GetJoints(), timeout=10)
+    abb.send(rrc.SetMaxSpeed(100, MAX_SPEED)) # full speed: the tip travels about 1 m, so the wrist turns at about 20 deg/s, under TURN_SPEED
+    print("\nmoving to the tool-change pose")
+    abb.send_and_wait(rrc.MoveToJoints(rrc.RobotJoints(*SWAP_JOINTS), axes, TRAVEL_SPEED, rrc.Zone.FINE, rrc.FeedbackLevel.DONE), timeout=120)   # full speed: about 5-8 s each way (RobotStudio estimate)
+    return up, joints, axes
+
 def run(abb, operations, log, ring):
     # sets up the csv format file for the operations
     log.writerow(["operation", "type", "tcp", "move", "x", "y", "z", "speed", "zone (-1 = fine)", "planned_s", "actual_s"])
+    # initialises the tool, tcp and previous variables
     tool, tcp, previous = tool_label(operations[0]), None, None
+    # resets the ring light to initial progress colour
     ring.next_head()
+    # the very first  move is a joint move only if joint_first is true; all later moves are linear (the change-pose moves are separate joint moves)
     motion = rrc.Motion.JOINT if JOINT_FIRST else rrc.Motion.LINEAR
     for number, operation in enumerate(operations, start=1):
         # 1. Another tool or head: ring orange, lift straight up to the swap height, joint move to the tool-change pose, wait for "go" (ring blinking), then back the same way. Another TCP: switch to it
         if tool_label(operation) != tool:
+            # change the tool variable
             tool = tool_label(operation)
+            # triggers a signal light for tool change
             ring.tool_change()
-            up = Frame([previous.point.x, previous.point.y, max(SWAP_Z, previous.point.z)], previous.xaxis, previous.yaxis)
-            speed, override = get_speed(previous, up, TRAVEL_SPEED)
-            abb.send(rrc.SetMaxSpeed(override, MAX_SPEED))
-            abb.send_and_wait(rrc.MoveToFrame(up, speed, rrc.Zone.FINE, rrc.Motion.LINEAR, rrc.FeedbackLevel.DONE), timeout=60)
-            previous = up
-            joints, axes = abb.send_and_wait(rrc.GetJoints(), timeout=10)
-            abb.send(rrc.SetMaxSpeed(100, MAX_SPEED)) # full speed: the tip travels about 1 m, so the wrist turns at about 20 deg/s, under TURN_SPEED
-            print("\nmoving to the tool-change pose")
-            abb.send_and_wait(rrc.MoveToJoints(rrc.RobotJoints(*SWAP_JOINTS), axes, TRAVEL_SPEED, rrc.Zone.FINE, rrc.FeedbackLevel.DONE), timeout=120)   # full speed: about 5-8 s each way (RobotStudio estimate)
+            # lift, then joint move to the tool-change pose
+            previous, joints, axes = to_change_pose(abb, previous)
             if ring.blink_while_waiting(f"Tool change: mount the {tool}, step away, then type go: ").strip() != "go":
                 raise SystemExit(f"stopped at the tool change: nothing for the {tool} was sent")
             abb.send_and_wait(rrc.MoveToJoints(joints, axes, TRAVEL_SPEED, rrc.Zone.FINE, rrc.FeedbackLevel.DONE), timeout=120)
@@ -111,6 +126,9 @@ def run(abb, operations, log, ring):
         ring.operation_done()
         print(f"\roperation {number} of {len(operations)} done ({type(operation).__name__}, {tcp})   ", end="", flush=True)
     print(f"\nall {len(operations)} operations done")
+    # 4. End of the job: park at the tool-change pose, so the head can come off (skipped while swap_joints is null)
+    if SWAP_JOINTS:
+        to_change_pose(abb, previous)
 
 
 def main():
