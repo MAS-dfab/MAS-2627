@@ -1,7 +1,7 @@
 # Handover / 인수인계 — Group 1, Robotic Sandscapes: stamping on the ABB PoWa CRB 1920
 
-State: 9 December 2026, evening, after commit `936e912` and the **first real stamping run** (64 stamps, three heads, 15:11); 10 December: RRC troubleshooting (4.1) and who works on what (section 1) added. 11 December: light ring (4.2) and the sender's helper files (section 2) added. Paths start from `07_RoboticSandscapes/student_work/group_1/`.
-기준: 2026년 12월 9일 저녁, 커밋 `936e912`와 **첫 실제 스탬핑 실행**(스탬프 64개, 헤드 3개, 15:11) 이후; 12월 10일: RRC 문제 해결(4.1)과 역할 분담(1장) 추가. 12월 11일: 라이트 링(4.2)과 송신기 보조 파일(2장) 추가. 모든 경로는 `07_RoboticSandscapes/student_work/group_1/` 기준입니다.
+State: 9 December 2026, evening, after commit `936e912` and the **first real stamping run** (64 stamps, three heads, 15:11); 10 December: RRC troubleshooting (4.1) and who works on what (section 1) added. 11 December: light ring (4.2) and the sender's helper files (section 2) added. 14 December: master GH file `sand_design_final.gh`, GH freeze lifted (sections 1, 2). Paths start from `07_RoboticSandscapes/student_work/group_1/`.
+기준: 2026년 12월 9일 저녁, 커밋 `936e912`와 **첫 실제 스탬핑 실행**(스탬프 64개, 헤드 3개, 15:11) 이후; 12월 10일: RRC 문제 해결(4.1)과 역할 분담(1장) 추가. 12월 11일: 라이트 링(4.2)과 송신기 보조 파일(2장) 추가. 12월 14일: 주 GH 파일 `sand_design_final.gh`, GH 동결 해제(1, 2장). 모든 경로는 `07_RoboticSandscapes/student_work/group_1/` 기준입니다.
 
 This file is for teammates who **use** the files: design a stamp pattern, export it, and run it on the robot. Background and history: `MY/conversations/progress_debrief.md`; day log: `MY/log/project_log.md`.
 이 파일은 파일을 **사용하는** 팀원을 위한 것입니다: 스탬프 패턴 디자인, 내보내기, 로봇 실행. 배경과 기록: `MY/conversations/progress_debrief.md`; 일별 기록: `MY/log/project_log.md`.
@@ -21,17 +21,17 @@ This file is for teammates who **use** the files: design a stamp pattern, export
 
 **EN.**
 - **The stamping workflow works on the real robot.** On 9 Dec the full job `data/out_stamps_3.json` ran on the PoWa: 64 Press stamps with three heads (6 hexagon, 12 rhombus, 46 triangle), two head changes at the tool-change pose, all 320 logged targets equal to the job file (**Real robot**).
-- **Main files:** `sand_design_stamping_tilt.gh` (design; `sand_design_stamping.gh` stays as the fallback), `send_to_robot_abb.py` (the one sender, also for head changes), `data/settings.json` (robot numbers), `src/sand_operation_abb.py` (motion library), heads in `tools/single/`.
+- **Main files:** `sand_design_final.gh` (design; `sand_design_stamping_tilt.gh` is the fallback, `sand_design_stamping.gh` reference only), `send_to_robot_abb.py` (the one sender, also for head changes), `data/settings.json` (robot numbers), `src/sand_operation_abb.py` (motion library), heads in `tools/single/`.
 - **The robot numbers are RobotStudio's.** The box frame and `t_Stamp` in `settings.json` and on the real controller come from the RobotStudio station. A corner check on the real PoWa has not been done (the user accepted this risk). The first real run went well, but **do the open items in section 6A before relying on positions to the millimetre.**
 - Carving is paused. The carving file is kept as a backup in `MY/models/gh/sand_design.gh`.
-- **Who works on what (from 10 Dec):** the file owner does **not** touch `sand_design_stamping.gh` until they announce it. They work on the **back end**: everything after the GH has written the JSON (`send_to_robot_abb.py`, `data/settings.json`, `tests/`) and the motion library `src/sand_operation_abb.py`. Note: the GH components also load `src/sand_operation_abb.py`, so library changes reach the GH at its next solve. Keep class names, `params` and `to_dict` / `from_dict` compatible, and test every library change on an existing export (`out_stamps_3.json`) with the fake robot.
+- **Who works on what (from 14 Dec):** the GH freeze of 10-13 Dec is lifted until the file owner announces it again, so `sand_design_final.gh` may be changed. The owner also works on the **back end**: everything after the GH has written the JSON (`send_to_robot_abb.py`, `data/settings.json`, `tests/`) and the motion library `src/sand_operation_abb.py`. Note: the GH components also load `src/sand_operation_abb.py`, so library changes reach the GH at its next solve. Keep class names, `params` and `to_dict` / `from_dict` compatible, and test every library change on an existing export (`out_stamping_gradient.json`) with the fake robot.
 
 **KO.**
 - **스탬핑 워크플로가 실제 로봇에서 작동합니다.** 12월 9일 전체 작업 `data/out_stamps_3.json`이 PoWa에서 실행되었습니다: 헤드 3개로 Press 스탬프 64개(육각형 6, 마름모 12, 삼각형 46), 툴 교체 자세에서 헤드 교체 2회, 기록된 타깃 320개 모두 작업 파일과 일치(**실제 로봇**).
-- **주요 파일:** `sand_design_stamping_tilt.gh`(디자인; `sand_design_stamping.gh`는 대체용), `send_to_robot_abb.py`(헤드 교체까지 하는 하나뿐인 송신기), `data/settings.json`(로봇 숫자), `src/sand_operation_abb.py`(동작 라이브러리), 헤드는 `tools/single/`.
+- **주요 파일:** `sand_design_final.gh`(디자인; `sand_design_stamping_tilt.gh`는 대체용, `sand_design_stamping.gh`는 참고만), `send_to_robot_abb.py`(헤드 교체까지 하는 하나뿐인 송신기), `data/settings.json`(로봇 숫자), `src/sand_operation_abb.py`(동작 라이브러리), 헤드는 `tools/single/`.
 - **로봇 숫자는 RobotStudio 값입니다.** `settings.json`과 실제 컨트롤러의 박스 좌표계와 `t_Stamp`는 RobotStudio 스테이션에서 온 값입니다. 실제 PoWa에서 코너 체크는 하지 않았습니다(사용자가 위험을 감수하기로 함). 첫 실제 실행은 잘 되었지만, **밀리미터 단위 위치를 믿기 전에 6A 항목을 끝내세요.**
 - 카빙은 멈춘 상태입니다. 카빙 파일은 백업으로 `MY/models/gh/sand_design.gh`에 있습니다.
-- **역할 분담(12월 10일부터):** 파일 담당자는 별도로 알리기 전까지 `sand_design_stamping.gh`를 **건드리지 않습니다**. 담당자는 **백엔드**를 작업합니다: GH가 JSON을 만든 이후의 모든 것(`send_to_robot_abb.py`, `data/settings.json`, `tests/`)과 동작 라이브러리 `src/sand_operation_abb.py`. 참고: GH 컴포넌트도 `src/sand_operation_abb.py`를 불러오므로, 라이브러리 변경은 다음 계산 때 GH에도 반영됩니다. 클래스 이름, `params`, `to_dict` / `from_dict` 호환을 유지하고, 라이브러리를 바꿀 때마다 기존 내보내기 파일(`out_stamps_3.json`)로 가짜 로봇 테스트를 하세요.
+- **역할 분담(12월 14일부터):** 12월 10-13일의 GH 동결은 파일 담당자가 다시 알릴 때까지 해제되었으므로 `sand_design_final.gh`를 수정할 수 있습니다. 담당자는 **백엔드**도 작업합니다: GH가 JSON을 만든 이후의 모든 것(`send_to_robot_abb.py`, `data/settings.json`, `tests/`)과 동작 라이브러리 `src/sand_operation_abb.py`. 참고: GH 컴포넌트도 `src/sand_operation_abb.py`를 불러오므로, 라이브러리 변경은 다음 계산 때 GH에도 반영됩니다. 클래스 이름, `params`, `to_dict` / `from_dict` 호환을 유지하고, 라이브러리를 바꿀 때마다 기존 내보내기 파일(`out_stamping_gradient.json`)로 가짜 로봇 테스트를 하세요.
 
 ---
 
@@ -39,7 +39,7 @@ This file is for teammates who **use** the files: design a stamp pattern, export
 
 | File / 파일 | Use / 용도 | Note / 참고 |
 |---|---|---|
-| `sand_design_stamping_tilt.gh` | **Design and export** (main since 11 Dec) / **디자인과 내보내기**(12월 11일부터 주 파일) | JW's tilt version: hover height, tilt mode, vertical fallback (`JW/conversations/STAMP_TILT_UPDATE_2026-12-11.md`); `sand_design_stamping.gh` stays as the fallback / JW의 틸트 버전; `sand_design_stamping.gh`는 대체용 |
+| `sand_design_final.gh` | **Design and export** (main since 14 Dec) / **디자인과 내보내기**(12월 14일부터 주 파일) | JW's final version (`4b46f63`; from her commit message, file not yet read): Tilt OFF controls removed, curve-based stamping order, depth and tilt set per side, NURBS sand surface, concrete cast preview. Fallback: `sand_design_stamping_tilt.gh` (hover height, tilt mode, vertical fallback: `JW/conversations/STAMP_TILT_UPDATE_2026-12-11.md`) / JW의 최종 버전(커밋 메시지 기준, 파일은 아직 읽지 않음): Tilt OFF 삭제, 커브 기반 스탬핑 순서, 양쪽 깊이와 기울기 따로, NURBS 모래 표면, 콘크리트 캐스트 미리보기. 대체용: `sand_design_stamping_tilt.gh` |
 | `send_to_robot_abb.py` | **The only sender** (stamps, carving, head changes) / **유일한 송신기** | `JOB` line = the job to run / `JOB` 줄 = 실행할 작업 |
 | `data/settings.json` | Robot numbers, run options / 로봇 숫자, 실행 옵션 | The robot is the master: change numbers on the robot first, then here / 로봇이 기준: 로봇에서 먼저 바꾸고 여기에 |
 | `src/sand_operation_abb.py` | Motion classes (`Press` etc.), `stamp_shape` | Loaded by the GH and the sender / GH와 송신기가 불러옴 |
@@ -50,11 +50,14 @@ This file is for teammates who **use** the files: design a stamp pattern, export
 | `docker/docker-compose.yml` | `robot_ip`: real (`192.168.125.1`, active now) or RobotStudio (`host.docker.internal`) | Restart Docker after changing it / 바꾼 뒤 Docker 재시작 |
 | `robotstudio/backup/MAS_Sand_Scoop_real_new.modx` | Tool data and box frame module (from the **virtual** PoWa) / 툴 데이터와 박스 모듈(**가상** PoWa에서) | Load only this module onto the real robot, never the whole RobotStudio backup / 실제 로봇에는 이 모듈만, RobotStudio 백업 전체는 절대 안 됨 |
 | **Do not run / 실행 금지:** `data/out_stamps_1.json`, `out_stamps_2.json` | Old head orientation: the pads would miss the corners / 이전 헤드 방향: 패드가 꼭짓점을 벗어남 | Delete or rename them / 지우거나 이름 변경 |
-| Reference only / 참고만: `sand_design_JW.gh`, `JW/` (incl. `send_to_robot_abb_JW.py`), `MY/models/gh/sand_design.gh` (carving; to be revived) | | Never change `JW/` / `JW/`는 절대 변경 금지 |
+| Reference only / 참고만: `sand_design_stamping.gh` (9 Dec stamping file / 12월 9일 스탬핑 파일), `sand_design_JW.gh`, `JW/` (incl. `send_to_robot_abb_JW.py`), `MY/models/gh/sand_design.gh` (carving; to be revived) | | Never change `JW/` / `JW/`는 절대 변경 금지 |
 
 ---
 
 ## 3. The stamping GH file / 스탬핑 GH 파일 (`sand_design_stamping_tilt.gh`)
+
+**14 Dec:** this section still describes the fallback `sand_design_stamping_tilt.gh` (11 Dec snapshot). It will be rewritten for `sand_design_final.gh` after that file is read.
+**12월 14일:** 이 장은 아직 대체용 `sand_design_stamping_tilt.gh`(12월 11일 스냅숏)를 설명합니다. `sand_design_final.gh`를 읽은 뒤 다시 씁니다.
 
 ```
 01 BOX ─> 02 SHARED-VERTEX PATTERN ─> 03 STAMP VALUES ─> 04 STAMP PLANES + OPERATIONS

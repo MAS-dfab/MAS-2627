@@ -1,7 +1,7 @@
 import csv, json, os, time
 import Grasshopper
 
-# Snapshot of the open sand_design.gh for the day log: every design input (sliders, panels, value lists, graphs,
+# Snapshot of the open GH file for the day log: every design input (sliders, panels, value lists, graphs,
 # toggles, referenced geometry), the viewer panels (results), and per script component: lines, functions, classes, solve time.
 # Run inside Rhino (Script Editor, or the LAMCP bridge) while the GH file is open and solved. It only reads the canvas.
 # Writes MY/log/data/<date>_gh_parameters.json and MY/log/data/<date>_gh_components.csv
