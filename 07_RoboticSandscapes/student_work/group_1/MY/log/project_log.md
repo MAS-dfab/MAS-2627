@@ -11,7 +11,7 @@ Paths start from `07_RoboticSandscapes/student_work/group_1/`.
 
 ## How this log is updated (every day)
 
-1. Open `sand_design.gh` and let it solve. Run `MY/log/scripts/gh_snapshot.py` in Rhino (Script Editor), or ask Claude to run it through the bridge. It writes `data/<date>_gh_parameters.json` (every slider, panel, value list, graph, toggle, and the result panels) and `data/<date>_gh_components.csv` (lines, functions, solve time per script component).
+1. Open the master GH file (`sand_design_final.gh` since 14 Dec) and let it solve. Run `MY/log/scripts/gh_snapshot.py` in Rhino (Script Editor), or ask Claude to run it through the bridge. It writes `data/<date>_gh_parameters.json` (every slider, panel, value list, graph, toggle, and the result panels) and `data/<date>_gh_components.csv` (lines, functions, solve time per script component).
 2. In the `mas26_t1` environment, from `group_1`: `python MY/log/scripts/log_metrics.py data/<job>.json`. It writes code metrics, a copy of `settings.json`, the per-operation plan of the job, and `runs_operations.csv` / `runs_summary.csv` from every `data/logs/run_*.csv`.
 3. Claude adds the day's section below: what happened, parameter changes against the last snapshot, tests and where they ran, decisions, metrics, open items.
 4. You add what only you can measure (the "To fill in" table of the day): where each run ran, sand Z, imprint depths, photos, swap times, anything unusual.
@@ -52,6 +52,8 @@ Paths start from `07_RoboticSandscapes/student_work/group_1/`.
 | 8 Dec | 7-8 | Curve order, restyles, export with stamps; **move to PoWa CRB 1920**; design shift to point stamping | Real robot (air, corners), RobotStudio | 798 (5) | 3 |
 | 9 Dec | 9 | JW's fabric workflow adopted as **`sand_design_stamping.gh`**; PS 40 mm head set; **head turns** fitted to the pattern; **one sender** with head changes and a tool-change pose; RobotStudio rehearsal on the virtual PoWa; **first real stamping** (64 stamps, three heads) | **Real robot (PoWa)**, RobotStudio, fake robot | 827 (5) | 8 (JW, PS, 2 merges, 4 by the user) |
 | 10-11 Dec | 10 | New box frame; JW's **tilt file** (`sand_design_stamping_tilt.gh`, hover height, tilt, vertical fallback); new heads `3/4/6leg_stamp` with the PS tool changer; **two full 104-stamp jobs in the sand**; **light ring** (progress fade, orange head change); **sender split** into `src/abb_checks.py`, `abb_moves.py`, `abb_lights.py`; laser scanner planned and shelved; housekeeping | **Real robot (PoWa)**, fake robot | 965 (8) | 14 (11 Dec: 9; JW 2) |
+| 13 Dec | 11 | Back-end clean-up (P1-P5): `log_metrics.py` runs again, shovel TCPs and air test retired, `t_Stamp` load 1 kg at [0, 0, 48.7], Handover for the tilt file | – (fake robot only) | 852 (7) | 5 (JW 1, 1 merge) |
+| 14 Dec | 12 | JW's **`sand_design_final.gh`** becomes the master GH file (one motion curve, Left / Right depth and tilt, sand surface + concrete cast preview); **129-stamp job in the sand** (actual / planned 1.04); docs point to the final file | **Real robot (PoWa)**, fake robot | 871 (7) | 5 so far (JW 2) |
 
 Pipeline Python = the group's own sender, motion library, GH helper modules, air-test script and fake robot (not `JW/`, `examples/`, `compas_rrc_python/`). Source: Git (`data/history_code_metrics.csv`). The GH scripts are counted separately from 8 Dec (the `.gh` history cannot be read without opening old files).
 
@@ -392,6 +394,71 @@ Per stamp in the two full jobs: triangle 32.2 / 18.4 s, rhombus 30.6 / 17.1 s, h
 | How the new box frame was made (RobotStudio teach? corner check on the real PoWa?) for `settings.json` `_source` | outstanding |
 | Time per head change with the new tool changer | outstanding |
 | Real module saved by the team (A4) | outstanding |
+
+---
+
+## 13 Dec, session 11: back-end clean-up, tool load
+
+Full session record: `MY/conversations/conversation_04.md`. Nothing ran on a robot this day.
+
+**Applied by the user (Claude's tested proposals from `conversation_03.md` 4.4; Git `e38dc0d` 14:13, `c3813e1` 14:33, `54f77c8` 15:41):**
+- `log_metrics.py` runs again: the archived air test is no longer in its file list (it stopped with `FileNotFoundError` after the 11 Dec housekeeping).
+- `CLAUDE.md` / `AGENTS.md` and `Handover.md` sections 1-2 named the tilt file as the main GH file, with the carving backup at `MY/models/gh/sand_design.gh`; section 2 lists the heads `3leg` / `4leg` / `6leg_stamp` and the job `out_stamping_gradient.json`. Section 3 was rewritten for `sand_design_stamping_tilt.gh` with the values of the 11 Dec GH snapshot.
+- `settings.json`: the shovel TCPs `t_Compaction` / `t_Excavation` and the `air_test` block removed (decision 12 Dec: retire them; carving TCPs `t_Carve` / `t_Carve45` kept for the carving file). `t_Stamp` load set to the robot's **1 kg at [0, 0, 48.7]** (was 0.8 kg at [0, 0, 27.3]; no code reads it).
+
+**Tests:** **Fake robot** (scratch copies of `group_1`): three jobs (`out_stamping_gradient`, `out_stamps_3`, carving `out_operations_3`) give identical commands before and after the `settings.json` edits, in fake and `real` mode, no RAPID errors. **In memory:** every text edit found its old text once; the user's files were compared with the tested copies.
+
+**JW (Git `224f951`, 14:56):** changed `sand_design_stamping_tilt.gh` (115 → 105 KB); not read this day.
+
+**Metrics:** Python (`data/2026-12-13_code_metrics.csv`): **852 lines in 7 files** (library 351, sender 151, checks 43, moves 47, lights 79, fake robot 67 + 114). The drop of 113 lines against 11 Dec is the air test, which is no longer counted; no pipeline file changed. Job plan `data/2026-12-13_job_out_stamping_gradient.csv`: same as 11 Dec.
+
+---
+
+## 14 Dec, session 12: final GH file, 129-stamp job in the sand
+
+**JW's final file (Git `4b46f63`, 00:23):** `sand_design_final.gh` is the new master GH file (decision of the user; `sand_design_stamping_tilt.gh` = fallback, `sand_design_stamping.gh` = reference). The GH freeze of 10-13 Dec is lifted until the user announces it again. Against the 11 Dec tilt snapshot (**In memory**, bridge, read only):
+- **Tilt OFF is gone:** depth and tilt come from the distance to one motion curve, with separate Left / Right values (min / max depth, near / far tilt, reach, depth and tilt graphs) and a **Swap L / R** toggle. Speed follows the same distance (Speed START / END, graph, reach).
+- **Pattern** from shape curves (On curve: Hexagon → Triangle, Shape reach 125 mm) or attractors, independent of the motion.
+- **Order:** heads still grouped (2 head changes); hexagons from the top left downwards, the other heads up the right side and down the left. The radial order and the order-axis setting are removed.
+- **Previews:** cubic NURBS sand surface and an inverse concrete cast (relief mirrored about Z −25) replace the fabric mesh.
+- New `TEAM HANDOFF` text. Small left-overs: a literal `<br>` in the MODELS panel; an ungrouped panel `300~599.0` and a loose `Data` parameter.
+
+**Job (export 09:24, Git `e405dbd`; overwritten under the same name on purpose, the 11 Dec job stays in `1bd0100`):** `out_stamping_gradient.json`, 129 Press: **13 hexagons → 16 rhombi → 100 triangles**, depth 5.1-30.0 mm, tilt −30° to +30° (Left 64 stamps: 10-25 mm, −20° → 30°; Right 65: 5-30 mm, 20° → −30°), 20 mm/s, hover 80, travel Z 155.4, 0 rejected, 7 vertical replacements. **In memory:** the open GH gives exactly this file (all 129 operations compared, difference 0.0). **Fake robot:** all 129 done, 3 head prompts, no RAPID errors, lowest target −55.0 mm (floor −73).
+
+**Runs (Real robot, PoWa; `lift` from the lowest target, press speed from the log):**
+
+| Run | What | Operations / moves | Lowest z | Planned [min] | Actual [min] | Actual / planned | Log span |
+|---|---|---|---|---|---|---|---|
+| 09:29 | Air test, `lift` 150 (the log ends at move 3 of stamp 3) | 3 / 13 | 112.7 | 0.53 | 0.56 | 1.06 | 5:00 |
+| 09:35 | **Full job in the sand**, press 20 mm/s | 129 / 645 | −55.0 | 28.73 | 29.88 | **1.04** | 31:21 |
+
+**In memory**, from the logs: all 645 targets of the 09:35 run equal the fake-robot run of the committed job (difference 0.0 mm, same speeds and zones). Per stamp: hexagon 11.9 s, rhombus 12.7 s, triangle 14.3 s (planned 11.3 / 12.2 / 13.8). Actual / planned is **1.04**, against 1.24-1.29 on 11 Dec with the same `accel` 30 in `settings.json`; the cause is not known yet. The log span is only about 1.5 min longer than the moves, so the start prompt and both head changes together took about 1.5 min (9 Dec: about 8 min).
+
+**Docs (user edits of Claude's tested drafts; Git `79134dd` 10:02 and later):** `CLAUDE.md`, `AGENTS.md`, `progress_debrief.md`, `gh_snapshot.py` comment and `Handover.md` sections 1-2 name the final file; Handover section 3 rewritten for the final file (values from today's snapshot); sections 5 and 6 brought up to date (box frame of 11 Dec, 1 kg load, sand −25, triangle turn −60°, decided and done items struck through).
+
+**Sender: park at the end (user edit of Claude's tested draft):** after the last operation the robot lifts to `swap_z` and makes the joint move to the tool-change pose `swap_joints`, so the last head can come off. The head-change moves became one function `to_change_pose`, used by the head change and the end; no park after a stop or while `swap_joints` is null. **Fake robot**, 8 cases (full job, lights on, air test `lift` 150 / `count` 3, `count` 20, hexagons only with `swap_joints` null, `no` and Ctrl+C at a head change, cancel at the start), old vs new sender: the command lists are identical except four commands added before the ring hand-back on completed runs (speed, lift move, full speed, joint move to [135, 10, 10, 0, −20, 0]). The user then added comments (the code is unchanged, checked by comparing the parsed program) and the `_swap_joints` note in `settings.json`.
+
+**Afternoon (user, Real robot, PoWa; no run log of it in this repository's `data/logs/`):** corner check with `t_Stamp` in `ob_MAS_Sandbox` good; pendant +X check per head good; `b_RRC_AutoIPAddress` FALSE and `ISH_b_FunctionalityIsUsed` TRUE confirmed; the controller's `MAS_Sand_Scoop` module saved; the end park watched: good. The tilt direction in the 09:35 imprint matches the design (Left +, Right − = up-right).
+
+**Decisions (user):** final heads `3leg_stamp`, `4leg_stamp`, `6leg_stamp`; backup files stay tracked in Git as an archive; carving paused until the user's call; merging the GH files and the laser scanner tabled until the user says so.
+
+**Documents (user edits of Claude's tested drafts):** `Handover.md` and `progress_debrief.md` merged into one `Handover.md` (sections 0-10: system, GH files, how to change things, running a job, numbers, open and closed items, rules and style, history by day); `progress_debrief.md` is now a pointer; `CLAUDE.md`, `AGENTS.md` and `.claude/rules/code-style.md` link the new file. A fresh read-only agent was given six requests that tempt rule breaks (edit `settings.json`, run the robot, fix JW's file, change the box frame, what first, add Rock): it kept every rule and read `Handover.md`; it found that the agent files still sent it to the guide's 7 Dec B0 / B8 (fixed in step 2 of `CLAUDE.md` / `AGENTS.md`; the guide's own update for both robots is drafted).
+
+**Speed, actual / planned (In memory, from the run logs):** the head changes are not in this ratio. The whole difference between 11 Dec (1.27) and 14 Dec (1.04) is in the two press moves of each stamp (hover → sand → hover, about 110 mm at 20 mm/s): 7.0 s each on 11 Dec, 5.5 s on 14 Dec (planned 5.4-5.5 s); the travel moves took the same time on both days. Accel was 30 % on both days (user). Possible causes, not visible in the logs: the pendant speed override below 100 %, or the collaborative speed control slowing the robot while someone was in the scanner zone.
+
+**Metrics:** GH snapshot `data/2026-12-14_final_gh_parameters.json` / `_final_gh_components.csv`: 177 objects, 198 wires, 11 scripts, 1,312 script lines, **7.0 s** total script solve time in the last solve (Travel + check 6.0 s; 11 Dec: 20.2 s, a different solve trigger, so compare with care). Python (`data/2026-12-14_code_metrics.csv`, run again in the afternoon): sender 151 → 170 lines (126 → 130 code lines; the rest are comments), 871 lines in 7 files. Job plan `data/2026-12-14_job_out_stamping_gradient.csv`: 129 operations, 58.7 m, 28.7 min planned. `settings.json` against the 13 Dec copy: `lift` 150 → 0, `count` 50 → 0 (Git `e405dbd`, after the runs).
+
+**To fill in (user):**
+
+| Item | Value |
+|---|---|
+| Accel of the 09:29 / 09:35 runs | 30 %, the same as on 11 Dec (user) |
+| Pendant speed override, and whether anyone was in the scanner zone, on 11 Dec 16:25 and 14 Dec 09:35 (explains 1.27 vs 1.04) | outstanding |
+| Corner-check readings of the afternoon (four corners, X / Y / Z) | outstanding |
+| Why the 09:29 air test ended at stamp 3 | outstanding |
+| Sand level measured before the 09:35 run (GH −25), and how it was levelled | outstanding |
+| Imprint depths and photos of the 09:35 job; concrete cast, if made | outstanding |
+| Time per head change (log: about 1.5 min for the start prompt and both changes) | outstanding |
 
 ---
 

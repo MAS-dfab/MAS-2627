@@ -1,19 +1,19 @@
 # ABB robot: setup guide and project progress
 
-Last updated: 7 December 2026, end of sessions 5-6 (6-7 December, last commit `dc45cd1`, working tree clean)
+Last updated: 14 December 2026 (Part A for both robots, new B0, B8 and the PoWa pitfalls in C2). Before that: 7 December 2026, end of sessions 5-6 (last commit `dc45cd1`)
 Branch: `sand-group01`.
 Covers: session 1 (2 December), session 2 (3 December), session 3 (4-5 December), session 4 (5 December) and sessions 5-6 (6-7 December: RobotStudio, first real-robot carving, JW merge, 45° slicers).
-**Start at B0.** The session 5-6 learnings are in B0, C1 (decisions), C2 (pitfalls, "Sessions 5-6") and C3 (log).
+**Start at B0**, which points to `MY/conversations/Handover.md` for the current state. Robots: **GoFa CRB 15000** (2-8 Dec) and **PoWa CRB 1920** (since 8 Dec); Part A covers both.
 All file paths start from `07_RoboticSandscapes/student_work/group_1/`, unless they say otherwise.
 
 ## Which part do you need?
 
 | You are | Read |
 |---|---|
-| **Continuing this project** (a person or Claude) | **B0 first**, then B1-B9, then Part C |
+| **Continuing this project** (a person or Claude) | **B0 first** (it points to `MY/conversations/Handover.md`), then Part C |
 | **Setting up the robot for the first time** | Part A |
-| **Fixing a problem** | A8 (connection) and C2 (pitfalls) |
-| **Setting up the virtual robot in RobotStudio** | `MY/robot_setup.md` (step by step, English + Korean) |
+| **Fixing a problem** | A8 (connection), `Handover.md` 6.1 (RRC stays at Main) and C2 (pitfalls) |
+| **Setting up the virtual robot in RobotStudio** | `MY/models/python/robot_setup.md` (step by step, English + Korean; written for the GoFa, 7 Dec), plus A3 for the PoWa |
 
 **How sure is each statement?**
 
@@ -48,7 +48,7 @@ Python script  ->  Docker (ros-bridge, port 9090)  ->  Docker (abb-driver)  ->  
 | RAPID | The robot's programming language |
 | Virtual controller | The simulated robot in RobotStudio |
 
-Our robot: **GoFa CRB 15000-10/1.52**. Its address is `192.168.125.1`.
+Our robots: **GoFa CRB 15000-10/1.52** (2-8 Dec) and, since 8 Dec, **PoWa CRB 1920-20/1.67** (RobotWare 8.2.1, RRC v1.1.0, collaborative speed control, max 250 mm/s). Both at `192.168.125.1`; the four RRC tasks, the ports and the Docker setup are the same.
 
 ## A2. What you need
 
@@ -69,6 +69,8 @@ Change **both** of these together:
 | Which pendant to use | RobotStudio's virtual one | The real one |
 
 Only one `robot_ip` line may be active (without `#`).
+
+**PoWa:** the virtual controller also needs `ISH_b_FunctionalityIsUsed := FALSE` (otherwise the collaborative speed control START routine blocks `T_ROB1` without a SafeMove configuration). **Virtual only:** on the real PoWa it stays TRUE and `b_RRC_AutoIPAddress` stays FALSE (confirmed 14 Dec). The package `robotstudio/Robotic_Sandscapes_01.rspag` holds both virtual values: **never restore it or a virtual backup onto the real robot**; load only the module `robotstudio/backup/MAS_Sand_Scoop_real_new.modx`.
 
 ## A4. Start Docker
 
@@ -100,16 +102,20 @@ docker inspect abb-driver --format "{{.Config.Cmd}}"
 
 No move commands were found in RRC's startup code, so the robot should stay still.
 
+**PoWa:** keep the scanner zone clear: while someone is inside, the collaborative speed control holds `T_ROB1` in its START routine or slows the robot. If the light ring is used (`Handover.md` 6.2): **ASI Setting** app → Light → **Enabled off** before the job, **on** again afterwards.
+
 ## A6. Jogging
 
 - A running program blocks jogging. Press **Stop** first.
 - Manual mode, motors on, then the **Jog** app. In RobotStudio you can also use **Mechanism Joint Jog**.
-- Joint angles `0, 0, 0, 0, 90, 0` point the tool straight down (RobotStudio).
+- GoFa: joint angles `0, 0, 0, 0, 90, 0` point the tool straight down (RobotStudio). PoWa: not recorded; the tool-change pose **[135, 10, 10, 0, −20, 0]** (flange horizontal, beside the left wall, jogged on the robot) is `swap_joints` in `data/settings.json`.
 - To read the bare flange position, choose tool `tool0` and work object `wobj0`.
 
 ## A7. Pre-tests, in order
 
 Stop at the first one that fails.
+
+**PoWa (since 9 Dec):** the air test script was retired on 12 Dec (archived in `MY/models/python/`, where it no longer starts). Pre-test with the sender itself: type `no` first (values only), then `lift` 150 with a small `count` (in the air), then `lift` 50, then `lift` 0 (`Handover.md` section 6). Tests 5-7 were done on the PoWa: load kept at 1 kg (11 Dec), tools on the robot, corner check (14 Dec). The table and the air test below are the GoFa procedure (2-8 Dec).
 
 | # | Test | Pass |
 |---|---|---|
@@ -124,10 +130,11 @@ Stop at the first one that fails.
 | 9 | One operation 150 mm above the sand | Right place and direction |
 | 10 | One press, then one dig in the sand | Right depth, no safety stop |
 
-### The air test
+### The air test (GoFa, retired 12 Dec)
 ```
 python MY/send_to_robot_abb_test.py
 ```
+(Now archived as `MY/models/python/send_to_robot_abb_test.py`.)
 - Starts **from wherever the robot is**. Leave 150 mm free all around, including cables.
 - Moves: lift, tilt around the tip, tilt back, return.
 - Asks for `go` **once per TCP** in `air_test.tcps`. This is intended. Anything else cancels.
@@ -183,9 +190,11 @@ python MY/send_to_robot_abb_test.py
 | Near left | 0 | 599 | 0 |
 | Far left | 401 | 599 | 0 |
 
-The box inside is 401 x 599 mm (measured outside 453 x 651, walls 26). On 3 December all four corners were within 1-2 mm, **including Z**, so the stored frame (new tilt) matches the box.
+The box inside is 401 x 599 mm (measured outside 453 x 651, walls 26). On 3 December (GoFa) all four corners were within 1-2 mm, **including Z**, so the stored frame (new tilt) matches the box.
 
-**In `wobj0`** (calculated, for a 400 x 600 box): near right 563.2, -376.1, 696.6. Near left 567.9, 223.9, 697.2. Far right 963.2, -379.2, 700.9. Far left 967.9, 220.7, 701.5.
+**PoWa:** the same corners and readings in `ob_MAS_Sandbox`, with `t_Stamp` (the head centre) instead of the shovel. The frame was taught in the RobotStudio station (11 Dec) and loaded on the real robot; the corner check on the real PoWa on 14 Dec was good (user; readings still to be recorded, `Handover.md` B1).
+
+**In `wobj0`, GoFa only** (calculated, for a 400 x 600 box): near right 563.2, -376.1, 696.6. Near left 567.9, 223.9, 697.2. Far right 963.2, -379.2, 700.9. Far left 967.9, 220.7, 701.5.
 
 ## A10. Putting tools on the robot
 
@@ -210,6 +219,8 @@ The comment lines in the module do not affect the robot. Keep them, they help pe
 
 **Reading the module without changing it (N2):** connect RobotStudio to the real controller, then **RAPID -> T_ROB1 -> MAS_Sand_Scoop**, right-click, **Save Module As...**, save as `robotstudio/backup/MAS_Sand_Scoop_real.modx`. No write access needed.
 
+**PoWa:** no tool changer. The heads `tools/single/3leg_stamp`, `4leg_stamp`, `6leg_stamp` include the PS tool changer and bolt onto the 6-hole flange, always on the same holes (turned 30° anticlockwise, seen facing the flange). One tool data for all heads: `t_Stamp` [−0.0005, −0.0002, 135], not turned, load 1 kg at [0, 0, 48.7]. Module from the virtual PoWa: `robotstudio/backup/MAS_Sand_Scoop_real_new.modx`; the real controller's module was saved on 14 Dec (`Handover.md` A4). `MAS_Sand_Scoop_real.modx` is the GoFa record of 8 Dec.
+
 ## A11. RobotStudio: keeping the model right
 
 **One rule: the RAPID code is the master. The 3D model follows it.**
@@ -226,13 +237,13 @@ The comment lines in the module do not affect the robot. Keep them, they help pe
 - Detach `ob_MAS_Sandbox` from the box part. Otherwise moving the box changes the numbers.
 - Make a backup before each synchronize.
 
-**Place our shovel** (`tools/shovel_2.3.stp`) as a plain part, without Create Tool:
+**GoFa only (history). Place our shovel** (`tools/shovel_2.3.stp`) as a plain part, without Create Tool:
 1. World position **0, 0, 39.003**, rotation **0, 0, 90**. The 39 mm is the adapter.
 2. Set its local origin to World 0, 0, 0, with no rotation.
 3. Check: the teeth tip is near X -29, Y 29, Z 165.
 4. Drag it onto the robot and choose **Yes**.
 
-**Place the quad stamp tool** (Stage 2, not done yet): the same way, using the measured `flange_to_mount` (adapter height and bolt angle) instead of 39 mm and 90 degrees. Check: each `t_StampN` frame sits on its head's contact point, tilted 30 degrees outward like the model.
+**Quad stamp tool** (GoFa plan, dropped on 5 Dec for single-head stamps): the same way, using the measured `flange_to_mount` (adapter height and bolt angle) instead of 39 mm and 90 degrees. Check: each `t_StampN` frame sits on its head's contact point, tilted 30 degrees outward like the model.
 
 **Set the sand box frame with three points:** snap to the box's **inside corners** (snap mode End), not to frame axes. X1 = origin corner, X2 = a point along x, Y1 = a point along y. Z must point up.
 
@@ -242,9 +253,15 @@ The comment lines in the module do not affect the robot. Keep them, they help pe
 
 # PART B: Where the project stands
 
-> **Newer state (9-10 December): read `MY/conversations/Handover.md` first.** Project moved to the ABB PoWa CRB 1920; stamping with three heads ran on the real PoWa on 9 Dec (`out_stamps_3.json`); open items in its section 6. From 10 Dec the owner works on the back end (sender, settings, tests, `src/sand_operation_abb.py`) and leaves `sand_design_stamping.gh` alone until announced. The B0 below is the 7 December state.
+## B0. Pick up here (14 December 2026)
 
-## B0. Pick up here (end of sessions 5-6, 7 December 2026)
+**Current state, files, run steps, numbers and open items: `MY/conversations/Handover.md`** (merged with the former `progress_debrief.md` on 14 Dec). This guide keeps Part A (robot setup, GoFa and PoWa), the GoFa history of Part B (2-8 Dec) and Part C (decisions, pitfalls, log).
+
+**In one paragraph:** since 8 Dec the project runs on an **ABB PoWa CRB 1920-20/1.67** (RobotWare 8.2.1, RRC v1.1.0, collaborative speed control) and does **point stamping** with three heads (`tools/single/3leg_stamp`, `4leg_stamp`, `6leg_stamp`, one tool data `t_Stamp`). Design file `sand_design_final.gh`, one sender `send_to_robot_abb.py` (head changes at the tool-change pose, end park, light ring). Full jobs ran in the sand on the real PoWa on 9 Dec (64 stamps), 11 Dec (104, twice) and 14 Dec (129, 1.04× the planned time). On 14 Dec the team checked the corners and each head's +X direction, confirmed the RRC and speed-control settings, saved the controller's module and watched the end park (user). Carving (`t_Carve`, `t_Carve45`, GoFa numbers) is paused. Day by day: `MY/log/project_log.md`; session records: `MY/conversations/conversation_01.md` to `conversation_05.md`.
+
+**How Claude starts a session:** follow `group_1/CLAUDE.md`; read `Handover.md`, then section 0 of the newest `conversation_0x.md`; `git status`, `git log --oneline -5`; check which GH file is open through the LAMCP bridge (never open a .gh from a script); state where things stand and ask which open item to take. Never contact the robot.
+
+## B0 (7 December, GoFa). Pick up here at the end of sessions 5-6, kept for reference
 
 **Where things stand in one paragraph:** The lean workflow from session 4 has now run in **RobotStudio** (full job, 1,145 moves) and on the **real robot** (air test, corner check and carving runs with `t_Carve`, 7 December). The tools sit on a **Zimmer tool changer (39 mm)**, so the blade tip is at **174 mm** from the flange; `t_Carve` and `t_Stamp` are stored on the real robot and match `settings.json`. The sender now **checks the robot's stored tool and work object before `go`**, has **test-run options** (`lift`, `count`) and a **tool-change stop** (lift to 150 mm, type `go`). The GH got a red **DESIGN INPUT** group (any design curves plug in there), a **Sine curves** test design, **same blade direction** on every curve, adjustable **curve-follow tolerance**, and JW's **spatial gradient, 08 PREVIEW and 06B estimated surface**. New **45° slicers** (`tools/slicer_45`) have their own tool data **`t_Carve45`** (tip 189 mm, 135° turn), picked automatically by the Carve model's folder. **Not done yet:** `t_Carve45` on the real robot is unconfirmed (the saved "real" module turned out to be the virtual one), the newest export has no stamps, and nothing with `t_Carve45` or the tool change has run on a robot. The project may move to an **ABB PoWa cobot** (specifications to be advised).
 
@@ -573,22 +590,16 @@ Answered on 5 December:
 
 ## B8. Rules for Claude
 
-- **Show code. Do not change scripts** unless the user asks for that file. The user edits, saves and commits. On request, Claude wrote `data/settings.json` and `src/sand_operation_abb.py`, and copied the tested Stage 8c files in. Claude keeps this guide.
-- **Never change anything in `JW/`.** Only `sand_design.gh`, the files it loads (`src/`), and what it writes or feeds (`data/`, `send_to_robot_abb.py`, `settings.json`).
-- Prepare bigger changes as tested whole files in the scratchpad first, then show the edits (or copy them in on request).
-- Test copies only on a fake robot. Never send anything to the real robot.
-- **Give edits as whole blocks or by their text, not only by line number.** Line numbers shift after the first edit (see C2).
-- Do not give a function the same name as a GH component input.
-- Read the newest saved files before giving line numbers.
-- Use plain, short language. Say where each result comes from.
-- Grasshopper: read components through the LAMCP bridge (serialising a script component needs the UI thread). **Never load a .gh file through the bridge**: ask the user to open it.
+The binding rules are in `group_1/CLAUDE.md` (Codex: `AGENTS.md`); where this list differs, they apply. Before session 4 (5 Dec) Claude also wrote `data/settings.json`, `src/sand_operation_abb.py` and this guide on request; since then it does not.
+- **Propose, never edit existing files.** Show tested changes as whole blocks or by their exact text (with the punctuation next to them), say exactly where they go; the user edits, saves and commits. New files only when asked (the day log in `MY/log/`, the session records).
+- **Never change anything in `JW/`. Never contact the real robot.** Test on the fake robot (`tests/run_fake.py`) or in memory, and say where each result comes from.
+- Prepare bigger changes as tested whole files in the scratchpad; after the user's edit, check it by a diff against the tested copy.
+- Test the **whole chain** a change can reach: GH changes through to the export and the fake robot; library changes (`src/sand_operation_abb.py`, also loaded by the GH) on an existing export.
+- Grasshopper: read through the LAMCP bridge; **never load a .gh file through the bridge** (ask the user to open it); read a script component's text on the UI thread. New inputs reset **all** type hints of a component to "ghdoc Object": tell the user to set No Type Hint again. Do not give a function the same name as a GH component input.
+- When a value list, toggle or `settings.json` value is changed for a test, set it back afterwards and say so.
+- When a file is meant to come from the real controller, compare it with the last known real copy (Git) before trusting it.
+- Use plain, short language. The user likes staged plans for approval, multiple-choice questions with room for their own answer, and a check after every edit.
 - **Start a new session** as described in B0.
-- The user likes multiple-choice questions with room for their own answer, staged plans for approval, and a check by Claude after every edit (scripts by diff against a tested copy, GH components through the bridge).
-- In GH script components, set type hints of new inputs (they default to "ghdoc Object"). Read a script component's text through `GH_Archive` on the UI thread.
-- When changing a GH value list, toggle or `settings.json` for a test, set it back afterwards and say so.
-- **Since session 4, `group_1/CLAUDE.md` applies:** Claude proposes tested changes and the user edits (code, GH, settings). Claude writes new files only on request (e.g. `MY/robot_setup.md`) and edited this guide on 7 Dec with the user's explicit permission.
-- Test the **whole chain** a change can reach (Carve stations -> Curve operations -> Travel + check -> Imprint -> 06B -> export -> fake robot), not just the first components: a test that stopped at Travel + check missed the tool-name lookups in Imprint and 06B.
-- When a file is meant to come from the real controller, compare it with the last known real copy (git) before trusting it.
 
 ## B10. Writing style (Stage 9), from `MY/ref_scripts/`
 
@@ -779,6 +790,16 @@ Read from `sample_gh_1.gh` (10 Python components, through the bridge, unchanged)
 | **Shortest wrist turn** | RRC moves with `MoveL` and `ConfL\Off`: every move takes the shortest turn; joint 6 has ±270° | Keep turns between curves small (`same_direction`) |
 | **RRC finds tool data by name** | `SetTool` with a name that is not on the controller stops RRC (no reply) | `on_robot: true` only after the tool data is on the real robot (the sender refuses otherwise) |
 
+### PoWa (8-14 December)
+- **Virtual controller only:** `b_RRC_AutoIPAddress` TRUE and `ISH_b_FunctionalityIsUsed := FALSE`. The RobotStudio package `robotstudio/Robotic_Sandscapes_01.rspag` holds both: never restore it or a virtual backup onto the real PoWa (A3).
+- **RRC stays at `RRC Main`:** almost always the laptop, Docker or network side; check order in `Handover.md` 6.1.
+- **Scanner zone:** while someone is inside, the collaborative speed control holds `T_ROB1` in its START routine or slows the robot.
+- **Light ring:** colours are 0xBBGGRR, not RGB; RRC sends them as a RAPID `num`, so a value above 8388608 stops RAPID ("illegal value in argument value"); the robot repaints the ring at every move unless **ASI Setting → Light → Enabled** is off (switch it on again afterwards).
+- **Flange:** 6 holes; the old 4-hole GoFa tools hold on 2 bolts only, and `t_Carve45` cannot share the 90° turn of the straight tools (pendant check before any carving).
+- **Head models:** the heads are bolted turned 30° anticlockwise (seen facing the flange) and the models show that; `out_stamps_1/2.json` were exported before and must never run.
+- **Box frame:** taught again on 11 Dec, about 3.4 mm lower, so the same sand reads about 3.4 mm higher in box z: measure the sand level after any frame change.
+- **`settings.json`:** deleting a key once left a trailing comma (10 Dec): invalid JSON stops the sender, the GH Box component and the fake robot. Parse the file after every edit.
+
 ### Corrections to Claude's own advice
 - Session 1: said the stored tool was probably wrong. Its axes only had other names.
 - Called the no-load force test valid without seeing the numbers.
@@ -827,6 +848,7 @@ Read from `sample_gh_1.gh` (10 Python components, through the bridge, unchanged)
 | **7 Dec, afternoon** | Sine curves test design (02b) and Graph Mapper wiring explained; all-large curves need Edge margin 40 at Sand Z -35. JW's `sand_design_JW.gh` read through the bridge (not opened by script): spatial gradient, 08 PREVIEW and 06B copied into our file by the user; verified identical behaviour with Spatial = False; stale guide-curve reference cleared. |
 | **7 Dec, evening** | Tool change (lift to `swap_z` 150, type `go`) added to the sender. 45° slicers measured (tip 150, blade 45°): `t_Carve45` [0, 0, 189], 135°; tool data picked by model folder with a model-vs-tool-data check; `CarvePath` carries its tool name; Imprint and 06B fixed to choose by operation type. RobotStudio pack fixed (`Slice_45` at 39 mm, load 0.8 kg). Export 3 (`t_Carve45`, no stamps). The saved "real" module turned out to be the virtual one. Outstanding steps and the possible move to an ABB PoWa cobot logged in B0. Session 6 closed. |
 | **8 Dec** | Session 7. `MAS_Sand_Scoop` re-saved from the real controller: `t_Carve45` stored and matching `settings.json` (`on_robot: true`). Real robot: air test ±30 with `t_Carve` (0.02 / 0.04 mm, 45° slicer mounted) and `t_Carve45` (tilt along the blade, tip moved slightly); corner check with `t_Carve45`: about 6 mm offset in -Y at all four corners, box size right, Z within ~2 mm (recalibrate after the move to the PoWa). Export 3: 5 carving curves + 200 Rock stamps (one tool change), centre-out; fake robot passed. New **Curve order** component; JW's Gradient position, Preview geometry, Surface estimate (now with stamp dents, no fallback) and Motion values (carve) restyled with identical outputs (in memory + live checks).|
+| **8-14 Dec** | PoWa period: see the day log `MY/log/project_log.md`, `MY/conversations/conversation_02.md` to `conversation_05.md` and, for the current state, `MY/conversations/Handover.md`. |
 
 ## C4. Sources
 - Session 1 log: `MY/conversations/conversation_01.md` (old file places)
@@ -835,5 +857,5 @@ Read from `sample_gh_1.gh` (10 Python components, through the bridge, unchanged)
 - JW stamp project: `JW/261204/` (README, `robot_job.py`, original GH)
 - UR reference for plane transforms: `MY_FILES/03_WEEK_03/101_roboting_trials.gh` (outside the repo; not changed)
 - Sessions 5-6: RRC RAPID read from the robot backup and the RobotStudio pack (`RRC_Base_Instructions_Rob.sysx`: `SetTool` feedback, `MoveToFrame` with `ConfL\Off`, `GetRobtarget` with the active tool and work object; `RRC_Config_Ctrl.sysx`; `MOC.cfg` joint limits); `compas_rrc` 2.0.0 source in `mas26_t1`; Docker logs (`abb-driver`, `ros-bridge`)
-- JW integration log: `sand_design_changes_JW.md`; RobotStudio setup: `MY/robot_setup.md`
+- JW integration log: `sand_design_changes_JW.md`; RobotStudio setup: `MY/models/python/robot_setup.md` (GoFa)
 - Zimmer LWR50F-00-01-A and LWR50L-26-00001-A product pages (weights taken by the user; not opened by Claude)
