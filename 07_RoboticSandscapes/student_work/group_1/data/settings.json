@@ -42,8 +42,8 @@
     "turn_speed": 45,
 
     "_test_run": "send_to_robot_abb.py. lift = mm added to every target's z (150 = a test run in the air above the sand), 0 = the real job. count = send only the first operations, 0 = all.",
-    "lift": 150,
-    "count": 50,
+    "lift": 0,
+    "count": 0,
 
     "_swap_z": "send_to_robot_abb.py. mm above the wall top (box z) where the robot waits for a tool change, straight up from where the last curve ended.",
     "swap_z": 150,
