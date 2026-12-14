@@ -58,6 +58,7 @@ def load_operations():
     return operations
 
 def run(abb, operations, log, ring):
+    # sets up the csv format file for the operations
     log.writerow(["operation", "type", "tcp", "move", "x", "y", "z", "speed", "zone (-1 = fine)", "planned_s", "actual_s"])
     tool, tcp, previous = tool_label(operations[0]), None, None
     ring.next_head()

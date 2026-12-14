@@ -1,0 +1,955 @@
+{
+ "summary": {
+  "date": "2026-12-14",
+  "file": "C:\\Users\\micha\\Dropbox\\MY_Projects\\100_ETH\\REPOS\\CLONED\\MAS-2627\\07_RoboticSandscapes\\student_work\\group_1\\sand_design_final.gh",
+  "objects": 177,
+  "wires": 198,
+  "object_types": {
+   "GH_Panel": 25,
+   "GH_CustomPreviewComponent": 27,
+   "GH_ColourSwatch": 26,
+   "GH_NumberSlider": 36,
+   "ScriptComponent": 12,
+   "GH_Group": 24,
+   "GH_ButtonObject": 1,
+   "GH_GraphMapper": 6,
+   "Component_Range": 1,
+   "GH_BooleanToggle": 8,
+   "GH_TextTag3DComponent": 2,
+   "GH_ValueList": 4,
+   "Param_Point": 2,
+   "Param_GenericObject": 1,
+   "Param_Curve": 2
+  },
+  "script_components": 11,
+  "script_lines": 1312,
+  "solve_ms_scripts": 6991.6
+ },
+ "inputs": [
+  {
+   "name": "TEAM HANDOFF",
+   "type": "GH_Panel",
+   "groups": [
+    "07 STAMP JOB + EXPORT"
+   ],
+   "value": "1. Pattern follows shape curves or attractors. One motion curve drives both sides.\r\n2. Signed tilt follows the rising hexagon diagonal. Swap L / R exchanges settings.\r\n3. Hexagons run from the top left down. Other heads go up the right and down the left.\r\n4. V marks a checked vertical replacement. Keep the tool order and preview in sync.\r\n5. Sand and cast share XY and have opposite relief. Only the Export button writes a job."
+  },
+  {
+   "name": "Triangle model [.3dm]",
+   "type": "GH_Panel",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "value": "tools/single/3leg_stamp.3dm"
+  },
+  {
+   "name": "DISPLAY",
+   "type": "GH_Panel",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": "Colours/opacity: double-click each swatch.\r\nVisibility: right-click each Custom Preview.\r\nFaces are flat pattern diagrams, not a prediction of stretched fabric."
+  },
+  {
+   "name": "Plane display size [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": 8.0,
+   "min": 1.0,
+   "max": 50.0,
+   "decimals": 1
+  },
+  {
+   "name": "PATTERN / distance from shape curves",
+   "type": "GH_Panel",
+   "groups": [
+    "02 PATTERN / shape curves or attractors"
+   ],
+   "value": "Orange guide  |  A crossed cell takes the shape selected in On curve.\r\nMoving away, the mix changes through 2R + 2T and 1R + 4T. Shape reach sets the far distance.\r\nIn two-head mode, the triangle end becomes three rhombi."
+  },
+  {
+   "name": "MODELS / one physical head per file",
+   "type": "GH_Panel",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "value": "One centred head per file in tools/single (tool data t_Stamp in\r\n  settings.json).<br>Stamp tools turns each head so its pads sit on the\r\n  pattern corners."
+  },
+  {
+   "name": "Preview target",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "value": 12.0,
+   "min": 0.0,
+   "max": 1000.0,
+   "decimals": 0
+  },
+  {
+   "name": "01 Travel plane above walls [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "value": 13.5,
+   "min": 1.0,
+   "max": 200.0,
+   "decimals": 1
+  },
+  {
+   "name": "Rhombus model [.3dm]",
+   "type": "GH_Panel",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "value": "tools/single/4leg_stamp.3dm"
+  },
+  {
+   "name": "Hexagon model [.3dm]",
+   "type": "GH_Panel",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "value": "tools/single/6leg_stamp.3dm"
+  },
+  {
+   "name": "Min above floor [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "03 DEPTH + TILT   /   one curve, two sides",
+    ""
+   ],
+   "value": 5.0,
+   "min": 0.0,
+   "max": 70.0,
+   "decimals": 1
+  },
+  {
+   "name": "Speed graph",
+   "type": "GH_GraphMapper",
+   "groups": [
+    "03 DEPTH + TILT   /   one curve, two sides",
+    "SPEED   /   distance from curve"
+   ],
+   "graph": "GH_BezierGraph",
+   "x": [
+    0.0,
+    1.0
+   ],
+   "y": [
+    0.0,
+    1.0
+   ],
+   "samples_at_0_25_50_75_100": [
+    0.0,
+    0.1284,
+    0.4704,
+    0.8422,
+    1.0
+   ]
+  },
+  {
+   "name": "Speed END [mm/s]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "03 DEPTH + TILT   /   one curve, two sides"
+   ],
+   "value": 20.0,
+   "min": 0.1,
+   "max": 50.0,
+   "decimals": 1
+  },
+  {
+   "name": "Speed START [mm/s]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "03 DEPTH + TILT   /   one curve, two sides"
+   ],
+   "value": 20.0,
+   "min": 0.1,
+   "max": 50.0,
+   "decimals": 1
+  },
+  {
+   "name": "Pattern graph / shape transition",
+   "type": "GH_GraphMapper",
+   "groups": [
+    "02 PATTERN / shape curves or attractors"
+   ],
+   "graph": "GH_BezierGraph",
+   "x": [
+    0.0,
+    1.0
+   ],
+   "y": [
+    0.0,
+    1.0
+   ],
+   "samples_at_0_25_50_75_100": [
+    0.0,
+    0.3863,
+    0.5805,
+    0.7565,
+    1.0
+   ]
+  },
+  {
+   "name": "Pattern edge margin [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 PATTERN / shape curves or attractors"
+   ],
+   "value": 30.0,
+   "min": 0.0,
+   "max": 100.0,
+   "decimals": 1
+  },
+  {
+   "name": "Wall clearance [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "value": 2.0,
+   "min": 0.0,
+   "max": 30.0,
+   "decimals": 1
+  },
+  {
+   "name": "Triangle side [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 PATTERN / shape curves or attractors"
+   ],
+   "value": 40.0,
+   "min": 1.0,
+   "max": 100.0,
+   "decimals": 1
+  },
+  {
+   "name": "Sand / fabric level Z [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "01 BOX / measured settings",
+    ""
+   ],
+   "value": -25.0,
+   "min": -73.0,
+   "max": 0.0,
+   "decimals": 1
+  },
+  {
+   "name": "Count Y [parent hexagons]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 PATTERN / shape curves or attractors"
+   ],
+   "value": 7.0,
+   "min": 1.0,
+   "max": 30.0,
+   "decimals": 0
+  },
+  {
+   "name": "Count X [parent hexagons]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 PATTERN / shape curves or attractors"
+   ],
+   "value": 5.0,
+   "min": 1.0,
+   "max": 30.0,
+   "decimals": 0
+  },
+  {
+   "name": "Toggle",
+   "type": "GH_BooleanToggle",
+   "groups": [],
+   "value": true
+  },
+  {
+   "name": "Transition width [%]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 PATTERN / shape curves or attractors"
+   ],
+   "value": 100.0,
+   "min": 1.0,
+   "max": 100.0,
+   "decimals": 0
+  },
+  {
+   "name": "Transition centre [%]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 PATTERN / shape curves or attractors"
+   ],
+   "value": 70.0,
+   "min": 0.0,
+   "max": 100.0,
+   "decimals": 0
+  },
+  {
+   "name": "Show stamp order",
+   "type": "GH_BooleanToggle",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": true
+  },
+  {
+   "name": "Order preview gap [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": 140.0,
+   "min": 0.0,
+   "max": 500.0,
+   "decimals": 0
+  },
+  {
+   "name": "Order text size [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": 6.0,
+   "min": 1.0,
+   "max": 10.0,
+   "decimals": 1
+  },
+  {
+   "name": "Show sand surface",
+   "type": "GH_BooleanToggle",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": true
+  },
+  {
+   "name": "Surface detail",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": 4.0,
+   "min": 2.0,
+   "max": 8.0,
+   "decimals": 0
+  },
+  {
+   "name": "Relief display scale [x]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": 1.0,
+   "min": 0.0,
+   "max": 10.0,
+   "decimals": 1
+  },
+  {
+   "name": "file_name",
+   "type": "GH_Panel",
+   "groups": [
+    "07 STAMP JOB + EXPORT"
+   ],
+   "value": "out_stamping_gradient.json"
+  },
+  {
+   "name": "Y Start [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 PATTERN / shape curves or attractors"
+   ],
+   "value": 0.0,
+   "min": 0.0,
+   "max": 599.0,
+   "decimals": 1
+  },
+  {
+   "name": "X Start [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 PATTERN / shape curves or attractors"
+   ],
+   "value": 10.0,
+   "min": 0.0,
+   "max": 401.0,
+   "decimals": 1
+  },
+  {
+   "name": "X End [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 PATTERN / shape curves or attractors"
+   ],
+   "value": 390.0,
+   "min": 0.0,
+   "max": 401.0,
+   "decimals": 1
+  },
+  {
+   "name": "Y End [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 PATTERN / shape curves or attractors"
+   ],
+   "value": 599.0,
+   "min": 0.0,
+   "max": 599.0,
+   "decimals": 1
+  },
+  {
+   "name": "",
+   "type": "GH_Panel",
+   "groups": [],
+   "value": "300~599.0"
+  },
+  {
+   "name": "Pattern mode",
+   "type": "GH_ValueList",
+   "groups": [
+    "02 PATTERN / shape curves or attractors"
+   ],
+   "selected": [
+    "1. Hexagon -> Rhombus -> Triangle"
+   ],
+   "options": [
+    "1. Hexagon -> Rhombus -> Triangle",
+    "2. Hexagon -> Rhombus"
+   ]
+  },
+  {
+   "name": "Shape source",
+   "type": "GH_ValueList",
+   "groups": [
+    "02 PATTERN / shape curves or attractors"
+   ],
+   "selected": [
+    "Curve distance"
+   ],
+   "options": [
+    "Curve distance",
+    "Attractors"
+   ]
+  },
+  {
+   "name": "Hexagon attractors / Set Multiple Points",
+   "type": "Param_Point",
+   "groups": [
+    "02 PATTERN / shape curves or attractors",
+    "Hexagon attractors"
+   ],
+   "referenced_items": 1,
+   "items_now": 1,
+   "wired": false
+  },
+  {
+   "name": "Triangle attractors / Set Multiple Points",
+   "type": "Param_Point",
+   "groups": [
+    "02 PATTERN / shape curves or attractors",
+    "Triangle attractors"
+   ],
+   "referenced_items": 4,
+   "items_now": 4,
+   "wired": false
+  },
+  {
+   "name": "SHAPE SOURCE / independent of motion",
+   "type": "GH_Panel",
+   "groups": [
+    "02 PATTERN / shape curves or attractors"
+   ],
+   "value": "Curve distance  |  Right-click Shape curves and choose Set Multiple Curves.\r\nAttractors  |  Use the nearest hexagon and triangle points.\r\nTransition centre, width and Pattern graph control the mix."
+  },
+  {
+   "name": "Left min depth [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "03 DEPTH + TILT   /   one curve, two sides",
+    "LEFT   /   depth + tilt"
+   ],
+   "value": 10.0,
+   "min": 0.0,
+   "max": 100.0,
+   "decimals": 1
+  },
+  {
+   "name": "Left max depth [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "03 DEPTH + TILT   /   one curve, two sides",
+    "LEFT   /   depth + tilt"
+   ],
+   "value": 25.0,
+   "min": 0.0,
+   "max": 100.0,
+   "decimals": 1
+  },
+  {
+   "name": "Left near tilt [deg]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "03 DEPTH + TILT   /   one curve, two sides",
+    "LEFT   /   depth + tilt"
+   ],
+   "value": -20.0,
+   "min": -45.0,
+   "max": 45.0,
+   "decimals": 1
+  },
+  {
+   "name": "Left far tilt [deg]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "03 DEPTH + TILT   /   one curve, two sides",
+    "LEFT   /   depth + tilt"
+   ],
+   "value": 30.0,
+   "min": -45.0,
+   "max": 45.0,
+   "decimals": 1
+  },
+  {
+   "name": "TILT   /   hex grid diagonal",
+   "type": "GH_Panel",
+   "groups": [
+    "03 DEPTH + TILT   /   one curve, two sides"
+   ],
+   "value": "One motion curve from 02 unless rewired. Swap L / R exchanges controls.\r\nTilt follows the hex grid at 30 deg to +X. The summary shows up-right signs.\r\nNear = at the curve. Far = at reach and beyond. Both accept -45 to +45 deg.\r\nGraphs blend Near to Far. Falling graph sections stay flat.\r\nOn the guide, press vertically at the smaller depth minimum."
+  },
+  {
+   "name": "Data",
+   "type": "Param_GenericObject",
+   "groups": [],
+   "referenced_items": 0,
+   "items_now": 645,
+   "wired": true
+  },
+  {
+   "name": "02 Hover plane above sand [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "value": 80.0,
+   "min": 0.0,
+   "max": 200.0,
+   "decimals": 1
+  },
+  {
+   "name": "PLANE 2 / HOVER",
+   "type": "GH_Panel",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "value": "02 Hover = CYAN middle plane; vertical TCP height above sand. 03 Press stays fixed.\r\n01 Travel stays above 02; if 02 reaches the travel height, 01 also rises and the planes overlap.\r\nHeight is measured at the TCP, not the lowest tilted pin. Custom height is stored in JSON."
+  },
+  {
+   "name": "Cloth fullness [%]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": 65.0,
+   "min": 0.0,
+   "max": 100.0,
+   "decimals": 0
+  },
+  {
+   "name": "Stamp tool order",
+   "type": "GH_ValueList",
+   "groups": [
+    "04 STAMP PLANES + OPERATIONS",
+    ""
+   ],
+   "selected": [
+    "Hexagon -> Rhombus -> Triangle"
+   ],
+   "options": [
+    "Hexagon -> Rhombus -> Triangle",
+    "Triangle -> Rhombus -> Hexagon"
+   ]
+  },
+  {
+   "name": "Shape curves",
+   "type": "Param_Curve",
+   "groups": [
+    "02 PATTERN / shape curves or attractors",
+    "Shape curves / Set Multiple Curves"
+   ],
+   "referenced_items": 1,
+   "items_now": 1,
+   "wired": false
+  },
+  {
+   "name": "Vertical fallback for rejected stamps",
+   "type": "GH_BooleanToggle",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK",
+    ""
+   ],
+   "value": true
+  },
+  {
+   "name": "On curve",
+   "type": "GH_ValueList",
+   "groups": [
+    "02 PATTERN / shape curves or attractors"
+   ],
+   "selected": [
+    "Hexagon  ->  Triangle"
+   ],
+   "options": [
+    "Hexagon  ->  Triangle",
+    "Triangle  ->  Hexagon"
+   ]
+  },
+  {
+   "name": "Shape reach [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "02 PATTERN / shape curves or attractors"
+   ],
+   "value": 125.0,
+   "min": 1.0,
+   "max": 750.0,
+   "decimals": 0
+  },
+  {
+   "name": "Motion curve",
+   "type": "Param_Curve",
+   "groups": [
+    "03 DEPTH + TILT   /   one curve, two sides",
+    "Motion curve / one"
+   ],
+   "referenced_items": 0,
+   "items_now": 1,
+   "wired": true
+  },
+  {
+   "name": "Speed reach [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "03 DEPTH + TILT   /   one curve, two sides"
+   ],
+   "value": 150.0,
+   "min": 1.0,
+   "max": 750.0,
+   "decimals": 0
+  },
+  {
+   "name": "Show guides on order",
+   "type": "GH_BooleanToggle",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": true
+  },
+  {
+   "name": "Left reach [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "03 DEPTH + TILT   /   one curve, two sides",
+    "LEFT   /   depth + tilt"
+   ],
+   "value": 150.0,
+   "min": 1.0,
+   "max": 750.0,
+   "decimals": 0
+  },
+  {
+   "name": "Left depth graph",
+   "type": "GH_GraphMapper",
+   "groups": [
+    "03 DEPTH + TILT   /   one curve, two sides",
+    "LEFT   /   depth + tilt",
+    "LEFT   /   DEPTH"
+   ],
+   "graph": "GH_BezierGraph",
+   "x": [
+    0.0,
+    1.0
+   ],
+   "y": [
+    0.0,
+    1.0
+   ],
+   "samples_at_0_25_50_75_100": [
+    0.0,
+    0.1284,
+    0.4704,
+    0.8422,
+    1.0
+   ]
+  },
+  {
+   "name": "Left tilt graph",
+   "type": "GH_GraphMapper",
+   "groups": [
+    "03 DEPTH + TILT   /   one curve, two sides",
+    "LEFT   /   depth + tilt",
+    "LEFT   /   TILT"
+   ],
+   "graph": "GH_BezierGraph",
+   "x": [
+    0.0,
+    1.0
+   ],
+   "y": [
+    0.0,
+    1.0
+   ],
+   "samples_at_0_25_50_75_100": [
+    0.0,
+    0.1048,
+    0.3165,
+    0.6229,
+    1.0
+   ]
+  },
+  {
+   "name": "Right reach [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "03 DEPTH + TILT   /   one curve, two sides",
+    "RIGHT   /   depth + tilt"
+   ],
+   "value": 150.0,
+   "min": 1.0,
+   "max": 750.0,
+   "decimals": 0
+  },
+  {
+   "name": "Right min depth [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "03 DEPTH + TILT   /   one curve, two sides",
+    "RIGHT   /   depth + tilt"
+   ],
+   "value": 5.0,
+   "min": 0.0,
+   "max": 100.0,
+   "decimals": 1
+  },
+  {
+   "name": "Right max depth [mm]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "03 DEPTH + TILT   /   one curve, two sides",
+    "RIGHT   /   depth + tilt"
+   ],
+   "value": 30.0,
+   "min": 0.0,
+   "max": 100.0,
+   "decimals": 1
+  },
+  {
+   "name": "Right near tilt [deg]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "03 DEPTH + TILT   /   one curve, two sides",
+    "RIGHT   /   depth + tilt"
+   ],
+   "value": 20.0,
+   "min": -45.0,
+   "max": 45.0,
+   "decimals": 1
+  },
+  {
+   "name": "Right far tilt [deg]",
+   "type": "GH_NumberSlider",
+   "groups": [
+    "03 DEPTH + TILT   /   one curve, two sides",
+    "RIGHT   /   depth + tilt"
+   ],
+   "value": -30.0,
+   "min": -45.0,
+   "max": 45.0,
+   "decimals": 1
+  },
+  {
+   "name": "Right depth graph",
+   "type": "GH_GraphMapper",
+   "groups": [
+    "03 DEPTH + TILT   /   one curve, two sides",
+    "RIGHT   /   DEPTH",
+    "RIGHT   /   depth + tilt"
+   ],
+   "graph": "GH_BezierGraph",
+   "x": [
+    0.0,
+    1.0
+   ],
+   "y": [
+    0.0,
+    1.0
+   ],
+   "samples_at_0_25_50_75_100": [
+    0.0,
+    0.1284,
+    0.4704,
+    0.8422,
+    1.0
+   ]
+  },
+  {
+   "name": "Right tilt graph",
+   "type": "GH_GraphMapper",
+   "groups": [
+    "03 DEPTH + TILT   /   one curve, two sides",
+    "RIGHT   /   TILT",
+    "RIGHT   /   depth + tilt"
+   ],
+   "graph": "GH_BezierGraph",
+   "x": [
+    0.0,
+    1.0
+   ],
+   "y": [
+    0.0,
+    1.0
+   ],
+   "samples_at_0_25_50_75_100": [
+    0.0,
+    0.1284,
+    0.4704,
+    0.8422,
+    1.0
+   ]
+  },
+  {
+   "name": "Swap L / R",
+   "type": "GH_BooleanToggle",
+   "groups": [
+    "03 DEPTH + TILT   /   one curve, two sides"
+   ],
+   "value": false
+  },
+  {
+   "name": "Show tilt arrows",
+   "type": "GH_BooleanToggle",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": true
+  },
+  {
+   "name": "Show concrete cast",
+   "type": "GH_BooleanToggle",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "value": true
+  }
+ ],
+ "results": [
+  {
+   "name": "PLANE COUNTS",
+   "type": "GH_Panel",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "text": "129 work planes | 645 robot target planes, including approach and retreat"
+  },
+  {
+   "name": "PATTERN RESULT",
+   "type": "GH_Panel",
+   "groups": [
+    "02 PATTERN / shape curves or attractors"
+   ],
+   "text": "Stamps: 129 inside the area, 0 outside; H / R / T: 13 / 16 / 100; parent hexagons used 35 of 35 (5 x 7).\nArea X 10-390, Y 0-599 mm, edge margin 30 mm. Triangle side 40 mm, grid 320.0 x 519.6 mm, 116 shared pins.\n1 shape guide(s). Crossed cells: Hexagon. At 125 mm: Triangle.\nMode: H -> 2R+2T -> 1R+4T -> 6T"
+  },
+  {
+   "name": "TOOL + TRAVEL CHECK",
+   "type": "GH_Panel",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "text": "Hexagon: 6/6 pads, tip 0.00 mm error, turned -0.0 deg onto the pattern.\nRhombus: 4/4 pads, tip 0.00 mm error, turned -90.0 deg onto the pattern.\nTriangle: 3/3 pads, tip 0.00 mm error, turned -60.0 deg onto the pattern.\n129 stamps / 645 targets / 0 rejected / travel Z 155.4 mm\nFull TCP-local mesh, continuous translation sweeps clipped at wall top Z=0; floor checked.\nTravel uses maximum full-tool TCP radius 141.9 mm + clearance, bounding all between-stamp rotations.\nHexagon: 13 kept, 0 rejected\nRhombus: 16 kept, 0 rejected\nTriangle: 100 kept, 0 rejected\nVertical fallback: 7 recovered of 7 original rejections; 0 still rejected.\nDepth donor: same side, closest curve distance, then XY. Full-tool checks repeated."
+  },
+  {
+   "name": "RELIEF   /   estimated surfaces",
+   "type": "GH_Panel",
+   "groups": [
+    "06 SAND + CONCRETE SURFACES"
+   ],
+   "text": "129 stamps / 401 contact locations / cubic NURBS\nSand and concrete share XY. Relief is reversed about Z = -25 mm.\nFullness 65% / relief x1. Estimated relief only."
+  },
+  {
+   "name": "JOB / EXPORT STATUS",
+   "type": "GH_Panel",
+   "groups": [
+    "07 STAMP JOB + EXPORT"
+   ],
+   "text": "Tool order: Hexagon -> Rhombus -> Triangle\nOne ordered job: H 13, R 16, T 100 | 2 head changes.\nC:\\Users\\micha\\Dropbox\\MY_Projects\\100_ETH\\REPOS\\CLONED\\MAS-2627\\07_RoboticSandscapes\\student_work\\group_1\\data\\out_stamping_gradient.json\nVertical replacements: 7.\nReady; export only when Save is pressed. Use send_to_robot_abb.py; heads run Hexagon -> Rhombus -> Triangle."
+  },
+  {
+   "name": "STAMP ROUTE   /   by tool",
+   "type": "GH_Panel",
+   "groups": [
+    "04 STAMP PLANES + OPERATIONS"
+   ],
+   "text": "129 stamps   |   Hexagon -> Rhombus -> Triangle\nHexagons from top left down. Rhombi and triangles up the right, down the left."
+  },
+  {
+   "name": "MOTION   /   before travel checks",
+   "type": "GH_Panel",
+   "groups": [
+    "03 DEPTH + TILT   /   one curve, two sides"
+   ],
+   "text": "Left 64   |   Right 65   |   On axis 0   |   L+ / R- up-right (30 deg)\nLeft  10-25 mm   /   -20 -> 30 deg   /   reach 150 mm\nRight  5-30 mm   /   20 -> -30 deg   /   reach 150 mm"
+  },
+  {
+   "name": "STAMP RESULT",
+   "type": "GH_Panel",
+   "groups": [
+    "04 STAMP PLANES + OPERATIONS"
+   ],
+   "text": "H 13 / R 16 / T 100: 129 stamps, 645 targets, 2 head changes.\nHover: 80.0 mm vertically above sand; follows the same tilted approach axis."
+  },
+  {
+   "name": "status",
+   "type": "GH_Panel",
+   "groups": [],
+   "text": "listening on http://127.0.0.1:8765"
+  },
+  {
+   "name": "ORDER PREVIEW / stamps numbered from 1",
+   "type": "GH_Panel",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "text": "129 stamps: HEXAGON 13 -> RHOMBUS 16 -> TRIANGLE 100 | 2 head changes | VERTICAL 7 dashed. V marks a checked vertical replacement; bold dashed edges border those cells."
+  },
+  {
+   "name": "SAND + CONCRETE   /   estimated relief",
+   "type": "GH_Panel",
+   "groups": [
+    "08 PREVIEW / colours + visibility"
+   ],
+   "text": "129 stamps / 401 contact locations / cubic NURBS\nSand and concrete share XY. Relief is reversed about Z = -25 mm.\nFullness 65% / relief x1. Estimated relief only."
+  },
+  {
+   "name": "Model ready",
+   "type": "GH_Panel",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "text": "True"
+  },
+  {
+   "name": "Turns",
+   "type": "GH_Panel",
+   "groups": [
+    "05 STAMP TOOL + TRAVEL CHECK"
+   ],
+   "text": "{'hexagon': 0.0, 'rhombus': -90.0, 'triangle': -60.0}"
+  }
+ ]
+}
