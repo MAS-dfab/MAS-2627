@@ -1,0 +1,12 @@
+name,groups,inputs,outputs,solve_ms,lines,code_lines,comment_lines,functions,classes
+Preview geometry,08 PREVIEW / colours + visibility,4,6,142.9,25,18,4,1,0
+Sand + concrete surfaces,06 SAND + CONCRETE SURFACES,10,8,859.6,119,109,5,0,0
+Stamp job + export,07 STAMP JOB + EXPORT,11,3,67.5,66,62,2,0,0
+Travel + check / stamps,05 STAMP TOOL + TRAVEL CHECK,15,6,10999.8,365,299,21,18,0
+Stamp tools,05 STAMP TOOL + TRAVEL CHECK,7,5,3782.6,159,140,10,3,0
+Stamp operations,04 STAMP PLANES + OPERATIONS,8,2,13807.1,49,38,6,0,0
+Stamp values,"03 DEPTH + TILT   /   one curve, two sides",22,8,84.6,96,82,7,3,0
+Stamp centre planes + order,04 STAMP PLANES + OPERATIONS,2,5,665.6,55,46,4,2,0
+Shared-vertex pattern,02 PATTERN / shape curves or attractors,21,11,235.1,226,200,10,9,0
+Box,01 BOX / measured settings,0,5,332.0,20,14,3,0,0
+Stamp order diagram,08 PREVIEW / colours + visibility,12,11,294.7,132,117,6,1,0

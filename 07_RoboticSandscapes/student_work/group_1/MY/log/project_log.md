@@ -54,6 +54,7 @@ Paths start from `07_RoboticSandscapes/student_work/group_1/`.
 | 10-11 Dec | 10 | New box frame; JW's **tilt file** (`sand_design_stamping_tilt.gh`, hover height, tilt, vertical fallback); new heads `3/4/6leg_stamp` with the PS tool changer; **two full 104-stamp jobs in the sand**; **light ring** (progress fade, orange head change); **sender split** into `src/abb_checks.py`, `abb_moves.py`, `abb_lights.py`; laser scanner planned and shelved; housekeeping | **Real robot (PoWa)**, fake robot | 965 (8) | 14 (11 Dec: 9; JW 2) |
 | 13 Dec | 11 | Back-end clean-up (P1-P5): `log_metrics.py` runs again, shovel TCPs and air test retired, `t_Stamp` load 1 kg at [0, 0, 48.7], Handover for the tilt file | – (fake robot only) | 852 (7) | 5 (JW 1, 1 merge) |
 | 14 Dec | 12 | JW's **`sand_design_final.gh`** becomes the master GH file (one motion curve, Left / Right depth and tilt, sand surface + concrete cast preview); **129-stamp job in the sand** (actual / planned 1.04); docs point to the final file | **Real robot (PoWa)**, fake robot | 871 (7) | 5 so far (JW 2) |
+| 16 Dec | 13 | Broken merged job replaced by **JW's export** (`8812c05`: sand Z −30, depth 12.5-25 mm, same 129 stamps); updated `sand_design_final.gh` read: equals the job, only seven sliders changed | Fake robot | 871 (7) | 1 so far |
 
 Pipeline Python = the group's own sender, motion library, GH helper modules, air-test script and fake robot (not `JW/`, `examples/`, `compas_rrc_python/`). Source: Git (`data/history_code_metrics.csv`). The GH scripts are counted separately from 8 Dec (the `.gh` history cannot be read without opening old files).
 
@@ -462,6 +463,43 @@ Full session record: `MY/conversations/conversation_04.md`. Nothing ran on a rob
 | Sand level measured before the 09:35 run (GH −25), and how it was levelled | outstanding |
 | Imprint depths and photos of the 09:35 job; concrete cast, if made | outstanding |
 | Time per head change (log: about 1.5 min for the start prompt and both changes) | outstanding |
+
+---
+
+## 16 Dec, session 13: JW's job, updated GH read
+
+**Last session:** the 14 Dec session had ended normally; nothing was lost (checked from its transcript and Git).
+
+**Job (decision of the user):** the merged, invalid `data/out_stamping_gradient.json` was replaced by JW's whole export (`git checkout 8812c05 -- data/out_stamping_gradient.json`, Git `e662722`). The same 129 stamps (13 hexagons → 16 rhombi → 100 triangles) in the same places and order as the 14 Dec 09:24 job; depth 12.5-25.0 mm instead of 5.1-30.0; tilt −30° to +30°, up to 14.5° different per stamp. **Fake robot** (today's sender and `settings.json`): 129 operations, 645 targets, 3 head prompts, end park, no RAPID errors, lowest target −55.0. Not yet run on the real robot.
+
+**Updated GH (In memory, bridge, read only):** the canvas output of `Stamp job + export` equals the committed job (129 / 129 operations, difference 0.0). Against the 14 Dec snapshot only seven sliders changed; the 11 scripts are unchanged (1,312 lines) and the loose `Data` parameter is gone (176 objects, 197 wires):
+
+| Slider | 14 Dec | 16 Dec |
+|---|---|---|
+| Sand / fabric level Z [mm] | −25 | **−30** |
+| Left min / max depth [mm] | 10 / 25 | 12.5 / 25 |
+| Left near → far tilt [deg] | −20 → 30 | −5 → 30 |
+| Right min / max depth [mm] | 5 / 30 | 12.5 / 25 |
+| Right near → far tilt [deg] | 20 → −30 | 10 → −30 |
+
+Left 64 / Right 65 stamps and the 7 vertical replacements (stamps 87, 100, 101, 116, 117, 128, 129) are as on 14 Dec. The relief preview now has 419 contact locations (401) and is mirrored about Z −30.
+
+**Sand level:** the job assumes the sand at **Z −30**, 5 mm lower than the 14 Dec run. The lowest target stays −55.0 (now −30 − 25, before −25 − 30). Measure the sand level before the next real run.
+
+**Plan (In memory, `log_metrics.py`):** 28.8 min planned (14 Dec job 28.7), travel 46.1 m (44.8), in the sand 13.9 m (13.9).
+
+**Documents (user edits of Claude's tested drafts):** `Handover.md` (A4 back in 8A; B3, C1, C6 closed; A8 logs to be copied by hand), the guide (A4 open in B0 / A10), this log's 14 Dec evening entry and `conversation_05.md` (Git `e662722`); then `Handover.md` sections 0, 2, 4.1, 4.2, 7 and 10 for the updated GH (sand −30, new depth and tilt values, B2 closed in 4.2).
+
+**Metrics:** GH snapshot `data/2026-12-16_final_gh_parameters.json` / `_final_gh_components.csv`: 176 objects, 197 wires, 11 scripts, 1,312 script lines, **31.3 s** total script solve time (Stamp operations 13.8 s, Travel + check 11.0 s, Stamp tools 3.8 s). This was the first solve after opening the file, so it is not comparable with 7.0 s on 14 Dec. Python (`data/2026-12-16_code_metrics.csv`): 871 lines in 7 files, unchanged; `data/2026-12-16_settings.json` equals 14 Dec; job plan `data/2026-12-16_job_out_stamping_gradient.csv`.
+
+**To fill in (user):**
+
+| Item | Value |
+|---|---|
+| Sand level measured before the next real run (the job assumes −30) | outstanding |
+| Real run of this job: where, time, imprint depths, photos | outstanding |
+
+The 14 Dec items above (afternoon run logs, corner readings, imprint depths) are still outstanding.
 
 ---
 
