@@ -63,7 +63,7 @@ def main():
         # tool = None
         last_ids = []  # sequence id of the last instruction of each operation, to show progress
         if not DRY_RUN:
-            abb.send_and_wait(rrc.MoveToJoints([0, 0, 0, 0, 0, 0], [], 100, rrc.Zone.Z200))
+            abb.send_and_wait(rrc.MoveToJoints([0, 0, 0, 0, 0, 0], [], 200, rrc.Zone.Z200))
         # Option A: every operation in out_operations.json is one stick: pick one up, place it at operation.frame
         for i, operation in enumerate(sequence.operations):
             if not DRY_RUN:
@@ -79,7 +79,7 @@ def main():
         #             abb.send(rrc.MoveToFrame(frame, 50, rrc.Zone.FINE, rrc.Motion.LINEAR))
         #             last_ids.append(abb.counter)
         if not DRY_RUN:
-            abb.send_and_wait(rrc.MoveToJoints([0, 0, 0, 0, 0, 0], [], 100, rrc.Zone.Z200))
+            abb.send_and_wait(rrc.MoveToJoints([0, 0, 0, 0, 0, 0], [], 200, rrc.Zone.Z200))
 
 
         # while True:

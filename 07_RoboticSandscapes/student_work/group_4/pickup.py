@@ -28,7 +28,7 @@ def pick_up_stick(abb, speed=None, *, restore_tool=None):
                 step["joints"], step["external_axes"],
                 step["speed"] if speed is None else speed,
                 getattr(rrc.Zone, step["zone"].upper()),
-                feedback_level=rrc.FeedbackLevel.DONE
+                feedback_level=rrc.FeedbackLevel.DONE   
             ))
         elif kind == "do":
             commands.append(rrc.SetDigital(step["signal"], step["value"]))
@@ -49,23 +49,25 @@ def pick_up_stick(abb, speed=None, *, restore_tool=None):
         abb.send_and_wait(rrc.SetTool(restore_tool))
 
 
-def put_stick(abb, frame, speed=50, safe_height=100.0, *, restore_tool=None):
+def put_stick(abb, frame, speed=200, safe_height=100.0, *, restore_tool=None):
     """Place the held stick at `frame` and open the gripper.
 
     Moves above the frame, goes straight down, opens the gripper (doUnitC141Out1 = 1), goes straight up.
     restore_tool optionally reselects the tool for subsequent frame moves.
     """
+
+    frame = frame.translated(Vector(0, 0, 50))
     above = frame.translated(Vector(0, 0, safe_height))  # same as SandOperation.above()
 
     abb.send_and_wait(rrc.SetTool("t_MAS_Sticks"))
     abb.send_and_wait(rrc.SetWorkObject("ob_MAS_sandbox"))
 
     abb.send_and_wait(rrc.MoveToFrame(above, speed, rrc.Zone.FINE, rrc.Motion.JOINT))
-    abb.send_and_wait(rrc.MoveToFrame(frame, speed, rrc.Zone.FINE, rrc.Motion.LINEAR))
+    abb.send_and_wait(rrc.MoveToFrame(frame, speed/4, rrc.Zone.FINE, rrc.Motion.LINEAR))
     abb.send_and_wait(rrc.WaitTime(0.5))
     abb.send_and_wait(rrc.SetDigital("doUnitC141Out1", 1))
     abb.send_and_wait(rrc.WaitTime(0.5))
-    abb.send_and_wait(rrc.MoveToFrame(above, speed, rrc.Zone.FINE, rrc.Motion.LINEAR))
+    abb.send_and_wait(rrc.MoveToFrame(above, speed/4, rrc.Zone.FINE, rrc.Motion.LINEAR))
 
     if restore_tool is not None:
         abb.send_and_wait(rrc.SetTool(restore_tool))
