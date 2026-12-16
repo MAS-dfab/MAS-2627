@@ -1,0 +1,6 @@
+fabric,fixing,description,thickness_mm,stretch,porous,fullness_pct,influence_x_side,edge_x_side,depth_kept_pct,settings_source,notes
+none,loose,bare sand (no fabric),0,none,no,100,0.3,1.0,100,estimate,
+elastic,pinned,elastic cloth pinned and stretched to the box sides,,high,no,65,2.0,1.0,80,estimate,
+elastic,loose,elastic cloth not pinned,,high,no,50,1.5,1.0,100,estimate,
+mesh,loose,mesh fabric (porous),,,yes,85,0.6,1.0,100,estimate,
+plastic,loose,plastic bag,,none,no,60,2.0,1.0,100,estimate,
