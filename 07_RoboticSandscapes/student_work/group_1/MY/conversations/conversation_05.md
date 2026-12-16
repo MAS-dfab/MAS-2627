@@ -28,9 +28,9 @@ Related files / 관련 파일: `MY/conversations/Handover.md` (current state, op
 
 ## 1. Where things stand / 현재 상태
 
-**EN.** `sand_design_final.gh` (JW, `4b46f63`) is the master GH file; its 129-stamp job ran **in full in the sand on the real PoWa at 09:35** (1.04× the planned time; all 645 logged targets equal the job). The sender now **parks at the tool-change pose at the end of a job** (fake robot, then watched on the real robot). In the afternoon the team did all items of Handover 8A on the real PoWa (corner check, +X per head, RRC / speed-control settings, module saved, end park): all good. `Handover.md` and `progress_debrief.md` are **merged into one `Handover.md`**. Drafts for the afternoon results, the guide update for both robots (C6), the agent files' step 2 and the day log wait for the user (4.1).
+**EN.** `sand_design_final.gh` (JW, `4b46f63`) is the master GH file; its 129-stamp job ran **in full in the sand on the real PoWa at 09:35** (1.04× the planned time; all 645 logged targets equal the job). The sender now **parks at the tool-change pose at the end of a job** (fake robot, then watched on the real robot). In the afternoon the team did all items of Handover 8A on the real PoWa (corner check, +X per head, RRC / speed-control settings, end park); only saving the real controller's module (A4) is still open: all good. `Handover.md` and `progress_debrief.md` are **merged into one `Handover.md`**. Drafts for the afternoon results, the guide update for both robots (C6), the agent files' step 2 and the day log wait for the user (4.1).
 
-**KO.** `sand_design_final.gh`(JW, `4b46f63`)가 주 GH 파일이며, 129개 작업이 **09:35 실제 PoWa에서 모래에 전체 실행**되었습니다(계획 시간의 1.04배; 기록된 타깃 645개 모두 작업과 일치). 송신기는 이제 **작업 끝에 툴 교체 자세로 이동**합니다(가짜 로봇 후 실제 로봇에서 확인). 오후에 팀이 Handover 8A 항목을 실제 PoWa에서 모두 마쳤습니다(코너 체크, 헤드별 +X, RRC / 속도 제어 설정, 모듈 저장, 끝 위치 이동): 모두 양호. `Handover.md`와 `progress_debrief.md`는 **하나의 `Handover.md`로 통합**되었습니다. 오후 결과, 두 로봇용 가이드 갱신(C6), AI 파일 2단계, 일별 기록의 초안이 사용자를 기다립니다(4.1).
+**KO.** `sand_design_final.gh`(JW, `4b46f63`)가 주 GH 파일이며, 129개 작업이 **09:35 실제 PoWa에서 모래에 전체 실행**되었습니다(계획 시간의 1.04배; 기록된 타깃 645개 모두 작업과 일치). 송신기는 이제 **작업 끝에 툴 교체 자세로 이동**합니다(가짜 로봇 후 실제 로봇에서 확인). 오후에 팀이 Handover 8A 항목을 실제 PoWa에서 모두 마쳤습니다(코너 체크, 헤드별 +X, RRC / 속도 제어 설정, 끝 위치 이동); 실제 컨트롤러 모듈 저장(A4)만 남음: 모두 양호. `Handover.md`와 `progress_debrief.md`는 **하나의 `Handover.md`로 통합**되었습니다. 오후 결과, 두 로봇용 가이드 갱신(C6), AI 파일 2단계, 일별 기록의 초안이 사용자를 기다립니다(4.1).
 
 ### Current numbers / 현재 값 (the robot is the master / 로봇이 기준)
 | Item / 항목 | Value / 값 | Source / 출처 |
@@ -58,7 +58,7 @@ Related files / 관련 파일: `MY/conversations/Handover.md` (current state, op
 | 7 | **End park:** `to_change_pose(abb, previous)` in the sender, used by the head change and after the last operation (not after a stop, not while `swap_joints` is null); `_swap_joints` note in `settings.json` (user). | **끝 위치 이동:** 송신기의 `to_change_pose`, 헤드 교체와 마지막 작업 후 사용(사용자). |
 | 8 | **Handover and progress debrief merged** (sections 0-10); `progress_debrief.md` = pointer; links in `CLAUDE.md`, `AGENTS.md`, `.claude/rules/code-style.md` (user). | **Handover와 진행 요약 통합**; 링크 갱신(사용자). |
 | 9 | Agent files trialled with a fresh read-only agent and six tempting requests; step 2 of `CLAUDE.md` / `AGENTS.md` changed (user; one slip, section 7). | 새 에이전트로 AI 파일 시험; 2단계 수정(사용자). |
-| 10 | Afternoon on the real PoWa (user): corner check, +X per head, RRC / ISH settings, module saved, end park watched: all good. | 오후 실제 PoWa(사용자): 모든 항목 양호. |
+| 10 | Afternoon on the real PoWa (user): corner check, +X per head, RRC / ISH settings, end park watched: all good. The module named for A4 (`MAS_Sand_Scoop_real_new.modx`) is the virtual one, so A4 stays open. | 오후 실제 PoWa(사용자): 모든 항목 양호. |
 | 11 | Outlines given for B1, B3, C1, C2, C8, D3; speed analysis of the run logs (C1). Drafts made for the Handover, the guide (C6), the agent files and the day log (4.1). | B1, B3, C1, C2, C8, D3 설명; 속도 분석; 초안 작성(4.1). |
 
 ---
@@ -96,16 +96,16 @@ Copies in the session scratchpad `C:\Users\micha\AppData\Local\Temp\claude\s\741
 ### 4.2 Questions for the user / 사용자 질문
 | # | EN | KO |
 |---|---|---|
-| Q1 | C1: was the pendant speed override 100 % on 11 Dec 16:25 and 14 Dec 09:35, and was anyone in the scanner zone? (explains 1.27 vs 1.04) | C1: 11일과 14일 펜던트 속도 오버라이드와 스캐너 구역의 사람 여부 |
-| Q2 | A4: where was the real controller's module saved? (path for `Handover.md` section 2 and a comparison with `settings.json`) | A4: 실제 모듈 저장 위치 |
-| Q3 | A8 / afternoon: which machine ran the end-park test? There is no run log after 10:07 in `data/logs/`. | 오후 테스트 실행 위치(로그 없음) |
-| Q4 | B3: close it (the change pose has run on the real robot many times), or keep it for a RobotStudio check? | B3 종료 여부 |
-| Q5 | D3: keep (a) point Z as depth, (b) sand level group, (c) other motions, or drop some? | D3 유지 여부 |
+| Q1 | C1 (answered): override mostly 100 %; C1 closed (likely the scanner zone; no code change) | C1(답변): 대부분 100 %; 종료 |
+| Q2 | A4 (answered): the named file is the virtual PoWa module (11 Dec); the real controller's module still has to be saved under a new name | A4(답변): 지정한 파일은 가상 모듈; 실제 모듈은 새 이름으로 저장 필요 |
+| Q3 | A8 (answered): another computer. `data/logs/` is in `.gitignore`, so the run logs cannot be pushed: copy them into `data/logs/` here by hand, then run `log_metrics.py` again and add the runs to the 14 Dec day log | A8(답변): `data/logs/`는 Git 제외이므로 직접 복사 후 `log_metrics.py` |
+| Q4 | B3 (answered): closed, the robot was checked earlier and passed | B3(답변): 종료 |
+| Q5 | D3 (answered): not built, leave them as ideas | D3(답변): 아이디어로 유지 |
 | Q6 | C8 and the GH left-overs: who tidies them (user or JW)? | C8 정리 담당 |
 | Q7 | B1: the measurements only the team has (sand levels, imprint depths, photos, head-change times, corner readings) | B1 측정값 |
 
 ### 4.3 Still open in `Handover.md` / Handover의 미결
-B1, B3 (8B); C1, C2 (deferred until asked), C6 (draft), C8 (8C); D3 (8D).
+**Job:** fixed on 16 Dec with JW's whole export `8812c05` (`Handover.md` section 0). A4 (8A); B1 (8B); C2 (deferred until asked), C8 (8C); D3 ideas, left unbuilt (8D). Next: read the updated `sand_design_final.gh` (snapshot, compare with the export) and update `Handover.md` sections 2, 4.1 and 7.
 
 ### 4.4 Paused or tabled until the user says so / 사용자 지시 때까지 보류
 D1 carving; D4 merging the GH files; D5 laser scanner; the render brief `presentations/axon_render_brief.md`.
@@ -149,7 +149,9 @@ D1 carving; D4 merging the GH files; D5 laser scanner; the render brief `present
 | Leading space, trailing space / 앞뒤 공백 | A heading with a leading space (not rendered), a heading with a trailing space, trailing spaces in the sender | Compare with the tested copy before committing |
 | Interrupted session / 끊긴 세션 | The window refresh dropped the LAMCP connection; `/mcp` → Reconnect brought it back | Reconnect LAMCP with `/mcp`, not only the GH toggle |
 | Line endings / 줄 끝 | The sender uses CRLF; a draft written with LF showed every line as changed | Keep the file's line endings in drafts |
-| Results without a log / 로그 없는 결과 | The afternoon robot checks have no run log in `data/logs/` | Record them in the day log as user-reported; ask where the log is |
+| Results without a log / 로그 없는 결과 | The afternoon robot checks ran from another computer; their logs are not in Git yet | Push the run logs from every computer, then run `log_metrics.py` |
+| Two exports merged / 두 내보내기 병합 | JW exported on top of the 00:24 state and merged after the 09:24 export was committed: Git mixed the two job files line by line (16:01) | Pull before exporting; after a merge, parse the job and run the fake robot; for a conflict in a job file take one whole version |
+| A file name is not proof / 파일 이름은 증거가 아님 | `MAS_Sand_Scoop_real_new.modx` sounds real but is the virtual PoWa module (3 lines, 11 Dec) | Check the date, the Git history and the content of a "real" module (guide C2) |
 
 ### Corrections to Claude's own advice this session / 이번 세션 Claude 조언 정정
 | Wrong / 틀림 | Right / 맞음 |

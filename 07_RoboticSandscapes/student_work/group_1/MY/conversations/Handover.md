@@ -21,8 +21,8 @@ State: 14 December 2026. This file merges the former `Handover.md` and `progress
 
 ## 0. Fix this first / 먼저 고칠 것
 
-**EN.** Nothing is broken, and nothing is open before the next real run (8A).
-**KO.** 고장 난 것도, 다음 실제 실행 전에 남은 항목도 없음(8A).
+**EN.** **The job is JW's export (user decision, 16 Dec).** The merge `1607209` (14 Dec, 16:01) had mixed JW's new export (`8812c05`, from the updated `sand_design_final.gh`) and the 09:24 export line by line into invalid JSON. `data/out_stamping_gradient.json` is now JW's whole export from `8812c05`: the same 129 stamps (H 13 → R 16 → T 100) in the same places and order as the 09:24 job, depth 12.5-25 mm instead of 5.1-30, tilts up to 14.5° different; fake robot (16 Dec): 129 operations, 3 head prompts, end park, no RAPID errors. Not yet run on the real robot. Sections 2, 4.1 and 7 still describe the 09:24 job until the updated GH has been read. Before the next real run, A4 is also open (8A).
+**KO.** **작업은 JW의 내보내기입니다(사용자 결정, 12월 16일).** 병합 `1607209`(12월 14일 16:01)가 JW의 새 내보내기(`8812c05`)와 09:24 내보내기를 줄 단위로 섞어 올바르지 않은 JSON이 되었습니다. `data/out_stamping_gradient.json`은 이제 `8812c05`의 JW 내보내기 전체입니다: 같은 129개 스탬프(H 13 → R 16 → T 100), 같은 위치와 순서, 깊이 12.5-25 mm(이전 5.1-30), 기울기 최대 14.5° 차이; 가짜 로봇(16일) 통과. 실제 로봇에서는 아직 실행 안 함. 2, 4.1, 7장은 갱신된 GH를 읽기 전까지 09:24 작업 기준입니다. 다음 실제 실행 전에는 A4도 남아 있습니다(8A).
 
 ---
 
@@ -31,7 +31,7 @@ State: 14 December 2026. This file merges the former `Handover.md` and `progress
 **EN.**
 - **Stamping works on the real PoWa.** Full jobs ran in the sand on 9 Dec (64 stamps, `sand_design_stamping.gh`), 11 Dec (104 stamps, twice, tilt file) and **14 Dec (129 stamps, `sand_design_final.gh`, 1.04× the planned time)**; on 14 Dec all 645 logged targets equal the job file (**Real robot**, run logs in `data/logs/`).
 - **Main files:** `sand_design_final.gh` (design; `sand_design_stamping_tilt.gh` is the fallback, `sand_design_stamping.gh` reference only), `send_to_robot_abb.py` (the one sender: head changes, end park, light ring), `data/settings.json` (robot numbers), `src/sand_operation_abb.py` (motion library), heads `tools/single/3leg_stamp`, `4leg_stamp`, `6leg_stamp`.
-- **The robot numbers are RobotStudio's.** The box frame and `t_Stamp` in `settings.json` and on the real controller come from the RobotStudio station. On 14 Dec they were checked on the real PoWa: corner check and pendant +X check per head good, RRC and speed-control settings confirmed, the controller's module saved (user; 8E).
+- **The robot numbers are RobotStudio's.** The box frame and `t_Stamp` in `settings.json` and on the real controller come from the RobotStudio station. On 14 Dec they were checked on the real PoWa: corner check and pendant +X check per head good, RRC and speed-control settings confirmed (user; 8E). Saving the real controller's module is still open (A4).
 - **At the end of a job the robot parks at the tool-change pose** (since 14 Dec; fake robot, then watched on the real PoWa on 14 Dec, A8).
 - Carving is paused. The carving file is kept as a backup in `MY/models/gh/sand_design.gh`.
 - **Who works on what (from 14 Dec):** the GH freeze of 10-13 Dec is lifted until the file owner announces it again, so `sand_design_final.gh` may be changed. The owner also works on the **back end**: everything after the GH has written the JSON (`send_to_robot_abb.py`, `data/settings.json`, `tests/`) and the motion library `src/sand_operation_abb.py`. The GH components also load `src/sand_operation_abb.py`, so library changes reach the GH at its next solve: keep class names, `params` and `to_dict` / `from_dict` compatible, and test every library change on an existing export (`out_stamping_gradient.json`) with the fake robot.
@@ -39,7 +39,7 @@ State: 14 December 2026. This file merges the former `Handover.md` and `progress
 **KO.**
 - **실제 PoWa에서 스탬핑이 작동합니다.** 12월 9일(스탬프 64개, `sand_design_stamping.gh`), 12월 11일(104개, 두 번, 틸트 파일), **12월 14일(129개, `sand_design_final.gh`, 계획 시간의 1.04배)** 모래에서 전체 작업 실행; 12월 14일 기록된 타깃 645개 모두 작업 파일과 일치(**실제 로봇**, 실행 로그 `data/logs/`).
 - **주요 파일:** `sand_design_final.gh`(디자인; `sand_design_stamping_tilt.gh`는 대체용, `sand_design_stamping.gh`는 참고만), `send_to_robot_abb.py`(하나뿐인 송신기: 헤드 교체, 끝 위치 이동, 라이트 링), `data/settings.json`(로봇 숫자), `src/sand_operation_abb.py`(동작 라이브러리), 헤드 `tools/single/3leg_stamp`, `4leg_stamp`, `6leg_stamp`.
-- **로봇 숫자는 RobotStudio 값입니다.** `settings.json`과 실제 컨트롤러의 박스 좌표계와 `t_Stamp`는 RobotStudio 스테이션에서 온 값입니다. 12월 14일 실제 PoWa에서 확인: 코너 체크와 헤드별 +X 확인 양호, RRC와 속도 제어 설정 확인, 컨트롤러 모듈 저장(사용자; 8E).
+- **로봇 숫자는 RobotStudio 값입니다.** `settings.json`과 실제 컨트롤러의 박스 좌표계와 `t_Stamp`는 RobotStudio 스테이션에서 온 값입니다. 12월 14일 실제 PoWa에서 확인: 코너 체크와 헤드별 +X 확인 양호, RRC와 속도 제어 설정 확인(사용자; 8E). 실제 컨트롤러 모듈 저장은 아직 남음(A4).
 - **작업이 끝나면 로봇이 툴 교체 자세로 이동해 멈춥니다**(12월 14일부터; 가짜 로봇 테스트 후 12월 14일 실제 PoWa에서 확인, A8).
 - 카빙은 멈춘 상태입니다. 카빙 파일은 백업으로 `MY/models/gh/sand_design.gh`에 있습니다.
 - **역할 분담(12월 14일부터):** 12월 10-13일의 GH 동결은 파일 담당자가 다시 알릴 때까지 해제되었으므로 `sand_design_final.gh`를 수정할 수 있습니다. 담당자는 **백엔드**도 작업합니다: GH가 JSON을 만든 이후의 모든 것(`send_to_robot_abb.py`, `data/settings.json`, `tests/`)과 동작 라이브러리 `src/sand_operation_abb.py`. GH 컴포넌트도 `src/sand_operation_abb.py`를 불러오므로 라이브러리 변경은 다음 계산 때 GH에도 반영됩니다: 클래스 이름, `params`, `to_dict` / `from_dict` 호환을 유지하고, 라이브러리를 바꿀 때마다 기존 내보내기 파일(`out_stamping_gradient.json`)로 가짜 로봇 테스트를 하세요.
@@ -318,23 +318,24 @@ Check order / 확인 순서: Event Log IP → `ping` → `docker ps` → `docker
 
 ### 8A. Before the next real run / 다음 실제 실행 전
 
-**EN.** Nothing open. A3, A4, A5, A7 and A8 were done on the real PoWa on 14 Dec (user; see 8E).
-**KO.** 미결 없음. A3, A4, A5, A7, A8은 12월 14일 실제 PoWa에서 완료(사용자; 8E 참고).
+**EN.** A3, A5, A7 and A8 were done on the real PoWa on 14 Dec (user; see 8E). Still open:
+**KO.** A3, A5, A7, A8은 12월 14일 실제 PoWa에서 완료(사용자; 8E 참고). 남은 항목:
+
+| # | Item / 항목 | Who / 누구 | How / 방법 |
+|---|---|---|---|
+| A4 | **Save the real controller's `MAS_Sand_Scoop` module** (RobotStudio → One Click Connect → check it is the **real** controller, not the virtual one → RAPID → `T_ROB1` → `MAS_Sand_Scoop` → Save Module As) under a new name, e.g. `robotstudio/backup/MAS_Sand_Scoop_powa_real.modx`, so we know everything that is really stored (loads, other tool data). `MAS_Sand_Scoop_real_new.modx` is the module from the **virtual** PoWa (9 / 11 Dec), not a save from the real controller. Already known: the sender's check before `go` found the real robot's `t_Stamp` and box frame equal to `settings.json` (within 1 mm / 1°) on every run. / 실제 컨트롤러 모듈을 새 이름으로 저장; `_real_new`는 가상 PoWa 모듈. | user | guide A10 (no write access needed) |
 
 ### 8B. To record (presentation data) / 기록할 것(발표 자료)
 
 | # | Item / 항목 | Where to put it / 위치 |
 |---|---|---|
 | B1 | Measurements only the team can make, per real run: sand level and how it was levelled (9, 11, 14 Dec), accel and pendant speed override (11, 14 Dec; see C1), imprint depths at a few marked stamps vs the design and photos (9, 11, 14 Dec; also the concrete cast, if made), head-change times (9, 11 Dec), why the 14 Dec 09:29 air test ended at stamp 3, how the 11 Dec box frame was made, and the corner-check readings of 14 Dec / 팀만 할 수 있는 측정: 모래 높이, 가속과 속도 오버라이드, 자국 깊이와 사진, 헤드 교체 시간, 14일 공중 테스트 중단 이유, 11일 박스 좌표계, 14일 코너 체크 값 | `MY/log/project_log.md`, the "To fill in" table of each day |
-| B3 | RobotStudio rehearsal items of 9 Dec: collisions, joint limits and wrist near the walls in the simulation, and the `tool0` reading at the change pose (expected about −691 / 834 / 1028 mm, a check of Claude's calculation). The change pose has since run on the real PoWa at every head change (9, 11, 14 Dec) and at the end park (14 Dec): candidate to close. / 9일 RobotStudio 리허설 항목; 실제 로봇에서 이미 여러 번 실행됨: 종료 후보. | same |
 
 ### 8C. Code and files (propose → the person edits) / 코드와 파일(제안 → 사람이 수정)
 
 | # | Item / 항목 |
 |---|---|
-| C1 | **Speed:** actual / planned time on the real PoWa: 1.37 (9 Dec), 1.24-1.27 (11 Dec), 1.04 (14 Dec), accel 30 % each time. **In memory, from the run logs:** the head changes are not in this ratio (the time at the prompt is outside the logged moves). The whole difference is in the two press moves of each stamp (hover → sand → hover, about 110 mm at 20 mm/s): 7.0 s each on 11 Dec, 5.5 s on 14 Dec, against 5.4-5.5 s planned; the travel moves took the same time on both days. So on 11 Dec the robot pressed about 20 % slower than sent. Possible causes, not visible in the logs: the pendant speed override below 100 %, or the collaborative speed control slowing the robot while someone was in the scanner zone. / 차이는 모두 누르기 이동에 있음(11일 약 20 % 느림); 원인 후보: 펜던트 속도 오버라이드, 스캐너 구역의 사람. |
 | C2 | `tests/run_fake.py`: its summary pairs the recorded moves with the job's targets one by one, in order. The lift and joint moves of a head change (and now the end park) are extra moves, so after the first head change the pairs are shifted: `travel_speed_into_sand` and `largest_gap_to_target_mm` then show false alarms (20 and 242.5 mm for the current job). The robot is not affected; only the fake-robot report is. Fix: skip moves that are not job targets. Deferred until asked. / 가짜 로봇 요약의 짝 맞춤 오류(헤드 교체 이동 때문); 로봇에는 영향 없음; 요청 시 수정. |
-| C6 | `abb_robot_guide_and_progress.md`: update it for **both** GoFa and PoWa. **Draft in progress (14 Dec).** / 가이드를 GoFa와 PoWa 모두에 맞게 갱신: 초안 작성 중. |
 | C8 | GH canvas tidy-up in `sand_design_final.gh`, cosmetic only: the MODELS panel (05) shows a literal `<br>` (an HTML line break typed into the panel text); an ungrouped panel reading `300~599.0` and a loose `Data` parameter (645 items, the robot target planes) sit outside any group, probably left from testing. Delete them or put them into their group. / GH 정리(표시만): MODELS 패널의 `<br>`, 그룹 밖의 패널과 `Data` 파라미터. |
 
 ### 8D. Later / 나중에
@@ -353,15 +354,17 @@ Check order / 확인 순서: Event Log IP → `ping` → `docker ps` → `docker
 | A1 | Stray `bs` line in `send_to_robot_abb.py` deleted / 잘못된 `bs` 줄 삭제 | 10 Dec |
 | A2 | `out_stamps_1/2.json` kept in `data/`, never run; the current job is overwritten under the same name, old versions in Git / 보관, 실행 금지 | decided 10 Dec |
 | A3 | Corner check on the real PoWa with `t_Stamp` in `ob_MAS_Sandbox`: good (readings to be recorded, B1) / 실제 PoWa 코너 체크: 양호 | 14 Dec, user |
-| A4 | Real controller's `MAS_Sand_Scoop` module saved / 실제 컨트롤러 모듈 저장 | 14 Dec, user |
 | A5 | Pendant +X check per head: good / 헤드별 +X 확인: 양호 | 14 Dec, user |
 | A6 | Head weights: `t_Stamp` keeps 1 kg at [0, 0, 48.7]; weigh only if the heads change (robot first, then `settings.json`) / 1 kg 유지 | decided 11 Dec |
 | A7 | Real controller: `b_RRC_AutoIPAddress` FALSE, `ISH_b_FunctionalityIsUsed` TRUE confirmed. Still never restore the RobotStudio backup onto the real robot. / 실제 설정 확인; RobotStudio 백업 복원 금지는 계속 | 14 Dec, user |
-| A8 | End park at the tool-change pose watched on the real PoWa: good / 끝 위치 이동 실제 확인: 양호 | 14 Dec, user |
+| A8 | End park at the tool-change pose watched on the real PoWa: good (run from another computer; its run logs are still there: `data/logs/` is not in Git, so copy them over by hand) / 끝 위치 이동 실제 확인: 양호(다른 컴퓨터에서 실행, 로그는 아직 Git에 없음) | 14 Dec, user |
 | B2 | Tilt direction in the 14 Dec imprint matches the design (MOTION panel: Left +, Right − = up-right) / 기울기 방향이 디자인과 일치 | 14 Dec, user |
+| B3 | RobotStudio rehearsal items of 9 Dec: not needed; the tool-change pose and the jobs were checked on the real robot and passed / 실제 로봇에서 확인되어 불필요 | 14 Dec, user |
+| C1 | Speed ratio 1.27 (11 Dec) vs 1.04 (14 Dec): the difference is only in the press moves; accel 30 % on both days, pendant speed override mostly 100 % (user), so the likely cause is the collaborative speed control slowing the robot while someone was in the scanner zone. No code change. / 속도 비율 차이는 누르기 이동뿐; 코드 변경 없음 | 14 Dec |
 | C3 | Sender comments cleaned / 송신기 주석 정리 | 10 Dec |
 | C4 | Outdated `t_Stamp` `_note` deleted / 오래된 노트 삭제 | 10 Dec |
 | C5 | `CLAUDE.md` / `AGENTS.md` name `sand_design_final.gh` / AI 규칙 파일 갱신 | 14 Dec |
+| C6 | `abb_robot_guide_and_progress.md` updated for both GoFa and PoWa (new B0, B8, Part A, PoWa pitfalls in C2) / 가이드를 두 로봇에 맞게 갱신 | 14 Dec |
 | C7 | Backup files (`*.3dmbak`, `*.satbak`, `*.stpbak`, `*.rhl`; 38 on 14 Dec) stay tracked in Git as an archive / 백업 파일은 아카이브로 Git에 유지 | decided 14 Dec |
 | D2 | Final heads: `3leg_stamp`, `4leg_stamp`, `6leg_stamp` (`tools/single`); `stamp_1`-`stamp_6` are not used / 최종 헤드 확정 | decided 14 Dec |
 | – | End park at the tool-change pose built into the sender (fake robot, 8 cases) / 끝 위치 이동 추가 | 14 Dec |
@@ -432,4 +435,4 @@ Detail: `MY/log/project_log.md` (day log, tests, runs, metrics), the session rec
 | 10-11 Dec | New box frame; JW's tilt file (hover height, tilt, vertical fallback); heads `3/4/6leg_stamp` with the PS tool changer; **two full 104-stamp jobs** (1.24× / 1.27×); light ring; sender split into `src/abb_*.py`; laser scanner planned and shelved; housekeeping into `MY/models`, `MY/backups` | 새 박스 좌표계; 틸트 파일; 새 헤드; **104개 작업 2회**; 라이트 링; 송신기 분리; 스캐너 보류; 정리 | real PoWa, fake robot |
 | 12 Dec | Decisions: tilt file main, shovel TCPs and air test retired, carving kept for later (no commits) | 결정: 틸트 파일 주 파일, 삽 TCP와 에어 테스트 폐기, 카빙은 나중에 | – |
 | 13 Dec | Back-end clean-up (P1-P5): `log_metrics.py` runs again, `settings.json` trimmed, `t_Stamp` load 1 kg at [0, 0, 48.7]; Handover for the tilt file | 백엔드 정리; `t_Stamp` 하중 1 kg | fake robot |
-| 14 Dec | JW's **`sand_design_final.gh`** becomes the master; **129-stamp job in the sand** (1.04× planned); end park at the tool-change pose; this merged handover; afternoon: corner check, +X check per head, RRC settings, module saved, end park watched (all good) | **`sand_design_final.gh`** 주 파일; **129개 작업**(1.04배); 끝 위치 이동; 문서 통합; 오후: 코너 체크, +X 확인, RRC 설정, 모듈 저장, 끝 위치 이동 확인(모두 양호) | real PoWa, fake robot |
+| 14 Dec | JW's **`sand_design_final.gh`** becomes the master; **129-stamp job in the sand** (1.04× planned); end park at the tool-change pose; this merged handover; afternoon: corner check, +X check per head, RRC settings, end park watched (all good) | **`sand_design_final.gh`** 주 파일; **129개 작업**(1.04배); 끝 위치 이동; 문서 통합; 오후: 코너 체크, +X 확인, RRC 설정, 끝 위치 이동 확인(모두 양호) | real PoWa, fake robot |
