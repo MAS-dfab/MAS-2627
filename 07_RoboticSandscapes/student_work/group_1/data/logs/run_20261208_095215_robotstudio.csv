@@ -1,0 +1,13 @@
+operation,type,tcp,move,x,y,z,speed,zone (-1 = fine),planned_s,actual_s
+1,CarvePath,t_Carve45,1,45.0,40.0,173.0,150,20,4.79,4.99
+1,CarvePath,t_Carve45,2,45.0,40.0,123.0,150,-1,0.33,1.16
+1,CarvePath,t_Carve45,3,45.0,40.0,100.0,5.0,1,4.6,4.02
+1,CarvePath,t_Carve45,4,45.0,40.0,100.0,5.0,1,0.0,2.8
+1,CarvePath,t_Carve45,5,45.0,40.0,100.0,5.0,1,0.0,6.43
+1,CarvePath,t_Carve45,6,45.0,40.0,100.0,5.0,1,0.0,6.75
+1,CarvePath,t_Carve45,7,45.2,56.22,100.0,5.0,1,3.24,6.1
+1,CarvePath,t_Carve45,8,45.32,67.31,99.99,5.0,1,2.22,2.2
+1,CarvePath,t_Carve45,9,45.38,72.44,99.98,5.0,1,1.02,1.04
+1,CarvePath,t_Carve45,10,45.56,88.66,99.96,5.0,1,3.24,3.24
+1,CarvePath,t_Carve45,11,45.61,94.63,99.95,5.0,1,1.19,1.19
+1,CarvePath,t_Carve45,12,45.61,94.63,99.95,5.0,1,0.0,2.82
