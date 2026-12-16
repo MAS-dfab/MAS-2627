@@ -1,0 +1,4 @@
+operation,type,tcp,move,x,y,z,speed,zone (-1 = fine),planned_s,actual_s
+1,Press,t_Stamp,1,80.0,51.24,305.45,150,20,5.85,5.64
+1,Press,t_Stamp,2,80.0,51.24,205.0,150,-1,0.67,1.81
+1,Press,t_Stamp,3,80.0,51.24,91.81,10.0,-1,11.32,11.44
