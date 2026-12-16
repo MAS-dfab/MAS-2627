@@ -1,0 +1,27 @@
+id,group,status,closed_day,item
+A4,8A,open,,"Save the real controller's MAS_Sand_Scoop module (RobotStudio → One Click Connect → check it is the real controller, not the virtual one → RAPID → T_ROB1 → MAS_"
+B1,8B,open,,"Measurements only the team can make, per real run: sand level and how it was levelled (9, 11, 14 Dec), accel and pendant speed override (11, 14 Dec; see C1), im"
+C2,8C,open,,"tests/run_fake.py: its summary pairs the recorded moves with the job's targets one by one, in order. The lift and joint moves of a head change (and now the end "
+C8,8C,open,,"GH canvas tidy-up in sand_design_final.gh, cosmetic only: the MODELS panel (05) shows a literal <br> (an HTML line break typed into the panel text); an ungroupe"
+D1,8D,open,,Carving on the PoWa: paused until the owner's call. t_Carve / t_Carve45 exist only as GoFa / RobotStudio numbers; the old 4-hole tools hold on 2 bolts only (ins
+D3,8D,open,,"Ideas from 8-9 Dec, not built: (a) point Z as stamp depth: design points whose height sets each stamp's depth (the final file sets depth from the curve distance"
+D4,8D,open,,Merge the parallel GH files: tabled until the owner says so. sand_design_final.gh replaces the stamping and tilt files; the carving backup MY/models/gh/sand_des
+D5,8D,open,,"Laser scanning (Baumer OADM 13U6475/S35A on the flange connector C1, pin 6 analog input) for the sand level and imprint depths: tabled until the owner says so ("
+A1,8E,closed,2026-12-10,Stray bs line in send_to_robot_abb.py deleted
+A2,8E,closed,2026-12-10,"out_stamps_1/2.json kept in data/, never run; the current job is overwritten under the same name, old versions in Git"
+A3,8E,closed,2026-12-14,"Corner check on the real PoWa with t_Stamp in ob_MAS_Sandbox: good (readings to be recorded, B1)"
+A5,8E,closed,2026-12-14,Pendant +X check per head: good
+A6,8E,closed,2026-12-11,"Head weights: t_Stamp keeps 1 kg at [0, 0, 48.7]; weigh only if the heads change (robot first, then settings.json) / 1 kg 유지"
+A7,8E,closed,2026-12-14,"Real controller: b_RRC_AutoIPAddress FALSE, ISH_b_FunctionalityIsUsed TRUE confirmed. Still never restore the RobotStudio backup onto the real robot."
+A8,8E,closed,2026-12-14,"End park at the tool-change pose watched on the real PoWa: good (run from another computer; its run logs are still there: data/logs/ is not in Git, so copy them"
+B2,8E,closed,2026-12-14,"Tilt direction in the 14 Dec imprint matches the design (MOTION panel: Left +, Right − = up-right)"
+B3,8E,closed,2026-12-14,RobotStudio rehearsal items of 9 Dec: not needed; the tool-change pose and the jobs were checked on the real robot and passed
+C1,8E,closed,2026-12-14,"Speed ratio 1.27 (11 Dec) vs 1.04 (14 Dec): the difference is only in the press moves; accel 30 % on both days, pendant speed override mostly 100 % (user), so t"
+C3,8E,closed,2026-12-10,Sender comments cleaned
+C4,8E,closed,2026-12-10,Outdated t_Stamp _note deleted
+C5,8E,closed,2026-12-14,CLAUDE.md / AGENTS.md name sand_design_final.gh / AI 규칙 파일 갱신
+C6,8E,closed,2026-12-14,"abb_robot_guide_and_progress.md updated for both GoFa and PoWa (new B0, B8, Part A, PoWa pitfalls in C2)"
+C7,8E,closed,2026-12-14,"Backup files (*.3dmbak, *.satbak, *.stpbak, *.rhl; 38 on 14 Dec) stay tracked in Git as an archive"
+D2,8E,closed,2026-12-14,"Final heads: 3leg_stamp, 4leg_stamp, 6leg_stamp (tools/single); stamp_1-stamp_6 are not used"
+–,8E,closed,2026-12-14,"End park at the tool-change pose built into the sender (fake robot, 8 cases)"
+–,8E,closed,2026-12-14,Handover.md and progress_debrief.md merged into this file

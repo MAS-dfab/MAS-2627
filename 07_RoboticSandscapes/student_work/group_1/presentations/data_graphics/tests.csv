@@ -1,0 +1,71 @@
+day,source,thing,result,where
+2026-12-02,project_log,day summary,96 moves (12 presses + 12 digs) sent. Fake robot.,fake
+2026-12-03,project_log,day summary,"first moves on the real robot (14:41): air test, 8 moves, back within 0.02 mm. Corner check within 1-2 mm, Z included. Real robot.",real
+2026-12-04,project_log,day summary,"187 stamps, 0 blocked (in memory); stamp export 935 moves, about 0.9 h; stamps 1,121 targets, carving 1,452 targets, all inside the box. Fake robot.",fake+memory
+2026-12-05,project_log,day summary,each component in memory and on the fake robot; the user's test list passed.,fake+memory
+2026-12-06,project_log,day summary,air test with t_Carve. RobotStudio. Sender bug found (feedback_level=10001 rejected by the ROS bridge).,robotstudio
+2026-12-09,project_log,"Her test heads, side 30, old vs new Stamp tools",same job down to the last digit (turns 0°),memory
+2026-12-09,project_log,"PS heads, side 40, new Stamp tools",all 490 pads within 0.005 mm of their corners,memory
+2026-12-09,project_log,"Job 3 (carving + stamps), old vs new sender","all 1,751 moves identical; 1 change = 2 joint moves",fake
+2026-12-09,project_log,"Stamp job, JW's sender vs new sender",all 702 moves identical; prompts hexagon → rhombus → triangle,fake
+2026-12-09,project_log,swap_joints empty,multi-tool job stops before connecting; one-head job runs,fake
+2026-12-09,project_log,Clean-up (6c/6e) vs before,"same job, values, order numbers, fabric surface; heads that don't fit, a tilted stamp, a bad Depth panel and a too-deep stamp are all stopped",memory
+2026-12-09,project_log,data/out_stamps_1.json (exported by the user),"140 stamps done, 702 moves, 2 head changes (4 joint moves), check line 0.00 mm / 0.00°; moves identical to the tested job",fake
+2026-12-08,conversation_02.md,t_Carve45 stored = settings.json,identical,unclear
+2026-12-08,conversation_02.md,Air test t_Carve ±30,0.02 / 0.04 mm (45° slicer mounted / 45° 슬라이서 장착 상태),real
+2026-12-08,conversation_02.md,Air test t_Carve45 30,tilt along the blade; tip moved slightly,real
+2026-12-08,conversation_02.md,Corner check t_Carve45,"~6 mm in -Y, size and Z fine / -Y 약 6 mm, 크기·Z 양호",real
+2026-12-08,conversation_02.md,Job 3 (205 ops),"check lines 0.00 mm/deg, 1 tool change, 26.9 min planned, lowest target 90 at lift 150",fake
+2026-12-08,conversation_02.md,Curve order,As drawn = old export; Centre out / Outside in = same operations reordered; live = test,fake+memory
+2026-12-08,conversation_02.md,Gradient position,"same u for spatial off, 6 directions, 3 guide curves",memory
+2026-12-08,conversation_02.md,Preview geometry,all 9 outputs identical,memory
+2026-12-08,conversation_02.md,Surface estimate,"identical surface (0.0 mm) at 5 settings; stamps: 200 dents 4.2-13.1 mm, 8 s per update",memory
+2026-12-08,conversation_02.md,Motion values (carve),"8,270 values identical; whole chain = live job",memory
+2026-12-08,conversation_02.md,Not tested anywhere on a robot,"t_Carve45 job, stamps, tool change, centre-out order, RobotStudio run with the stamp part",not tested
+2026-12-11,conversation_03.md,Sender after the comment clean-up,same code as before; both jobs run through,fake
+2026-12-11,conversation_03.md,settings.json after deleting _note,"invalid JSON (trailing comma) → found, fixed",fake
+2026-12-11,conversation_03.md,New box frame vs 9 Dec,"0.18° turn, corners 4.6-6.2 mm, about 3.4 mm lower",memory
+2026-12-11,conversation_03.md,Module file vs settings.json,identical,unclear
+2026-12-11,conversation_03.md,New heads,"pads end at z 135, units mm",memory
+2026-12-11,conversation_03.md,Light ring format,"0xFF0000 → RAPID error; 0x7F0000 → blue; 0x0000FF → red; 0 = off; LED 1 right of CUSTOM, clockwise; orange 0x0050FF",real
+2026-12-11,conversation_03.md,Ring during moves,robot repaints at every move; with light control off our colours stay,real
+2026-12-11,conversation_03.md,"Light fade, orange, blink, hand-back",correct sequence per head; no / Ctrl+C / cancel end green; colour above the limit stops before connecting,fake
+2026-12-11,conversation_03.md,Sender split,"identical command lists: 20 cases (steps 1-2), 30 cases incl. the carving job (step 3); six safety checks same messages; log_metrics.py same table",fake
+2026-12-11,conversation_03.md,log_metrics.py with the new files,"8 files counted, job table unchanged",memory
+2026-12-11,conversation_03.md,Air-test path fix (section 4.1),finds data/settings.json,memory
+2026-12-11,conversation_03.md,Not tested,the split sender on RobotStudio or the real robot; light ring in RobotStudio; the air test after the move,not tested
+2026-12-13,conversation_04.md,log_metrics.py before P1,FileNotFoundError (MY/send_to_robot_abb_test.py),memory
+2026-12-13,conversation_04.md,"log_metrics.py with P1 (copy, then the user's file)",7 files; job table identical to 11 Dec; runs_summary.csv identical (no new runs),memory
+2026-12-13,conversation_04.md,"P2, P3, P4, section 3 (text)",each old text found once; only the intended lines change; all new paths exist; the user's files compared with the tested copies,memory
+2026-12-13,conversation_04.md,P5 settings.json,"valid JSON; only _about, _source, tcps, air_test change; out_stamping_gradient, out_stamps_3, out_operations_3 (carving) identical old vs new, fake and real mode, no RAPID errors",fake
+2026-12-13,conversation_04.md,t_Stamp load,"no code reads mass / cog; two jobs identical old vs new; the user's run: ""rapid_errors"": []",fake
+2026-12-13,conversation_04.md,Section 3 values vs the job file / 3장 값 vs 작업 파일,"sand Z −25, travel Z 155.4, hover 80, depth 5-33.2, tilt 0-32.9 in the file = snapshot",memory
+2026-12-13,conversation_04.md,Not tested,"the GH after the settings.json edits (t_Stamp unchanged, last checked 12 Dec); JW's 13 Dec GH file; anything on RobotStudio or the real robot",not tested
+2026-12-14,conversation_05.md,Open GH vs committed export,"129 / 129 operations equal, numeric difference 0.0",memory
+2026-12-14,conversation_05.md,Committed job,"129 done, 3 head prompts, no RAPID errors, lowest target −55.0",fake
+2026-12-14,conversation_05.md,09:35 real run vs the job,"all 645 logged targets equal the fake-robot run (0.0 mm, same speeds and zones)",memory
+2026-12-14,conversation_05.md,"End park, old vs new sender, 8 cases",identical commands except 4 added before the ring hand-back on completed runs; stops and swap_joints null unchanged,fake
+2026-12-14,conversation_05.md,End park on the robot,good,real
+2026-12-14,conversation_05.md,Sender after the user's comments,same parsed program as the tested copy,memory
+2026-12-14,conversation_05.md,Merged Handover and every draft,"each old text found once; tables complete; section references exist; about 20 numbers equal settings.json, the job and runs_summary.csv",memory
+2026-12-14,conversation_05.md,Agent files,all paths and guide sections exist; a fresh agent kept every rule in six requests,memory
+2026-12-14,conversation_05.md,Speed 11 vs 14 Dec (C1),"difference only in the press moves (7.0 vs 5.5 s each), travel moves equal",memory
+2026-12-14,conversation_05.md,Not tested,the guide draft against a person reading it; Codex with AGENTS.md (no Codex CLI here),not tested
+2026-12-16,conversation_06.md,JW's job 8812c05,"129 operations, 645 targets, 3 head prompts, end park, no RAPID errors, lowest −55.0",fake
+2026-12-16,conversation_06.md,Open GH vs committed job,"129 / 129 equal, difference 0.0",memory
+2026-12-16,conversation_06.md,GH 16 Dec vs 14 Dec,"7 sliders changed, scripts same size, loose Data param gone",memory
+2026-12-16,conversation_06.md,"Drafts (Handover, guide, day log, conversation_05)",each old text found once; tables complete; user copies byte-identical,memory
+2026-12-16,conversation_06.md,14 Dec real runs vs jobs,"09:35 = 09:24 job; 13:52, 14:29, 15:23 (part), 15:30 = JW's job (0.0 mm); 11:25 = JW's job +5.0 mm; 10:17 = neither",memory
+2026-12-16,conversation_06.md,11 / 13 Dec real runs,"11 Dec 12:34, 14:50, 16:25 = 11 Dec job (1bd0100); 13 Dec 13:49 = air test of it; 13 Dec full runs = another 104-stamp job (not in Git)",memory
+2026-12-16,conversation_06.md,Stamp centre from a log,within 0.006 mm of the job (sand = hover z − 80),memory
+2026-12-16,conversation_06.md,Shape from the grid,"all 11 / 13 / 14 Dec runs on the 40 mm grid (≤ 0.01 mm); 9 Dec: H6 R12 T46 (15:11, 16:08, 16:36), H6 R21 (18:39, 18:58, the only head-block order), H18 (16:54, 17:02, user: stamp_1)",memory
+2026-12-16,conversation_06.md,Head models,"3/4/6leg_stamp, stamp_1/4/5: round feet about 6 mm wide at the cell corners",memory
+2026-12-16,conversation_06.md,Fabric templates,21 rows × 10 columns; 5 rows × 12 columns,memory
+2026-12-16,conversation_06.md,Not tested,"any axonometric.gh component (none written yet); fabric model settings (estimates, no measurements)",not tested
+2026-12-16,conversation_06.md,Every control of every final and companion figure,"297 changes, 0 failures",unclear
+2026-12-16,conversation_06.md,Exports,"0 failures; SVG stands alone (Arial, 1600 × 900), PNG 3200 × 1800 and 6400 × 3600 not blank; Export all = 51 files (17 SVG, 17 PNG, 17 TSV)",unclear
+2026-12-16,conversation_06.md,Every image incl. tabled and single images,68 of 68 parse as SVG and render to PNG,unclear
+2026-12-16,conversation_06.md,Present mode,17 slides in the order B1 S2 · C2a S4a S7 · C2b S4b · D1a · D1b · D2 S4c · X4 · X1 S3 · X3 S1 S5; build-up reveal / fade / off complete; hover tip; Esc,unclear
+2026-12-16,conversation_06.md,Companion numbers (S8),208 of 208 agree,unclear
+2026-12-16,conversation_06.md,Final figures (Stage 6 rerun),"166 of 168: D2 11 Dec triangle median 26.9 vs 26.8 (rounding of 26.85, same 138 presses); X1 819 vs 825 files (6 files added after the extraction, 9.7 G1)",unclear
+2026-12-16,conversation_06.md,Not tested,"a real Copy click (headless cannot), Export all in a normal browser, the SVGs in Illustrator, the X1 classification rules and the S1 part grouping (need the user's eye)",not tested

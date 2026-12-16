@@ -197,3 +197,106 @@ A4 (8A); B1 (8B); C2 (deferred until asked), C8 (8C); D3 ideas (8D). Paused unti
 | `data/for_pasathorn.xlsx` | workbook for PS to fill | user |
 | `MY/axonometric.gh` | new, empty except LAMCP, a toggle and a panel; untracked | user |
 | `MY/conversations/conversation_06.md` | this file | Claude (on request) |
+
+---
+
+## 9. Same day, second conversation: presentation data graphics / 같은 날 두 번째 대화: 발표 데이터 그래픽
+
+16 December 2026, a separate Claude Code conversation (not session 13 above). It built `presentations/data_graphics/` (untracked, user commits). Sections 9.1-9.8 cover it; sections 0-8 above are unchanged.
+2026년 12월 16일, 위 세션 13과 별개의 대화. `presentations/data_graphics/`를 만들었습니다(미추적, 커밋은 사용자). 9.1-9.8장이 이 대화이고, 위 0-8장은 바꾸지 않았습니다.
+
+### 9.0 New session on the graphics: start here / 그래픽 새 세션: 여기서 시작
+**EN**
+1. Read `presentations/data_graphics/README.md` (EN + KO: how to run, every figure, the companion table).
+2. Serve `group_1` with `python -m http.server 18765` (or 18766 for tests) and open `…/presentations/data_graphics/index.html?autoload`. **Never use port 8765** (the Rhino / LAMCP bridge).
+3. Before the final export: rerun `python presentations/data_graphics/extract_records.py` in the `mas26_t1` env **with Excel closed** (9.7, G1), then `?autoload&selftest` and `?autoload&exporttest` (0 failures expected).
+4. The page files are Claude's on request (new files, the user asked); every other project file stays propose-only (`CLAUDE.md`).
+
+**KO**
+1. `presentations/data_graphics/README.md` 읽기(실행 방법, 모든 그림, 보조 그림 표).
+2. `group_1`에서 `python -m http.server 18765`(테스트는 18766)로 열고 `…/index.html?autoload`. **8765 포트 사용 금지**(Rhino / LAMCP 브리지).
+3. 최종 내보내기 전: **엑셀을 닫고** `mas26_t1` 환경에서 `extract_records.py` 다시 실행(9.7 G1), 그다음 `?autoload&selftest`, `?autoload&exporttest`(실패 0 기대).
+4. 페이지 파일은 요청에 따라 Claude가 만든 새 파일; 다른 프로젝트 파일은 제안만(`CLAUDE.md`).
+
+### 9.1 Where things stand / 현재 상태
+**EN.** One HTML page (`index.html` + 7 scripts, no libraries) reads the logs and the git history and draws board-ready SVG figures at 1600 × 900, each with colour / option controls, SVG and PNG (2×, 4×) export and copy tables that hold every value, date and name. **Section 2, finals (chosen by the user):** B1 timeline (commits per day + pipeline Python lines, two y-axes, phases as optional shades), C2a depth and C2b tilt per stamp per job version, D1a estimated vs actual minutes and D1b actual / planned per run, D2 seconds per stamp by head, X4 radial code tree, X1 folder-state alluvial (folder → rule-based class → cleaning state), X3 script-dependency chord. Line graphs carry no text (grid only, grid colour option). **Section 3, companion series** (one visual family, vivid X1 colours, notes optional and off, no people): S2 (B1) areas changed together; S4a / S4b / S4c (C2a, C2b, D2) heads → depth, tilt, seconds bands; S7 (C2a) one stamp network per job version; S3 (X1) folders → cleaning state; S1 (X3) parts → parts; S5 (X3) file-level edge bundling; X4 has a "Flare style" switch (S6). Everything else sits in the closed "Tabled" section. Present mode (17 slides, each final followed by its companions) and "Export all" (51 files) are on the toolbar.
+**KO.** HTML 페이지 하나(`index.html` + 스크립트 7개, 라이브러리 없음)가 로그와 git 기록을 읽어 1600 × 900 SVG 그림을 그립니다. 그림마다 색 / 옵션, SVG·PNG(2×, 4×) 내보내기, 모든 값·날짜·이름이 담긴 복사 표. **2장 최종 그림(사용자 선택):** B1, C2a, C2b, D1a, D1b, D2, X4, X1, X3. 선 그래프는 글자 없이 격자만. **3장 보조 시리즈**(같은 시각 언어, X1의 선명한 색, 주석은 선택·기본 꺼짐, 사람 이름 없음): S2(B1), S4a/b/c(C2a, C2b, D2), S7(C2a), S3(X1), S1(X3), S5(X3), X4의 "Flare style"(S6). 나머지는 닫힌 "Tabled" 섹션. 발표 모드(17장, 최종 그림 뒤에 보조 그림)와 "Export all"(파일 51개).
+
+### 9.2 What was done / 작업 내용
+| # | EN | KO |
+|---|---|---|
+| 1 | Depth-map / heatmap generator (job JSON → imprint depth map) outlined; **on hold** by the user. | 깊이 지도 생성기 검토; 사용자가 보류. |
+| 2 | Stage 1 data: `extract_history.py` (git → `jobs/` 20 job versions, `git_commits.csv`, `git_activity.csv`), `extract_records.py` (`tests.csv` 52, `requests.csv` 31, `items.csv` 26, `replay.csv` 20 via the fake robot, `code_tree.csv` 119 nodes, `deps.csv` 43 links, `folder_state.csv` 819 files), `events.json` (milestones, user-approved). | 1단계 데이터 추출 스크립트와 파일. |
+| 3 | Stages 2-6: page skeleton, ~28 figures, exports (SVG / PNG / copy tables), Present mode with build-up, number audit (Stage 6: 168 checks). | 2-6단계: 페이지, 그림, 내보내기, 발표 모드, 숫자 검사. |
+| 4 | User's final selection and refinements: B1 two lines on two axes + optional phase shades; C2 and D1 split; D2 labels switch; X1 restyled after the CanvasXpress Sankey reference (bar sliders, outward fillet); X3 chord with arrowheads at two slider positions; Arial everywhere (titles bold, labels regular, comments italic). | 최종 선택과 수정. |
+| 5 | Companion series S0-S8 after the chord references: shared chord engine (tick scales, names that step outward, notes in corners), S1-S5, S6 (X4 flare), S7, S8 (integration + audit). | 보조 시리즈 S0-S8. |
+| 6 | Direction on chords: first arrow tips + an in/out band; the user found the arrows "a little weird" → default is now a **fade** (solid at the sender, faint at the receiver) + the in/out band; arrows stay a choice. "Ribbon colour: gradient" = sender colour → receiver colour. Borders around arcs and ribbons (colour white, thickness, solid / dashed / dotted). | 방향 표시: 화살표 → 페이드 + 안/밖 띠; 그라디언트 색; 테두리. |
+| 7 | S5 first drawn as dots and lines; rebuilt on request as a chord (each file an arc, bundled ribbons through part hubs); the first version is tabled as S5x. | S5를 점/선에서 호/리본으로 재구성; 첫 버전은 S5x로 보관. |
+| 8 | S7 single images: each tile's network and head-mix inset export on their own (14 images). | S7 타일별 단독 이미지 내보내기. |
+
+### 9.3 Tests and how they were done / 테스트와 방법
+All in headless Edge with a fresh profile against a local server on port 18766, plus recounts in Python from the sources. Nothing touched the robot.
+모두 새 프로필의 헤드리스 Edge(로컬 서버 18766)와 원본에서 Python으로 다시 센 값. 로봇과 무관.
+
+| Thing / 대상 | Result / 결과 | How / 방법 |
+|---|---|---|
+| Every control of every final and companion figure | 297 changes, 0 failures | `?autoload&selftest` (redraw, SVG, PNG, copy tables, Reset) |
+| Exports | 0 failures; SVG stands alone (Arial, 1600 × 900), PNG 3200 × 1800 and 6400 × 3600 not blank; Export all = 51 files (17 SVG, 17 PNG, 17 TSV) | `?autoload&exporttest` |
+| Every image incl. tabled and single images | 68 of 68 parse as SVG and render to PNG | `?autoload&debug&tabled` |
+| Present mode | 17 slides in the order B1 S2 · C2a S4a S7 · C2b S4b · D1a · D1b · D2 S4c · X4 · X1 S3 · X3 S1 S5; build-up reveal / fade / off complete; hover tip; Esc | self test (figure id read on each slide) |
+| Companion numbers (S8) | 208 of 208 agree | scratchpad `audit_companions.py` vs git (`--no-renames`), `deps.csv`, `folder_state.csv`, job files, raw run logs `data/logs/` |
+| Final figures (Stage 6 rerun) | 166 of 168: D2 11 Dec triangle median 26.9 vs 26.8 (rounding of 26.85, same 138 presses); X1 819 vs 825 files (6 files added after the extraction, 9.7 G1) | scratchpad `audit_numbers.py` vs git, project_log At a glance, Handover §7, raw run logs, source files, file system |
+| Not tested / 테스트 안 함 | a real Copy click (headless cannot), Export all in a normal browser, the SVGs in Illustrator, the X1 classification rules and the S1 part grouping (need the user's eye) | – |
+
+### 9.4 Decisions / 결정
+| # | EN | KO |
+|---|---|---|
+| G-D1 | An HTML page in `presentations/data_graphics/` (not GH); minimal board style, English, black / grey + accent; data by folder pickers or "Load from this server". | GH 대신 HTML 페이지; 미니멀, 영어. |
+| G-D2 | Finals: B1, C2a, C2b, D1a, D1b, D2, X4, X1, X3; the rest tabled. Line graphs: no text, grid only, grid colour option; all text in copy tables. | 최종 그림 목록; 선 그래프는 글자 없음. |
+| G-D3 | Companions keep the line graphs for exact values; all four formats (ribbon chord, edge bundling, radial tree, small multiples); one tile per stamp job version; **no people / authors** in any graphic; vivid X1 colours; call-out notes optional, off. | 보조 그림 원칙; 사람 이름 없음. |
+| G-D4 | Direction by fade + in/out band (default); arrows optional; gradient colour shows the pair, not the direction. | 방향 = 페이드 + 띠. |
+| G-D5 | No fade for S1 "one per pair" and S2 (no single sender); the user chose to leave it ("leave it if it doesn't make sense"). | S1 쌍 모드와 S2는 페이드 없음(사용자 결정). |
+| G-D6 | S4a shows little depth variety (few bands) but keeps its data. | S4a 데이터 유지. |
+| G-D7 | X4 keeps the bubble look by default; flare is a switch. S5 is a chord; S5x (dots and lines) tabled. | X4 기본 유지, flare는 옵션. |
+| G-D8 | The job each day's real runs came from is fixed in `RUN_JOB` (`figures_more.js`): 9 Dec `936e912` stamps_3, 11 and 13 Dec `1bd0100`, 14 Dec `e405dbd` (from the Handover and the day log; 13 Dec real runs included on the user's word). | 날짜별 실행-작업 대응은 `RUN_JOB`에 고정. |
+
+### 9.5 Learnings / 배운 점
+| EN | KO |
+|---|---|
+| A fade only means something where a ribbon has one sender; a colour-to-colour gradient is symmetric (A→B looks like B→A), so it shows the pair, not the direction. | 페이드는 보내는 쪽이 하나일 때만 의미; 색 그라디언트는 방향이 아닌 쌍. |
+| Stamp positions in the box are a stable layout for small multiples: the same scale in every tile shows what moved between versions (9bea49d → 1bd0100 identical; 8812c05 = e405dbd places with 109 new depths / tilts; no stamp ever changed head in place). | 상자 안 위치 = 안정된 배치; 버전 간 변화가 보임. |
+| Git history has to be read with `--no-renames` to count what a commit changed per area (a move = old path + new path); with rename detection paths like `Python => compas_rrc_python/…` match no rule. | git은 `--no-renames`로 읽기. |
+| An audit check that can only pass proves nothing: the Present order is now read from the slides in the self test, not from the code. | 항상 통과하는 검사는 의미 없음; 실제 슬라이드에서 확인. |
+| Long-tailed values (seconds per press up to 54 s) need an open last band ("20 s and more"), or the ring breaks into tiny arcs. | 꼬리가 긴 값은 마지막 열린 구간 필요. |
+
+### 9.6 Pitfalls / 주의점
+| Pitfall / 주의점 | What happened / 상황 | How to avoid / 피하는 법 |
+|---|---|---|
+| Port 8765 | A test server once used the Rhino bridge's port | Test on 18766; the user's own server is 18765 |
+| Cached browser profile | Headless Edge served old JS | Always a fresh `--user-data-dir` |
+| `createImageBitmap` | Stalls under `--virtual-time-budget` | Image + object URL |
+| Clipboard | `navigator.clipboard` can hang without answering | 0.8 s timeout, then select + `execCommand`, then "Select the text below, then Ctrl+C" |
+| Headless dump | `textarea.value` is not in the DOM dump; text-only tables have no `<table>` | Parse the visible tables and the row count in each `<h5>` |
+| Parallel screenshots | Three at once on one server: one page caught before its data loaded | One at a time |
+| Gradients in Present | The slide is a clone of the page figure: duplicate gradient ids | `present.js` renames ids in the clone (`-show`) |
+| Windows shell | Long commands are refused | Write a script file, run it with a short command; `node` is not installed (syntax is checked in the browser) |
+| `http.server` | Serves `index.html` instead of a folder listing | The page fetches its own files by name (`SERVER_FILES`) |
+| Excel lock file | `data/~$for_pasathorn.xlsx` exists while the workbook is open and gets counted as a file | Close Excel before `extract_records.py`; never commit `~$` files |
+
+### 9.7 Outstanding / 미결 항목
+| # | EN | KO |
+|---|---|---|
+| G1 | **Before the final export:** close Excel, rerun `extract_records.py` (mas26_t1) so X1 / S3 count the 6 newer files (`figures_series.js`, 4 reference images; the lock file disappears with Excel), then rerun self test + export test. | 최종 내보내기 전: 엑셀 닫고 추출 재실행, 테스트 재실행. |
+| G2 | Human checks: a real Copy click; Export all in a normal browser (it downloads 51 files, 400 ms apart); open a few SVGs in Illustrator (gradients, dashed borders, fonts); the X1 classification rules; the S1 / S5 part grouping (`SERIES_PARTS`). | 사람 확인: 복사, 전체 내보내기, Illustrator, X1 규칙, S1/S5 묶음. |
+| G3 | Commit `presentations/data_graphics/` when happy (the user does git; it is untracked). | 만족하면 커밋(사용자). |
+| G4 | The audit scripts live in the scratchpad (`audit_companions.py`, `audit_numbers.py`), which can be cleared; ask Claude to copy them into `presentations/data_graphics/` if they should be kept. | 검사 스크립트는 임시 폴더에 있음; 보관하려면 요청. |
+| G5 | Record corrections for the 13 Dec real runs were proposed in this conversation too; they overlap with A2 in 4.1 above (apply once). | 13일 기록 수정은 4.1 A2와 같음(한 번만). |
+| G6 | On hold: the depth-map generator. | 보류: 깊이 지도 생성기. |
+
+### 9.8 Files / 파일
+| File / 파일 | Change / 변경 | By / 누가 |
+|---|---|---|
+| `presentations/data_graphics/` (`index.html`, `app.js`, `figures.js`, `figures_more.js`, `figures_feature.js`, `figures_final.js`, `figures_series.js`, `present.js`, `style.css`, `README.md`, `extract_history.py`, `extract_records.py`, `events.json`, CSVs, `jobs/`) | new, untracked | Claude (on request) |
+| `presentations/data_graphics/reference/` | reference images | user |
+| `MY/conversations/conversation_06.md` | this section 9 appended; sections 0-8 unchanged | Claude (on request) |
+| Every other project file | unchanged (only read) | – |

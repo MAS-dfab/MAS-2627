@@ -1,0 +1,32 @@
+day,list,item,value,status
+2026-12-08,"To fill in (user), outstanding",Real sand Z on the PoWa box,outstanding,outstanding
+2026-12-08,"To fill in (user), outstanding",Photos of the 7 Dec cuts (file names),outstanding,outstanding
+2026-12-09,To fill in (user),JOB line in send_to_robot_abb.py saved to disk as out_stamps_1.json,outstanding (the file on disk still read out_operations_3.json at 10:32),outstanding
+2026-12-09,To fill in (user),tool0 reading at the tool-change pose in RobotStudio (expected about −691 / 834 / 1028 mm),outstanding,outstanding
+2026-12-09,To fill in (user),Real sand Z on the PoWa box,outstanding,outstanding
+2026-12-09,To fill in (user),"Head weights (stamp_1, stamp_4, stamp_5)",outstanding,outstanding
+2026-12-09,"To fill in (user), RobotStudio rehearsal","Collisions, joint limits, joint-6 wind-up, wrist near the walls",outstanding,outstanding
+2026-12-09,"To fill in (user), RobotStudio rehearsal","Head change: time per change, and how the move to the change pose looked",outstanding,outstanding
+2026-12-09,"To fill in (user), RobotStudio rehearsal",tool0 reading at the tool-change pose (expected about −691 / 834 / 1028 mm),outstanding,outstanding
+2026-12-09,"To fill in (user), RobotStudio rehearsal",Orientation of stamp_5 / stamp_4 after auto-attach,outstanding,outstanding
+2026-12-09,"To fill in (user), real stamping",Measured sand level (−32 used) and how it was levelled,outstanding,outstanding
+2026-12-09,"To fill in (user), real stamping",Imprint depth at a few marked stamps vs design (12-28 mm),outstanding,outstanding
+2026-12-09,"To fill in (user), real stamping","Photos (top view, run_20261209_151129_real.jpg)",outstanding,outstanding
+2026-12-09,"To fill in (user), real stamping","Pendant +X check per head, corner check",not done (risk accepted),not done
+2026-12-09,"To fill in (user), real stamping","Time per head change, stops or warnings",outstanding,outstanding
+2026-12-11,To fill in (user),Accel and purpose of each 11 Dec run (14:50 / 16:25 full jobs; the six light tests),outstanding,outstanding
+2026-12-11,To fill in (user),"Sand level measured with the new frame (GH −25), and how it was levelled",outstanding,outstanding
+2026-12-11,To fill in (user),Imprint depths and photos of the 14:50 / 16:25 jobs,outstanding,outstanding
+2026-12-11,To fill in (user),How the new box frame was made (RobotStudio teach? corner check on the real PoWa?) for settings.json _source,outstanding,outstanding
+2026-12-11,To fill in (user),Time per head change with the new tool changer,outstanding,outstanding
+2026-12-11,To fill in (user),Real module saved by the team (A4),outstanding,outstanding
+2026-12-14,To fill in (user),Accel of the 09:29 / 09:35 runs,"30 %, the same as on 11 Dec (user)",answered
+2026-12-14,To fill in (user),"Pendant speed override, and whether anyone was in the scanner zone, on 11 Dec 16:25 and 14 Dec 09:35 (explains 1.27 vs 1.04)",override mostly 100 % (user); scanner zone not known,answered
+2026-12-14,To fill in (user),"Run logs of the afternoon checks (other computer), copied into data/logs/",outstanding,outstanding
+2026-12-14,To fill in (user),"Corner-check readings of the afternoon (four corners, X / Y / Z)",outstanding,outstanding
+2026-12-14,To fill in (user),Why the 09:29 air test ended at stamp 3,outstanding,outstanding
+2026-12-14,To fill in (user),"Sand level measured before the 09:35 run (GH −25), and how it was levelled",outstanding,outstanding
+2026-12-14,To fill in (user),"Imprint depths and photos of the 09:35 job; concrete cast, if made",outstanding,outstanding
+2026-12-14,To fill in (user),Time per head change (log: about 1.5 min for the start prompt and both changes),outstanding,outstanding
+2026-12-16,To fill in (user),Sand level measured before the next real run (the job assumes −30),outstanding,outstanding
+2026-12-16,To fill in (user),"Real run of this job: where, time, imprint depths, photos",outstanding,outstanding

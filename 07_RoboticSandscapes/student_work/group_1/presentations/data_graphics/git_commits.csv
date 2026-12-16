@@ -1,0 +1,117 @@
+commit,day,time,author,merge,files,subject
+6bcfd19,2026-11-30,20:38,ananya,no,1,sand manipulation basics
+88aa5ce,2026-12-01,10:01,masmyeow,no,12,1. Annotations for sand_operations.py 2. Copying essential file structures into group 01 folder
+dce359b,2026-12-01,18:09,masmyeow,no,152,1. Copy of compas_rrc files to group folder 2. Backup folder for virtual controller for project 3. Template for end effectors
+d0e1609,2026-12-01,18:54,masmyeow,no,17,1. Imported JW's zipped file including scripting for ABB 2. Imported PS's GH file for further design expansion 3. Removed ss file for RobotStudio
+9b68a86,2026-12-02,12:21,masmyeow,no,293,1. File management for readability 2. Edits to send_to_robot_abb 3. Trial editing of JW stack for abb process
+35179fd,2026-12-02,12:22,masmyeow,no,2,Additional saves to send_to_robot_abb.py and sand_operation.py
+97174f3,2026-12-02,12:26,masmyeow,no,40,Further file management to store subfolders as abb_trial
+35880ed,2026-12-02,12:31,Pasathornsri,no,1,261202_Edited_sand_operation_PS
+e50dd41,2026-12-02,18:29,masmyeow,no,5,1. Create new template for rrc_measure_force if needed 2. Edits to sand_operation.py including PS added class Dragging 3. Edits to send_to_robot_abb incorporating rrc-relevant commands 4. Exported settings.json so that settings can be changed separately from main script 5. md file for conversations with models
+f562c18,2026-12-02,18:39,masmyeow,no,2,1. Edited send_to_robot file with minor tweaks to cleanup 2. new rrc_measure_force test to try tomorrow
+027673c,2026-12-02,18:48,masmyeow,no,4,1. Updated 3dm for end effector + base 2. Updated md conversation file
+f50d264,2026-12-03,10:05,masmyeow,no,1,Added packed file from RobotStudio
+5629933,2026-12-03,11:36,masmyeow,no,1,Updated pack and go file
+78b96da,2026-12-03,13:59,Pasathornsri,no,1,PS_Hexagon_Proto01_Uploaded
+f885ef9,2026-12-03,15:48,masmyeow,no,122,1. Test files for robot simulation 2. Spare config files when wanting to run without RobotStudio 3. Saved backups
+df10ef8,2026-12-03,16:02,Pasathornsri,no,1,PS_End-Effector_Skeleton_01
+bde1259,2026-12-03,16:07,Pasathornsri,no,1,Fix: Remove accidental Rhino lock file and update gitignore
+397c8e9,2026-12-03,16:08,Pasathornsri,yes,0,Merge branch 'sand-group01' of https://github.com/MAS-dfab/MAS-2627 into sand-group01
+8409d06,2026-12-03,16:49,masmyeow,no,20,1. Housekeeping for the backend files
+90f08bc,2026-12-04,10:28,Jaewon Song,no,42,261204_JW_GH
+e2b1aaa,2026-12-04,10:28,Jaewon Song,yes,0,Merge branch 'sand-group01' of https://github.com/MAS-dfab/MAS-2627 into sand-group01
+59008ae,2026-12-04,10:42,masmyeow,no,5,Introduced json_reader
+e4e0902,2026-12-04,10:54,masmyeow,no,2,Changes to json file and json_reader
+ce3118b,2026-12-04,12:12,masmyeow,no,1,End Effector for JW
+ad503d5,2026-12-04,12:14,masmyeow,no,24,1. New gh main file for group 2. Edits to send_to_robot_abb.py inclusive of removing lift function before changing tcp 3. Edits to settings.json removing lift 4. Housekeeping for source files for python required for GH
+3daa4f9,2026-12-04,13:15,masmyeow,no,3,1. Edited gh updating the components and referenced py files to be accurate
+c345df4,2026-12-04,16:24,masmyeow,no,11,1. Edited main grasshopper file according to edits from conversation 2. Updated guide file in conversations folder 3. Updated helper python codes
+b76f9d7,2026-12-04,17:32,Jaewon Song,no,12,261204_JW_GH_Final
+ef041b9,2026-12-04,17:32,Jaewon Song,yes,0,Merge branch 'sand-group01' of https://github.com/MAS-dfab/MAS-2627 into sand-group01
+7c87903,2026-12-04,17:59,Pasathornsri,no,1,PS_New3D_Model
+a82e568,2026-12-04,22:08,masmyeow,no,24,Backed up files before merging with new GH files
+782230c,2026-12-04,23:20,masmyeow,no,6,1. Updated GH file to suit JW design intentions 2. Updated abb send file to accomodate new JW design intentions 3. Updated helper py files supporting design gh
+ca221cb,2026-12-05,01:44,masmyeow,no,7,1. Updates to 3dm files for end effectors for tomorrows print 2. Adjustments to send_to_robot_abb.py file incorporating JW properties 3. Update to md progress file
+90d645f,2026-12-05,15:09,masmyeow,no,12,Updated end effector files
+83195e2,2026-12-05,15:19,masmyeow,no,2,Added back template design.gh as referenced file
+01cecb3,2026-12-05,16:52,masmyeow,no,19,1. Copied End_Effector_Slicer to the examples folder in tools 2. Created 6 new slicing tools 3. Updated end_effector_variations.3dm
+c58edce,2026-12-05,21:56,masmyeow,no,51,1. Backed up previous file iterations into MY folder 2. Implementation of full lite-version of GH/Python workflow
+96c7879,2026-12-05,22:09,masmyeow,no,6,Housekeeping for handover
+d9fb22c,2026-12-06,17:20,masmyeow,no,24,Re-export of end effector files
+3212d12,2026-12-06,19:40,masmyeow,no,4,1. Updated sand_design.gh testing boundary limits 2. Updated settings.json including toolchanger and air_test information 3. New exported out_operations.json file showing new behaviour
+b06ec72,2026-12-06,20:17,masmyeow,no,2,Updated sand_design.gh to make it more flexible for taking in new design inputs and the exported json file
+847a711,2026-12-07,09:21,masmyeow,no,7,1. Adjusted gh to update input of design curves 2. Adjusted send_to_robot files to incorporate better sending capabilities 3. Adjusted test python files for simulation accuracy
+614ce5d,2026-12-07,09:28,masmyeow,no,1,Docker switched to real robot
+ab6cb98,2026-12-07,09:50,Pasathornsri,no,19,PS_STL_Files
+6f468f8,2026-12-07,09:51,Pasathornsri,yes,0,Merge branch 'sand-group01' of https://github.com/MAS-dfab/MAS-2627 into sand-group01
+22012fe,2026-12-07,09:53,masmyeow,no,1,"Real controller: t_Carve and t_Stamp stored (TCP 174, 90 deg turn, 0.8 kg)"
+d9a91e8,2026-12-07,12:26,masmyeow,no,5,1. Changes to overall sand_design.gh for initial tests 2. Adjustments to send robot file so that we can do smaller tests 3. json exports
+081017f,2026-12-07,12:26,masmyeow,no,1,Conflict management for send file
+c1a88e6,2026-12-07,12:26,masmyeow,yes,0,Merge branch 'sand-group01' of https://github.com/MAS-dfab/MAS-2627 into sand-group01
+bcde6e7,2026-12-07,15:03,Jaewon Song,no,1,1207_carving test
+d3b9eb9,2026-12-07,15:04,Jaewon Song,yes,0,Merge branch 'sand-group01' of https://github.com/MAS-dfab/MAS-2627 into sand-group01
+a1a2e99,2026-12-07,16:20,masmyeow,no,2,1.Updated settings.json to ensure that any frames sent will run fully 2. Instructions for robot setup
+d7010df,2026-12-07,17:27,Jaewon Song,no,1,Add spatial gradients and preview controls to sand design
+b0dd822,2026-12-07,17:29,masmyeow,no,4,1. drafted robot_setup.md for setup instructions 2. adjusted sand_operation_abb.py file
+5719d5c,2026-12-07,17:29,masmyeow,yes,0,Merge branch 'sand-group01' of https://github.com/MAS-dfab/MAS-2627 into sand-group01
+279aadd,2026-12-07,17:33,Pasathornsri,no,14,PS_.sat_.3dm_End_Effector
+4ca53de,2026-12-07,17:33,Pasathornsri,yes,0,Merge branch 'sand-group01' of https://github.com/MAS-dfab/MAS-2627 into sand-group01
+1b4810a,2026-12-07,17:59,masmyeow,no,2,1. Adjustments to sand_design file for curve depth 2. Exported json for carve testing
+d6bd878,2026-12-07,22:12,masmyeow,no,32,1. Adjusted sand_design.gh to integrate JW work 2. tested run_fake.py on new out_operations_2.json 3. Shifted models to slice_45
+dc45cd1,2026-12-07,22:55,masmyeow,no,7,1. Edited sand_design.gh changes accomodating slicer_45 models 2. New json file exported with carve + stamp operations 3. Updated sender file to include 45 options 4. .modx file for checks
+3a21b7b,2026-12-07,23:22,masmyeow,no,2,new guide
+805ae3c,2026-12-08,11:07,masmyeow,no,3,Copied Che Wei's examples into group folder for easy reference
+a031a22,2026-12-08,11:47,masmyeow,no,11,1. Updated sand_design.gh file with cleanup and introducing new functionalities for sorting 2. Exported test json file 3. debrief files in md 4. editing support py files
+3d5057e,2026-12-08,20:30,masmyeow,no,3,Stamp models
+2e514d2,2026-12-08,22:47,masmyeow,no,6,1. Changes to AGENT/CLAUDE.md files with right paths 2. Saved sand_design.gh before re-write 3. Updated progress debrief and guide to latest update 4. logging information for presentation
+94a3fd9,2026-12-08,22:53,masmyeow,no,18,"log, log\data and log\scripts saved and commited"
+ec2fa88,2026-12-09,00:51,Pasathornsri,no,2,PS_New_End-Effector_Stamp
+9af8452,2026-12-09,01:45,Jaewon Song,no,8,Add JW fabric stamping workflow and previews
+c19f700,2026-12-09,01:45,Jaewon Song,yes,0,Merge branch 'sand-group01' of https://github.com/MAS-dfab/MAS-2627 into sand-group01
+bb037d7,2026-12-09,05:53,masmyeow,yes,0,Merge branch 'sand-group01' of https://github.com/MAS-dfab/MAS-2627 into sand-group01
+179a48d,2026-12-09,05:54,masmyeow,no,103,1. Backup for new robotic setup 2. Changes to docker file to switch real/virtual ips 3. New packaged file and module exported from new robotic setup
+90dc65e,2026-12-09,10:48,masmyeow,no,26,1. Export of stamp models 2. Logging of data 3. Changing design gh file 4. Shifting older files to the relevant folders
+d40d3c6,2026-12-09,10:56,Jaewon Song,no,1,1209_sand_design_jw
+936e912,2026-12-09,15:30,masmyeow,no,38,1. Editing position of 3dm and .sat 2. Edited stamping gh and abb.py send code 3. json exports 4. setting export change speed 5. project logs and data info
+af52cf2,2026-12-09,15:57,masmyeow,no,9,Edited send_to_robot_abb.py Handover for teammates Progress debrief and log updated Logs included
+6f7e242,2026-12-09,18:07,Pasathornsri,no,1,PS Tool changer
+7e055d6,2026-12-09,18:10,Pasathornsri,yes,0,Merge branch 'sand-group01' of https://github.com/MAS-dfab/MAS-2627 into sand-group01
+16b4bcb,2026-12-10,09:57,masmyeow,no,10,1. 3D models for testing new end effectors
+a08270e,2026-12-10,11:20,masmyeow,no,4,1. Progress update and project debrief md file for group workflow 2. Guidelines for ABB robot setup with cautionary indicators
+6d3f415,2026-12-10,11:27,masmyeow,no,14,1. Shifted example design.gh file to examples folder 2. Imported presentation and exported images for reference for drawings
+d322264,2026-12-10,11:47,masmyeow,no,3,Adjustments to AGENTS and CLAUDE md files
+85b0d4a,2026-12-10,16:21,masmyeow,no,1,For Pasathorn
+02bf260,2026-12-10,17:09,masmyeow,no,2,3D Print files
+010d85d,2026-12-10,17:48,masmyeow,no,1,Joint test
+15e0840,2026-12-10,19:16,masmyeow,no,22,3D print files and tryout images for drawings
+a3fe12d,2026-12-11,00:47,Jaewon Song,no,5,Add tilt stamping controls and vertical fallback
+4ceb8cc,2026-12-11,08:58,masmyeow,no,13,End Effector Prints and save as RobotStudio readable files
+4fe320a,2026-12-11,10:19,masmyeow,no,1,Imported new models in new GH file
+fc7766e,2026-12-11,11:06,masmyeow,no,1,settings.json updated for workobject
+3d5db3e,2026-12-11,11:19,masmyeow,no,5,"Changes to settings.json, model rules and sender file"
+dba910a,2026-12-11,11:34,masmyeow,no,5,Correction to settings.json file
+9bea49d,2026-12-11,14:11,Jaewon Song,no,4,updated json and gh file for test
+1bd0100,2026-12-11,20:25,masmyeow,no,13,1. Updated stamping file to quickly run lights tests 2. Finalised end effector files 3. Configuration for light understanding 4. Screenshots from robotic config file 5. Python scripts for updating lighting functionalities
+8a73148,2026-12-11,23:33,masmyeow,no,109,Housekeeping
+bf78006,2026-12-11,23:49,masmyeow,no,15,Housekeeping
+e38dc0d,2026-12-13,14:13,masmyeow,no,6,backend changes P1 - P3
+c3813e1,2026-12-13,14:33,masmyeow,no,2,Housekeeping P4 and P5 changes
+224f951,2026-12-13,14:56,Jaewon Song,no,1,Gh file
+54f77c8,2026-12-13,15:41,masmyeow,no,2,Changes to settings.json and Handover file
+b62f03a,2026-12-13,15:41,masmyeow,yes,0,Merge branch 'sand-group01' of https://github.com/MAS-dfab/MAS-2627 into sand-group01
+4b46f63,2026-12-14,00:23,Jaewon Song,no,2,Refine final stamping workflow and add concrete cast preview
+465333d,2026-12-14,00:24,Jaewon Song,yes,0,Merge branch 'sand-group01' of https://github.com/MAS-dfab/MAS-2627 into sand-group01
+25d169d,2026-12-14,07:18,masmyeow,no,1,MY: Updated back end comments summarised
+e405dbd,2026-12-14,09:53,masmyeow,no,2,Updated settings.json and out.json for latest run
+79134dd,2026-12-14,10:02,masmyeow,no,5,Changes to file pathing with new master gh file
+06453eb,2026-12-14,10:49,masmyeow,no,10,Backend corrections to file updating file paths and logging
+7d5673a,2026-12-14,15:55,masmyeow,no,12,Housekeeping
+8812c05,2026-12-14,15:59,Jaewon Song,no,2,Updated GH file and output json
+1607209,2026-12-14,16:01,Jaewon Song,yes,0,Merge branch 'sand-group01' of https://github.com/MAS-dfab/MAS-2627 into sand-group01
+e662722,2026-12-16,10:09,masmyeow,no,5,Job: take JW's export 8812c05; Handover/guide/log/conv05 updates.
+282c463,2026-12-16,11:21,masmyeow,no,7,Adjusted files for logging and matching to current GH output
+13686b7,2026-12-16,11:23,masmyeow,no,31,Unignored csv files
+3577f6e,2026-12-16,11:24,Jaewon Song,no,31,logs
+ac9af6d,2026-12-16,12:15,masmyeow,no,2,New csv files to fill job information
+956de02,2026-12-16,12:17,masmyeow,no,2,Log operation runs
+4cf364b,2026-12-16,12:44,masmyeow,no,1,Sending excel file for Pasathorn to fill up!

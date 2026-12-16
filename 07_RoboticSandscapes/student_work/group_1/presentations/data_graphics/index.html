@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandscape Group 01: data graphics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="board-head">
+    <span>Sandscape</span>
+    <b>Group 01</b>
+    <span id="last-day">no data</span>
+</header>
+
+<main>
+    <section id="load">
+        <h2>1. Data</h2>
+        <p class="note">Files are read in this browser only; nothing is uploaded. Pick both folders (the browser may ask to confirm "upload": it stays local).</p>
+        <div class="pickers">
+            <label class="pick">
+                <span>Log</span><small>MY/log (holds data/ and fabrics/)</small>
+                <input type="file" id="pick-log" webkitdirectory multiple>
+            </label>
+            <label class="pick">
+                <span>History</span><small>presentations/data_graphics</small>
+                <input type="file" id="pick-history" webkitdirectory multiple>
+            </label>
+            <button type="button" id="load-server" hidden>Load from this server</button>
+        </div>
+        <p id="status">No data loaded yet.</p>
+        <div id="headline"></div>
+        <table id="inventory"></table>
+    </section>
+
+    <section id="figures">
+        <h2>2. Figures for the final</h2>
+        <div id="figure-list"></div>
+        <h2>3. Companion series</h2>
+        <p class="note">One visual family beside the finals: ribbon chords (S1 to S4), edge bundling (S5), small-multiple networks (S7); the radial tree is X4's "Flare style" option. Each card names the final figure it goes with, and follows it in Present and Export all.</p>
+        <div id="companion-list"></div>
+        <details id="tabled">
+            <summary>Tabled figures (not used for the final; drawn when opened)</summary>
+            <div id="tabled-list"></div>
+        </details>
+    </section>
+</main>
+
+<script src="figures.js"></script>
+<script src="figures_more.js"></script>
+<script src="figures_feature.js"></script>
+<script src="figures_final.js"></script>
+<script src="figures_series.js"></script>
+<script src="app.js"></script>
+<script src="present.js"></script>
+</body>
+</html>

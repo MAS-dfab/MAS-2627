@@ -1,0 +1,48 @@
+{
+    "_about": "Milestones and phases for the timeline graphics (B1, B2). DRAFT by Claude from MY/log/project_log.md and MY/conversations/Handover.md, 16 Dec 2026: check and edit before use. Dates = day of the event; an end date is the last day of the phase (null = still running).",
+    "_lens": "code = Python / GH size and structure, robot = robot and setup, design = what was made in the sand, tools = end effectors, process = decisions and way of working",
+    "_source": "Real robot, RobotStudio, Fake robot, In memory, Doc, Git: where the fact comes from, as in the project log",
+
+    "tracks": [
+        {"track": "Robot", "label": "GoFa", "start": "2026-12-02", "end": "2026-12-08"},
+        {"track": "Robot", "label": "PoWa CRB 1920", "start": "2026-12-08", "end": null},
+        {"track": "Process", "label": "Compaction / digging", "start": "2026-12-02", "end": "2026-12-04"},
+        {"track": "Process", "label": "Carving", "start": "2026-12-05", "end": "2026-12-08"},
+        {"track": "Process", "label": "Stamping", "start": "2026-12-08", "end": null},
+        {"track": "Master GH", "label": "sand_design.gh", "start": "2026-12-04", "end": "2026-12-09"},
+        {"track": "Master GH", "label": "sand_design_stamping.gh", "start": "2026-12-09", "end": "2026-12-11"},
+        {"track": "Master GH", "label": "sand_design_stamping_tilt.gh", "start": "2026-12-11", "end": "2026-12-14"},
+        {"track": "Master GH", "label": "sand_design_final.gh", "start": "2026-12-14", "end": null},
+        {"track": "Sender", "label": "send_to_robot.py", "start": "2026-12-01", "end": "2026-12-02"},
+        {"track": "Sender", "label": "send_to_robot_abb.py", "start": "2026-12-02", "end": "2026-12-11"},
+        {"track": "Sender", "label": "send_to_robot_abb.py + src/abb_*.py", "start": "2026-12-11", "end": null},
+        {"track": "Tools", "label": "Shovel / quad tool", "start": "2026-12-02", "end": "2026-12-05"},
+        {"track": "Tools", "label": "Slicers (t_Carve)", "start": "2026-12-05", "end": "2026-12-08"},
+        {"track": "Tools", "label": "45° slicers (t_Carve45)", "start": "2026-12-07", "end": "2026-12-08"},
+        {"track": "Tools", "label": "PS 40 mm stamp heads", "start": "2026-12-09", "end": "2026-12-11"},
+        {"track": "Tools", "label": "3/4/6leg_stamp heads", "start": "2026-12-11", "end": null}
+    ],
+
+    "events": [
+        {"date": "2026-12-01", "lens": "code", "title": "Setup", "detail": "Course files, compas_rrc, teammates' GH and scripts copied in; 232 lines of pipeline Python", "source": "Git"},
+        {"date": "2026-12-02", "lens": "code", "title": "First ABB sender", "detail": "send_to_robot_abb.py and settings.json; 96 moves sent to the fake robot", "source": "Fake robot"},
+        {"date": "2026-12-03", "lens": "robot", "title": "First moves on the real robot", "detail": "Air test, 8 moves, back within 0.02 mm; force test paused (all readings zero)", "source": "Real robot"},
+        {"date": "2026-12-04", "lens": "code", "title": "Peak code size", "detail": "sand_design.gh, motion library and JW's stamp + carving work merged: 6,099 lines in 19 files", "source": "Git"},
+        {"date": "2026-12-05", "lens": "code", "title": "Lean rewrite", "detail": "Same features in 767 lines (5 files), 8x fewer; shovel and force dropped; fake robot added", "source": "Git"},
+        {"date": "2026-12-06", "lens": "process", "title": "Safe test runs", "detail": "lift / count options; Row shift 0 against joint-6 wind-up", "source": "RobotStudio"},
+        {"date": "2026-12-07", "lens": "design", "title": "First carving in the sand", "detail": "7 real runs, 1.12-1.50x planned time; sand Z corrected -31 -> -35", "source": "Real robot"},
+        {"date": "2026-12-07", "lens": "tools", "title": "45° slicers", "detail": "t_Carve45 measured and stored; tool data chosen by the model's folder", "source": "Doc"},
+        {"date": "2026-12-08", "lens": "robot", "title": "Move to the PoWa CRB 1920", "detail": "New robot, no tool changer, box frame turned 89.5° in the base", "source": "Doc"},
+        {"date": "2026-12-08", "lens": "process", "title": "Shift to point stamping", "detail": "Design focus moves from carving curves to simple point stamps; carving kept in the GH", "source": "Doc"},
+        {"date": "2026-12-09", "lens": "design", "title": "First real stamping", "detail": "64 stamps, three heads (6 hexagons, 12 rhombi, 46 triangles), 1.37x planned", "source": "Real robot"},
+        {"date": "2026-12-09", "lens": "process", "title": "JW's fabric workflow adopted", "detail": "sand_design_stamping.gh; heads grouped and swapped in one job; one sender with a tool-change pose", "source": "Doc"},
+        {"date": "2026-12-11", "lens": "design", "title": "Tilt and two 104-stamp jobs", "detail": "Tilt file with hover height and vertical fallback; two full jobs, 1.24x and 1.27x planned", "source": "Real robot"},
+        {"date": "2026-12-11", "lens": "robot", "title": "Light ring", "detail": "Progress shown on the flange LEDs: red -> green per head, orange at head changes", "source": "Real robot"},
+        {"date": "2026-12-11", "lens": "code", "title": "Sender split", "detail": "send_to_robot_abb.py plus src/abb_checks.py, abb_moves.py, abb_lights.py", "source": "Git"},
+        {"date": "2026-12-13", "lens": "code", "title": "Back-end clean-up", "detail": "settings.json trimmed, shovel TCPs and air test retired, t_Stamp load 1 kg", "source": "Git"},
+        {"date": "2026-12-13", "lens": "design", "title": "Five 104-stamp runs at 1.04x", "detail": "7 real runs 13:49-17:55 of the 11 Dec job, logged on JW's computer, added to Git on 16 Dec (3577f6e)", "source": "Real robot"},
+        {"date": "2026-12-14", "lens": "design", "title": "Final GH, 129 stamps in the sand", "detail": "sand_design_final.gh: one motion curve, Left / Right depth and tilt; 1.04x planned", "source": "Real robot"},
+        {"date": "2026-12-14", "lens": "robot", "title": "End park and checks", "detail": "Parks at the tool-change pose after the job; corner and +X checks per head good", "source": "Real robot"},
+        {"date": "2026-12-16", "lens": "design", "title": "JW's export as the job", "detail": "Same 129 stamps, sand Z -30, depth 12.5-25 mm; equals the open GH", "source": "Fake robot"}
+    ]
+}

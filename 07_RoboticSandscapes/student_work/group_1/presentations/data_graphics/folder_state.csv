@@ -1,0 +1,826 @@
+path,folder,cls,state,rule,git,bytes
+.claude/rules/code-style.md,.claude,docs,in use,used by the setup (documented),tracked,3201
+.gitignore,(root),settings / setup,archive candidate,tracked,tracked,67
+.gitkeep,(root),other,archive candidate,tracked,tracked,0
+.vscode/settings.json,.vscode,settings / setup,archive candidate,tracked,tracked,135
+AGENTS.md,(root),docs,in use,used by the setup (documented),tracked,5186
+CLAUDE.md,(root),docs,in use,used by the setup (documented),tracked,5170
+JW/261204/261204_Stamp.gh,JW,design GH,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,103912
+JW/261204/CARVING_CHANGES.jpg.jpg,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,162643
+JW/261204/CARVING_CHANGES.txt,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,5635
+JW/261204/README.txt,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,4353
+JW/261204/data/out_operations.json,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,816450
+JW/261204/requirements.txt,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,89
+JW/261204/robot_job.py,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,24779
+JW/261204/src/__pycache__/stamp_gradient.cpython-39.pyc,JW,cache,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,ignored,6852
+JW/261204/src/__pycache__/stamp_solid_preview_v12.cpython-39.pyc,JW,cache,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,ignored,15478
+JW/261204/src/sand_operation.py,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,90370
+JW/261204/src/sand_surface_workflow.py,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,9854
+JW/261204/src/stamp_assembly_single.py,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,11459
+JW/261204/src/stamp_assembly_v13.py,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,19335
+JW/261204/src/stamp_assembly_v15.py,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,11257
+JW/261204/src/stamp_assembly_v16.py,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,15669
+JW/261204/src/stamp_boundary_v16.py,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,9267
+JW/261204/src/stamp_export.py,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,38120
+JW/261204/src/stamp_gradient.py,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,7241
+JW/261204/src/stamp_imprint_v16.py,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,51503
+JW/261204/src/stamp_solid_preview_v12.py,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,16817
+JW/261204/src/stamp_symmetry.py,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,8702
+JW/261204/src/stamp_tool.py,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,8157
+JW/261204/src/stamp_tool_v11.py,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,11400
+JW/261204/tools/quad/261203_End-Effector_2_Stamps_01_PS.3dm,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,1839000
+JW/261204/tools/quad/stamp1.3dm,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,65467
+JW/261204/tools/quad/stamp2.3dm,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,92898
+JW/261204/tools/quad/stamp3.3dm,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,90501
+JW/261204/tools/quad/stamp4.3dm,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,90497
+JW/261204/tools/single/assembly_single.3dm,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,24566
+JW/261204/tools/single/stamp1.3dm,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,10714
+JW/261204/tools/slicer/End_Effector_Slicer.3dm,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,991997
+MY/__pycache__/send_to_robot_abb.cpython-312.pyc,MY,cache,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,ignored,12251
+MY/abb_send_trial/MAS_Sand_Scoop.modx,MY,other,archive candidate,tracked,tracked,365
+MY/abb_send_trial/README.md,MY,docs,archive candidate,tracked,tracked,2383
+MY/abb_send_trial/config.json,MY,other,archive candidate,tracked,tracked,1356
+MY/abb_send_trial/docker-compose.yml,MY,other,archive candidate,tracked,tracked,1234
+MY/abb_send_trial/make_rapid.py,MY,other scripts,archive candidate,tracked,tracked,1187
+MY/abb_send_trial/send_to_robot.py,MY,other scripts,archive candidate,tracked,tracked,8183
+MY/axonometric.gh,MY,design GH,archive candidate,tracked,tracked,11647
+MY/backups/backup_before_gh_review_2026-12-11/data/settings.json,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,6463
+MY/backups/backup_before_gh_review_2026-12-11/src/sand_operation_abb.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,17031
+MY/backups/backup_before_jw_merge_2026-12-04/README.txt,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,505
+MY/backups/backup_before_jw_merge_2026-12-04/data/settings.json,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4090
+MY/backups/backup_before_jw_merge_2026-12-04/sand_design.gh,MY,design GH,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,115231
+MY/backups/backup_before_jw_merge_2026-12-04/send_to_robot_abb.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,12165
+MY/backups/backup_before_jw_merge_2026-12-04/src/ref_python/sand_box.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,892
+MY/backups/backup_before_jw_merge_2026-12-04/src/ref_python/sand_surface_workflow.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,9895
+MY/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_assembly_single.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,11470
+MY/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_assembly_v13.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,19335
+MY/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_assembly_v15.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,11257
+MY/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_assembly_v16.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,15669
+MY/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_boundary_v16.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,9394
+MY/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_export.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,13602
+MY/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_gradient.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,6960
+MY/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_imprint_v16.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,24906
+MY/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_solid_preview_v12.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,10985
+MY/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_symmetry.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,8702
+MY/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_tool.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,8157
+MY/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_tool_v11.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,11400
+MY/backups/backup_before_jw_merge_2026-12-04/src/sand_operation_abb.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,38264
+MY/backups/backup_before_lite_2026-12-05/sand_design.gh,MY,design GH,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,127804
+MY/backups/backup_before_lite_2026-12-05/send_to_robot_abb.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,13900
+MY/backups/backup_before_lite_2026-12-05/src/ref_python/__pycache__/sand_box.cpython-39.pyc,MY,cache,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,ignored,653
+MY/backups/backup_before_lite_2026-12-05/src/ref_python/__pycache__/stamp_gradient.cpython-39.pyc,MY,cache,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,ignored,7078
+MY/backups/backup_before_lite_2026-12-05/src/ref_python/__pycache__/stamp_solid_preview_v12.cpython-39.pyc,MY,cache,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,ignored,15479
+MY/backups/backup_before_lite_2026-12-05/src/ref_python/sand_box.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,892
+MY/backups/backup_before_lite_2026-12-05/src/ref_python/sand_surface_workflow.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,9895
+MY/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_assembly_single.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,11470
+MY/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_assembly_v13.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,19335
+MY/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_assembly_v15.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,11257
+MY/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_assembly_v16.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,15669
+MY/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_boundary_v16.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,9394
+MY/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_export.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,38189
+MY/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_gradient.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,7241
+MY/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_imprint_v16.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,51708
+MY/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_solid_preview_v12.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,16817
+MY/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_symmetry.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,8702
+MY/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_tool.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,8157
+MY/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_tool_v11.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,11400
+MY/backups/backup_before_lite_2026-12-05/src/sand_operation_abb.py,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,90641
+MY/conversations/Handover.md,MY,docs,in use,named by the current setup,tracked,72399
+MY/conversations/abb_robot_guide_and_progress.md,MY,docs,in use,used by the setup (documented),tracked,118992
+MY/conversations/conversation_01.md,MY,docs,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,13752
+MY/conversations/conversation_02.md,MY,docs,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,41269
+MY/conversations/conversation_03.md,MY,docs,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,29149
+MY/conversations/conversation_04.md,MY,docs,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,16407
+MY/conversations/conversation_05.md,MY,docs,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,18915
+MY/conversations/conversation_06.md,MY,docs,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,37788
+MY/conversations/progress_debrief.md,MY,docs,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,706
+MY/log/data/2026-12-08_code_metrics.csv,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,261
+MY/log/data/2026-12-08_gh_components.csv,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,1032
+MY/log/data/2026-12-08_gh_parameters.json,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,23486
+MY/log/data/2026-12-08_job_out_operations_3.csv,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,7167
+MY/log/data/2026-12-08_settings.json,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,5179
+MY/log/data/2026-12-09_code_metrics.csv,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,262
+MY/log/data/2026-12-09_job_out_stamps_1.csv,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,5189
+MY/log/data/2026-12-09_job_out_stamps_2.csv,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,2317
+MY/log/data/2026-12-09_job_out_stamps_3.csv,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,2346
+MY/log/data/2026-12-09_settings.json,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,5420
+MY/log/data/2026-12-09_stamping_gh_components.csv,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,836
+MY/log/data/2026-12-09_stamping_gh_parameters.json,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,12278
+MY/log/data/2026-12-11_code_metrics.csv,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,375
+MY/log/data/2026-12-11_job_out_stamping_gradient.csv,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,3874
+MY/log/data/2026-12-11_settings.json,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,6463
+MY/log/data/2026-12-11_stamping_tilt_gh_components.csv,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,856
+MY/log/data/2026-12-11_stamping_tilt_gh_parameters.json,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,18824
+MY/log/data/2026-12-13_code_metrics.csv,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,316
+MY/log/data/2026-12-13_job_out_stamping_gradient.csv,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,3874
+MY/log/data/2026-12-13_settings.json,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,6463
+MY/log/data/2026-12-14_code_metrics.csv,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,316
+MY/log/data/2026-12-14_final_gh_components.csv,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,898
+MY/log/data/2026-12-14_final_gh_parameters.json,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,22873
+MY/log/data/2026-12-14_job_out_stamping_gradient.csv,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,4915
+MY/log/data/2026-12-14_settings.json,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,5627
+MY/log/data/2026-12-16_code_metrics.csv,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,316
+MY/log/data/2026-12-16_final_gh_components.csv,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,911
+MY/log/data/2026-12-16_final_gh_parameters.json,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,22697
+MY/log/data/2026-12-16_job_out_stamping_gradient.csv,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,4931
+MY/log/data/2026-12-16_settings.json,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,5627
+MY/log/data/history_code_metrics.csv,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,2931
+MY/log/data/runs_operations.csv,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,199388
+MY/log/data/runs_summary.csv,MY,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,tracked,4035
+MY/log/fabrics/fabric_runs.csv,MY,log & metrics,in use,used by the setup (documented),tracked,1375
+MY/log/fabrics/fabrics.csv,MY,log & metrics,in use,used by the setup (documented),tracked,504
+MY/log/project_log.md,MY,log & metrics,in use,named by the current setup,tracked,60064
+MY/log/scripts/gh_snapshot.py,MY,log & metrics,in use,named by the current setup,tracked,4705
+MY/log/scripts/log_metrics.py,MY,log & metrics,in use,named by the current setup,tracked,6310
+MY/models/3dm/end_effector_template.3dm,MY,backup / archive,archive candidate,tracked,tracked,5229396
+MY/models/3dm/end_effector_template.3dmbak,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4512736
+MY/models/3dm/end_effector_variations.3dm,MY,backup / archive,archive candidate,tracked,tracked,18156742
+MY/models/3dm/end_effector_variations.3dmbak,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,18157416
+MY/models/3dm/end_effector_variations_2.3dm,MY,backup / archive,archive candidate,tracked,tracked,21158027
+MY/models/3dm/end_effector_variations_2.3dmbak,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,21106175
+MY/models/gh/json_reader.gh,MY,design GH,archive candidate,tracked,tracked,24378
+MY/models/gh/sand_design.gh,MY,design GH,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,111803
+MY/models/python/robot_setup.md,MY,backup / archive,archive candidate,tracked,tracked,23805
+MY/models/python/send_to_robot_abb_test.py,MY,backup / archive,archive candidate,tracked,tracked,4670
+MY/models/python/test_light_ring.py,MY,backup / archive,archive candidate,tracked,tracked,2390
+MY/models/robot_studio_event_log_Common.log,MY,backup / archive,archive candidate,ignored,ignored,37777
+MY/models/test_lock.stp,MY,backup / archive,archive candidate,tracked,tracked,504390
+MY/models/test_lock.stpbak,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,505714
+MY/ref_scripts/sample_gh_1.gh,MY,design GH,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,79062
+MY/ref_scripts/send_to_robot_test.py,MY,other scripts,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,5714
+PS/261201_GH_Design_Study_PS.gh,PS,design GH,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,33069
+PS/261202_Edited_sand_operation_PS.py,PS,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,9091
+PS/261203_End-Effector_2_Stamps_01_PS.3dm,PS,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,1818041
+PS/261203_End-Effector_2_Stamps_01_PS.3dmbak,PS,teammate reference,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,3932756
+PS/261203_Hexagon_Stamp_Proto01.3dm,PS,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,1065393
+PS/261204_End-Effector_4Hands_Carving_PS.3dm,PS,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,10539407
+PS/261205_End-Effector_Developped_PS.3dm,PS,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,23419279
+PS/261205_End-Effector_Developped_PS.3dmbak,PS,teammate reference,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,18348899
+PS/261208_End-Effector_Developped_PS.3dm,PS,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,2498814
+PS/261209_Tool_Changer_PS.3dm,PS,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,352732
+PS/End_Effector_Slicer.3dm,PS,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,991997
+PS/STL/261201_Sand_01_PS.stl,PS,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,3565784
+PS/STL/261201_Sand_01_PS.stlbak,PS,teammate reference,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,3565784
+PS/STL/261201_Sand_02_PS.stl,PS,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,1636984
+PS/STL/261201_Sand_03_PS.stl,PS,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,487484
+PS/STL/261201_Sand_04_PS.stl,PS,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,1423034
+PS/STL/261201_Sand_05_PS.stl,PS,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,7742284
+PS/STL/261201_Sand_06_PS.stl,PS,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,2960084
+PS/STL/261201_Sand_06_PS.stlbak,PS,teammate reference,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,3844384
+PS/STL/261201_Sand_07_PS.stl,PS,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,884784
+PS/STL/261201_Sand_08_A_PS.stl,PS,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,276184
+PS/STL/261201_Sand_08_B_PS.stl,PS,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,1969684
+PS/STL/261201_Sand_08_PS.stl,PS,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,2245784
+PS/STL/261201_Sand_09_PS.stl,PS,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,3844784
+PS/STL/261201_Sand_10_PS.stl,PS,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,12513284
+PS/STL/261201_Sand_11_PS.stl,PS,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,9656684
+PS/STL/261201_Sand_11_PS.stlbak,PS,teammate reference,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,9656684
+PS/STL/261201_Sand_12_PS.stl,PS,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,10237584
+PS/STL/261208_Sand_13_PS.stl,PS,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,18048984
+PS/end_effector_mike.3dm,PS,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,4352617
+PS/end_effector_mike_2.3dm,PS,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,1038196
+__pycache__/send_to_robot_abb.cpython-312.pyc,__pycache__,cache,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,ignored,13101
+__pycache__/send_to_robot_abb_JW.cpython-312.pyc,__pycache__,cache,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,ignored,17801
+compas_rrc_python/README.md,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,4413
+compas_rrc_python/instruction-examples/basics/set_tool.py,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,450
+compas_rrc_python/instruction-examples/basics/set_work_object.py,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,467
+compas_rrc_python/instruction-examples/communication/send.py,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,400
+compas_rrc_python/instruction-examples/communication/send_and_subscribe.py,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,419
+compas_rrc_python/instruction-examples/communication/send_and_wait.py,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,500
+compas_rrc_python/instruction-examples/communication/send_and_wait_in_the_future.py,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,673
+compas_rrc_python/instruction-examples/motion/get_and_move_to_frames.py,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,1151
+compas_rrc_python/instruction-examples/motion/get_and_move_to_joints.py,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,792
+compas_rrc_python/instruction-examples/motion/get_and_move_to_robtarget.py,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,1089
+compas_rrc_python/instruction-examples/motion/move_to_home.py,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,596
+compas_rrc_python/instruction-examples/signals/input_analog.py,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,492
+compas_rrc_python/instruction-examples/signals/input_digital.py,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,487
+compas_rrc_python/instruction-examples/signals/input_group.py,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,485
+compas_rrc_python/instruction-examples/signals/output_analog.py,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,464
+compas_rrc_python/instruction-examples/signals/output_digital.py,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,836
+compas_rrc_python/instruction-examples/signals/output_group.py,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,743
+compas_rrc_python/instruction-examples/utility/custom_instruction.py,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,2616
+compas_rrc_python/instruction-examples/utility/no-op.py,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,442
+compas_rrc_python/instruction-examples/utility/print_text.py,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,492
+compas_rrc_python/instruction-examples/utility/set_acceleration.py,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,519
+compas_rrc_python/instruction-examples/utility/set_max_speed.py,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,531
+compas_rrc_python/instruction-examples/utility/stop.py,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,606
+compas_rrc_python/instruction-examples/utility/wait_time.py,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,482
+compas_rrc_python/instruction-examples/utility/watch.py,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,672
+compas_rrc_python/process-example/COMPAS_RRC_IRB-4600-40_2.55_print.py,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,7313
+compas_rrc_python/todo-next-version.md,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,2566
+compas_rrc_python/welcome.py,compas_rrc_python,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,481
+data/.gitkeep,data,other,archive candidate,tracked,tracked,0
+data/for_pasathorn.xlsx,data,other,archive candidate,tracked,tracked,23967
+data/logs/run_20261207_090725_robotstudio.csv,data,run logs,in use,used by the setup (documented),tracked,68768
+data/logs/run_20261207_123406_real.csv,data,run logs,in use,used by the setup (documented),tracked,4572
+data/logs/run_20261207_124123_real.csv,data,run logs,in use,used by the setup (documented),tracked,1859
+data/logs/run_20261207_124424_real.csv,data,run logs,in use,used by the setup (documented),tracked,9349
+data/logs/run_20261207_145718_real.csv,data,run logs,in use,used by the setup (documented),tracked,2901
+data/logs/run_20261207_173558_real.csv,data,run logs,in use,used by the setup (documented),tracked,21123
+data/logs/run_20261207_175305_real.csv,data,run logs,in use,used by the setup (documented),tracked,21129
+data/logs/run_20261207_181939_real.csv,data,run logs,in use,used by the setup (documented),tracked,21128
+data/logs/run_20261208_095215_robotstudio.csv,data,run logs,in use,used by the setup (documented),tracked,765
+data/logs/run_20261208_095342_robotstudio.csv,data,run logs,in use,used by the setup (documented),tracked,100430
+data/logs/run_20261209_122057_robotstudio.csv,data,run logs,in use,used by the setup (documented),tracked,2195
+data/logs/run_20261209_123453_robotstudio.csv,data,run logs,in use,used by the setup (documented),tracked,1693
+data/logs/run_20261209_123615_robotstudio.csv,data,run logs,in use,used by the setup (documented),tracked,4887
+data/logs/run_20261209_133057_robotstudio.csv,data,run logs,in use,used by the setup (documented),tracked,1686
+data/logs/run_20261209_133742_robotstudio.csv,data,run logs,in use,used by the setup (documented),tracked,17757
+data/logs/run_20261209_134552_robotstudio.csv,data,run logs,in use,used by the setup (documented),tracked,17704
+data/logs/run_20261209_145555_real.csv,data,run logs,in use,used by the setup (documented),tracked,7566
+data/logs/run_20261209_150225_real.csv,data,run logs,in use,used by the setup (documented),tracked,1447
+data/logs/run_20261209_151024_real.csv,data,run logs,in use,used by the setup (documented),tracked,490
+data/logs/run_20261209_151129_real.csv,data,run logs,in use,used by the setup (documented),tracked,17892
+data/logs/run_20261209_160617_real.csv,data,run logs,in use,used by the setup (documented),tracked,451
+data/logs/run_20261209_160859_real.csv,data,run logs,in use,used by the setup (documented),tracked,17996
+data/logs/run_20261209_163657_real.csv,data,run logs,in use,used by the setup (documented),tracked,17913
+data/logs/run_20261209_165417_real.csv,data,run logs,in use,used by the setup (documented),tracked,5035
+data/logs/run_20261209_170228_real.csv,data,run logs,in use,used by the setup (documented),tracked,5037
+data/logs/run_20261209_181036_real.csv,data,run logs,in use,used by the setup (documented),tracked,7464
+data/logs/run_20261209_183918_real.csv,data,run logs,in use,used by the setup (documented),tracked,7547
+data/logs/run_20261209_185835_real.csv,data,run logs,in use,used by the setup (documented),tracked,7541
+data/logs/run_20261211_115253_real.csv,data,run logs,in use,used by the setup (documented),tracked,17188
+data/logs/run_20261211_123245_real.csv,data,run logs,in use,used by the setup (documented),tracked,236
+data/logs/run_20261211_123424_real.csv,data,run logs,in use,used by the setup (documented),tracked,29904
+data/logs/run_20261211_145056_real.csv,data,run logs,in use,used by the setup (documented),tracked,29930
+data/logs/run_20261211_162512_real.csv,data,run logs,in use,used by the setup (documented),tracked,29540
+data/logs/run_20261211_195935_real.csv,data,run logs,in use,used by the setup (documented),tracked,508
+data/logs/run_20261211_200209_real.csv,data,run logs,in use,used by the setup (documented),tracked,181
+data/logs/run_20261211_200348_real.csv,data,run logs,in use,used by the setup (documented),tracked,1557
+data/logs/run_20261211_200635_real.csv,data,run logs,in use,used by the setup (documented),tracked,1338
+data/logs/run_20261211_200801_real.csv,data,run logs,in use,used by the setup (documented),tracked,2846
+data/logs/run_20261211_201316_real.csv,data,run logs,in use,used by the setup (documented),tracked,8044
+data/logs/run_20261213_134933_real.csv,data,run logs,in use,used by the setup (documented),tracked,13112
+data/logs/run_20261213_140557_real.csv,data,run logs,in use,used by the setup (documented),tracked,14326
+data/logs/run_20261213_142521_real.csv,data,run logs,in use,used by the setup (documented),tracked,29670
+data/logs/run_20261213_154057_real.csv,data,run logs,in use,used by the setup (documented),tracked,29663
+data/logs/run_20261213_161443_real.csv,data,run logs,in use,used by the setup (documented),tracked,29652
+data/logs/run_20261213_165040_real.csv,data,run logs,in use,used by the setup (documented),tracked,29655
+data/logs/run_20261213_175555_real.csv,data,run logs,in use,used by the setup (documented),tracked,29661
+data/logs/run_20261214_092952_real.csv,data,run logs,in use,used by the setup (documented),tracked,800
+data/logs/run_20261214_093551_real.csv,data,run logs,in use,used by the setup (documented),tracked,36929
+data/logs/run_20261214_101733_real.csv,data,run logs,in use,used by the setup (documented),tracked,36886
+data/logs/run_20261214_112534_real.csv,data,run logs,in use,used by the setup (documented),tracked,36905
+data/logs/run_20261214_135223_real.csv,data,run logs,in use,used by the setup (documented),tracked,36641
+data/logs/run_20261214_142921_real.csv,data,run logs,in use,used by the setup (documented),tracked,36633
+data/logs/run_20261214_152340_real.csv,data,run logs,in use,used by the setup (documented),tracked,5230
+data/logs/run_20261214_153029_real.csv,data,run logs,in use,used by the setup (documented),tracked,36631
+data/out_fabric_stamps.json,data,job data,archive candidate,tracked,tracked,188099
+data/out_operations.json,data,job data,archive candidate,tracked,tracked,116649
+data/out_operations_1.json,data,job data,archive candidate,tracked,tracked,305545
+data/out_operations_2.json,data,job data,archive candidate,tracked,tracked,305545
+data/out_operations_3.json,data,job data,archive candidate,tracked,tracked,296830
+data/out_stamping_gradient.json,data,job data,in use,named by the current setup,tracked,103396
+data/out_stamps_1.json,data,job data,archive candidate,tracked,tracked,43849
+data/out_stamps_2.json,data,job data,archive candidate,tracked,tracked,44530
+data/out_stamps_3.json,data,job data,archive candidate,tracked,tracked,44908
+data/settings.json,data,settings / setup,in use,named by the current setup,tracked,5627
+docker/docker-compose.yml,docker,settings / setup,in use,named by the current setup,tracked,1467
+examples/.gitkeep,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,0
+examples/201_rrc_basic.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,975
+examples/202_sensor_scan.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,3138
+examples/design.gh,examples,design GH,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,21251
+examples/docker/docker-compose.yml,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,1311
+presentations/261209_Robotic_Sandscapes_Group 01.pdf,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,14226391
+presentations/261209_Robotic_Sandscapes_Group 01_S.pdf,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,754689
+presentations/axon/axon_01_box_base.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,270182
+presentations/axon/axon_02_pattern_base.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,315987
+presentations/axon/axon_03_depth_base.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,283422
+presentations/axon/axon_04_frames_order_base.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,391003
+presentations/axon/axon_05_heads_base.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,367585
+presentations/axon/axon_06_export_base.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,366608
+presentations/axon/axon_07_sender_base.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,456681
+presentations/axon/axon_08_stamping_base.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,598788
+presentations/axon/axon_09_result_base.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,665576
+presentations/axon/axon_10_overview_base.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,853907
+presentations/axon_render_brief.md,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,18760
+presentations/board_Page_1.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,59218
+presentations/board_Page_2.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,66690
+presentations/board_Page_3.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,107402
+presentations/board_Page_4.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,95012
+presentations/board_Page_5.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,27283
+presentations/board_Page_6.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,100984
+presentations/board_Page_7.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,98139
+presentations/board_Page_8.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,84458
+presentations/data_graphics/README.md,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,untracked,6577
+presentations/data_graphics/app.js,presentations,presentation,in use,used by the setup (documented),untracked,41708
+presentations/data_graphics/code_tree.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,7086
+presentations/data_graphics/deps.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,4001
+presentations/data_graphics/events.json,presentations,presentation,in use,used by the setup (documented),untracked,6278
+presentations/data_graphics/extract_history.py,presentations,presentation,in use,named by the current setup,untracked,6096
+presentations/data_graphics/extract_records.py,presentations,presentation,in use,named by the current setup,untracked,18240
+presentations/data_graphics/figures.js,presentations,presentation,in use,used by the setup (documented),untracked,31656
+presentations/data_graphics/figures_feature.js,presentations,presentation,in use,used by the setup (documented),untracked,20837
+presentations/data_graphics/figures_final.js,presentations,presentation,in use,used by the setup (documented),untracked,37091
+presentations/data_graphics/figures_more.js,presentations,presentation,in use,used by the setup (documented),untracked,52037
+presentations/data_graphics/figures_series.js,presentations,presentation,in use,used by the setup (documented),untracked,81028
+presentations/data_graphics/folder_state.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,135038
+presentations/data_graphics/git_activity.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,169783
+presentations/data_graphics/git_commits.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,13057
+presentations/data_graphics/index.html,presentations,presentation,in use,used by the setup (documented),untracked,2276
+presentations/data_graphics/items.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,3603
+presentations/data_graphics/jobs/2026-12-02_1221_9b68a86_out_operations.json,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,25938
+presentations/data_graphics/jobs/2026-12-04_2208_a82e568_out_operations.json,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,4729123
+presentations/data_graphics/jobs/2026-12-05_2156_c58edce_out_operations.json,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,1745134
+presentations/data_graphics/jobs/2026-12-06_1940_3212d12_out_operations.json,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,746812
+presentations/data_graphics/jobs/2026-12-06_2017_b06ec72_out_operations.json,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,702892
+presentations/data_graphics/jobs/2026-12-07_1226_d9a91e8_out_operations.json,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,111519
+presentations/data_graphics/jobs/2026-12-07_1226_d9a91e8_out_operations_1.json,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,111529
+presentations/data_graphics/jobs/2026-12-07_1759_1b4810a_out_operations_1.json,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,293477
+presentations/data_graphics/jobs/2026-12-07_2255_dc45cd1_out_operations_3.json,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,293614
+presentations/data_graphics/jobs/2026-12-08_1147_a031a22_out_operations_3.json,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,284048
+presentations/data_graphics/jobs/2026-12-09_0145_9af8452_out_fabric_stamps.json,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,178447
+presentations/data_graphics/jobs/2026-12-09_1048_90dc65e_out_stamps_1.json,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,90993
+presentations/data_graphics/jobs/2026-12-09_1530_936e912_out_stamps_1.json,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,41722
+presentations/data_graphics/jobs/2026-12-09_1530_936e912_out_stamps_2.json,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,42403
+presentations/data_graphics/jobs/2026-12-09_1530_936e912_out_stamps_3.json,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,42781
+presentations/data_graphics/jobs/2026-12-11_0047_a3fe12d_out_stamping_gradient.json,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,99418
+presentations/data_graphics/jobs/2026-12-11_1411_9bea49d_out_stamping_gradient.json,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,97018
+presentations/data_graphics/jobs/2026-12-11_2025_1bd0100_out_stamping_gradient.json,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,97018
+presentations/data_graphics/jobs/2026-12-14_0953_e405dbd_out_stamping_gradient.json,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,98686
+presentations/data_graphics/jobs/2026-12-14_1559_8812c05_out_stamping_gradient.json,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,98680
+presentations/data_graphics/jobs/jobs_index.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,5673
+presentations/data_graphics/present.js,presentations,presentation,in use,used by the setup (documented),untracked,9418
+presentations/data_graphics/reference/05.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,untracked,798857
+presentations/data_graphics/reference/1_hLU7jwLfETI7FloUxcoW3Q.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,untracked,613567
+presentations/data_graphics/reference/300746d279d77155d84988b976fa336f.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,untracked,188738
+presentations/data_graphics/reference/5d682d9ba5ebdb046317fcb0cd5c9a73.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,untracked,82905
+presentations/data_graphics/reference/Image-05.webp,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,untracked,291310
+presentations/data_graphics/reference/a48f5169973ef602db48d57a4fbae373.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,untracked,132194
+presentations/data_graphics/reference/b109008594214f79b768b529fd79873b.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,untracked,370640
+presentations/data_graphics/reference/d77e9f65-3a41-4252-ad3d-fcdd77e91ea4.avif,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,untracked,64659
+presentations/data_graphics/reference/fig_003.webp,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,untracked,285428
+presentations/data_graphics/reference/fig_010.webp,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,untracked,135954
+presentations/data_graphics/reference/fig_011.webp,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,untracked,249332
+presentations/data_graphics/reference/fig_012.webp,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,untracked,148736
+presentations/data_graphics/replay.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,2234
+presentations/data_graphics/requests.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,3968
+presentations/data_graphics/style.css,presentations,presentation,in use,used by the setup (documented),untracked,5874
+presentations/data_graphics/tests.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,untracked,10076
+robotstudio/EIO.cfg,robotstudio,robot backup / station,archive candidate,tracked,tracked,8067
+robotstudio/Robotic_Sandscapes_01.rspag,robotstudio,robot backup / station,archive candidate,ignored,ignored,111900440
+robotstudio/backup/C161_R161_RW7-19_BACKUP/ADDINDATA/ABB.ROBOTICS.ROBOTS/HOME/GOFA_ASI_Procedures.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,518
+robotstudio/backup/C161_R161_RW7-19_BACKUP/ADDINDATA/ABB.ROBOTICS.ROBOTS/HOME/GOFA_Main.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,55331
+robotstudio/backup/C161_R161_RW7-19_BACKUP/BACKINFO/backinfo.txt,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,3169
+robotstudio/backup/C161_R161_RW7-19_BACKUP/BACKINFO/checksum.txt,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,15100
+robotstudio/backup/C161_R161_RW7-19_BACKUP/BACKINFO/controller.rsf,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,6414
+robotstudio/backup/C161_R161_RW7-19_BACKUP/BACKINFO/enip/eip_nvram.bin,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,22
+robotstudio/backup/C161_R161_RW7-19_BACKUP/BACKINFO/passphrase.txt,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,10
+robotstudio/backup/C161_R161_RW7-19_BACKUP/BACKINFO/sc_cfg.xml,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,14080
+robotstudio/backup/C161_R161_RW7-19_BACKUP/BACKINFO/sc_eio.cfg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1568
+robotstudio/backup/C161_R161_RW7-19_BACKUP/BACKINFO/sc_op_mode_pin.enc,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,29
+robotstudio/backup/C161_R161_RW7-19_BACKUP/BACKINFO/scimageversion,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,8
+robotstudio/backup/C161_R161_RW7-19_BACKUP/BACKINFO/system.guid,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,38
+robotstudio/backup/C161_R161_RW7-19_BACKUP/BACKINFO/template.guid,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,38
+robotstudio/backup/C161_R161_RW7-19_BACKUP/BACKINFO/version.xml,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,479
+robotstudio/backup/C161_R161_RW7-19_BACKUP/BACKINFO/vnextsystem.xml,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1623
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/.old,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1308
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/BlockLibrary/MATCHGripper.coblox,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,2008
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/CBC_REPORT.log,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,ignored,2675
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/Dashboard.xml,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,7353
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/DumpBackward_2.log,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,ignored,10602
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/IV/eula.txt,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,13077
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/LED_Switch.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,283
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/NewProgram/Calib_toolspitz.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1575
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/NewProgram/NewProgram.pgf,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,133
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/NewProgram/a.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,275
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/RAPID/TASK2/PROGMOD/Calib_t_A101_heart.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1629
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/RAPID/TASK2/PROGMOD/Calib_toolspitz.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1575
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/RAPID/TASK2/PROGMOD/LED_Switch.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,269
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/RAPID/TASK2/PROGMOD/Template.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,3814
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/RAPID/TASK2/PROGMOD/Yolanda.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,5591
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/RAPID/TASK2/SYSMOD/GOFA_ASI_Procedures.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,518
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/RAPID/TASK3/SYSMOD/GOFA_Main.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,22247
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/Safety Configuration Report C161_R161_RW7-19.pdf,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,104827
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/TPU/RecentPrograms.json,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,328
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/TorqueSensorCal.log,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,ignored,77779
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/TorqueSensorCalib.jpg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4032
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/WebApps/SCHUNK_SFP/SFP/cfg/FW.cfg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,699
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/WebApps/SCHUNK_SFP/SFP/cfg/SFP1.cfg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,7549
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/WebApps/SCHUNK_SFP/SFP/cfg/SFP2.cfg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,7549
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/WebApps/SCHUNK_SFP/data/SFP_G1.coblox,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,13284
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/WebApps/SCHUNK_SFP/data/SFP_G1_B.coblox,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,21057
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/WebApps/SCHUNK_SFP/data/SFP_G2.coblox,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,13290
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/WebApps/SCHUNK_SFP/data/SFP_G2_B.coblox,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,21053
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/WebApps/SCHUNK_SFP/data/Wizard.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,54
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/Wizard/Bind/main.bindio,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,0
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/Wizard/Wizard.mod,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,57
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/Wizard/Wizard.pgf,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,97
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/Wizard/Wizard_Data.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,727
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/Wizard/Wizard_LoadData.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,33
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/Wizard/Wizard_Params.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,826
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/Wizard/category_order.txt,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,662
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/Wizard/configurations.txt,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,18
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/sc_vsm_metadata.xml,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,129
+robotstudio/backup/C161_R161_RW7-19_BACKUP/HOME/test.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,294
+robotstudio/backup/C161_R161_RW7-19_BACKUP/License/15000-100689.rlf,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,14162
+robotstudio/backup/C161_R161_RW7-19_BACKUP/License/15000-100689_RobotControl.rlf,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,14613
+robotstudio/backup/C161_R161_RW7-19_BACKUP/License/15000-100689_RobotControl_with_PathCor.rlf,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,11971
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK2/PROGMOD/Calib_Def_ob2.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1314
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK2/PROGMOD/FD2026_27.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1327
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK2/PROGMOD/MAS_Sand_Scoop.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,622
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK2/PROGMOD/RRC_Drawing.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,2474
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK2/PROGMOD/RRC_Force.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,27
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK2/PROGMOD/RRC_Main.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1937
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK2/PROGMOD/RRC_User.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,3201
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK2/PROGMOD/RRC_WS_TowerStacking.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1487
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK2/PROGMOD/Yolanda.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,8063
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK2/PROGMOD/Zimmer_RFL_Gripper.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,5724
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK2/SYSMOD/GOFA_ASI_Procedures.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,518
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK2/SYSMOD/RRC_Base_DataTask_Rob.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,5538
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK2/SYSMOD/RRC_Base_Feedback_Rob.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,12186
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK2/SYSMOD/RRC_Base_Instructions_Rob.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,36801
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK2/SYSMOD/RRC_Base_Utilities_Rob.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,10053
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK2/SYSMOD/RRC_Control_Rob.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,8783
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK2/SYSMOD/RRC_DataGlobal.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4867
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK2/SYSMOD/RRC_DataRecord.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4542
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK2/SYSMOD/RRC_DataTask_Rob.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,2652
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK2/SYSMOD/RRC_Helper_Rob.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,7726
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK2/SYSMOD/RRC_UserInteraction_Rob.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,6231
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK3/SYSMOD/GOFA_Main.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,22247
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK4/PROGMOD/RRC_Main.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1937
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK4/SYSMOD/RRC_Base_Feedback_Ctrl.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,10428
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK4/SYSMOD/RRC_Base_Instructions_Ctrl.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,13618
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK4/SYSMOD/RRC_Config_Ctrl.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,3597
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK4/SYSMOD/RRC_Control_Ctrl.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,16611
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK4/SYSMOD/RRC_DataGlobal_Ctrl.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,30617
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK4/SYSMOD/RRC_DataRecord.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4542
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK4/SYSMOD/RRC_DataTask_Ctrl.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,5044
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK4/SYSMOD/RRC_EULA_Ctrl.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,11440
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK4/SYSMOD/RRC_Force_Ctrl.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,6716
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK4/SYSMOD/RRC_Helper_Ctrl.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1264
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK4/SYSMOD/RRC_UserInteraction.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,6227
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK5/PROGMOD/RRC_Main.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1937
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK5/SYSMOD/RRC_Control_Rx.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,7685
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK5/SYSMOD/RRC_DataGlobal.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4867
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK5/SYSMOD/RRC_DataRecord.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4542
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK5/SYSMOD/RRC_DataTask_Rx.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,6368
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK5/SYSMOD/RRC_License_RW7.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1336
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK5/SYSMOD/RRC_Log_Rx.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,14157
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK5/SYSMOD/RRC_Receiver_Rx.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,33032
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK5/SYSMOD/RRC_UserInteraction.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,6227
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK6/PROGMOD/RRC_Main.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1937
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK6/SYSMOD/RRC_Control_Tx.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,8758
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK6/SYSMOD/RRC_DataGlobal.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4867
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK6/SYSMOD/RRC_DataRecord.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4542
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK6/SYSMOD/RRC_DataTask_Tx.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,5689
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK6/SYSMOD/RRC_License_RW7.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1336
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK6/SYSMOD/RRC_Transmitter_Tx.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,31254
+robotstudio/backup/C161_R161_RW7-19_BACKUP/RAPID/TASK6/SYSMOD/RRC_UserInteraction.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,6229
+robotstudio/backup/C161_R161_RW7-19_BACKUP/SYSPAR/EIO.cfg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,5022
+robotstudio/backup/C161_R161_RW7-19_BACKUP/SYSPAR/MMC.cfg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,5339
+robotstudio/backup/C161_R161_RW7-19_BACKUP/SYSPAR/MOC.cfg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,9167
+robotstudio/backup/C161_R161_RW7-19_BACKUP/SYSPAR/PROC.cfg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,125
+robotstudio/backup/C161_R161_RW7-19_BACKUP/SYSPAR/SIO.cfg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,2071
+robotstudio/backup/C161_R161_RW7-19_BACKUP/SYSPAR/SYS.cfg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1931
+robotstudio/backup/C161_R161_RW7-19_BACKUP/controllername.xml,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,120
+robotstudio/backup/C161_R161_RW7-19_BACKUP/datetime.xml,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,249
+robotstudio/backup/C161_R161_RW7-19_BACKUP/hwsettings.rsf,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1754
+robotstudio/backup/C161_R161_RW7-19_BACKUP/system.xml,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,2893
+robotstudio/backup/C161_R161_RW7-19_BACKUP/users.bin,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,6340
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/ADDINDATA/ABB.ROBOTICS.ROBOTS/HOME/GOFA_ASI_Procedures.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,518
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/ADDINDATA/ABB.ROBOTICS.ROBOTS/HOME/GOFA_Main.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,55331
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/BACKINFO/backinfo.txt,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,3389
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/BACKINFO/checksum.txt,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,15120
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/BACKINFO/controller.rsf,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,6414
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/BACKINFO/enip/eip_nvram.bin,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,22
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/BACKINFO/passphrase.txt,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,11
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/BACKINFO/sc_cfg.xml,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,16825
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/BACKINFO/sc_eio.cfg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1568
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/BACKINFO/sc_op_mode_pin.enc,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,29
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/BACKINFO/scimageversion,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,8
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/BACKINFO/system.guid,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,38
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/BACKINFO/template.guid,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,38
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/BACKINFO/version.xml,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,479
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/BACKINFO/vnextsystem.xml,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1623
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/.old,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1308
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/BlockLibrary/MATCHGripper.coblox,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,2008
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/CBC_REPORT.log,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,ignored,2675
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/Dashboard.xml,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,7353
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/DumpBackward_2.log,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,ignored,10602
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/IV/eula.txt,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,13077
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/LED_Switch.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,283
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/NewProgram/Calib_toolspitz.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1575
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/NewProgram/NewProgram.pgf,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,133
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/NewProgram/a.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,275
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/RAPID/TASK2/PROGMOD/Calib_t_A101_heart.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1629
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/RAPID/TASK2/PROGMOD/Calib_toolspitz.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1575
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/RAPID/TASK2/PROGMOD/LED_Switch.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,269
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/RAPID/TASK2/PROGMOD/Template.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,3814
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/RAPID/TASK2/PROGMOD/Yolanda.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,5591
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/RAPID/TASK2/SYSMOD/GOFA_ASI_Procedures.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,518
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/RAPID/TASK3/SYSMOD/GOFA_Main.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,22247
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/Safety Configuration Report C161_R161_RW7-19.pdf,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,104827
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/TPU/RecentPrograms.json,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,328
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/TorqueSensorCal.log,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,ignored,77779
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/TorqueSensorCalib.jpg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4032
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/WebApps/SCHUNK_SFP/SFP/cfg/FW.cfg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,699
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/WebApps/SCHUNK_SFP/SFP/cfg/SFP1.cfg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,7549
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/WebApps/SCHUNK_SFP/SFP/cfg/SFP2.cfg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,7549
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/WebApps/SCHUNK_SFP/data/SFP_G1.coblox,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,13284
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/WebApps/SCHUNK_SFP/data/SFP_G1_B.coblox,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,21057
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/WebApps/SCHUNK_SFP/data/SFP_G2.coblox,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,13290
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/WebApps/SCHUNK_SFP/data/SFP_G2_B.coblox,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,21053
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/WebApps/SCHUNK_SFP/data/Wizard.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,54
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/Wizard/Bind/main.bindio,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,0
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/Wizard/Wizard.mod,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,57
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/Wizard/Wizard.pgf,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,97
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/Wizard/Wizard_Data.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,727
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/Wizard/Wizard_LoadData.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,33
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/Wizard/Wizard_Params.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,826
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/Wizard/category_order.txt,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,662
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/Wizard/configurations.txt,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,18
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/sc_vsm_metadata.xml,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,129
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/HOME/test.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,294
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/License/15000-100689.rlf,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,14162
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/License/15000-100689_RobotControl.rlf,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,14613
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/License/15000-100689_RobotControl_with_PathCor.rlf,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,11971
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK2/PROGMOD/Calib_Def_ob2.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1314
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK2/PROGMOD/FD2026_27.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1327
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK2/PROGMOD/MAS_Sand_Scoop.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,449
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK2/PROGMOD/RRC_Drawing.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,2474
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK2/PROGMOD/RRC_Force.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,27
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK2/PROGMOD/RRC_Main.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1937
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK2/PROGMOD/RRC_User.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,3201
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK2/PROGMOD/RRC_WS_TowerStacking.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1487
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK2/PROGMOD/Yolanda.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,8063
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK2/PROGMOD/Zimmer_RFL_Gripper.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,5724
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK2/SYSMOD/GOFA_ASI_Procedures.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,518
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK2/SYSMOD/RRC_Base_DataTask_Rob.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,5538
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK2/SYSMOD/RRC_Base_Feedback_Rob.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,12186
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK2/SYSMOD/RRC_Base_Instructions_Rob.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,36801
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK2/SYSMOD/RRC_Base_Utilities_Rob.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,10053
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK2/SYSMOD/RRC_Control_Rob.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,8783
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK2/SYSMOD/RRC_DataGlobal.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4867
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK2/SYSMOD/RRC_DataRecord.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4542
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK2/SYSMOD/RRC_DataTask_Rob.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,2652
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK2/SYSMOD/RRC_Helper_Rob.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,7726
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK2/SYSMOD/RRC_UserInteraction_Rob.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,6231
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK3/SYSMOD/GOFA_Main.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,21072
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK4/PROGMOD/RRC_Main.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1937
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK4/SYSMOD/RRC_Base_Feedback_Ctrl.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,10428
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK4/SYSMOD/RRC_Base_Instructions_Ctrl.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,13618
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK4/SYSMOD/RRC_Config_Ctrl.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,3596
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK4/SYSMOD/RRC_Control_Ctrl.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,16611
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK4/SYSMOD/RRC_DataGlobal_Ctrl.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,30599
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK4/SYSMOD/RRC_DataRecord.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4542
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK4/SYSMOD/RRC_DataTask_Ctrl.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,5044
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK4/SYSMOD/RRC_EULA_Ctrl.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,11440
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK4/SYSMOD/RRC_Force_Ctrl.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,6716
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK4/SYSMOD/RRC_Helper_Ctrl.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1264
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK4/SYSMOD/RRC_UserInteraction.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,6227
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK5/PROGMOD/RRC_Main.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1937
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK5/SYSMOD/RRC_Control_Rx.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,7685
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK5/SYSMOD/RRC_DataGlobal.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4867
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK5/SYSMOD/RRC_DataRecord.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4542
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK5/SYSMOD/RRC_DataTask_Rx.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,6368
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK5/SYSMOD/RRC_License_RW7.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1245
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK5/SYSMOD/RRC_Log_Rx.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,14157
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK5/SYSMOD/RRC_Receiver_Rx.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,31810
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK5/SYSMOD/RRC_UserInteraction.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,6227
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK6/PROGMOD/RRC_Main.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1937
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK6/SYSMOD/RRC_Control_Tx.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,8758
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK6/SYSMOD/RRC_DataGlobal.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4867
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK6/SYSMOD/RRC_DataRecord.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4542
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK6/SYSMOD/RRC_DataTask_Tx.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,5689
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK6/SYSMOD/RRC_License_RW7.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1245
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK6/SYSMOD/RRC_Transmitter_Tx.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,30227
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/RAPID/TASK6/SYSMOD/RRC_UserInteraction.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,6229
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/SYSPAR/EIO.cfg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,5022
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/SYSPAR/MMC.cfg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,5339
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/SYSPAR/MOC.cfg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,9167
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/SYSPAR/PROC.cfg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,125
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/SYSPAR/SIO.cfg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,2071
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/SYSPAR/SYS.cfg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1931
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/controllername.xml,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,125
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/datetime.xml,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,243
+robotstudio/backup/C161_R161_RW7-19_BACKUP_2/system.xml,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,3196
+robotstudio/backup/MAS_Sand_Scoop.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,907
+robotstudio/backup/MAS_Sand_Scoop_real.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1457
+robotstudio/backup/MAS_Sand_Scoop_real_new.modx,robotstudio,robot backup / station,in use,used by the setup (documented),tracked,295
+robotstudio/backup/v1920-500020-1_BACKUP/ADDINDATA/ABB.ROBOTICS.COLLABORATIVESPEEDCONTROL/HOME/CSControl/InternalSpeedHandling_User.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4636
+robotstudio/backup/v1920-500020-1_BACKUP/ADDINDATA/OPEN.ROBOTICS.COLLABORATIVESPEEDCONTROL/HOME/CSControl/InternalSpeedHandling_user.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4726
+robotstudio/backup/v1920-500020-1_BACKUP/BACKINFO/backinfo.txt,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,3188
+robotstudio/backup/v1920-500020-1_BACKUP/BACKINFO/checksum.txt,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,12935
+robotstudio/backup/v1920-500020-1_BACKUP/BACKINFO/controller.rsf,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,6288
+robotstudio/backup/v1920-500020-1_BACKUP/BACKINFO/enip/eip_nvram.bin,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,36
+robotstudio/backup/v1920-500020-1_BACKUP/BACKINFO/passphrase.txt,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,40
+robotstudio/backup/v1920-500020-1_BACKUP/BACKINFO/pnet/GSDML/GSDML-V2.41-SICK-microScan3-20220406.xml,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,137068
+robotstudio/backup/v1920-500020-1_BACKUP/BACKINFO/pnet/ippnio.xml,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,6908
+robotstudio/backup/v1920-500020-1_BACKUP/BACKINFO/sc_cfg.xml,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,13670
+robotstudio/backup/v1920-500020-1_BACKUP/BACKINFO/sc_eio.cfg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1708
+robotstudio/backup/v1920-500020-1_BACKUP/BACKINFO/sc_op_mode_pin.enc,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,29
+robotstudio/backup/v1920-500020-1_BACKUP/BACKINFO/scimageversion,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,8
+robotstudio/backup/v1920-500020-1_BACKUP/BACKINFO/system.guid,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,38
+robotstudio/backup/v1920-500020-1_BACKUP/BACKINFO/template.guid,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,38
+robotstudio/backup/v1920-500020-1_BACKUP/BACKINFO/version.xml,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,477
+robotstudio/backup/v1920-500020-1_BACKUP/BACKINFO/vnextsystem.xml,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1456
+robotstudio/backup/v1920-500020-1_BACKUP/HOME/.old,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1694
+robotstudio/backup/v1920-500020-1_BACKUP/HOME/BlockLibrary/Orient.coblox,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4045
+robotstudio/backup/v1920-500020-1_BACKUP/HOME/BlockLibrary/Pick&Place.coblox,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,14882
+robotstudio/backup/v1920-500020-1_BACKUP/HOME/Dashboard.xml,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,6305
+robotstudio/backup/v1920-500020-1_BACKUP/HOME/GSDML/GSDML-V2.41-SICK-microScan3-20220406.xml,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,137068
+robotstudio/backup/v1920-500020-1_BACKUP/HOME/LeandroASI.json,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,23
+robotstudio/backup/v1920-500020-1_BACKUP/HOME/PflJointCal/pflJointCalib.log,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,ignored,146
+robotstudio/backup/v1920-500020-1_BACKUP/HOME/Programs/CD1/ADMIN.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,2623
+robotstudio/backup/v1920-500020-1_BACKUP/HOME/Programs/CD1/CD1.pgf,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,137
+robotstudio/backup/v1920-500020-1_BACKUP/HOME/Programs/CD1/Wizard_LoadData.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,33
+robotstudio/backup/v1920-500020-1_BACKUP/HOME/Programs/Summit/Summit.pgf,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,98
+robotstudio/backup/v1920-500020-1_BACKUP/HOME/Programs/Summit/Wizard.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,2205
+robotstudio/backup/v1920-500020-1_BACKUP/HOME/Safety Configuration Report 1920-500020.pdf,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,94601
+robotstudio/backup/v1920-500020-1_BACKUP/HOME/Safety Configuration Report.pdf,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,123862
+robotstudio/backup/v1920-500020-1_BACKUP/HOME/Wizard/AsiSetting.txt,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,172
+robotstudio/backup/v1920-500020-1_BACKUP/HOME/Wizard/Bind/main.bindio,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,0
+robotstudio/backup/v1920-500020-1_BACKUP/HOME/Wizard/UHR2.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,22
+robotstudio/backup/v1920-500020-1_BACKUP/HOME/Wizard/Wizard.mod,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,57
+robotstudio/backup/v1920-500020-1_BACKUP/HOME/Wizard/Wizard.pgf,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,97
+robotstudio/backup/v1920-500020-1_BACKUP/HOME/Wizard/Wizard_Data.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,410
+robotstudio/backup/v1920-500020-1_BACKUP/HOME/Wizard/Wizard_LoadData.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,33
+robotstudio/backup/v1920-500020-1_BACKUP/HOME/Wizard/Wizard_Params.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,975
+robotstudio/backup/v1920-500020-1_BACKUP/HOME/Wizard/category_order.txt,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,805
+robotstudio/backup/v1920-500020-1_BACKUP/HOME/Wizard/configurations.txt,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,94
+robotstudio/backup/v1920-500020-1_BACKUP/HOME/Wizard/userPreference.json,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,94
+robotstudio/backup/v1920-500020-1_BACKUP/HOME/sc_vsm_metadata.xml,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,129
+robotstudio/backup/v1920-500020-1_BACKUP/License/1920-500020.rlf,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,15351
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK2/PROGMOD/Calib_t_cali.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1410
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK2/PROGMOD/MAS_Sand_Scoop.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,524
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK2/PROGMOD/RRC_Main.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1937
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK2/PROGMOD/RRC_User.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,3493
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK2/PROGMOD/Wizard_LoadData.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,33
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK2/SYSMOD/InternalSpeedHandling.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,12703
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK2/SYSMOD/InternalSpeedHandling_User.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4726
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK2/SYSMOD/RRC_Base_DataTask_Rob.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,5487
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK2/SYSMOD/RRC_Base_Feedback_Rob.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,12186
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK2/SYSMOD/RRC_Base_Instructions_Rob.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,36801
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK2/SYSMOD/RRC_Base_Utilities_Rob.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,10053
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK2/SYSMOD/RRC_Control_Rob.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,8783
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK2/SYSMOD/RRC_DataGlobal.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4867
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK2/SYSMOD/RRC_DataRecord.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4542
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK2/SYSMOD/RRC_DataTask_Rob.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,2652
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK2/SYSMOD/RRC_Helper_Rob.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,7726
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK2/SYSMOD/RRC_UserInteraction_Rob.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,6231
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK2/SYSMOD/Wizard_Params.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,986
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK4/PROGMOD/RRC_Main.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1937
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK4/SYSMOD/RRC_Base_Feedback_Ctrl.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,10428
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK4/SYSMOD/RRC_Base_Instructions_Ctrl.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,13618
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK4/SYSMOD/RRC_Config_Ctrl.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,3597
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK4/SYSMOD/RRC_Control_Ctrl.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,16611
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK4/SYSMOD/RRC_DataGlobal_Ctrl.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,29585
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK4/SYSMOD/RRC_DataRecord.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4542
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK4/SYSMOD/RRC_DataTask_Ctrl.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,5066
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK4/SYSMOD/RRC_EULA_Ctrl.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,11440
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK4/SYSMOD/RRC_Helper_Ctrl.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1264
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK4/SYSMOD/RRC_Scan_Ctrl.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4555
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK4/SYSMOD/RRC_UserInteraction.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,6227
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK5/PROGMOD/RRC_Main.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1937
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK5/SYSMOD/RRC_Control_Rx.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,7685
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK5/SYSMOD/RRC_DataGlobal.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4867
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK5/SYSMOD/RRC_DataRecord.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4542
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK5/SYSMOD/RRC_DataTask_Rx.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,6375
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK5/SYSMOD/RRC_License_RW8.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1244
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK5/SYSMOD/RRC_Log_Rx.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,14157
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK5/SYSMOD/RRC_Receiver_Rx.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,31810
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK5/SYSMOD/RRC_UserInteraction.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,6227
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK6/PROGMOD/RRC_Main.modx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1937
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK6/SYSMOD/RRC_Control_Tx.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,8758
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK6/SYSMOD/RRC_DataGlobal.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4867
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK6/SYSMOD/RRC_DataRecord.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4542
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK6/SYSMOD/RRC_DataTask_Tx.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,5666
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK6/SYSMOD/RRC_License_RW8.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1244
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK6/SYSMOD/RRC_Transmitter_Tx.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,30227
+robotstudio/backup/v1920-500020-1_BACKUP/RAPID/TASK6/SYSMOD/RRC_UserInteraction.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,6229
+robotstudio/backup/v1920-500020-1_BACKUP/SYSPAR/EIO.cfg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,8067
+robotstudio/backup/v1920-500020-1_BACKUP/SYSPAR/MMC.cfg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,4671
+robotstudio/backup/v1920-500020-1_BACKUP/SYSPAR/MOC.cfg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,9755
+robotstudio/backup/v1920-500020-1_BACKUP/SYSPAR/PROC.cfg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,125
+robotstudio/backup/v1920-500020-1_BACKUP/SYSPAR/SIO.cfg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1450
+robotstudio/backup/v1920-500020-1_BACKUP/SYSPAR/SYS.cfg,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,3074
+robotstudio/backup/v1920-500020-1_BACKUP/controllername.xml,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,122
+robotstudio/backup/v1920-500020-1_BACKUP/datetime.xml,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,243
+robotstudio/backup/v1920-500020-1_BACKUP/system.xml,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,3412
+robotstudio/extras/Quick-Access Toolbar.xml,robotstudio,robot backup / station,archive candidate,tracked,tracked,1732
+robotstudio/images/powasi.png,robotstudio,robot backup / station,archive candidate,tracked,tracked,203437
+robotstudio/images/powasi2.png,robotstudio,robot backup / station,archive candidate,tracked,tracked,208912
+robotstudio/images/powasi3.png,robotstudio,robot backup / station,archive candidate,tracked,tracked,252610
+robotstudio/stations/COMPAS_RRC_IRB-4600-40_2.55.rspag,robotstudio,robot backup / station,archive candidate,tracked,tracked,2491421
+robotstudio/viewers/COMPAS_RRC_IRB-4600-40_2.55.exe,robotstudio,robot backup / station,archive candidate,tracked,tracked,9220608
+sand_design_final.gh,(root),design GH,in use,named by the current setup,tracked,87061
+sand_design_stamping.gh,(root),design GH,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,83985
+sand_design_stamping_tilt.gh,(root),design GH,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conver,tracked,97008
+send_to_robot_abb.py,(root),pipeline code,in use,named by the current setup,tracked,11325
+src/.gitkeep,src,other,archive candidate,tracked,tracked,0
+src/__pycache__/abb_checks.cpython-312.pyc,src,cache,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,ignored,4831
+src/__pycache__/abb_lights.cpython-312.pyc,src,cache,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,ignored,5936
+src/__pycache__/abb_moves.cpython-312.pyc,src,cache,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,ignored,3199
+src/__pycache__/sand_operation copy.cpython-312.pyc,src,cache,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,ignored,56900
+src/__pycache__/sand_operation.cpython-312.pyc,src,cache,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,ignored,11150
+src/__pycache__/sand_operation.cpython-39.pyc,src,cache,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,ignored,6661
+src/__pycache__/sand_operation_abb.cpython-312.pyc,src,cache,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,ignored,24899
+src/__pycache__/sand_operation_abb.cpython-39.pyc,src,cache,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,ignored,16561
+src/abb_checks.py,src,pipeline code,in use,named by the current setup,tracked,2922
+src/abb_lights.py,src,pipeline code,in use,named by the current setup,tracked,3919
+src/abb_moves.py,src,pipeline code,in use,named by the current setup,tracked,2765
+src/sand_operation_abb.py,src,pipeline code,in use,named by the current setup,tracked,17031
+tests/__pycache__/fake_rrc.cpython-312.pyc,tests,cache,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,ignored,10017
+tests/__pycache__/fake_rrc.cpython-314.pyc,tests,cache,generated (can be rebuilt),__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphic,ignored,10651
+tests/fake_rrc.py,tests,pipeline code,in use,named by the current setup,tracked,4453
+tests/run_fake.py,tests,pipeline code,in use,named by the current setup,tracked,3394
+tools/3_leg.stp,tools,tool models,archive candidate,tracked,tracked,187353
+tools/3_leg.stpbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,237872
+tools/3_leg_big.stp,tools,tool models,archive candidate,tracked,tracked,369715
+tools/4_leg.stp,tools,tool models,archive candidate,tracked,tracked,204912
+tools/4_leg.stpbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,302752
+tools/4_leg_big.stp,tools,tool models,archive candidate,tracked,tracked,272068
+tools/6_leg.stp,tools,tool models,archive candidate,tracked,tracked,206502
+tools/6_leg.stpbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,371589
+tools/6_leg_big.stp,tools,tool models,archive candidate,tracked,tracked,206964
+tools/examples/End_Effector_Slicer.3dm,tools,tool models,archive candidate,tracked,tracked,991997
+tools/examples/Sandbox.sat,tools,tool models,archive candidate,tracked,tracked,27654
+tools/examples/Shovel.sat,tools,tool models,archive candidate,tracked,tracked,631495
+tools/examples/flange.mtl,tools,tool models,archive candidate,tracked,tracked,322
+tools/examples/flange.obj,tools,tool models,archive candidate,tracked,tracked,1323320
+tools/examples/flange.stl,tools,tool models,archive candidate,tracked,tracked,1666330
+tools/quad/261203_End-Effector_2_Stamps_01_PS.3dm,tools,tool models,archive candidate,tracked,tracked,1839000
+tools/quad/stamp1.3dm,tools,tool models,archive candidate,tracked,tracked,65467
+tools/quad/stamp2.3dm,tools,tool models,archive candidate,tracked,tracked,92898
+tools/quad/stamp3.3dm,tools,tool models,archive candidate,tracked,tracked,90501
+tools/quad/stamp4.3dm,tools,tool models,archive candidate,tracked,tracked,90497
+tools/single/3leg_stamp.3dm,tools,tool models,in use,used by the setup (documented),tracked,2077575
+tools/single/3leg_stamp.3dmbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,2116734
+tools/single/3leg_stamp.sat,tools,tool models,in use,used by the setup (documented),tracked,1345178
+tools/single/4leg_stamp.3dm,tools,tool models,in use,used by the setup (documented),tracked,2140485
+tools/single/4leg_stamp.sat,tools,tool models,in use,used by the setup (documented),tracked,1154682
+tools/single/6leg_stamp.3dm,tools,tool models,in use,used by the setup (documented),tracked,1095802
+tools/single/6leg_stamp.sat,tools,tool models,in use,used by the setup (documented),tracked,970511
+tools/single/assembly_single.3dm,tools,tool models,archive candidate,tracked,tracked,24566
+tools/single/slice_1.3dm,tools,tool models,archive candidate,tracked,tracked,477695
+tools/single/slice_1.3dmbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1013367
+tools/single/slice_1.sat,tools,tool models,archive candidate,tracked,tracked,416980
+tools/single/slice_1.satbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,958317
+tools/single/slice_2.3dm,tools,tool models,archive candidate,tracked,tracked,563499
+tools/single/slice_2.3dmbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1034569
+tools/single/slice_2.sat,tools,tool models,archive candidate,tracked,tracked,485507
+tools/single/slice_2.satbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1026862
+tools/single/slice_3.3dm,tools,tool models,archive candidate,tracked,tracked,502680
+tools/single/slice_3.3dmbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,952641
+tools/single/slice_3.sat,tools,tool models,archive candidate,tracked,tracked,406828
+tools/single/slice_3.satbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,948183
+tools/single/stamp1.3dm,tools,tool models,archive candidate,tracked,tracked,10714
+tools/single/stamp_1.3dm,tools,tool models,archive candidate,tracked,tracked,756483
+tools/single/stamp_1.3dmbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,768820
+tools/single/stamp_1.sat,tools,tool models,archive candidate,tracked,tracked,565220
+tools/single/stamp_1.satbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,565490
+tools/single/stamp_1.stp,tools,tool models,archive candidate,tracked,tracked,873223
+tools/single/stamp_1.stpbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,865239
+tools/single/stamp_2.3dm,tools,tool models,archive candidate,tracked,tracked,747918
+tools/single/stamp_2.3dmbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,747230
+tools/single/stamp_2.sat,tools,tool models,archive candidate,tracked,tracked,647256
+tools/single/stamp_2.satbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,647273
+tools/single/stamp_3.3dm,tools,tool models,archive candidate,tracked,tracked,664429
+tools/single/stamp_3.3dmbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,643762
+tools/single/stamp_3.sat,tools,tool models,archive candidate,tracked,tracked,535583
+tools/single/stamp_3.satbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,534873
+tools/single/stamp_4.3dm,tools,tool models,archive candidate,tracked,tracked,484827
+tools/single/stamp_4.3dmbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,458006
+tools/single/stamp_4.sat,tools,tool models,archive candidate,tracked,tracked,446505
+tools/single/stamp_4.satbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,446386
+tools/single/stamp_5.3dm,tools,tool models,archive candidate,tracked,tracked,637527
+tools/single/stamp_5.3dmbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,504086
+tools/single/stamp_5.sat,tools,tool models,archive candidate,tracked,tracked,507601
+tools/single/stamp_5.satbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,507601
+tools/single/stamp_6.3dm,tools,tool models,archive candidate,tracked,tracked,1055727
+tools/single/stamp_6.3dmbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1072982
+tools/single/stamp_6.sat,tools,tool models,archive candidate,tracked,tracked,1197547
+tools/single/stamp_6.satbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1197458
+tools/slicer/End_Effector_Slicer.3dm,tools,tool models,archive candidate,tracked,tracked,991997
+tools/slicer/slice_4.3dm,tools,tool models,archive candidate,tracked,tracked,599768
+tools/slicer/slice_4.3dmbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1050857
+tools/slicer/slice_4.sat,tools,tool models,archive candidate,tracked,tracked,536136
+tools/slicer/slice_4.satbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1077530
+tools/slicer/slice_5.3dm,tools,tool models,archive candidate,tracked,tracked,966288
+tools/slicer/slice_5.3dmbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1474628
+tools/slicer/slice_5.sat,tools,tool models,archive candidate,tracked,tracked,1277811
+tools/slicer/slice_5.satbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1819212
+tools/slicer/slice_6.3dm,tools,tool models,archive candidate,tracked,tracked,541073
+tools/slicer/slice_6.3dmbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1040163
+tools/slicer/slice_6.sat,tools,tool models,archive candidate,tracked,tracked,508945
+tools/slicer/slice_6.satbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,1050306
+tools/slicer_45/slice_10.3dm,tools,tool models,archive candidate,tracked,tracked,274816
+tools/slicer_45/slice_10.sat,tools,tool models,archive candidate,tracked,tracked,249700
+tools/slicer_45/slice_11.3dm,tools,tool models,archive candidate,tracked,tracked,663575
+tools/slicer_45/slice_11.sat,tools,tool models,archive candidate,tracked,tracked,518841
+tools/slicer_45/slice_12.3dm,tools,tool models,archive candidate,tracked,tracked,545974
+tools/slicer_45/slice_12.sat,tools,tool models,archive candidate,tracked,tracked,448457
+tools/slicer_45/slice_13.3dm,tools,tool models,archive candidate,tracked,tracked,592780
+tools/slicer_45/slice_13.sat,tools,tool models,archive candidate,tracked,tracked,451280
+tools/slicer_45/slice_7.3dm,tools,tool models,archive candidate,tracked,tracked,313415
+tools/slicer_45/slice_7.sat,tools,tool models,archive candidate,tracked,tracked,281289
+tools/slicer_45/slice_8.3dm,tools,tool models,archive candidate,tracked,tracked,298774
+tools/slicer_45/slice_8.sat,tools,tool models,archive candidate,tracked,tracked,261702
+tools/slicer_45/slice_9.3dm,tools,tool models,archive candidate,tracked,tracked,258940
+tools/slicer_45/slice_9.sat,tools,tool models,archive candidate,tracked,tracked,195764
+tools/test/stamp_hexagon_test.3dm,tools,tool models,archive candidate,tracked,tracked,300626
+tools/test/stamp_rhombus_test.3dm,tools,tool models,archive candidate,tracked,tracked,218332
+tools/test/stamp_triangle_test.3dm,tools,tool models,archive candidate,tracked,tracked,190736
+tools/tool_change.stp,tools,tool models,archive candidate,tracked,tracked,339699
+tools/tool_change.stpbak,tools,tool models,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MA,tracked,235154
