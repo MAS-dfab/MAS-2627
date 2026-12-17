@@ -69,3 +69,18 @@ day,source,thing,result,where
 2026-12-16,conversation_06.md,Companion numbers (S8),208 of 208 agree,unclear
 2026-12-16,conversation_06.md,Final figures (Stage 6 rerun),"166 of 168: D2 11 Dec triangle median 26.9 vs 26.8 (rounding of 26.85, same 138 presses); X1 819 vs 825 files (6 files added after the extraction, 9.7 G1)",unclear
 2026-12-16,conversation_06.md,Not tested,"a real Copy click (headless cannot), Export all in a normal browser, the SVGs in Illustrator, the X1 classification rules and the S1 part grouping (need the user's eye)",not tested
+2026-12-17,conversation_07.md,Sender after the data/log/runs move,"LOGS resolves to the folder with 54 logs; fake robot 129 done, end park, lowest −55.0",fake+memory
+2026-12-17,conversation_07.md,log_metrics.py after the move,"runs tables identical (54 runs, 2,589 rows)",unclear
+2026-12-17,conversation_07.md,Phase 1 drafts,"each old text found once, tables complete, project files = reviewed drafts",memory
+2026-12-17,conversation_07.md,Fabric converter,"21 runs, every fabric + fixing in fabrics.csv, template columns unchanged",memory
+2026-12-17,conversation_07.md,Stage 1,"stamps, moves, time, lowest z = runs_summary.csv; path within 1.5 mm (summary rounds per stamp)",memory
+2026-12-17,conversation_07.md,Stage 2,"15:30 vs 8812c05 and 16:25 vs 1bd0100: centres 0.006 mm, depth 0.005 mm, tilt 0.007°, shapes 129/129 and 104/104; head blocks = fabric_runs.csv",memory
+2026-12-17,conversation_07.md,Stage 3,"every pad within 0.02 mm of its pressed corner (1,888 stamps)",memory
+2026-12-17,conversation_07.md,Stage 4,with the final GH's own corners the copy reproduces its surface to 0.009 mm; from the logs up to 1.55 mm at 4 % of the grid (log noise at shared corners),memory
+2026-12-17,conversation_07.md,Stage 5,"weave directions and 10 mm spacing, lines on their mesh, pinned elastic flat",memory
+2026-12-17,conversation_07.md,Stage 6,travel + presses = logged path length (0.000 mm),memory
+2026-12-17,conversation_07.md,Stage 7,Gradient colours = swatch version when the gradient is linear,memory
+2026-12-17,conversation_07.md,"Layout, Key tile, Key info","NE, NW, SE, SW, CURRENT: regular grid, first tile top left, text faces the view, no overlaps; NE / SW unchanged",memory
+2026-12-17,conversation_07.md,Capture,"sheet fills 92 % of the height; user's view restored exactly (camera, target, frustum)",unclear
+2026-12-17,conversation_07.md,"Bake layer, Bake view","colours by preview pairing (245 dot colours, 20 legend colours), circles face the camera, re-bake replaces",unclear
+2026-12-17,conversation_07.md,Not tested,CURRENT with a freely rotated view; Make2D keeping object colours; the stamp tables per tile on a board,not tested

@@ -2039,3 +2039,62 @@ day,time,commit,author,path,folder,area,added,removed,binary
 2026-12-17,08:52,5d2e4b3,masmyeow,presentations/data_graphics/replay.csv,presentations,data,20,20,no
 2026-12-17,08:52,5d2e4b3,masmyeow,presentations/data_graphics/requests.csv,presentations,data,2,2,no
 2026-12-17,08:52,5d2e4b3,masmyeow,send_to_robot_abb.py,.,python,2,2,no
+2026-12-17,21:05,fb57172,masmyeow,data/conversations/conversation_07.md,data,docs,179,0,no
+2026-12-17,21:05,fb57172,masmyeow,data/for_pasathorn.xlsx,data,other,,,yes
+2026-12-17,21:05,fb57172,masmyeow,data/log/fabrics/fabric_runs.csv,data,data,21,21,no
+2026-12-17,21:05,fb57172,masmyeow,data/log/fabrics/fabrics.csv,data,data,7,5,no
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/README.md,presentations,docs,1,1,no
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/events.json,presentations,data,4,4,no
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/Axons/Overall_Axons-01.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/Axons/Overall_Axons-02.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/Axons/Overall_Axons-03.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/Axons/Overall_Axons-04.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/Axons/Overall_Axons-05.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/Axons/Overall_Axons-06.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/Axons/Overall_Axons-07.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/Axons/Overall_Axons-08.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/Axons/Overall_Axons-09.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/Axons/Overall_Axons-10.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/Axons/Overall_Axons-11.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/Axons/Overall_Axons-12.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/Axons/Overall_Axons-13.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/Axons/Overall_Axons-14.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/Axons/Overall_Axons-15.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/Axons/Overall_Axons-16.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/Axons/Overall_Axons-17.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/Axons/Overall_Axons-18.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/Axons/Overall_Axons-19.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/Axons/Overall_Axons-20.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/Axons/Overall_Axons-21.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/B1_2026-12-17@4x.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/D1a_2026-12-17@4x.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/Overall Axons [Converted].png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/S1_2026-12-17@4x.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/S3_2026-12-17@4x.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/S4b_2026-12-17@4x.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/S4c_2026-12-17@4x.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/X1_2026-12-17@4x.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/X1_2026-12-17@4xb.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/X4_2026-12-17.svg,presentations,other,1,0,no
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/exports/X4_2026-12-17@4x.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/figures_final.js,presentations,other,2,0,no
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/figures_series.js,presentations,other,21,7,no
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/folder_state.csv,presentations,data,174,174,no
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/git_activity.csv,presentations,data,426,0,no
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/git_commits.csv,presentations,data,3,0,no
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/reference/11da408cb339763cf6f956c3f0ae8aef.jpg,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/reference/45a6d899b227a19f38a9bca6f33e9fd6.jpg,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/reference/9a33c6ee85a65fb4f52880b1c500fb21.jpg,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/reference/d3ffb4eba27ce174816c16109d5e3f31.jpg,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/reference/fb50b18726d8da2066a45293ad572eb9.jpg,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/data_graphics/replay.csv,presentations,data,15,15,no
+2026-12-17,21:05,fb57172,masmyeow,presentations/drawing_references/MARC-FORNES-THEVERYMANY-nonLin-Lin-pavilion-bruges-triennale-designboom-x.jpg,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/drawing_references/Screenshot 2026-12-17 111120.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/drawing_references/Screenshot 2026-12-17 111213.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/drawing_references/Screenshot 2026-12-17 111240.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/drawing_references/Screenshot 2026-12-17 111314.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/drawing_references/Screenshot 2026-12-17 111327.png,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/drawing_references/g2.webp,presentations,other,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/drawing_references/g5.jpg,presentations,images,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/drawing_references/images (1).jpeg,presentations,other,,,yes
+2026-12-17,21:05,fb57172,masmyeow,presentations/drawing_references/images.jpeg,presentations,other,,,yes

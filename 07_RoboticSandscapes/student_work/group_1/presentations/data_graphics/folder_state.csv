@@ -36,8 +36,10 @@ JW/261204/tools/quad/stamp4.3dm,JW,teammate reference,reference,^(JW|PS|examples
 JW/261204/tools/single/assembly_single.3dm,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,24566
 JW/261204/tools/single/stamp1.3dm,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,10714
 JW/261204/tools/slicer/End_Effector_Slicer.3dm,JW,teammate reference,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,991997
+MY/Overall Axons.ai,MY,other,untracked (new),untracked,untracked,84845226
 MY/__pycache__/send_to_robot_abb.cpython-312.pyc,MY,cache,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,ignored,12251
-MY/axonometric.gh,MY,design GH,archive candidate,tracked,tracked,11647
+MY/axonometric.3dm,MY,other,untracked (new),untracked,untracked,154907673
+MY/axonometric.gh,MY,design GH,archive candidate,tracked,tracked,100107
 MY/models/3dm/end_effector_template.3dm,MY,backup / archive,archive candidate,tracked,tracked,5229396
 MY/models/3dm/end_effector_template.3dmbak,MY,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,4512736
 MY/models/3dm/end_effector_variations.3dm,MY,backup / archive,archive candidate,tracked,tracked,18156742
@@ -137,8 +139,9 @@ data/conversations/conversation_03.md,data,docs,reference,^(JW|PS|examples|compa
 data/conversations/conversation_04.md,data,docs,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,16407
 data/conversations/conversation_05.md,data,docs,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,18915
 data/conversations/conversation_06.md,data,docs,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,38396
+data/conversations/conversation_07.md,data,docs,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,19419
 data/conversations/progress_debrief.md,data,docs,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,732
-data/for_pasathorn.xlsx,data,other,archive candidate,tracked,tracked,23978
+data/for_pasathorn.xlsx,data,other,archive candidate,tracked,tracked,10597
 data/log/data/2026-12-08_code_metrics.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,261
 data/log/data/2026-12-08_gh_components.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,1032
 data/log/data/2026-12-08_gh_parameters.json,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,23486
@@ -172,8 +175,8 @@ data/log/data/2026-12-16_settings.json,data,log & metrics,generated (can be rebu
 data/log/data/history_code_metrics.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,2931
 data/log/data/runs_operations.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,199388
 data/log/data/runs_summary.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,4035
-data/log/fabrics/fabric_runs.csv,data,log & metrics,in use,used by the setup (documented),tracked,1375
-data/log/fabrics/fabrics.csv,data,log & metrics,in use,used by the setup (documented),tracked,504
+data/log/fabrics/fabric_runs.csv,data,log & metrics,in use,used by the setup (documented),tracked,2063
+data/log/fabrics/fabrics.csv,data,log & metrics,in use,used by the setup (documented),tracked,1171
 data/log/project_log.md,data,log & metrics,in use,named by the current setup,tracked,65866
 data/log/runs/run_20261207_090725_robotstudio.csv,data,run logs,in use,used by the setup (documented),tracked,68768
 data/log/runs/run_20261207_123406_real.csv,data,run logs,in use,used by the setup (documented),tracked,4572
@@ -229,8 +232,10 @@ data/log/runs/run_20261214_135223_real.csv,data,run logs,in use,used by the setu
 data/log/runs/run_20261214_142921_real.csv,data,run logs,in use,used by the setup (documented),tracked,36633
 data/log/runs/run_20261214_152340_real.csv,data,run logs,in use,used by the setup (documented),tracked,5230
 data/log/runs/run_20261214_153029_real.csv,data,run logs,in use,used by the setup (documented),tracked,36631
+data/log/scripts/add_toolpaths.py,data,log & metrics,untracked (new),untracked,untracked,3005
 data/log/scripts/gh_snapshot.py,data,log & metrics,in use,named by the current setup,tracked,4709
 data/log/scripts/log_metrics.py,data,log & metrics,in use,named by the current setup,tracked,6323
+data/log/scripts/workbook_to_csv.py,data,log & metrics,untracked (new),untracked,untracked,7579
 data/out_fabric_stamps.json,data,job data,archive candidate,tracked,tracked,188099
 data/out_operations.json,data,job data,archive candidate,tracked,tracked,116649
 data/out_operations_1.json,data,job data,archive candidate,tracked,tracked,305545
@@ -283,6 +288,7 @@ examples/design.gh,examples,design GH,reference,^(JW|PS|examples|compas_rrc_pyth
 examples/docker/docker-compose.yml,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,1311
 presentations/261209_Robotic_Sandscapes_Group 01.pdf,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,14226391
 presentations/261209_Robotic_Sandscapes_Group 01_S.pdf,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,754689
+presentations/261218_Robotic_Sandscapes_Group 01.pdf,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,51160180
 presentations/axon/axon_01_box_base.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,270182
 presentations/axon/axon_02_pattern_base.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,315987
 presentations/axon/axon_03_depth_base.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,283422
@@ -302,22 +308,58 @@ presentations/board_Page_5.jpg,presentations,presentation,reference,^(JW|PS|exam
 presentations/board_Page_6.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,100984
 presentations/board_Page_7.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,98139
 presentations/board_Page_8.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,84458
-presentations/data_graphics/README.md,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,6585
-presentations/data_graphics/app.js,presentations,presentation,in use,used by the setup (documented),tracked,41716
+presentations/data_graphics/README.md,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,8347
+presentations/data_graphics/app.js,presentations,presentation,in use,used by the setup (documented),tracked,41661
 presentations/data_graphics/code_tree.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,7086
 presentations/data_graphics/deps.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,4049
-presentations/data_graphics/events.json,presentations,presentation,in use,used by the setup (documented),tracked,6282
+presentations/data_graphics/events.json,presentations,presentation,in use,used by the setup (documented),tracked,6506
+presentations/data_graphics/exports/A3_2026-12-17@4x.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,746533
+presentations/data_graphics/exports/Axons/Overall_Axons-01.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,2314204
+presentations/data_graphics/exports/Axons/Overall_Axons-02.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,1139831
+presentations/data_graphics/exports/Axons/Overall_Axons-03.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,1036589
+presentations/data_graphics/exports/Axons/Overall_Axons-04.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,671515
+presentations/data_graphics/exports/Axons/Overall_Axons-05.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,1852286
+presentations/data_graphics/exports/Axons/Overall_Axons-06.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,805036
+presentations/data_graphics/exports/Axons/Overall_Axons-07.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,1752547
+presentations/data_graphics/exports/Axons/Overall_Axons-08.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,5183801
+presentations/data_graphics/exports/Axons/Overall_Axons-09.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,2011163
+presentations/data_graphics/exports/Axons/Overall_Axons-10.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,4608707
+presentations/data_graphics/exports/Axons/Overall_Axons-11.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,4726344
+presentations/data_graphics/exports/Axons/Overall_Axons-12.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,6004371
+presentations/data_graphics/exports/Axons/Overall_Axons-13.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,3657820
+presentations/data_graphics/exports/Axons/Overall_Axons-14.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,5430108
+presentations/data_graphics/exports/Axons/Overall_Axons-15.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,5089667
+presentations/data_graphics/exports/Axons/Overall_Axons-16.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,5644494
+presentations/data_graphics/exports/Axons/Overall_Axons-17.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,2329554
+presentations/data_graphics/exports/Axons/Overall_Axons-18.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,5565912
+presentations/data_graphics/exports/Axons/Overall_Axons-19.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,2315353
+presentations/data_graphics/exports/Axons/Overall_Axons-20.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,4475374
+presentations/data_graphics/exports/Axons/Overall_Axons-21.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,4804976
+presentations/data_graphics/exports/B1_2026-12-17@4x.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,614614
+presentations/data_graphics/exports/D1a_2026-12-17@4x.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,681396
+presentations/data_graphics/exports/D2_2026-12-17@4x.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,1305988
+presentations/data_graphics/exports/Overall Axons [Converted].png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,8469948
+presentations/data_graphics/exports/S1_2026-12-17@4x.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,3806675
+presentations/data_graphics/exports/S3_2026-12-17@4x.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,4526423
+presentations/data_graphics/exports/S4b_2026-12-17@4x.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,4168503
+presentations/data_graphics/exports/S4c_2026-12-17@4x.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,4313418
+presentations/data_graphics/exports/X1_2026-12-17@4x.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,2328059
+presentations/data_graphics/exports/X1_2026-12-17@4xb.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,1425772
+presentations/data_graphics/exports/X4_2026-12-17.svg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,88214
+presentations/data_graphics/exports/X4_2026-12-17@4x.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,1987810
 presentations/data_graphics/extract_history.py,presentations,presentation,in use,named by the current setup,tracked,6096
 presentations/data_graphics/extract_records.py,presentations,presentation,in use,named by the current setup,tracked,18299
 presentations/data_graphics/figures.js,presentations,presentation,in use,used by the setup (documented),tracked,31658
 presentations/data_graphics/figures_feature.js,presentations,presentation,in use,used by the setup (documented),tracked,20854
-presentations/data_graphics/figures_final.js,presentations,presentation,in use,used by the setup (documented),tracked,37095
+presentations/data_graphics/figures_final.js,presentations,presentation,in use,used by the setup (documented),tracked,37316
+presentations/data_graphics/figures_flow.js,presentations,presentation,in use,used by the setup (documented),untracked,20415
 presentations/data_graphics/figures_more.js,presentations,presentation,in use,used by the setup (documented),tracked,52043
-presentations/data_graphics/figures_series.js,presentations,presentation,in use,used by the setup (documented),tracked,81078
-presentations/data_graphics/folder_state.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,137351
-presentations/data_graphics/git_activity.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,169783
-presentations/data_graphics/git_commits.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,13057
-presentations/data_graphics/index.html,presentations,presentation,in use,used by the setup (documented),tracked,2278
+presentations/data_graphics/figures_refs.js,presentations,presentation,in use,used by the setup (documented),untracked,16265
+presentations/data_graphics/figures_series.js,presentations,presentation,in use,used by the setup (documented),tracked,83319
+presentations/data_graphics/folder_state.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,137005
+presentations/data_graphics/git_activity.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,223406
+presentations/data_graphics/git_commits.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,13427
+presentations/data_graphics/index.html,presentations,presentation,in use,used by the setup (documented),tracked,2301
 presentations/data_graphics/items.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,3777
 presentations/data_graphics/jobs/2026-12-02_1221_9b68a86_out_operations.json,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,25938
 presentations/data_graphics/jobs/2026-12-04_2208_a82e568_out_operations.json,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,4729123
@@ -342,13 +384,18 @@ presentations/data_graphics/jobs/2026-12-14_1559_8812c05_out_stamping_gradient.j
 presentations/data_graphics/jobs/jobs_index.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,5673
 presentations/data_graphics/present.js,presentations,presentation,in use,used by the setup (documented),tracked,9418
 presentations/data_graphics/reference/05.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,798857
+presentations/data_graphics/reference/11da408cb339763cf6f956c3f0ae8aef.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,109865
 presentations/data_graphics/reference/1_hLU7jwLfETI7FloUxcoW3Q.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,613567
 presentations/data_graphics/reference/300746d279d77155d84988b976fa336f.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,188738
+presentations/data_graphics/reference/45a6d899b227a19f38a9bca6f33e9fd6.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,77501
 presentations/data_graphics/reference/5d682d9ba5ebdb046317fcb0cd5c9a73.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,82905
+presentations/data_graphics/reference/9a33c6ee85a65fb4f52880b1c500fb21.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,146529
 presentations/data_graphics/reference/Image-05.webp,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,291310
 presentations/data_graphics/reference/a48f5169973ef602db48d57a4fbae373.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,132194
 presentations/data_graphics/reference/b109008594214f79b768b529fd79873b.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,370640
+presentations/data_graphics/reference/d3ffb4eba27ce174816c16109d5e3f31.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,168093
 presentations/data_graphics/reference/d77e9f65-3a41-4252-ad3d-fcdd77e91ea4.avif,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,64659
+presentations/data_graphics/reference/fb50b18726d8da2066a45293ad572eb9.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,843206
 presentations/data_graphics/reference/fig_003.webp,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,285428
 presentations/data_graphics/reference/fig_010.webp,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,135954
 presentations/data_graphics/reference/fig_011.webp,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,249332
@@ -356,7 +403,17 @@ presentations/data_graphics/reference/fig_012.webp,presentations,presentation,re
 presentations/data_graphics/replay.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,2234
 presentations/data_graphics/requests.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,4003
 presentations/data_graphics/style.css,presentations,presentation,in use,used by the setup (documented),tracked,5874
-presentations/data_graphics/tests.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,10076
+presentations/data_graphics/tests.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,12242
+presentations/drawing_references/MARC-FORNES-THEVERYMANY-nonLin-Lin-pavilion-bruges-triennale-designboom-x.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,203508
+presentations/drawing_references/Screenshot 2026-12-17 111120.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,118460
+presentations/drawing_references/Screenshot 2026-12-17 111213.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,250499
+presentations/drawing_references/Screenshot 2026-12-17 111240.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,180251
+presentations/drawing_references/Screenshot 2026-12-17 111314.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,220994
+presentations/drawing_references/Screenshot 2026-12-17 111327.png,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,55948
+presentations/drawing_references/g2.webp,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,2067258
+presentations/drawing_references/g5.jpg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,2291109
+presentations/drawing_references/images (1).jpeg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,56487
+presentations/drawing_references/images.jpeg,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,103147
 robotstudio/EIO.cfg,robotstudio,robot backup / station,archive candidate,tracked,tracked,8067
 robotstudio/Robotic_Sandscapes_01.rspag,robotstudio,robot backup / station,archive candidate,ignored,ignored,111900440
 robotstudio/backup/C161_R161_RW7-19_BACKUP/ADDINDATA/ABB.ROBOTICS.ROBOTS/HOME/GOFA_ASI_Procedures.sysx,robotstudio,robot backup / station,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,518

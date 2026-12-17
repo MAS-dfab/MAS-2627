@@ -33,7 +33,7 @@ const SERVER_FILES = ["git_commits.csv", "git_activity.csv", "events.json", "tes
 // 2. The figures and the data each one needs: the final ones in board order, then the tabled ones (kept, closed, not for the final)
 const TABLED = [
     ["A1", "Python lines per day, by part", ["code_history", "code_metrics"]], ["A2", "GH file anatomy per snapshot", ["gh_parameters"]],
-    ["A3", "Solve time and lines per GH script component", ["gh_components"]], ["A4", "Pipeline: GH groups to JSON to sender to robot", ["gh_components", "code_metrics"]],
+    ["A3x", "Solve time and lines per GH script component (first version)", ["gh_components"]], ["A4", "Pipeline: GH groups to JSON to sender to robot", ["gh_components", "code_metrics"]],
     ["B2", "File succession", ["git_activity"]], ["B3", "Code churn per day, by area", ["git_activity"]], ["B4", "Parameter drift between GH snapshots", ["gh_parameters"]],
     ["C1", "Plan views of every job in the box", ["job", "jobs_index"]], ["C2", "Depth and tilt per stamp (one image)", ["job"]],
     ["C3", "Stamp route of one job", ["job"]], ["C4", "Head mix per job", ["jobs_index"]], ["D1", "Time per run (one image, two panels)", ["runs_summary"]],
@@ -50,15 +50,19 @@ const FIGURES = [
     {id: "D1a", lens: "Robot performance", title: "Estimated and actual minutes per run", needs: ["runs_summary"]},
     {id: "D1b", lens: "Robot performance", title: "Actual / planned time per run", needs: ["runs_summary"]},
     {id: "D2", lens: "Robot performance", title: "Seconds per stamp, by head", needs: ["runs_operations"]},
+    {id: "D5", lens: "Robot performance", title: "Toolpath per run: travel and pressing, by fabric", needs: ["fabric_runs"]},
     {id: "X4", lens: "Computational bulk", title: "Radial code tree: GH groups and Python, by lines", needs: ["code_tree", "gh_components"]},
+    {id: "A3", lens: "Computational bulk", title: "Blocks: lines of code and solve time per GH script component", needs: ["gh_components"]},
     {id: "X1", lens: "Folder state", title: "Alluvial: group_1 folder > rule-based class > cleaning state", needs: ["folder_state"]},
     {id: "X3", lens: "Script dependencies", title: "Chord: scripts of the current setup and what they import, load, run, read, write", needs: ["deps"]},
+    {id: "P1", lens: "Data flow", title: "Flowchart: from the GH file to the robot and back into the logs", needs: []},
     // companion series: one visual family beside the finals (figures_series.js); companion = the final figure it goes with
     {id: "S2", lens: "Companion to B1", title: "Chord: areas of the project changed together in one commit", needs: ["git_activity"], companion: "B1"},
     {id: "S4a", lens: "Companion to C2a", title: "Chord: stamp heads and the depth of their stamps", needs: ["job"], companion: "C2a"},
     {id: "S7", lens: "Companion to C2a", title: "Small multiples: one stamp network per job version, head mix before → after", needs: ["job"], companion: "C2a"},
     {id: "S4b", lens: "Companion to C2b", title: "Chord: stamp heads and the tilt of their stamps", needs: ["job"], companion: "C2b"},
     {id: "S4c", lens: "Companion to D2", title: "Chord: stamp heads and the seconds per press on the real robot", needs: ["runs_operations", "job"], companion: "D2"},
+    {id: "D2r", lens: "Companion to D2", title: "Ridgelines: seconds per stamp through each run, by head", needs: ["runs_operations", "fabric_runs"], companion: "D2"},
     {id: "S3", lens: "Companion to X1", title: "Chord: folders of group_1 and the cleaning state of their files", needs: ["folder_state"], companion: "X1"},
     {id: "S1", lens: "Companion to X3", title: "Chord: parts of the setup and the data flowing between them", needs: ["deps"], companion: "X3"},
     {id: "S5", lens: "Companion to X3", title: "Edge bundling: files of the setup and the links between them, bundled by part", needs: ["deps"], companion: "X3"},

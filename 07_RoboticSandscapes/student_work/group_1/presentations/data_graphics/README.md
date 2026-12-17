@@ -17,9 +17,12 @@ A local web page that reads the project's own logs and history and draws the fig
 | C2a, C2b | Depth and tilt per stamp, one row per job version |
 | D1a, D1b | Estimated and actual minutes per run; actual / planned ratio |
 | D2 | Seconds per stamp by head (labels can be switched off) |
+| D5 | Toolpath per run (`figures_flow.js`): travel to the left, pressing (hover → bottom → hover) to the right, as unit blocks or bars, metres per run or millimetres per stamp; run names in the fabric colours of F1; total and metres per minute on the right |
 | X4 | Radial code tree (GH groups and Python, sized by lines) |
+| A3 | Diverging unit blocks (after the AFC / NFC reference, `figures_refs.js`): per GH script component, lines of code to the left (dark = code, light = comments and blanks; tick = the snapshot before) and solve time to the right; block size auto or set; the first bar version is tabled as A3x |
 | X1 | Alluvial: group_1 folder → rule-based class → cleaning state |
 | X3 | Chord: dependencies of the current setup's scripts, arrows = data flow |
+| P1 | Flowchart (`figures_flow.js`): inputs → GH → job and fake-robot test → sender → robot, then the run logs back into `data/log/` and this page; stage colours, arrow labels and live numbers (job operations, GH lines, real runs) can be switched |
 
 **Companion series** (section 3 of the page, `figures_series.js`): one visual family beside the finals, after the references in `reference/` (ribbon chords, edge bundling, radial tree, small-multiple networks), vivid colours as X1; each card names its final figure and follows it in Present and Export all.
 
@@ -30,6 +33,7 @@ A local web page that reads the project's own logs and history and draws the fig
 | S7 | C2a | Small multiples: one tile per stamp job version (as C2, or all), the sand box from the top at the same scale in every tile; stamps = head marks (or coloured by depth / tilt), links = neighbouring stamps (mesh) and/or the robot's order; optional rings on stamps new or changed since the version before; head mix before → after under each tile |
 | S4b | C2b | Same for tilt (10° bands centred on 0, so flat stamps sit in the middle band) |
 | S4c | D2 | Same for seconds per press in the real runs in the sand (2 s bands; from 20 s up one last band); all days or one day |
+| D2r | D2 | Ridgelines (after the "peak time of day" reference, `figures_refs.js`): one ridge per complete run of `fabric_runs.csv`, height = seconds per stamp (smoothed), filled in the colour of the head pressing (from the run's head blocks, checked against the presses); height from 0 s, from the lowest value, or each run on its own scale (default); median on the right |
 | S3 | X1 | Ribbon chord: folders of group_1 (largest first) and the cleaning state of their files (files or MB); ribbon colour by state, folder or gradient (gradient can be reversed); folders in X1's colours or all one colour; ribbons into chosen states, or of one folder, can be faded out (strength slider) |
 | S1 | X3 | Ribbon chord: parts of the setup (GH, motion library, sender, fake robot, data, logging, graphics, docs, external) and the data flowing between them; optional call-out notes |
 | S5 | X3 | Edge bundling as a chord: each of the 26 files and modules of X3's 43 links is an arc (length = links), grouped by part with a larger gap between parts; ribbons bundled through part hubs and the centre (bundling strength slider); all chord features (fade, in/out band, arrow tips, gradient colour, borders, ticks, notes), optional faint tree and highlight of one file. The first dots-and-lines version is tabled as S5x |
@@ -55,6 +59,8 @@ Run from `group_1` after new commits, runs or file changes, then reload:
 | `python presentations/data_graphics/extract_history.py` | any Python 3 | `jobs/`, `git_commits.csv`, `git_activity.csv` |
 | `python presentations/data_graphics/extract_records.py` | `mas26_t1` (replays jobs on the **fake** robot) | `tests.csv`, `requests.csv`, `items.csv`, `replay.csv`, `code_tree.csv`, `deps.csv`, `folder_state.csv` |
 | `data/log/scripts/log_metrics.py`, `gh_snapshot.py` | as in `data/log/project_log.md` | `data/log/data/` |
+| `python data/log/scripts/add_toolpaths.py --write` (without `--write`: prints only), after new runs | needs `openpyxl`; workbook closed in Excel | columns `travel_m`, `presses_m`, `toolpath_m` of the workbook's `fabric_runs` sheet, from `data/log/runs/` |
+| `python data/log/scripts/workbook_to_csv.py --write` (without `--write`: check only) | any Python 3, workbook closed in Excel | `data/log/fabrics/fabric_runs.csv`, `fabrics.csv` from `data/for_pasathorn.xlsx` |
 
 `events.json` (milestones and phases) is edited by hand. Both extract scripts only read the project; they never commit or change other files.
 
