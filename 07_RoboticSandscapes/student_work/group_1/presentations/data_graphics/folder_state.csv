@@ -88,149 +88,149 @@ PS/end_effector_mike_2.3dm,PS,teammate reference,reference,^(JW|PS|examples|comp
 __pycache__/send_to_robot_abb.cpython-312.pyc,__pycache__,cache,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,ignored,13110
 __pycache__/send_to_robot_abb_JW.cpython-312.pyc,__pycache__,cache,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,ignored,17801
 data/.gitkeep,data,other,archive candidate,tracked,tracked,0
-data/backups/backup_before_gh_review_2026-12-11/data/settings.json,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,6463
-data/backups/backup_before_gh_review_2026-12-11/src/sand_operation_abb.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,17031
-data/backups/backup_before_jw_merge_2026-12-04/README.txt,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,505
-data/backups/backup_before_jw_merge_2026-12-04/data/settings.json,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,4090
-data/backups/backup_before_jw_merge_2026-12-04/sand_design.gh,data,design GH,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,115231
-data/backups/backup_before_jw_merge_2026-12-04/send_to_robot_abb.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,12165
-data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/sand_box.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,892
-data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/sand_surface_workflow.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,9895
-data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_assembly_single.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,11470
-data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_assembly_v13.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,19335
-data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_assembly_v15.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,11257
-data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_assembly_v16.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,15669
-data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_boundary_v16.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,9394
-data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_export.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,13602
-data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_gradient.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,6960
-data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_imprint_v16.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,24906
-data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_solid_preview_v12.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,10985
-data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_symmetry.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,8702
-data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_tool.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,8157
-data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_tool_v11.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,11400
-data/backups/backup_before_jw_merge_2026-12-04/src/sand_operation_abb.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,38264
-data/backups/backup_before_lite_2026-12-05/sand_design.gh,data,design GH,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,127804
-data/backups/backup_before_lite_2026-12-05/send_to_robot_abb.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,13900
+data/backups/backup_before_gh_review_2026-12-11/data/settings.json,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,6463
+data/backups/backup_before_gh_review_2026-12-11/src/sand_operation_abb.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,17031
+data/backups/backup_before_jw_merge_2026-12-04/README.txt,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,505
+data/backups/backup_before_jw_merge_2026-12-04/data/settings.json,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,4090
+data/backups/backup_before_jw_merge_2026-12-04/sand_design.gh,data,design GH,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,115231
+data/backups/backup_before_jw_merge_2026-12-04/send_to_robot_abb.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,12165
+data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/sand_box.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,892
+data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/sand_surface_workflow.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,9895
+data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_assembly_single.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,11470
+data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_assembly_v13.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,19335
+data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_assembly_v15.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,11257
+data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_assembly_v16.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,15669
+data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_boundary_v16.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,9394
+data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_export.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,13602
+data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_gradient.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,6960
+data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_imprint_v16.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,24906
+data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_solid_preview_v12.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,10985
+data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_symmetry.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,8702
+data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_tool.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,8157
+data/backups/backup_before_jw_merge_2026-12-04/src/ref_python/stamp_tool_v11.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,11400
+data/backups/backup_before_jw_merge_2026-12-04/src/sand_operation_abb.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,38264
+data/backups/backup_before_lite_2026-12-05/sand_design.gh,data,design GH,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,127804
+data/backups/backup_before_lite_2026-12-05/send_to_robot_abb.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,13900
 data/backups/backup_before_lite_2026-12-05/src/ref_python/__pycache__/sand_box.cpython-39.pyc,data,cache,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,ignored,653
 data/backups/backup_before_lite_2026-12-05/src/ref_python/__pycache__/stamp_gradient.cpython-39.pyc,data,cache,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,ignored,7078
 data/backups/backup_before_lite_2026-12-05/src/ref_python/__pycache__/stamp_solid_preview_v12.cpython-39.pyc,data,cache,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,ignored,15479
-data/backups/backup_before_lite_2026-12-05/src/ref_python/sand_box.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,892
-data/backups/backup_before_lite_2026-12-05/src/ref_python/sand_surface_workflow.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,9895
-data/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_assembly_single.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,11470
-data/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_assembly_v13.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,19335
-data/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_assembly_v15.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,11257
-data/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_assembly_v16.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,15669
-data/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_boundary_v16.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,9394
-data/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_export.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,38189
-data/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_gradient.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,7241
-data/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_imprint_v16.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,51708
-data/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_solid_preview_v12.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,16817
-data/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_symmetry.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,8702
-data/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_tool.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,8157
-data/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_tool_v11.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,11400
-data/backups/backup_before_lite_2026-12-05/src/sand_operation_abb.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,untracked,90641
-data/conversations/Handover.md,data,docs,in use,named by the current setup,untracked,74826
-data/conversations/abb_robot_guide_and_progress.md,data,docs,in use,used by the setup (documented),untracked,119036
-data/conversations/conversation_01.md,data,docs,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,13752
-data/conversations/conversation_02.md,data,docs,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,41269
-data/conversations/conversation_03.md,data,docs,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,29149
-data/conversations/conversation_04.md,data,docs,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,16407
-data/conversations/conversation_05.md,data,docs,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,18915
-data/conversations/conversation_06.md,data,docs,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,38307
-data/conversations/progress_debrief.md,data,docs,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,732
+data/backups/backup_before_lite_2026-12-05/src/ref_python/sand_box.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,892
+data/backups/backup_before_lite_2026-12-05/src/ref_python/sand_surface_workflow.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,9895
+data/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_assembly_single.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,11470
+data/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_assembly_v13.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,19335
+data/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_assembly_v15.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,11257
+data/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_assembly_v16.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,15669
+data/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_boundary_v16.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,9394
+data/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_export.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,38189
+data/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_gradient.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,7241
+data/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_imprint_v16.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,51708
+data/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_solid_preview_v12.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,16817
+data/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_symmetry.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,8702
+data/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_tool.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,8157
+data/backups/backup_before_lite_2026-12-05/src/ref_python/stamp_tool_v11.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,11400
+data/backups/backup_before_lite_2026-12-05/src/sand_operation_abb.py,data,backup / archive,backup / duplicate,bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!,tracked,90641
+data/conversations/Handover.md,data,docs,in use,named by the current setup,tracked,75285
+data/conversations/abb_robot_guide_and_progress.md,data,docs,in use,used by the setup (documented),tracked,119036
+data/conversations/conversation_01.md,data,docs,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,13752
+data/conversations/conversation_02.md,data,docs,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,41269
+data/conversations/conversation_03.md,data,docs,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,29149
+data/conversations/conversation_04.md,data,docs,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,16407
+data/conversations/conversation_05.md,data,docs,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,18915
+data/conversations/conversation_06.md,data,docs,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,38396
+data/conversations/progress_debrief.md,data,docs,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,732
 data/for_pasathorn.xlsx,data,other,archive candidate,tracked,tracked,23978
-data/log/data/2026-12-08_code_metrics.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,261
-data/log/data/2026-12-08_gh_components.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,1032
-data/log/data/2026-12-08_gh_parameters.json,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,23486
-data/log/data/2026-12-08_job_out_operations_3.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,7167
-data/log/data/2026-12-08_settings.json,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,5179
-data/log/data/2026-12-09_code_metrics.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,262
-data/log/data/2026-12-09_job_out_stamps_1.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,5189
-data/log/data/2026-12-09_job_out_stamps_2.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,2317
-data/log/data/2026-12-09_job_out_stamps_3.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,2346
-data/log/data/2026-12-09_settings.json,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,5420
-data/log/data/2026-12-09_stamping_gh_components.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,836
-data/log/data/2026-12-09_stamping_gh_parameters.json,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,12278
-data/log/data/2026-12-11_code_metrics.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,375
-data/log/data/2026-12-11_job_out_stamping_gradient.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,3874
-data/log/data/2026-12-11_settings.json,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,6463
-data/log/data/2026-12-11_stamping_tilt_gh_components.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,856
-data/log/data/2026-12-11_stamping_tilt_gh_parameters.json,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,18824
-data/log/data/2026-12-13_code_metrics.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,316
-data/log/data/2026-12-13_job_out_stamping_gradient.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,3874
-data/log/data/2026-12-13_settings.json,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,6463
-data/log/data/2026-12-14_code_metrics.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,316
-data/log/data/2026-12-14_final_gh_components.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,898
-data/log/data/2026-12-14_final_gh_parameters.json,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,22873
-data/log/data/2026-12-14_job_out_stamping_gradient.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,4915
-data/log/data/2026-12-14_settings.json,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,5627
-data/log/data/2026-12-16_code_metrics.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,316
-data/log/data/2026-12-16_final_gh_components.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,911
-data/log/data/2026-12-16_final_gh_parameters.json,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,22697
-data/log/data/2026-12-16_job_out_stamping_gradient.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,4931
-data/log/data/2026-12-16_settings.json,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,5627
-data/log/data/history_code_metrics.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,2931
-data/log/data/runs_operations.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,199388
-data/log/data/runs_summary.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,untracked,4035
-data/log/fabrics/fabric_runs.csv,data,log & metrics,in use,used by the setup (documented),untracked,1375
-data/log/fabrics/fabrics.csv,data,log & metrics,in use,used by the setup (documented),untracked,504
-data/log/project_log.md,data,log & metrics,in use,named by the current setup,untracked,65816
-data/log/runs/run_20261207_090725_robotstudio.csv,data,run logs,in use,used by the setup (documented),untracked,68768
-data/log/runs/run_20261207_123406_real.csv,data,run logs,in use,used by the setup (documented),untracked,4572
-data/log/runs/run_20261207_124123_real.csv,data,run logs,in use,used by the setup (documented),untracked,1859
-data/log/runs/run_20261207_124424_real.csv,data,run logs,in use,used by the setup (documented),untracked,9349
-data/log/runs/run_20261207_145718_real.csv,data,run logs,in use,used by the setup (documented),untracked,2901
-data/log/runs/run_20261207_173558_real.csv,data,run logs,in use,used by the setup (documented),untracked,21123
-data/log/runs/run_20261207_175305_real.csv,data,run logs,in use,used by the setup (documented),untracked,21129
-data/log/runs/run_20261207_181939_real.csv,data,run logs,in use,used by the setup (documented),untracked,21128
-data/log/runs/run_20261208_095215_robotstudio.csv,data,run logs,in use,used by the setup (documented),untracked,765
-data/log/runs/run_20261208_095342_robotstudio.csv,data,run logs,in use,used by the setup (documented),untracked,100430
-data/log/runs/run_20261209_122057_robotstudio.csv,data,run logs,in use,used by the setup (documented),untracked,2195
-data/log/runs/run_20261209_123453_robotstudio.csv,data,run logs,in use,used by the setup (documented),untracked,1693
-data/log/runs/run_20261209_123615_robotstudio.csv,data,run logs,in use,used by the setup (documented),untracked,4887
-data/log/runs/run_20261209_133057_robotstudio.csv,data,run logs,in use,used by the setup (documented),untracked,1686
-data/log/runs/run_20261209_133742_robotstudio.csv,data,run logs,in use,used by the setup (documented),untracked,17757
-data/log/runs/run_20261209_134552_robotstudio.csv,data,run logs,in use,used by the setup (documented),untracked,17704
-data/log/runs/run_20261209_145555_real.csv,data,run logs,in use,used by the setup (documented),untracked,7566
-data/log/runs/run_20261209_150225_real.csv,data,run logs,in use,used by the setup (documented),untracked,1447
-data/log/runs/run_20261209_151024_real.csv,data,run logs,in use,used by the setup (documented),untracked,490
-data/log/runs/run_20261209_151129_real.csv,data,run logs,in use,used by the setup (documented),untracked,17892
-data/log/runs/run_20261209_160617_real.csv,data,run logs,in use,used by the setup (documented),untracked,451
-data/log/runs/run_20261209_160859_real.csv,data,run logs,in use,used by the setup (documented),untracked,17996
-data/log/runs/run_20261209_163657_real.csv,data,run logs,in use,used by the setup (documented),untracked,17913
-data/log/runs/run_20261209_165417_real.csv,data,run logs,in use,used by the setup (documented),untracked,5035
-data/log/runs/run_20261209_170228_real.csv,data,run logs,in use,used by the setup (documented),untracked,5037
-data/log/runs/run_20261209_181036_real.csv,data,run logs,in use,used by the setup (documented),untracked,7464
-data/log/runs/run_20261209_183918_real.csv,data,run logs,in use,used by the setup (documented),untracked,7547
-data/log/runs/run_20261209_185835_real.csv,data,run logs,in use,used by the setup (documented),untracked,7541
-data/log/runs/run_20261211_115253_real.csv,data,run logs,in use,used by the setup (documented),untracked,17188
-data/log/runs/run_20261211_123245_real.csv,data,run logs,in use,used by the setup (documented),untracked,236
-data/log/runs/run_20261211_123424_real.csv,data,run logs,in use,used by the setup (documented),untracked,29904
-data/log/runs/run_20261211_145056_real.csv,data,run logs,in use,used by the setup (documented),untracked,29930
-data/log/runs/run_20261211_162512_real.csv,data,run logs,in use,used by the setup (documented),untracked,29540
-data/log/runs/run_20261211_195935_real.csv,data,run logs,in use,used by the setup (documented),untracked,508
-data/log/runs/run_20261211_200209_real.csv,data,run logs,in use,used by the setup (documented),untracked,181
-data/log/runs/run_20261211_200348_real.csv,data,run logs,in use,used by the setup (documented),untracked,1557
-data/log/runs/run_20261211_200635_real.csv,data,run logs,in use,used by the setup (documented),untracked,1338
-data/log/runs/run_20261211_200801_real.csv,data,run logs,in use,used by the setup (documented),untracked,2846
-data/log/runs/run_20261211_201316_real.csv,data,run logs,in use,used by the setup (documented),untracked,8044
-data/log/runs/run_20261213_134933_real.csv,data,run logs,in use,used by the setup (documented),untracked,13112
-data/log/runs/run_20261213_140557_real.csv,data,run logs,in use,used by the setup (documented),untracked,14326
-data/log/runs/run_20261213_142521_real.csv,data,run logs,in use,used by the setup (documented),untracked,29670
-data/log/runs/run_20261213_154057_real.csv,data,run logs,in use,used by the setup (documented),untracked,29663
-data/log/runs/run_20261213_161443_real.csv,data,run logs,in use,used by the setup (documented),untracked,29652
-data/log/runs/run_20261213_165040_real.csv,data,run logs,in use,used by the setup (documented),untracked,29655
-data/log/runs/run_20261213_175555_real.csv,data,run logs,in use,used by the setup (documented),untracked,29661
-data/log/runs/run_20261214_092952_real.csv,data,run logs,in use,used by the setup (documented),untracked,800
-data/log/runs/run_20261214_093551_real.csv,data,run logs,in use,used by the setup (documented),untracked,36929
-data/log/runs/run_20261214_101733_real.csv,data,run logs,in use,used by the setup (documented),untracked,36886
-data/log/runs/run_20261214_112534_real.csv,data,run logs,in use,used by the setup (documented),untracked,36905
-data/log/runs/run_20261214_135223_real.csv,data,run logs,in use,used by the setup (documented),untracked,36641
-data/log/runs/run_20261214_142921_real.csv,data,run logs,in use,used by the setup (documented),untracked,36633
-data/log/runs/run_20261214_152340_real.csv,data,run logs,in use,used by the setup (documented),untracked,5230
-data/log/runs/run_20261214_153029_real.csv,data,run logs,in use,used by the setup (documented),untracked,36631
-data/log/scripts/gh_snapshot.py,data,log & metrics,in use,named by the current setup,untracked,4709
-data/log/scripts/log_metrics.py,data,log & metrics,in use,named by the current setup,untracked,6323
+data/log/data/2026-12-08_code_metrics.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,261
+data/log/data/2026-12-08_gh_components.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,1032
+data/log/data/2026-12-08_gh_parameters.json,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,23486
+data/log/data/2026-12-08_job_out_operations_3.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,7167
+data/log/data/2026-12-08_settings.json,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,5179
+data/log/data/2026-12-09_code_metrics.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,262
+data/log/data/2026-12-09_job_out_stamps_1.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,5189
+data/log/data/2026-12-09_job_out_stamps_2.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,2317
+data/log/data/2026-12-09_job_out_stamps_3.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,2346
+data/log/data/2026-12-09_settings.json,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,5420
+data/log/data/2026-12-09_stamping_gh_components.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,836
+data/log/data/2026-12-09_stamping_gh_parameters.json,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,12278
+data/log/data/2026-12-11_code_metrics.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,375
+data/log/data/2026-12-11_job_out_stamping_gradient.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,3874
+data/log/data/2026-12-11_settings.json,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,6463
+data/log/data/2026-12-11_stamping_tilt_gh_components.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,856
+data/log/data/2026-12-11_stamping_tilt_gh_parameters.json,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,18824
+data/log/data/2026-12-13_code_metrics.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,316
+data/log/data/2026-12-13_job_out_stamping_gradient.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,3874
+data/log/data/2026-12-13_settings.json,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,6463
+data/log/data/2026-12-14_code_metrics.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,316
+data/log/data/2026-12-14_final_gh_components.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,898
+data/log/data/2026-12-14_final_gh_parameters.json,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,22873
+data/log/data/2026-12-14_job_out_stamping_gradient.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,4915
+data/log/data/2026-12-14_settings.json,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,5627
+data/log/data/2026-12-16_code_metrics.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,316
+data/log/data/2026-12-16_final_gh_components.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,911
+data/log/data/2026-12-16_final_gh_parameters.json,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,22697
+data/log/data/2026-12-16_job_out_stamping_gradient.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,4931
+data/log/data/2026-12-16_settings.json,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,5627
+data/log/data/history_code_metrics.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,2931
+data/log/data/runs_operations.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,199388
+data/log/data/runs_summary.csv,data,log & metrics,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,4035
+data/log/fabrics/fabric_runs.csv,data,log & metrics,in use,used by the setup (documented),tracked,1375
+data/log/fabrics/fabrics.csv,data,log & metrics,in use,used by the setup (documented),tracked,504
+data/log/project_log.md,data,log & metrics,in use,named by the current setup,tracked,65866
+data/log/runs/run_20261207_090725_robotstudio.csv,data,run logs,in use,used by the setup (documented),tracked,68768
+data/log/runs/run_20261207_123406_real.csv,data,run logs,in use,used by the setup (documented),tracked,4572
+data/log/runs/run_20261207_124123_real.csv,data,run logs,in use,used by the setup (documented),tracked,1859
+data/log/runs/run_20261207_124424_real.csv,data,run logs,in use,used by the setup (documented),tracked,9349
+data/log/runs/run_20261207_145718_real.csv,data,run logs,in use,used by the setup (documented),tracked,2901
+data/log/runs/run_20261207_173558_real.csv,data,run logs,in use,used by the setup (documented),tracked,21123
+data/log/runs/run_20261207_175305_real.csv,data,run logs,in use,used by the setup (documented),tracked,21129
+data/log/runs/run_20261207_181939_real.csv,data,run logs,in use,used by the setup (documented),tracked,21128
+data/log/runs/run_20261208_095215_robotstudio.csv,data,run logs,in use,used by the setup (documented),tracked,765
+data/log/runs/run_20261208_095342_robotstudio.csv,data,run logs,in use,used by the setup (documented),tracked,100430
+data/log/runs/run_20261209_122057_robotstudio.csv,data,run logs,in use,used by the setup (documented),tracked,2195
+data/log/runs/run_20261209_123453_robotstudio.csv,data,run logs,in use,used by the setup (documented),tracked,1693
+data/log/runs/run_20261209_123615_robotstudio.csv,data,run logs,in use,used by the setup (documented),tracked,4887
+data/log/runs/run_20261209_133057_robotstudio.csv,data,run logs,in use,used by the setup (documented),tracked,1686
+data/log/runs/run_20261209_133742_robotstudio.csv,data,run logs,in use,used by the setup (documented),tracked,17757
+data/log/runs/run_20261209_134552_robotstudio.csv,data,run logs,in use,used by the setup (documented),tracked,17704
+data/log/runs/run_20261209_145555_real.csv,data,run logs,in use,used by the setup (documented),tracked,7566
+data/log/runs/run_20261209_150225_real.csv,data,run logs,in use,used by the setup (documented),tracked,1447
+data/log/runs/run_20261209_151024_real.csv,data,run logs,in use,used by the setup (documented),tracked,490
+data/log/runs/run_20261209_151129_real.csv,data,run logs,in use,used by the setup (documented),tracked,17892
+data/log/runs/run_20261209_160617_real.csv,data,run logs,in use,used by the setup (documented),tracked,451
+data/log/runs/run_20261209_160859_real.csv,data,run logs,in use,used by the setup (documented),tracked,17996
+data/log/runs/run_20261209_163657_real.csv,data,run logs,in use,used by the setup (documented),tracked,17913
+data/log/runs/run_20261209_165417_real.csv,data,run logs,in use,used by the setup (documented),tracked,5035
+data/log/runs/run_20261209_170228_real.csv,data,run logs,in use,used by the setup (documented),tracked,5037
+data/log/runs/run_20261209_181036_real.csv,data,run logs,in use,used by the setup (documented),tracked,7464
+data/log/runs/run_20261209_183918_real.csv,data,run logs,in use,used by the setup (documented),tracked,7547
+data/log/runs/run_20261209_185835_real.csv,data,run logs,in use,used by the setup (documented),tracked,7541
+data/log/runs/run_20261211_115253_real.csv,data,run logs,in use,used by the setup (documented),tracked,17188
+data/log/runs/run_20261211_123245_real.csv,data,run logs,in use,used by the setup (documented),tracked,236
+data/log/runs/run_20261211_123424_real.csv,data,run logs,in use,used by the setup (documented),tracked,29904
+data/log/runs/run_20261211_145056_real.csv,data,run logs,in use,used by the setup (documented),tracked,29930
+data/log/runs/run_20261211_162512_real.csv,data,run logs,in use,used by the setup (documented),tracked,29540
+data/log/runs/run_20261211_195935_real.csv,data,run logs,in use,used by the setup (documented),tracked,508
+data/log/runs/run_20261211_200209_real.csv,data,run logs,in use,used by the setup (documented),tracked,181
+data/log/runs/run_20261211_200348_real.csv,data,run logs,in use,used by the setup (documented),tracked,1557
+data/log/runs/run_20261211_200635_real.csv,data,run logs,in use,used by the setup (documented),tracked,1338
+data/log/runs/run_20261211_200801_real.csv,data,run logs,in use,used by the setup (documented),tracked,2846
+data/log/runs/run_20261211_201316_real.csv,data,run logs,in use,used by the setup (documented),tracked,8044
+data/log/runs/run_20261213_134933_real.csv,data,run logs,in use,used by the setup (documented),tracked,13112
+data/log/runs/run_20261213_140557_real.csv,data,run logs,in use,used by the setup (documented),tracked,14326
+data/log/runs/run_20261213_142521_real.csv,data,run logs,in use,used by the setup (documented),tracked,29670
+data/log/runs/run_20261213_154057_real.csv,data,run logs,in use,used by the setup (documented),tracked,29663
+data/log/runs/run_20261213_161443_real.csv,data,run logs,in use,used by the setup (documented),tracked,29652
+data/log/runs/run_20261213_165040_real.csv,data,run logs,in use,used by the setup (documented),tracked,29655
+data/log/runs/run_20261213_175555_real.csv,data,run logs,in use,used by the setup (documented),tracked,29661
+data/log/runs/run_20261214_092952_real.csv,data,run logs,in use,used by the setup (documented),tracked,800
+data/log/runs/run_20261214_093551_real.csv,data,run logs,in use,used by the setup (documented),tracked,36929
+data/log/runs/run_20261214_101733_real.csv,data,run logs,in use,used by the setup (documented),tracked,36886
+data/log/runs/run_20261214_112534_real.csv,data,run logs,in use,used by the setup (documented),tracked,36905
+data/log/runs/run_20261214_135223_real.csv,data,run logs,in use,used by the setup (documented),tracked,36641
+data/log/runs/run_20261214_142921_real.csv,data,run logs,in use,used by the setup (documented),tracked,36633
+data/log/runs/run_20261214_152340_real.csv,data,run logs,in use,used by the setup (documented),tracked,5230
+data/log/runs/run_20261214_153029_real.csv,data,run logs,in use,used by the setup (documented),tracked,36631
+data/log/scripts/gh_snapshot.py,data,log & metrics,in use,named by the current setup,tracked,4709
+data/log/scripts/log_metrics.py,data,log & metrics,in use,named by the current setup,tracked,6323
 data/out_fabric_stamps.json,data,job data,archive candidate,tracked,tracked,188099
 data/out_operations.json,data,job data,archive candidate,tracked,tracked,116649
 data/out_operations_1.json,data,job data,archive candidate,tracked,tracked,305545
@@ -245,40 +245,40 @@ docker/docker-compose.yml,docker,settings / setup,in use,named by the current se
 examples/.gitkeep,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,0
 examples/201_rrc_basic.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,975
 examples/202_sensor_scan.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,3138
-examples/compas_rrc_python/README.md,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,4413
-examples/compas_rrc_python/abb_send_trial/MAS_Sand_Scoop.modx,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,365
-examples/compas_rrc_python/abb_send_trial/README.md,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,2383
-examples/compas_rrc_python/abb_send_trial/config.json,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,1356
-examples/compas_rrc_python/abb_send_trial/docker-compose.yml,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,1234
-examples/compas_rrc_python/abb_send_trial/make_rapid.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,1187
-examples/compas_rrc_python/abb_send_trial/send_to_robot.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,8183
-examples/compas_rrc_python/instruction-examples/basics/set_tool.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,450
-examples/compas_rrc_python/instruction-examples/basics/set_work_object.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,467
-examples/compas_rrc_python/instruction-examples/communication/send.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,400
-examples/compas_rrc_python/instruction-examples/communication/send_and_subscribe.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,419
-examples/compas_rrc_python/instruction-examples/communication/send_and_wait.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,500
-examples/compas_rrc_python/instruction-examples/communication/send_and_wait_in_the_future.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,673
-examples/compas_rrc_python/instruction-examples/motion/get_and_move_to_frames.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,1151
-examples/compas_rrc_python/instruction-examples/motion/get_and_move_to_joints.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,792
-examples/compas_rrc_python/instruction-examples/motion/get_and_move_to_robtarget.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,1089
-examples/compas_rrc_python/instruction-examples/motion/move_to_home.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,596
-examples/compas_rrc_python/instruction-examples/signals/input_analog.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,492
-examples/compas_rrc_python/instruction-examples/signals/input_digital.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,487
-examples/compas_rrc_python/instruction-examples/signals/input_group.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,485
-examples/compas_rrc_python/instruction-examples/signals/output_analog.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,464
-examples/compas_rrc_python/instruction-examples/signals/output_digital.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,836
-examples/compas_rrc_python/instruction-examples/signals/output_group.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,743
-examples/compas_rrc_python/instruction-examples/utility/custom_instruction.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,2616
-examples/compas_rrc_python/instruction-examples/utility/no-op.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,442
-examples/compas_rrc_python/instruction-examples/utility/print_text.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,492
-examples/compas_rrc_python/instruction-examples/utility/set_acceleration.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,519
-examples/compas_rrc_python/instruction-examples/utility/set_max_speed.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,531
-examples/compas_rrc_python/instruction-examples/utility/stop.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,606
-examples/compas_rrc_python/instruction-examples/utility/wait_time.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,482
-examples/compas_rrc_python/instruction-examples/utility/watch.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,672
-examples/compas_rrc_python/process-example/COMPAS_RRC_IRB-4600-40_2.55_print.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,7313
-examples/compas_rrc_python/todo-next-version.md,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,2566
-examples/compas_rrc_python/welcome.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,untracked,481
+examples/compas_rrc_python/README.md,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,4413
+examples/compas_rrc_python/abb_send_trial/MAS_Sand_Scoop.modx,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,365
+examples/compas_rrc_python/abb_send_trial/README.md,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,2383
+examples/compas_rrc_python/abb_send_trial/config.json,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,1356
+examples/compas_rrc_python/abb_send_trial/docker-compose.yml,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,1234
+examples/compas_rrc_python/abb_send_trial/make_rapid.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,1187
+examples/compas_rrc_python/abb_send_trial/send_to_robot.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,8183
+examples/compas_rrc_python/instruction-examples/basics/set_tool.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,450
+examples/compas_rrc_python/instruction-examples/basics/set_work_object.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,467
+examples/compas_rrc_python/instruction-examples/communication/send.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,400
+examples/compas_rrc_python/instruction-examples/communication/send_and_subscribe.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,419
+examples/compas_rrc_python/instruction-examples/communication/send_and_wait.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,500
+examples/compas_rrc_python/instruction-examples/communication/send_and_wait_in_the_future.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,673
+examples/compas_rrc_python/instruction-examples/motion/get_and_move_to_frames.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,1151
+examples/compas_rrc_python/instruction-examples/motion/get_and_move_to_joints.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,792
+examples/compas_rrc_python/instruction-examples/motion/get_and_move_to_robtarget.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,1089
+examples/compas_rrc_python/instruction-examples/motion/move_to_home.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,596
+examples/compas_rrc_python/instruction-examples/signals/input_analog.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,492
+examples/compas_rrc_python/instruction-examples/signals/input_digital.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,487
+examples/compas_rrc_python/instruction-examples/signals/input_group.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,485
+examples/compas_rrc_python/instruction-examples/signals/output_analog.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,464
+examples/compas_rrc_python/instruction-examples/signals/output_digital.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,836
+examples/compas_rrc_python/instruction-examples/signals/output_group.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,743
+examples/compas_rrc_python/instruction-examples/utility/custom_instruction.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,2616
+examples/compas_rrc_python/instruction-examples/utility/no-op.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,442
+examples/compas_rrc_python/instruction-examples/utility/print_text.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,492
+examples/compas_rrc_python/instruction-examples/utility/set_acceleration.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,519
+examples/compas_rrc_python/instruction-examples/utility/set_max_speed.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,531
+examples/compas_rrc_python/instruction-examples/utility/stop.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,606
+examples/compas_rrc_python/instruction-examples/utility/wait_time.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,482
+examples/compas_rrc_python/instruction-examples/utility/watch.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,672
+examples/compas_rrc_python/process-example/COMPAS_RRC_IRB-4600-40_2.55_print.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,7313
+examples/compas_rrc_python/todo-next-version.md,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,2566
+examples/compas_rrc_python/welcome.py,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,481
 examples/design.gh,examples,design GH,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,21251
 examples/docker/docker-compose.yml,examples,copied library,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,1311
 presentations/261209_Robotic_Sandscapes_Group 01.pdf,presentations,presentation,reference,^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/,tracked,14226391
@@ -314,7 +314,7 @@ presentations/data_graphics/figures_feature.js,presentations,presentation,in use
 presentations/data_graphics/figures_final.js,presentations,presentation,in use,used by the setup (documented),tracked,37095
 presentations/data_graphics/figures_more.js,presentations,presentation,in use,used by the setup (documented),tracked,52043
 presentations/data_graphics/figures_series.js,presentations,presentation,in use,used by the setup (documented),tracked,81078
-presentations/data_graphics/folder_state.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,137027
+presentations/data_graphics/folder_state.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,137351
 presentations/data_graphics/git_activity.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,169783
 presentations/data_graphics/git_commits.csv,presentations,presentation,generated (can be rebuilt),__pycache__|\.pyc$|^data/log/data/|^presentations/data_graph,tracked,13057
 presentations/data_graphics/index.html,presentations,presentation,in use,used by the setup (documented),tracked,2278

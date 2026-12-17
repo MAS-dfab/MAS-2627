@@ -149,15 +149,17 @@ function drawChord(svg, names, matrix, colours, o) {
     const op = num(o.ribbonOpacity), ribbonBorder = o.borderOn === "both" ? borderAttrs(o, 0.5) : {stroke: "none"};
     lay.ribR = band ? R - 12 : R - 2;   // ribbons end just inside the band when it is shown
     const placed = [];                    // where arc names went, to keep the next one clear of them
-    // muted ribbons (a highlight elsewhere) are light grey and drawn first, under the others
-    const muted = r => Boolean(o.muted && o.muted(r));
-    for (const r of [...lay.ribbons].sort((x, y) => muted(y) - muted(x))) {
+    // muted ribbons (a highlight elsewhere) are light grey and drawn first, under the others;
+    // faded ribbons (categories the figure fades out, o.faded) keep their colour at a share of the ribbon strength, drawn under the rest
+    const muted = r => Boolean(o.muted && o.muted(r)), faded = r => Boolean(o.faded && o.faded(r));
+    for (const r of [...lay.ribbons].sort((x, y) => muted(y) - muted(x) || faded(y) - faded(x))) {
         const self = r.a === r.b, pull = self ? 0.55 : 0, colour = o.ribbonColourOf ? o.ribbonColourOf(r) : colours[r.from];
         // the gradient runs from the middle of the sender's end (or, without a direction, the end of the arc that colours it) to the other end
         const [from, to] = r.from === r.a ? [r.s, r.t] : [r.t, r.s], other = r.from === r.a ? r.b : r.a;
         const p0 = ringPoint(lay.ribR, (from[0] + from[1]) / 2), p1 = ringPoint(lay.ribR, (to[0] + to[1]) / 2), far = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) > 1;
         const c1 = o.gradient ? colours[other] : colour, graded = far && (fade || c1 !== colour);
-        const paint = muted(r) ? {fill: RULE} : graded ? {fill: gradientFill(svg, p0, p1, colour, c1, op, fade ? op * num(o.fadeTo) : op)} : {fill: colour, "fill-opacity": op};
+        const rop = faded(r) ? op * num(o.fadedStrength) : op, [cA, cB] = o.reverseGradient ? [c1, colour] : [colour, c1];   // reversed: the colours swap ends
+        const paint = muted(r) ? {fill: RULE} : graded ? {fill: gradientFill(svg, p0, p1, cA, cB, rop, fade ? rop * num(o.fadeTo) : rop)} : {fill: colour, "fill-opacity": rop};
         // the ribbon's way across: through the centre, or along a route the figure gives (bundled through hubs)
         const d = o.route ? o.route(lay.ribR, r, arrows ? num(o.arrowHead) : 0, lay)
             : arrows ? ribbonArrowPath(lay.ribR, r.s, r.t, num(o.arrowHead), pull) : ribbonPath(lay.ribR, r.s, r.t, pull);
@@ -357,9 +359,13 @@ function folderStateMatrix(D, o) {
 function drawS3(D, o) {
     const svg = frame("Folders of group_1 and the cleaning state of their files");
     const {names, matrix, folders, states} = folderStateMatrix(D, o);
-    const colours = [...folders.map((f, i) => X1_PALETTE.concat("#b5b5b5")[Math.min(i, X1_PALETTE.length)]), ...states.map(s => o[`state_${STATE_ORDER.indexOf(s)}`])];
+    const folderColour = i => (o.folderColours === "single" ? o.folderColour : X1_PALETTE.concat("#b5b5b5")[Math.min(i, X1_PALETTE.length)]);
+    const colours = [...folders.map((f, i) => folderColour(i)), ...states.map(s => o[`state_${STATE_ORDER.indexOf(s)}`])];
     const unit = o.measure === "size" ? "MB" : "files";
-    const oo = o.colourBy === "gradient" ? {...o, mode: "direction", unit, gradient: true} : {...o, mode: "direction", unit, ribbonColourOf: r => colours[o.colourBy === "folder" ? r.a : r.b]};
+    // ribbons faded out: those into a ticked state, and those of the chosen folder
+    const faded = r => o[`fadeState_${STATE_ORDER.indexOf(names[r.b])}`] === true || names[r.a] === o.fadeFolder;
+    const look = {...o, mode: "direction", unit, faded, reverseGradient: o.colourBy === "gradient" && o.reverseGradient};
+    const oo = o.colourBy === "gradient" ? {...look, gradient: true} : {...look, ribbonColourOf: r => colours[o.colourBy === "folder" ? r.a : r.b]};
     const lay = drawChord(svg, names, matrix, colours, oo), R = num(o.radius);
     // notes: the largest flow, the largest state, where the files in use come from
     const big = [...lay.ribbons].sort((x, y) => y.w - x.w)[0], top = [...lay.arcs].filter(a => a.i >= folders.length).sort((x, y) => y.in - x.in)[0];
@@ -379,7 +385,9 @@ function infoS3(D, o) {
     return [
         {title: "How to read", columns: ["Part", "Meaning"], rows: [
             ["arcs", `folders (clockwise from the top, largest first) on one side, cleaning states (in use → untracked) on the other; arc length = ${unit}`],
-            ["ribbons", `${unit} of a folder in a cleaning state, from the folder to the state; colour = ${{folder: "folder", state: "cleaning state (as X1)", gradient: "folder colour turning into the state colour"}[o.colourBy]}`],
+            ["ribbons", `${unit} of a folder in a cleaning state, from the folder to the state; colour = ${{folder: "folder", state: "cleaning state (as X1)", gradient: o.reverseGradient ? "state colour at the folder turning into the folder colour at the state (reversed)" : "folder colour turning into the state colour"}[o.colourBy]}`],
+            ["folder colours", o.folderColours === "single" ? `all folders ${o.folderColour}` : "one per folder (as X1)"],
+            ["faded out", [...STATE_ORDER.filter((s, k) => o[`fadeState_${k}`]).map(s => `into ${s}`), ...(o.fadeFolder && o.fadeFolder !== "none" ? [`from ${o.fadeFolder}`] : [])].join(", ") + (STATE_ORDER.some((s, k) => o[`fadeState_${k}`]) || (o.fadeFolder && o.fadeFolder !== "none") ? ` (at ${o.fadedStrength} of the ribbon strength)` : "none")],
             ["direction", cueMeaning(o, "folder", "state")],
             ["borders", `${o.borderType}, ${o.borderWidth} wide, ${o.borderColour}, on ${o.borderOn === "both" ? "arcs and ribbons (ribbons at half)" : "arcs"}`],
             ["rules", "folder, class and cleaning state as X1 (its copy table lists every file and the rule it matched); folders under 5 files share \"(small folders)\""]]},
@@ -965,6 +973,12 @@ Object.assign(DRAW, {
     S3: {draw: drawS3, info: infoS3, options: [
         {key: "measure", label: "Ribbon width", type: "select", default: "files", choices: {files: "number of files", size: "file size (MB)"}},
         {key: "colourBy", label: "Ribbon colour", type: "select", default: "state", choices: {state: "cleaning state (as X1)", folder: "folder", gradient: "gradient: folder colour → state colour"}},
+        {key: "reverseGradient", label: "Reverse the gradient (state colour → folder colour)", type: "toggle", default: false},
+        {key: "folderColours", label: "Folder colours", type: "select", default: "palette", choices: {palette: "one per folder (as X1)", single: "all one colour (below)"}},
+        {key: "folderColour", label: "Folder colour (all folders)", type: "color", default: "#9a9a9a"},
+        ...STATE_ORDER.map((s, k) => ({key: `fadeState_${k}`, label: `Fade out ribbons into: ${s}`, type: "toggle", default: false})),
+        {key: "fadeFolder", label: "Fade out ribbons of folder", type: "select", default: "none", choices: D => ({none: "none", ...Object.fromEntries(folderStateMatrix(D, {measure: "files"}).folders.map(f => [f, f]))})},
+        {key: "fadedStrength", label: "Faded ribbons (share of ribbon strength)", type: "range", min: 0, max: 0.6, step: 0.05, default: 0.15},
         ...directionLook(),
         ...chordLook({tickStep: 50}),
         ...STATE_ORDER.map((s, k) => ({key: `state_${k}`, label: s, type: "color", default: ["#ff5a83", "#a9d153", "#6f9bd1", "#fad23c", "#f0884a", "#9b7fd1"][k]})),

@@ -36,13 +36,13 @@
         {"date": "2026-12-08", "lens": "process", "title": "Shift to point stamping", "detail": "Design focus moves from carving curves to simple point stamps; carving kept in the GH", "source": "Doc"},
         {"date": "2026-12-09", "lens": "design", "title": "First real stamping", "detail": "64 stamps, three heads (6 hexagons, 12 rhombi, 46 triangles), 1.37x planned", "source": "Real robot"},
         {"date": "2026-12-09", "lens": "process", "title": "JW's fabric workflow adopted", "detail": "sand_design_stamping.gh; heads grouped and swapped in one job; one sender with a tool-change pose", "source": "Doc"},
-        {"date": "2026-12-11", "lens": "design", "title": "Tilt and two 104-stamp jobs", "detail": "Tilt file with hover height and vertical fallback; two full jobs, 1.24x and 1.27x planned", "source": "Real robot"},
+        {"date": "2026-12-11", "lens": "design", "title": "Tilt and three 104-stamp jobs", "detail": "Tilt file with hover height and vertical fallback; three full jobs, 1.05x, 1.24x and 1.27x planned", "source": "Real robot"},
         {"date": "2026-12-11", "lens": "robot", "title": "Light ring", "detail": "Progress shown on the flange LEDs: red -> green per head, orange at head changes", "source": "Real robot"},
         {"date": "2026-12-11", "lens": "code", "title": "Sender split", "detail": "send_to_robot_abb.py plus src/abb_checks.py, abb_moves.py, abb_lights.py", "source": "Git"},
         {"date": "2026-12-13", "lens": "code", "title": "Back-end clean-up", "detail": "settings.json trimmed, shovel TCPs and air test retired, t_Stamp load 1 kg", "source": "Git"},
-        {"date": "2026-12-13", "lens": "design", "title": "Five 104-stamp runs at 1.04x", "detail": "7 real runs 13:49-17:55 of the 11 Dec job, logged on JW's computer, added to Git on 16 Dec (3577f6e)", "source": "Real robot"},
-        {"date": "2026-12-14", "lens": "design", "title": "Final GH, 129 stamps in the sand", "detail": "sand_design_final.gh: one motion curve, Left / Right depth and tilt; 1.04x planned", "source": "Real robot"},
+        {"date": "2026-12-13", "lens": "design", "title": "Five full 104-stamp runs", "detail": "7 real runs 13:49-17:55 (air test of the 11 Dec job, a part run, five full runs of a job not kept: 1.26x, then 1.04x); photo runs and fabric tests, logged on the other computer, in Git since 16 Dec (3577f6e)", "source": "Real robot"},
+        {"date": "2026-12-14", "lens": "design", "title": "Final GH, six 129-stamp runs", "detail": "sand_design_final.gh: one motion curve, Left / Right depth and tilt; six full runs in the sand, 1.04-1.05x planned, three of them JW's later job", "source": "Real robot"},
         {"date": "2026-12-14", "lens": "robot", "title": "End park and checks", "detail": "Parks at the tool-change pose after the job; corner and +X checks per head good", "source": "Real robot"},
-        {"date": "2026-12-16", "lens": "design", "title": "JW's export as the job", "detail": "Same 129 stamps, sand Z -30, depth 12.5-25 mm; equals the open GH", "source": "Fake robot"}
+        {"date": "2026-12-16", "lens": "design", "title": "JW's export as the job", "detail": "Same 129 stamps, sand Z -30, depth 12.5-25 mm; equals the open GH; the logs show it already ran three times on 14 Dec", "source": "Fake robot"}
     ]
 }

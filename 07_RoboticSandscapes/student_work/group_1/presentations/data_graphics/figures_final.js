@@ -75,6 +75,8 @@ function infoB1(D, o) {
     const g = b1Layout(D, o), py = B1_SERIES.python.values(D), lv = g.left.values(D);
     const day = xPos => (xPos - g.L) / g.col;   // position in day columns from the left edge (0 = left edge of the first day)
     return [
+        {title: "Events for slides (date order)", columns: ["Date", "Event", "What happened"],
+         rows: [...D.events].sort((a, b) => a.date.localeCompare(b.date)).map(e => [dayLabel(e.date), e.title, e.detail])},
         {title: "Grid and axes", columns: ["Part", "Meaning"], rows: [
             ["columns", `one per day, ${dayLabel(g.days[0])} to ${dayLabel(g.days[g.days.length - 1])} (${g.days.length} days)`],
             ["left axis (line 1)", `${g.left.label}: 0 at the bottom line, ${fmt(4 * g.sL)} at the top, grid every ${fmt(g.sL)}`],

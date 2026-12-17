@@ -1,6 +1,8 @@
 fabric,fixing,description,thickness_mm,stretch,porous,fullness_pct,influence_x_side,edge_x_side,depth_kept_pct,settings_source,notes
-none,loose,bare sand (no fabric),0,none,no,100,0.3,1.0,100,estimate,
-elastic,pinned,elastic cloth pinned and stretched to the box sides,,high,no,65,2.0,1.0,80,estimate,
-elastic,loose,elastic cloth not pinned,,high,no,50,1.5,1.0,100,estimate,
-mesh,loose,mesh fabric (porous),,,yes,85,0.6,1.0,100,estimate,
-plastic,loose,plastic bag,,none,no,60,2.0,1.0,100,estimate,
+none,none,bare sand (no fabric),0,none,no,100,0.3,1,100,estimate,
+elastic,pinned,elastic cloth pinned and stretched to the box sides,0.2,high,no,90,2,1,0,estimate,"elastic bounces back after press, so it never stays in the holes made"
+elastic,loose,elastic cloth not pinned,0.2,high,no,85,2,1,10,estimate,elasticity prevents cloth from staying in the hole significantly
+mesh,loose,mesh fabric (porous),0.1,medium,yes,90,0.6,1,90,estimate,
+plastic,loose,plastic bag,0.1,none,no,65,0.6,1,90,estimate,
+elastic+plastic,pinned+loose,elastic cloth pinned and stretched to the box sides while plastic underneath is left unpinned,0.3,medium,no,65,0.6,1,90,estimate,"as plastic is the layer in contact with the sand, parameters regarding shape forming follow plastic parameters"
+elastic+mesh,pinned+loose,elastic cloth pinned and stretched to the box sides while mesh underneath is left unpinned,0.3,medium,yes,90,0.6,1,90,estimate,"as mesh is the layer in contact with the sand, parameters regarding shape forming follow mesh parameters"
