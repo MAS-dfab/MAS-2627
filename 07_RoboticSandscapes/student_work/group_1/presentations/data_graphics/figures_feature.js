@@ -4,8 +4,8 @@
 // 1. Fixed values for these images (not design values)
 const CX = W / 2, CY = H / 2;
 const NODE_GROUPS = [[/^tools\//, "tools (models)"], [/^robotstudio\//, "robotstudio"], [/^robot\//, "robot backups"], [/^compas_rrc_python\//, "compas_rrc"],
-                     [/^JW\//, "JW/"], [/^PS\//, "PS/"], [/^MY\/log\/data\//, "MY/log/data"], [/^MY\/backups\//, "MY/backups"], [/^MY\/models\//, "MY/models"],
-                     [/^MY\/ref_scripts\//, "MY/ref_scripts"], [/^data\/logs\//, "data/logs"], [/^data\/out_.*\.json$/, "data/out_*.json (jobs)"],
+                     [/^JW\//, "JW/"], [/^PS\//, "PS/"], [/^data\/log\/data\//, "data/log/data"], [/^data\/backups\//, "data/backups"], [/^MY\/models\//, "MY/models"],
+                     [/^MY\/ref_scripts\//, "MY/ref_scripts"], [/^data\/log\/runs\//, "data/log/runs"], [/^data\/out_.*\.json$/, "data/out_*.json (jobs)"],
                      [/^presentations\//, "presentations"], [/^examples\//, "examples"], [/^Python\//, "Python/"]];   // folders shown as one node
 const AREAS = ["gh", "python", "data", "docs", "models", "robot", "images", "setup", "other"];
 

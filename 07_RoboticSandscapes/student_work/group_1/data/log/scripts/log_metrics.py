@@ -3,9 +3,9 @@ import ast, csv, glob, importlib.util, json, os, shutil, sys, time
 # Day log data for the Python side: code metrics, settings snapshot, per-operation plan of a job, and every robot run log.
 # Nothing is sent anywhere: the sender is loaded with the fake robot (tests/fake_rrc.py), only its planning functions are used.
 # Run from group_1 in the mas26_t1 environment:
-#   python MY/log/scripts/log_metrics.py                      -> the job in the sender's JOB line
-#   python MY/log/scripts/log_metrics.py data/<job>.json      -> another job
-# Writes MY/log/data/<date>_code_metrics.csv, <date>_settings.json, <date>_job_<name>.csv, runs_operations.csv, runs_summary.csv
+#   python data/log/scripts/log_metrics.py                      -> the job in the sender's JOB line
+#   python data/log/scripts/log_metrics.py data/<job>.json      -> another job
+# Writes data/log/data/<date>_code_metrics.csv, <date>_settings.json, <date>_job_<name>.csv, runs_operations.csv, runs_summary.csv
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GROUP = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))   # group_1
@@ -74,7 +74,7 @@ write(f"{DATE}_job_{os.path.splitext(os.path.basename(job))[0]}.csv", rows)
 
 # 4. Every run log: per operation planned vs actual time and the logged path length (the first move of a run has no start)
 runs, summary = [], []
-for path in sorted(glob.glob(os.path.join(GROUP, "data", "logs", "run_*.csv"))):
+for path in sorted(glob.glob(os.path.join(GROUP, "data", "log", "runs", "run_*.csv"))):
     name, ops, last = os.path.basename(path)[4:-4], {}, None
     where =  name.split("_", 2)[2] if name.count("_") >= 2 else "not recorded" #  run_<date>_<time>_<robotstudio|real>.csv; older logs have no target
     for r in csv.DictReader(open(path, encoding="utf-8")):

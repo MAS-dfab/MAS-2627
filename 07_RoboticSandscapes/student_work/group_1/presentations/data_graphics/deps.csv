@@ -7,7 +7,7 @@ send_to_robot_abb.py,src/abb_lights.py,imports,send_to_robot_abb.py:18
 send_to_robot_abb.py,src/abb_checks.py,imports,send_to_robot_abb.py:19
 send_to_robot_abb.py,src/abb_moves.py,imports,send_to_robot_abb.py:20
 send_to_robot_abb.py,data/out_stamping_gradient.json,reads,send_to_robot_abb.py:24
-send_to_robot_abb.py,data/logs,writes,send_to_robot_abb.py:25
+send_to_robot_abb.py,data/log/runs,writes,send_to_robot_abb.py:25
 send_to_robot_abb.py,docker/docker-compose.yml,reads,send_to_robot_abb.py:26
 send_to_robot_abb.py,data/settings.json,reads,send_to_robot_abb.py:23
 src/abb_checks.py,compas (package),imports,src/abb_checks.py:3
@@ -20,19 +20,19 @@ tests/run_fake.py,compas (package),imports,tests/run_fake.py:19
 tests/run_fake.py,send_to_robot_abb.py,loads,tests/run_fake.py:22
 tests/run_fake.py,data/out_stamping_gradient.json,reads,tests/run_fake.py:25
 tests/fake_rrc.py,compas (package),imports,tests/fake_rrc.py:2
-MY/log/scripts/log_metrics.py,tests/fake_rrc.py,imports,MY/log/scripts/log_metrics.py:44
-MY/log/scripts/log_metrics.py,MY/log/data,writes,MY/log/scripts/log_metrics.py:29
-MY/log/scripts/log_metrics.py,send_to_robot_abb.py,loads,MY/log/scripts/log_metrics.py:46
-MY/log/scripts/log_metrics.py,data/settings.json,reads,MY/log/scripts/log_metrics.py:49
-MY/log/scripts/log_metrics.py,data/logs,reads,MY/log/scripts/log_metrics.py:77
-MY/log/scripts/gh_snapshot.py,Grasshopper (Rhino),imports,MY/log/scripts/gh_snapshot.py:2
-MY/log/scripts/gh_snapshot.py,MY/log/data,writes,MY/log/scripts/gh_snapshot.py:76
+data/log/scripts/log_metrics.py,tests/fake_rrc.py,imports,data/log/scripts/log_metrics.py:44
+data/log/scripts/log_metrics.py,data/log/data,writes,data/log/scripts/log_metrics.py:29
+data/log/scripts/log_metrics.py,send_to_robot_abb.py,loads,data/log/scripts/log_metrics.py:46
+data/log/scripts/log_metrics.py,data/settings.json,reads,data/log/scripts/log_metrics.py:49
+data/log/scripts/log_metrics.py,data/log/runs,reads,data/log/scripts/log_metrics.py:77
+data/log/scripts/gh_snapshot.py,Grasshopper (Rhino),imports,data/log/scripts/gh_snapshot.py:2
+data/log/scripts/gh_snapshot.py,data/log/data,writes,data/log/scripts/gh_snapshot.py:76
 presentations/data_graphics/extract_history.py,presentations/data_graphics/jobs,writes,presentations/data_graphics/extract_history.py:47
 presentations/data_graphics/extract_history.py,presentations/data_graphics (tables),writes,presentations/data_graphics/extract_history.py:94
 presentations/data_graphics/extract_history.py,git (history),runs,presentations/data_graphics/extract_history.py:22
-presentations/data_graphics/extract_records.py,MY/log/project_log.md,reads,presentations/data_graphics/extract_records.py:11
-presentations/data_graphics/extract_records.py,MY/conversations (session records),reads,presentations/data_graphics/extract_records.py:12
-presentations/data_graphics/extract_records.py,MY/conversations/Handover.md,reads,presentations/data_graphics/extract_records.py:13
+presentations/data_graphics/extract_records.py,data/log/project_log.md,reads,presentations/data_graphics/extract_records.py:11
+presentations/data_graphics/extract_records.py,data/conversations (session records),reads,presentations/data_graphics/extract_records.py:12
+presentations/data_graphics/extract_records.py,data/conversations/Handover.md,reads,presentations/data_graphics/extract_records.py:13
 presentations/data_graphics/extract_records.py,data/settings.json,reads,presentations/data_graphics/extract_records.py:159
 presentations/data_graphics/extract_records.py,presentations/data_graphics/jobs,reads,presentations/data_graphics/extract_records.py:164
 presentations/data_graphics/extract_records.py,presentations/data_graphics (tables),writes,presentations/data_graphics/extract_records.py:66
@@ -41,4 +41,4 @@ presentations/data_graphics/extract_records.py,git (history),runs,presentations/
 sand_design_final.gh,src/sand_operation_abb.py,loads,"Handover.md 2, 9.2: GH components load the library"
 sand_design_final.gh,data/settings.json,reads,Handover.md 3.1: box size only in settings.json; the GH reads it
 sand_design_final.gh,data/out_stamping_gradient.json,writes,Handover.md 4.1: 07 Export writes the job
-MY/log/scripts/gh_snapshot.py,sand_design_final.gh,reads,project_log.md: run in Rhino on the open master GH
+data/log/scripts/gh_snapshot.py,sand_design_final.gh,reads,project_log.md: run in Rhino on the open master GH

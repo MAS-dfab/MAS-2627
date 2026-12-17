@@ -15,21 +15,21 @@ State: 14 December 2026. This file merges the former `Handover.md` and `progress
 | Look up a robot number / 로봇 숫자 확인 | Section 7 |
 | Pick up an open item / 미결 항목 | Section 8 |
 | Write code or use an AI (Claude, Codex) / 코드 작성, AI 사용 | Section 9, `CLAUDE.md`, `AGENTS.md`, `.claude/rules/code-style.md` |
-| Know what happened, by day / 날짜별 기록 | Section 10, `MY/log/project_log.md` |
+| Know what happened, by day / 날짜별 기록 | Section 10, `data/log/project_log.md` |
 
 ---
 
 ## 0. Fix this first / 먼저 고칠 것
 
-**EN.** **The job is JW's export (user decision, 16 Dec).** The merge `1607209` (14 Dec, 16:01) had mixed JW's new export (`8812c05`, from the updated `sand_design_final.gh`) and the 09:24 export line by line into invalid JSON. `data/out_stamping_gradient.json` is now JW's whole export from `8812c05`: the same 129 stamps (H 13 → R 16 → T 100) in the same places and order as the 09:24 job, depth 12.5-25 mm instead of 5.1-30, tilts up to 14.5° different; fake robot (16 Dec): 129 operations, 3 head prompts, end park, no RAPID errors. Not yet run on the real robot. The open GH (read 16 Dec) makes exactly this job; JW changed only the sand level and the depth / tilt sliders (section 4.1). **The job assumes the sand at Z −30**, 5 mm lower than the 14 Dec run (−25): measure the sand level before the next real run. A4 is also open (8A).
-**KO.** **작업은 JW의 내보내기입니다(사용자 결정, 12월 16일).** 병합 `1607209`(12월 14일 16:01)가 JW의 새 내보내기(`8812c05`)와 09:24 내보내기를 줄 단위로 섞어 올바르지 않은 JSON이 되었습니다. `data/out_stamping_gradient.json`은 이제 `8812c05`의 JW 내보내기 전체입니다: 같은 129개 스탬프(H 13 → R 16 → T 100), 같은 위치와 순서, 깊이 12.5-25 mm(이전 5.1-30), 기울기 최대 14.5° 차이; 가짜 로봇(16일) 통과. 실제 로봇에서는 아직 실행 안 함. 열린 GH(16일 읽음)는 정확히 이 작업을 만듭니다; JW는 모래 높이와 깊이 / 기울기 슬라이더만 바꿨습니다(4.1장). **작업은 모래가 Z −30에 있다고 가정합니다**(14일 실행 −25보다 5 mm 낮음): 다음 실제 실행 전에 모래 높이를 측정하세요. A4도 남아 있습니다(8A).
+**EN.** **The job is JW's export (user decision, 16 Dec).** The merge `1607209` (14 Dec, 16:01) had mixed JW's new export (`8812c05`, from the updated `sand_design_final.gh`) and the 09:24 export line by line into invalid JSON. `data/out_stamping_gradient.json` is now JW's whole export from `8812c05`: the same 129 stamps (H 13 → R 16 → T 100) in the same places and order as the 09:24 job, depth 12.5-25 mm instead of 5.1-30, tilts up to 14.5° different; fake robot (16 Dec): 129 operations, 3 head prompts, end park, no RAPID errors. **It already ran in full on the real robot on 14 Dec** (13:52, 14:29, 15:30; every logged target equals the job, 0.0 mm; 1.04× planned; found in the other computer's logs on 16 Dec). The open GH (read 16 Dec) makes exactly this job; JW changed only the sand level and the depth / tilt sliders (section 4.1). **The job assumes the sand at Z −30**, 5 mm lower than the 14 Dec morning runs (−25): measure the sand level before the next real run (8A, A9). A4 is also open (8A).
+**KO.** **작업은 JW의 내보내기입니다(사용자 결정, 12월 16일).** 병합 `1607209`(12월 14일 16:01)가 JW의 새 내보내기(`8812c05`)와 09:24 내보내기를 줄 단위로 섞어 올바르지 않은 JSON이 되었습니다. `data/out_stamping_gradient.json`은 이제 `8812c05`의 JW 내보내기 전체입니다: 같은 129개 스탬프(H 13 → R 16 → T 100), 같은 위치와 순서, 깊이 12.5-25 mm(이전 5.1-30), 기울기 최대 14.5° 차이; 가짜 로봇(16일) 통과. **12월 14일 실제 로봇에서 이미 전체 실행**(13:52, 14:29, 15:30; 기록된 타깃 모두 작업과 일치, 0.0 mm; 계획의 1.04배; 16일 다른 컴퓨터의 로그에서 확인). 열린 GH(16일 읽음)는 정확히 이 작업을 만듭니다; JW는 모래 높이와 깊이 / 기울기 슬라이더만 바꿨습니다(4.1장). **작업은 모래가 Z −30에 있다고 가정합니다**(14일 오전 실행 −25보다 5 mm 낮음): 다음 실제 실행 전에 모래 높이를 측정하세요(8A, A9). A4도 남아 있습니다(8A).
 
 ---
 
 ## 1. In short / 요약
 
 **EN.**
-- **Stamping works on the real PoWa.** Full jobs ran in the sand on 9 Dec (64 stamps, `sand_design_stamping.gh`), 11 Dec (104 stamps, twice, tilt file) and **14 Dec (129 stamps, `sand_design_final.gh`, 1.04× the planned time)**; on 14 Dec all 645 logged targets equal the job file (**Real robot**, run logs in `data/logs/`).
+- **Stamping works on the real PoWa.** Full jobs ran in the sand on 9 Dec (seven runs, 18-64 stamps, `sand_design_stamping.gh`), 11 Dec (104 stamps, three times, tilt file), 13 Dec (104 stamps, five times; job file not kept) and **14 Dec (129 stamps, six times, `sand_design_final.gh`, 1.04× the planned time)**; on 14 Dec the logged targets of 09:35 equal the 09:24 job and those of 13:52, 14:29 and 15:30 the current job (0.0 mm) (**Real robot**, run logs in `data/log/runs/`).
 - **Main files:** `sand_design_final.gh` (design; `sand_design_stamping_tilt.gh` is the fallback, `sand_design_stamping.gh` reference only), `send_to_robot_abb.py` (the one sender: head changes, end park, light ring), `data/settings.json` (robot numbers), `src/sand_operation_abb.py` (motion library), heads `tools/single/3leg_stamp`, `4leg_stamp`, `6leg_stamp`.
 - **The robot numbers are RobotStudio's.** The box frame and `t_Stamp` in `settings.json` and on the real controller come from the RobotStudio station. On 14 Dec they were checked on the real PoWa: corner check and pendant +X check per head good, RRC and speed-control settings confirmed (user; 8E). Saving the real controller's module is still open (A4).
 - **At the end of a job the robot parks at the tool-change pose** (since 14 Dec; fake robot, then watched on the real PoWa on 14 Dec, A8).
@@ -37,7 +37,7 @@ State: 14 December 2026. This file merges the former `Handover.md` and `progress
 - **Who works on what (from 14 Dec):** the GH freeze of 10-13 Dec is lifted until the file owner announces it again, so `sand_design_final.gh` may be changed. The owner also works on the **back end**: everything after the GH has written the JSON (`send_to_robot_abb.py`, `data/settings.json`, `tests/`) and the motion library `src/sand_operation_abb.py`. The GH components also load `src/sand_operation_abb.py`, so library changes reach the GH at its next solve: keep class names, `params` and `to_dict` / `from_dict` compatible, and test every library change on an existing export (`out_stamping_gradient.json`) with the fake robot.
 
 **KO.**
-- **실제 PoWa에서 스탬핑이 작동합니다.** 12월 9일(스탬프 64개, `sand_design_stamping.gh`), 12월 11일(104개, 두 번, 틸트 파일), **12월 14일(129개, `sand_design_final.gh`, 계획 시간의 1.04배)** 모래에서 전체 작업 실행; 12월 14일 기록된 타깃 645개 모두 작업 파일과 일치(**실제 로봇**, 실행 로그 `data/logs/`).
+- **실제 PoWa에서 스탬핑이 작동합니다.** 12월 9일(7회, 스탬프 18-64개, `sand_design_stamping.gh`), 12월 11일(104개, 3회, 틸트 파일), 12월 13일(104개, 5회, 작업 파일 없음), **12월 14일(129개, 6회, `sand_design_final.gh`, 계획 시간의 1.04배)** 모래에서 전체 작업 실행; 12월 14일 09:35 실행은 09:24 작업과, 13:52, 14:29, 15:30 실행은 현재 작업과 기록된 타깃이 일치(0.0 mm)(**실제 로봇**, 실행 로그 `data/log/runs/`).
 - **주요 파일:** `sand_design_final.gh`(디자인; `sand_design_stamping_tilt.gh`는 대체용, `sand_design_stamping.gh`는 참고만), `send_to_robot_abb.py`(하나뿐인 송신기: 헤드 교체, 끝 위치 이동, 라이트 링), `data/settings.json`(로봇 숫자), `src/sand_operation_abb.py`(동작 라이브러리), 헤드 `tools/single/3leg_stamp`, `4leg_stamp`, `6leg_stamp`.
 - **로봇 숫자는 RobotStudio 값입니다.** `settings.json`과 실제 컨트롤러의 박스 좌표계와 `t_Stamp`는 RobotStudio 스테이션에서 온 값입니다. 12월 14일 실제 PoWa에서 확인: 코너 체크와 헤드별 +X 확인 양호, RRC와 속도 제어 설정 확인(사용자; 8E). 실제 컨트롤러 모듈 저장은 아직 남음(A4).
 - **작업이 끝나면 로봇이 툴 교체 자세로 이동해 멈춥니다**(12월 14일부터; 가짜 로봇 테스트 후 12월 14일 실제 PoWa에서 확인, A8).
@@ -56,13 +56,13 @@ State: 14 December 2026. This file merges the former `Handover.md` and `progress
 | `src/sand_operation_abb.py` | Motion classes (`Press` etc.), `stamp_shape`, `hover_height` | Loaded by the GH and the sender / GH와 송신기가 불러옴 |
 | `src/abb_checks.py`, `src/abb_moves.py`, `src/abb_lights.py` | Helpers of the sender: safety checks, robot moves, light ring / 송신기 보조 파일: 안전 검사, 로봇 이동, 라이트 링 | Loaded only by the sender, not by the GH; they never read `settings.json` themselves (the sender passes the values in) / 송신기만 불러옴(GH는 아님); `settings.json`을 직접 읽지 않음(송신기가 값을 넘겨줌) |
 | `tools/single/3leg_stamp`, `4leg_stamp`, `6leg_stamp` (.3dm + .sat) | Heads in use: triangle, rhombus, hexagon / 사용 중인 헤드: 삼각형, 마름모, 육각형 | PS tool changer included in the model from z 0, pad tips at z 135 (`t_Stamp`, `tool_changer` 0) / PS 툴 체인저 포함(z 0부터), 패드 끝 z 135 |
-| `data/out_stamping_gradient.json` | **The current job** / **현재 작업** | 129 Press: 13 hexagons → 16 rhombi → 100 triangles, sand Z −30, depth 12.5-25 mm, tilt −30° to +30°, 20 mm/s; JW's export from the updated `sand_design_final.gh` (`8812c05`, taken whole on 16 Dec); equals the open GH (16 Dec); fake robot OK; **not yet run on the real robot**. The 09:24 job that ran in full on the real robot on 14 Dec (sand Z −25, depth 5-30 mm) is in Git `e405dbd`, the 11 Dec job (104 stamps) in `1bd0100` / 프레스 129개: 육각형 13 → 마름모 16 → 삼각형 100, 모래 Z −30, 깊이 12.5-25 mm, 기울기 −30° ~ +30°, 20 mm/s; 갱신된 GH에서 JW가 내보냄(`8812c05`, 16일 전체 선택); 열린 GH와 일치(16일); 가짜 로봇 통과; **실제 로봇에서는 아직 실행 안 함**. 14일 실제 로봇에서 전체 실행된 09:24 작업(모래 Z −25, 깊이 5-30 mm)은 Git `e405dbd`, 12월 11일 작업(104개)은 `1bd0100` |
+| `data/out_stamping_gradient.json` | **The current job** / **현재 작업** | 129 Press: 13 hexagons → 16 rhombi → 100 triangles, sand Z −30, depth 12.5-25 mm, tilt −30° to +30°, 20 mm/s; JW's export from the updated `sand_design_final.gh` (`8812c05`, taken whole on 16 Dec); equals the open GH (16 Dec); fake robot OK; **ran in full on the real robot on 14 Dec 13:52, 14:29 and 15:30** (logs, 0.0 mm). The 09:24 job that ran on 14 Dec 09:35 (sand Z −25, depth 5-30 mm) is in Git `e405dbd`, the 11 Dec job (104 stamps) in `1bd0100` / 프레스 129개: 육각형 13 → 마름모 16 → 삼각형 100, 모래 Z −30, 깊이 12.5-25 mm, 기울기 −30° ~ +30°, 20 mm/s; 갱신된 GH에서 JW가 내보냄(`8812c05`, 16일 전체 선택); 열린 GH와 일치(16일); 가짜 로봇 통과; **14일 13:52, 14:29, 15:30 실제 로봇에서 전체 실행**(로그, 0.0 mm). 14일 09:35에 실행된 09:24 작업(모래 Z −25, 깊이 5-30 mm)은 Git `e405dbd`, 12월 11일 작업(104개)은 `1bd0100` |
 | `tests/run_fake.py` | Fake robot test before every real run / 실제 실행 전 가짜 로봇 테스트 | Nothing is sent anywhere / 아무것도 보내지 않음 |
 | `docker/docker-compose.yml` | `robot_ip`: real (`192.168.125.1`, active now) or RobotStudio (`host.docker.internal`) | Restart Docker after changing it / 바꾼 뒤 Docker 재시작 |
 | `robotstudio/backup/MAS_Sand_Scoop_real_new.modx` | Tool data and box frame module (from the **virtual** PoWa) / 툴 데이터와 박스 모듈(**가상** PoWa에서) | Load only this module onto the real robot, never the whole RobotStudio backup / 실제 로봇에는 이 모듈만, RobotStudio 백업 전체는 절대 안 됨 |
-| `MY/log/project_log.md`, `MY/log/data/` | Day log for the presentation: what was done, parameters, code size, runs / 발표용 일별 기록 | `MY/log/data/runs_summary.csv` = every robot run; made by `MY/log/scripts/gh_snapshot.py` (GH, in Rhino) and `MY/log/scripts/log_metrics.py` (Python, runs, in `mas26_t1`) / 모든 로봇 실행; 두 스크립트로 생성 |
+| `data/log/project_log.md`, `data/log/data/` | Day log for the presentation: what was done, parameters, code size, runs / 발표용 일별 기록 | `data/log/data/runs_summary.csv` = every robot run; made by `data/log/scripts/gh_snapshot.py` (GH, in Rhino) and `data/log/scripts/log_metrics.py` (Python, runs, in `mas26_t1`) / 모든 로봇 실행; 두 스크립트로 생성 |
 | **Do not run / 실행 금지:** `data/out_stamps_1.json`, `out_stamps_2.json` | Old head orientation: the pads would miss the corners / 이전 헤드 방향: 패드가 꼭짓점을 벗어남 | Kept in `data/` on purpose (decision 10 Dec): never run them / 의도적으로 `data/`에 보관(12월 10일 결정): 절대 실행 금지 |
-| Reference only / 참고만: `sand_design_stamping_tilt.gh` (fallback / 대체용), `sand_design_stamping.gh`, `JW/sand_design_JW.gh`, `JW/` (incl. `send_to_robot_abb_JW.py` and JW's notes in `JW/conversations/`), `MY/models/gh/sand_design.gh` (carving; to be revived) | Section 4.4 / 4.4장 | Never change `JW/` / `JW/`는 절대 변경 금지 |
+| Reference only / 참고만: `sand_design_stamping_tilt.gh` (fallback / 대체용), `sand_design_stamping.gh`, `JW/261204/` (JW's 4 Dec stamp project), `MY/models/gh/sand_design.gh` (carving; to be revived). `JW/sand_design_JW.gh`, `JW/send_to_robot_abb_JW.py` and JW's notes in `JW/conversations/`: deleted by JW on purpose, 16 Dec (`3577f6e`); in Git at `3577f6e^` / JW가 16일 일부러 삭제, Git `3577f6e^`에 있음 | Section 4.4 / 4.4장 | Never change `JW/` / `JW/`는 절대 변경 금지 |
 
 ---
 
@@ -139,13 +139,13 @@ sand_design_final.gh (box frame, mm) ─> data/<job>.json (Press operations, com
 - **Moves:** travel 150 mm/s, zone `Z20` at the travel height; hover and press points stop exactly (`fine`); press speed from the job (20 mm/s now); accel 30 %, max 250 mm/s (the PoWa's collaborative speed control also limits the tool to 250 mm/s). A whole operation is sent at once (`one_move` false).
 - **Head change** (each `stamp_shape` counts as its own tool): lift straight up to `swap_z` (150 mm above the wall top), joint move to **`swap_joints` [135, 10, 10, 0, −20, 0]**, wait for `go`, joint move back.
 - **End of the job (since 14 Dec):** the same lift and joint move to the tool-change pose, so the last head can come off. Not after a stop, and not while `swap_joints` is null.
-- **Light ring** (6.2), **test runs** with `lift` / `count` (6, step 9), **one CSV log per run** in `data/logs/run_<date>_<time>_<real|robotstudio>.csv` (not in Git; summaries in `MY/log/data/`).
+- **Light ring** (6.2), **test runs** with `lift` / `count` (6, step 9), **one CSV log per run** in `data/log/runs/run_<date>_<time>_<real|robotstudio>.csv` (in Git since 16 Dec; summaries in `data/log/data/`).
 
 **KO.** `send_to_robot_abb.py`는 `JOB` 줄의 작업을 읽고 검사(3.4)한 뒤, `docker/docker-compose.yml`의 활성 `robot_ip` 줄로 `Target: real` 또는 `robotstudio`를 출력하고, 첫 헤드를 장착한 뒤 `go`를 입력하라고 묻습니다. 그다음:
 - **이동:** 이동 150 mm/s, 이동 높이에서 zone `Z20`; 호버와 누르기 점은 정확히 정지(`fine`); 누르기 속도는 작업 파일에서(현재 20 mm/s); 가속 30 %, 최대 250 mm/s(PoWa의 협동 속도 제어도 250 mm/s로 제한). 작업 하나를 한 번에 보냄(`one_move` false).
 - **헤드 교체**(`stamp_shape`마다 별도 툴): `swap_z`(벽 윗면 위 150 mm)로 수직 상승, **`swap_joints` [135, 10, 10, 0, −20, 0]**로 관절 이동, `go` 대기, 관절 이동으로 복귀.
 - **작업 끝(12월 14일부터):** 같은 상승과 관절 이동으로 툴 교체 자세에 가서 마지막 헤드를 뗄 수 있게 합니다. 정지 후나 `swap_joints`가 null이면 이동하지 않음.
-- **라이트 링**(6.2), `lift` / `count` **테스트 실행**(6장, 9단계), **실행마다 CSV 로그** `data/logs/run_<날짜>_<시간>_<real|robotstudio>.csv`(Git 제외; 요약은 `MY/log/data/`).
+- **라이트 링**(6.2), `lift` / `count` **테스트 실행**(6장, 9단계), **실행마다 CSV 로그** `data/log/runs/run_<날짜>_<시간>_<real|robotstudio>.csv`(12월 16일부터 Git에 포함; 요약은 `data/log/data/`).
 
 ---
 
@@ -159,8 +159,8 @@ sand_design_final.gh (box frame, mm) ─> data/<job>.json (Press operations, com
                                   └─> 06 SAND + CONCRETE SURFACES, 08 PREVIEW (previews only, not physics / 미리보기만, 물리 계산 아님)
 ```
 
-Values = GH inputs on 16 Dec (snapshot `MY/log/data/2026-12-16_final_gh_parameters.json`). They match `data/out_stamping_gradient.json` (JW's export `8812c05`) exactly: all 129 operations compared (sand Z −30, hover 80, travel Z 155.4 in the file). Against 14 Dec only seven sliders changed: the sand level and the depth / tilt values in 03; the scripts are unchanged. 11 script components, 1,312 lines.
-값 = 12월 16일 GH 입력(스냅숏 `MY/log/data/2026-12-16_final_gh_parameters.json`). `data/out_stamping_gradient.json`(JW의 내보내기 `8812c05`)과 정확히 일치: 129개 작업 모두 비교(파일의 모래 Z −30, 호버 80, 이동 Z 155.4). 14일과 비교해 슬라이더 7개만 바뀜: 모래 높이와 03의 깊이 / 기울기 값; 스크립트는 그대로. 스크립트 컴포넌트 11개, 1,312줄.
+Values = GH inputs on 16 Dec (snapshot `data/log/data/2026-12-16_final_gh_parameters.json`). They match `data/out_stamping_gradient.json` (JW's export `8812c05`) exactly: all 129 operations compared (sand Z −30, hover 80, travel Z 155.4 in the file). Against 14 Dec only seven sliders changed: the sand level and the depth / tilt values in 03; the scripts are unchanged. 11 script components, 1,312 lines.
+값 = 12월 16일 GH 입력(스냅숏 `data/log/data/2026-12-16_final_gh_parameters.json`). `data/out_stamping_gradient.json`(JW의 내보내기 `8812c05`)과 정확히 일치: 129개 작업 모두 비교(파일의 모래 Z −30, 호버 80, 이동 Z 155.4). 14일과 비교해 슬라이더 7개만 바뀜: 모래 높이와 03의 깊이 / 기울기 값; 스크립트는 그대로. 스크립트 컴포넌트 11개, 1,312줄.
 
 | Group / 그룹 | What you set / 설정하는 것 | Values on 16 Dec / 12월 16일 값 |
 |---|---|---|
@@ -201,10 +201,10 @@ Values = GH inputs on 16 Dec (snapshot `MY/log/data/2026-12-16_final_gh_paramete
 
 | File / 파일 | Role / 역할 | State / 상태 |
 |---|---|---|
-| `sand_design_stamping_tilt.gh` | Fallback / 대체용 | JW, 11-13 Dec: Tilt mode (centre / outer), radial order, hover height, vertical fallback; ran the two 104-stamp jobs on 11 Dec. Notes: `JW/conversations/STAMP_TILT_UPDATE_2026-12-11.md` |
-| `sand_design_stamping.gh` | Reference / 참고 | 9 Dec: JW's shared-vertex fabric pattern cleaned to our style, vertical presses only; ran the first 64-stamp job. Notes: `JW/conversations/STAMP_UPDATE_2026-12-09.md` |
-| `JW/sand_design_JW.gh` | Reference / 참고 | JW's original fabric workflow (9 Dec) |
-| `MY/models/gh/sand_design.gh` | **Carving backup** / **카빙 백업** | 8 Dec state, three carve components disabled (user's choice); to be revived later with what the final file learned (D4). Changes and integration notes: `JW/conversations/sand_design_changes_JW.md` |
+| `sand_design_stamping_tilt.gh` | Fallback / 대체용 | JW, 11-13 Dec: Tilt mode (centre / outer), radial order, hover height, vertical fallback; ran the three 104-stamp jobs on 11 Dec. Notes: `JW/conversations/STAMP_TILT_UPDATE_2026-12-11.md` (deleted by JW on purpose, 16 Dec (`3577f6e`); in Git at `3577f6e^`) |
+| `sand_design_stamping.gh` | Reference / 참고 | 9 Dec: JW's shared-vertex fabric pattern cleaned to our style, vertical presses only; ran the first 64-stamp job. Notes: `JW/conversations/STAMP_UPDATE_2026-12-09.md` (deleted by JW on purpose, 16 Dec (`3577f6e`); in Git at `3577f6e^`) |
+| `JW/sand_design_JW.gh` | Gone / 삭제됨 | JW's original fabric workflow (9 Dec); deleted by JW on purpose, 16 Dec (`3577f6e`); in Git at `3577f6e^` / JW가 16일 일부러 삭제 |
+| `MY/models/gh/sand_design.gh` | **Carving backup** / **카빙 백업** | 8 Dec state, three carve components disabled (user's choice); to be revived later with what the final file learned (D4). Changes and integration notes: `JW/conversations/sand_design_changes_JW.md` (deleted by JW on purpose, 16 Dec (`3577f6e`); in Git at `3577f6e^`) |
 
 **Carving file (8 Dec state) / 카빙 파일 (12월 8일 상태):**
 ```
@@ -256,7 +256,7 @@ Always with the instructor's OK and the emergency stop in reach. **Ctrl+C does n
 | 8 | `python send_to_robot_abb.py`. Check the printout: `Target: real`, the job name, and the check line **robot vs settings.json 0.00 mm, 0.00 deg** (it stops above 1 mm / 1°). First time with a new job: type `no` (nothing moves). | `python send_to_robot_abb.py`. 출력 확인: `Target: real`, 작업 이름, 확인 줄 **0.00 mm, 0.00 deg**(1 mm / 1° 넘으면 멈춤). 새 작업은 처음에 `no` 입력(움직이지 않음). |
 | 9 | Test run: `settings.json` `"lift": 150` (whole job 150 mm in the air) and `"count": N` (only the first N stamps); type `go`. Then `lift` 50, then `lift` 0. **Set both back to 0** for the real job. | 테스트: `settings.json`의 `"lift": 150`(전체 작업을 150 mm 위에서), `"count": N`(처음 N개만); `go`. 그다음 `lift` 50, `lift` 0. 실제 작업 전 **둘 다 0으로**. |
 | 10 | **Head change:** after the last stamp of a head the robot lifts to 150 mm above the wall top, makes a joint move to the change pose **[135, 10, 10, 0, −20, 0]** (beside the left wall, flange horizontal, about 5-8 s), and asks: "Tool change: mount the rhombus stamp, step away, then type go". Change the head, step out of the cell, type `go`. Anything else stops the run (nothing for the next head is sent). | **헤드 교체:** 한 헤드의 마지막 스탬프 후 로봇이 벽 윗면 위 150 mm로 올라가고, 교체 자세 **[135, 10, 10, 0, −20, 0]**(왼쪽 벽 옆, 플랜지 수평, 약 5-8초)로 관절 이동한 뒤 묻습니다: "Tool change: mount the rhombus stamp, step away, then type go". 헤드를 바꾸고 셀 밖으로 나온 뒤 `go`. 다른 입력은 실행을 멈춤. |
-| 11 | **End of the job:** after the last stamp the robot lifts to 150 mm above the wall top and makes the same joint move to the change pose (also after a test run with `lift` / `count`); the ring turns green once it is there. Take the last head off there. After a stop (`no`, Ctrl+C, error) it does **not** park: it stays where it stopped. The log is `data/logs/run_<date>_<time>_real.csv` (not in Git). Note sand level, photos, imprint depths, stops (8B) and pass the log on for the day log. | **작업 끝:** 마지막 스탬프 후 로봇이 벽 윗면 위 150 mm로 올라가 같은 관절 이동으로 교체 자세에 갑니다(`lift` / `count` 테스트 후에도); 도착하면 링이 초록으로 바뀝니다. 마지막 헤드는 거기서 떼세요. 정지(`no`, Ctrl+C, 오류) 후에는 이동하지 **않고** 멈춘 자리에 있습니다. 로그는 `data/logs/run_<날짜>_<시간>_real.csv`(Git 제외). 모래 높이, 사진, 자국 깊이, 정지 기록(8B) 후 로그 전달. |
+| 11 | **End of the job:** after the last stamp the robot lifts to 150 mm above the wall top and makes the same joint move to the change pose (also after a test run with `lift` / `count`); the ring turns green once it is there. Take the last head off there. After a stop (`no`, Ctrl+C, error) it does **not** park: it stays where it stopped. The log is `data/log/runs/run_<date>_<time>_real.csv` (in Git: commit it). Note sand level, photos, imprint depths, stops (8B) and pass the log on for the day log. | **작업 끝:** 마지막 스탬프 후 로봇이 벽 윗면 위 150 mm로 올라가 같은 관절 이동으로 교체 자세에 갑니다(`lift` / `count` 테스트 후에도); 도착하면 링이 초록으로 바뀝니다. 마지막 헤드는 거기서 떼세요. 정지(`no`, Ctrl+C, 오류) 후에는 이동하지 **않고** 멈춘 자리에 있습니다. 로그는 `data/log/runs/run_<날짜>_<시간>_real.csv`(Git에 포함: 커밋하기). 모래 높이, 사진, 자국 깊이, 정지 기록(8B) 후 로그 전달. |
 | 12 | Stop: no move running → Stop on the pendant, Manual, motors off → `docker compose -f docker/docker-compose.yml down`. If the light ring was used: **ASI Setting** → Light → **Enabled on** again (the robot's status colours come back). | 종료: 움직임 없음 확인 → 펜던트 Stop, Manual, 모터 off → `docker compose ... down`. 라이트 링을 썼다면: **ASI Setting** → Light → **Enabled on**으로 되돌리기(로봇 상태 색이 돌아옴). |
 
 **RobotStudio instead of the real robot / 실제 로봇 대신 RobotStudio:** `robot_ip` → `host.docker.internal` and `up -d`; in the virtual controller `b_RRC_AutoIPAddress` TRUE and `ISH_b_FunctionalityIsUsed := FALSE` (**virtual only**; on the real PoWa the speed control routine stays on). The sender prints `Target: robotstudio` and names the log `_robotstudio`.
@@ -307,10 +307,10 @@ Check order / 확인 순서: Event Log IP → `ping` → `docker ps` → `docker
 | `t_Stamp` (all heads) | [−0.0005, −0.0002, 135], q [1, 0, 0, 0] (not turned) | **RobotStudio** (from the head models); runs fine on the real robot; pendant +X check per head good, 14 Dec (user) |
 | Load | 1 kg at [0, 0, 48.7] in `settings.json` and in `MAS_Sand_Scoop_real_new.modx`; kept on purpose (11 Dec): heads printed at 25 % infill, PS tool changer included in the models | **not weighed** / **무게 미측정**; weigh only if the heads change |
 | `tool_changer` | 0 (heads bolt straight onto the flange) | – |
-| Sand level | −30 in the current job (JW, 16 Dec); −25 in the 14 Dec and 11 Dec jobs, −32 on 9 Dec, −35 on the GoFa box (7 Dec) | GH slider; **measurement not recorded** |
+| Sand level | −30 in the current job (JW; ran 14 Dec 13:52-15:30); −25 in the 14 Dec 09:24 job and in the 11 and 13 Dec runs, −32 on 9 Dec, −35 on the GoFa box (7 Dec) | GH slider; **measurement not recorded** |
 | Run options | travel 150 mm/s, Z20; press 20 mm/s; accel **30 %** (RobotStudio rehearsal used 50 %); max 250 mm/s; turn ≤ 45°/s; `lift` 0, `count` 0; `swap_z` 150; `swap_joints` [135, 10, 10, 0, −20, 0] | `settings.json` |
 | Head turns in GH | hexagon 0°, rhombus −90°, triangle −60° (`6leg` / `4leg` / `3leg_stamp`) | **In memory**, GH TOOL + TRAVEL CHECK panel, 14 Dec |
-| Time, 14 Dec job | 28.7 min planned, 29.9 min of moves, 31:21 log span (start prompt and two head changes about 1.5 min); per stamp: hexagon 11.9 s, rhombus 12.7 s, triangle 14.3 s | **Real robot**, `MY/log/data/runs_summary.csv` |
+| Time, 14 Dec job | 28.7 min planned, 29.9 min of moves, 31:21 log span (start prompt and two head changes about 1.5 min); per stamp: hexagon 11.9 s, rhombus 12.7 s, triangle 14.3 s | **Real robot**, `data/log/data/runs_summary.csv` |
 
 ---
 
@@ -324,12 +324,13 @@ Check order / 확인 순서: Event Log IP → `ping` → `docker ps` → `docker
 | # | Item / 항목 | Who / 누구 | How / 방법 |
 |---|---|---|---|
 | A4 | **Save the real controller's `MAS_Sand_Scoop` module** (RobotStudio → One Click Connect → check it is the **real** controller, not the virtual one → RAPID → `T_ROB1` → `MAS_Sand_Scoop` → Save Module As) under a new name, e.g. `robotstudio/backup/MAS_Sand_Scoop_powa_real.modx`, so we know everything that is really stored (loads, other tool data). `MAS_Sand_Scoop_real_new.modx` is the module from the **virtual** PoWa (9 / 11 Dec), not a save from the real controller. Already known: the sender's check before `go` found the real robot's `t_Stamp` and box frame equal to `settings.json` (within 1 mm / 1°) on every run. / 실제 컨트롤러 모듈을 새 이름으로 저장; `_real_new`는 가상 PoWa 모듈. | user | guide A10 (no write access needed) |
+| A9 | **Measure the sand level before the next real run** (section 6, step 1: 3-5 points, box z, wall top = 0). The current job (`data/out_stamping_gradient.json`, `8812c05`) assumes Z −30. If the reading differs: level the sand to −30, or set the sand slider in 01 BOX to the reading, export again and rerun the fake robot. Write the reading in `data/log/project_log.md`. / 다음 실제 실행 전 모래 높이 측정(6장 1단계). 현재 작업은 Z −30 가정; 다르면 모래를 −30으로 고르거나 01 BOX 슬라이더를 측정값으로 바꾸고 다시 내보내기 + 가짜 로봇. 측정값은 `data/log/project_log.md`에. | user | section 6, step 1 |
 
 ### 8B. To record (presentation data) / 기록할 것(발표 자료)
 
 | # | Item / 항목 | Where to put it / 위치 |
 |---|---|---|
-| B1 | Measurements only the team can make, per real run: sand level and how it was levelled (9, 11, 14 Dec), accel and pendant speed override (11, 14 Dec; see C1), imprint depths at a few marked stamps vs the design and photos (9, 11, 14 Dec; also the concrete cast, if made), head-change times (9, 11 Dec), why the 14 Dec 09:29 air test ended at stamp 3, how the 11 Dec box frame was made, and the corner-check readings of 14 Dec / 팀만 할 수 있는 측정: 모래 높이, 가속과 속도 오버라이드, 자국 깊이와 사진, 헤드 교체 시간, 14일 공중 테스트 중단 이유, 11일 박스 좌표계, 14일 코너 체크 값 | `MY/log/project_log.md`, the "To fill in" table of each day |
+| B1 | Measurements only the team can make, per real run: sand level and how it was levelled (9, 11, 14 Dec), accel and pendant speed override (11, 14 Dec; see C1), imprint depths at a few marked stamps vs the design and photos (9, 11, 14 Dec; also the concrete cast, if made), head-change times (9, 11 Dec), why the 14 Dec 09:29 air test ended at stamp 3, how the 11 Dec box frame was made, and the corner-check readings of 14 Dec / 팀만 할 수 있는 측정: 모래 높이, 가속과 속도 오버라이드, 자국 깊이와 사진, 헤드 교체 시간, 14일 공중 테스트 중단 이유, 11일 박스 좌표계, 14일 코너 체크 값 | `data/log/project_log.md`, the "To fill in" table of each day |
 
 ### 8C. Code and files (propose → the person edits) / 코드와 파일(제안 → 사람이 수정)
 
@@ -345,7 +346,7 @@ Check order / 확인 순서: Event Log IP → `ping` → `docker ps` → `docker
 | D1 | Carving on the PoWa: **paused until the owner's call.** `t_Carve` / `t_Carve45` exist only as GoFa / RobotStudio numbers; the old 4-hole tools hold on 2 bolts only (instructor), and `t_Carve45`'s turn needs a pendant check (`MY/models/gh/sand_design.gh`, three carve components disabled). / 카빙: 담당자 결정 때까지 보류. |
 | D3 | Ideas from 8-9 Dec, not built: (a) **point Z as stamp depth**: design points whose height sets each stamp's depth (the final file sets depth from the curve distance instead); (b) **sand level group**: a separate red input group for the measured sand level (now the slider in 01 BOX); (c) **other stamp motions** with the new heads (`Rock`, `PressShift`, `Twist`, `PlateRock` are in the library, but GH 04 builds only `Press` and 07 refuses anything else, section 5). / 만들지 않은 아이디어: 점 Z 깊이, 모래 높이 그룹, 다른 스탬프 동작. |
 | D4 | Merge the parallel GH files: **tabled until the owner says so.** `sand_design_final.gh` replaces the stamping and tilt files; the carving backup `MY/models/gh/sand_design.gh` stays separate. / 담당자 지시 때까지 보류. |
-| D5 | Laser scanning (Baumer OADM 13U6475/S35A on the flange connector C1, pin 6 analog input) for the sand level and imprint depths: **tabled until the owner says so** (shelved 11 Dec). Plan: `MY/conversations/conversation_03.md`. / 레이저 스캔: 담당자 지시 때까지 보류. |
+| D5 | Laser scanning (Baumer OADM 13U6475/S35A on the flange connector C1, pin 6 analog input) for the sand level and imprint depths: **tabled until the owner says so** (shelved 11 Dec). Plan: `data/conversations/conversation_03.md`. / 레이저 스캔: 담당자 지시 때까지 보류. |
 
 ### 8E. Closed / 종료된 항목
 
@@ -357,10 +358,10 @@ Check order / 확인 순서: Event Log IP → `ping` → `docker ps` → `docker
 | A5 | Pendant +X check per head: good / 헤드별 +X 확인: 양호 | 14 Dec, user |
 | A6 | Head weights: `t_Stamp` keeps 1 kg at [0, 0, 48.7]; weigh only if the heads change (robot first, then `settings.json`) / 1 kg 유지 | decided 11 Dec |
 | A7 | Real controller: `b_RRC_AutoIPAddress` FALSE, `ISH_b_FunctionalityIsUsed` TRUE confirmed. Still never restore the RobotStudio backup onto the real robot. / 실제 설정 확인; RobotStudio 백업 복원 금지는 계속 | 14 Dec, user |
-| A8 | End park at the tool-change pose watched on the real PoWa: good (run from another computer; its run logs are still there: `data/logs/` is not in Git, so copy them over by hand) / 끝 위치 이동 실제 확인: 양호(다른 컴퓨터에서 실행, 로그는 아직 Git에 없음) | 14 Dec, user |
+| A8 | End park at the tool-change pose watched on the real PoWa: good (run from another computer; its run logs are in Git since 16 Dec: `data/log/runs/` tracked from `13686b7`, logs pushed in `3577f6e`) / 끝 위치 이동 실제 확인: 양호(다른 컴퓨터에서 실행, 로그는 16일부터 Git에 있음) | 14 Dec, user |
 | B2 | Tilt direction in the 14 Dec imprint matches the design (MOTION panel: Left +, Right − = up-right) / 기울기 방향이 디자인과 일치 | 14 Dec, user |
 | B3 | RobotStudio rehearsal items of 9 Dec: not needed; the tool-change pose and the jobs were checked on the real robot and passed / 실제 로봇에서 확인되어 불필요 | 14 Dec, user |
-| C1 | Speed ratio 1.27 (11 Dec) vs 1.04 (14 Dec): the difference is only in the press moves; accel 30 % on both days, pendant speed override mostly 100 % (user), so the likely cause is the collaborative speed control slowing the robot while someone was in the scanner zone. No code change. / 속도 비율 차이는 누르기 이동뿐; 코드 변경 없음 | 14 Dec |
+| C1 | Speed ratio 1.27 (11 Dec) vs 1.04 (14 Dec): the difference is only in the press moves; accel 30 % on both days, pendant speed override mostly 100 % (user), so the likely cause is the collaborative speed control slowing the robot while someone was in the scanner zone. No code change. The run logs (16 Dec) show the same job at different speeds on the same day (11 Dec 12:34 1.05× → 14:50 / 16:25 1.24 / 1.27×; 13 Dec 14:25 1.26× → from 15:40 1.04×); the only settings change in between (`t_Stamp` load 0.8 → 1 kg) is never sent by the sender, so the cause is outside the code. / 속도 비율 차이는 누르기 이동뿐; 코드 변경 없음; 로그: 같은 날 같은 작업도 속도가 다름 → 원인은 코드 밖 | 14 Dec |
 | C3 | Sender comments cleaned / 송신기 주석 정리 | 10 Dec |
 | C4 | Outdated `t_Stamp` `_note` deleted / 오래된 노트 삭제 | 10 Dec |
 | C5 | `CLAUDE.md` / `AGENTS.md` name `sand_design_final.gh` / AI 규칙 파일 갱신 | 14 Dec |
@@ -378,13 +379,13 @@ Check order / 확인 순서: Event Log IP → `ping` → `docker ps` → `docker
 
 **EN.** Claude Code reads `CLAUDE.md`, Codex reads `AGENTS.md`; both hold the same strict rules. In short:
 - **The robot is the master:** numbers go onto the robot first, then into `settings.json`. Never invent them.
-- **The AI proposes, the person edits.** The AI shows tested code and exactly where it goes; the teammate makes the change. The AI writes a new file only when asked (the day log in `MY/log/` is one: Claude keeps it at the user's request).
+- **The AI proposes, the person edits.** The AI shows tested code and exactly where it goes; the teammate makes the change. The AI writes a new file only when asked (the day log in `data/log/` is one: Claude keeps it at the user's request).
 - **Never** send anything to the real robot from an AI session, never change `JW/`.
 - **Test on the fake robot before every real run**, and say what was tested and where (real robot / RobotStudio / fake robot / in memory).
 
 **KO.** Claude Code는 `CLAUDE.md`를, Codex는 `AGENTS.md`를 읽습니다. 두 파일에 같은 엄격한 규칙이 있습니다. 요약:
 - **로봇이 기준:** 숫자는 로봇에 먼저, 그다음 `settings.json`에. 만들어 내지 않기.
-- **AI는 제안하고, 사람이 수정합니다.** AI는 테스트한 코드와 정확한 위치를 보여 주고, 팀원이 직접 수정합니다. AI는 요청받았을 때만 새 파일을 만듭니다(`MY/log/`의 일별 기록이 그 예: 사용자 요청으로 Claude가 관리).
+- **AI는 제안하고, 사람이 수정합니다.** AI는 테스트한 코드와 정확한 위치를 보여 주고, 팀원이 직접 수정합니다. AI는 요청받았을 때만 새 파일을 만듭니다(`data/log/`의 일별 기록이 그 예: 사용자 요청으로 Claude가 관리).
 - AI 세션에서 실제 로봇에 **절대** 아무것도 보내지 않고, `JW/`를 바꾸지 않습니다.
 - **실제 실행 전 가짜 로봇으로 테스트**하고, 무엇을 어디서 테스트했는지 밝힙니다(실제 로봇 / RobotStudio / 가짜 로봇 / 메모리).
 
@@ -418,8 +419,8 @@ How to propose a change: `.claude/rules/code-style.md`. / 변경 제안 방법: 
 
 ## 10. History by day / 날짜별 기록
 
-Detail: `MY/log/project_log.md` (day log, tests, runs, metrics), the session records `MY/conversations/conversation_01.md`-`conversation_04.md`, the guide `MY/conversations/abb_robot_guide_and_progress.md` (Part C: decisions, pitfalls, log to 8 Dec), and `MY/log/data/runs_summary.csv` (every robot run).
-자세한 내용: `MY/log/project_log.md`(일별 기록, 테스트, 실행, 지표), 세션 기록 `conversation_01.md`-`conversation_04.md`, 가이드(Part C: 결정, 주의점, 12월 8일까지의 기록), `MY/log/data/runs_summary.csv`(모든 로봇 실행).
+Detail: `data/log/project_log.md` (day log, tests, runs, metrics), the session records `data/conversations/conversation_01.md`-`conversation_04.md`, the guide `data/conversations/abb_robot_guide_and_progress.md` (Part C: decisions, pitfalls, log to 8 Dec), and `data/log/data/runs_summary.csv` (every robot run).
+자세한 내용: `data/log/project_log.md`(일별 기록, 테스트, 실행, 지표), 세션 기록 `conversation_01.md`-`conversation_04.md`, 가이드(Part C: 결정, 주의점, 12월 8일까지의 기록), `data/log/data/runs_summary.csv`(모든 로봇 실행).
 
 | Day / 날짜 | EN | KO | Ran on / 실행 |
 |---|---|---|---|
@@ -432,8 +433,8 @@ Detail: `MY/log/project_log.md` (day log, tests, runs, metrics), the session rec
 | 7 Dec | **First carving in the sand**: 7 runs, 1.12-1.50× planned; sand Z −35; stored-tool check; tool-change stop; 45° slicers (`t_Carve45`) | **첫 모래 카빙**: 7회, 계획의 1.12-1.50배; 모래 Z −35; 툴 교체 정지; 45° 슬라이서 | real GoFa, RobotStudio |
 | 8 Dec | `t_Carve45` stored; Curve order; job 3 `data/out_operations_3.json` (carving + 200 Rock stamps, RobotStudio 2.47× planned); **move to the PoWa CRB 1920**; focus on point stamping; day log started | `t_Carve45` 저장; Curve order; 작업 3; **PoWa로 이동**; 점 스탬핑 방향; 일별 기록 시작 | real GoFa, RobotStudio |
 | 9 Dec | JW's fabric workflow adopted (`sand_design_stamping.gh`); PS heads; head turns fitted to the pattern; one sender with a tool-change pose; RobotStudio rehearsal 1.09×; **first real stamping** `data/out_stamps_3.json`: 64 stamps, three heads, 1.37× planned | JW 워크플로 채택; 헤드 회전; 송신기 하나; RobotStudio 1.09배; **첫 실제 스탬핑**: 64개, 1.37배 | real PoWa, RobotStudio |
-| 10-11 Dec | New box frame; JW's tilt file (hover height, tilt, vertical fallback); heads `3/4/6leg_stamp` with the PS tool changer; **two full 104-stamp jobs** (1.24× / 1.27×); light ring; sender split into `src/abb_*.py`; laser scanner planned and shelved; housekeeping into `MY/models`, `MY/backups` | 새 박스 좌표계; 틸트 파일; 새 헤드; **104개 작업 2회**; 라이트 링; 송신기 분리; 스캐너 보류; 정리 | real PoWa, fake robot |
+| 10-11 Dec | New box frame; JW's tilt file (hover height, tilt, vertical fallback); heads `3/4/6leg_stamp` with the PS tool changer; **three full 104-stamp jobs** (1.05× / 1.24× / 1.27×); light ring; sender split into `src/abb_*.py`; laser scanner planned and shelved; housekeeping into `MY/models`, `data/backups` | 새 박스 좌표계; 틸트 파일; 새 헤드; **104개 작업 3회**; 라이트 링; 송신기 분리; 스캐너 보류; 정리 | real PoWa, fake robot |
 | 12 Dec | Decisions: tilt file main, shovel TCPs and air test retired, carving kept for later (no commits) | 결정: 틸트 파일 주 파일, 삽 TCP와 에어 테스트 폐기, 카빙은 나중에 | – |
-| 13 Dec | Back-end clean-up (P1-P5): `log_metrics.py` runs again, `settings.json` trimmed, `t_Stamp` load 1 kg at [0, 0, 48.7]; Handover for the tilt file | 백엔드 정리; `t_Stamp` 하중 1 kg | fake robot |
-| 14 Dec | JW's **`sand_design_final.gh`** becomes the master; **129-stamp job in the sand** (1.04× planned); end park at the tool-change pose; this merged handover; afternoon: corner check, +X check per head, RRC settings, end park watched (all good) | **`sand_design_final.gh`** 주 파일; **129개 작업**(1.04배); 끝 위치 이동; 문서 통합; 오후: 코너 체크, +X 확인, RRC 설정, 끝 위치 이동 확인(모두 양호) | real PoWa, fake robot |
-| 16 Dec | Broken merged job replaced by JW's export (`8812c05`: sand Z −30, depth 12.5-25 mm, same 129 stamps); updated GH read: equals the job | 깨진 작업을 JW의 내보내기로 교체(모래 Z −30, 깊이 12.5-25 mm); 갱신된 GH 확인: 작업과 일치 | fake robot |
+| 13 Dec | Back-end clean-up (P1-P5): `log_metrics.py` runs again, `settings.json` trimmed, `t_Stamp` load 1 kg at [0, 0, 48.7]; Handover for the tilt file; **real PoWa (other computer): seven runs of a 104-stamp job** (air test 13:49, part run 14:05, five full runs 14:25-17:55, 1.26× then 1.04×), photo runs and fabric tests | 백엔드 정리; `t_Stamp` 하중 1 kg; **실제 PoWa: 104개 작업 7회**(사진, 패브릭 테스트) | real PoWa, fake robot |
+| 14 Dec | JW's **`sand_design_final.gh`** becomes the master; **six full 129-stamp runs in the sand** (1.04-1.05× planned; 13:52, 14:29, 15:30 = the current job); end park at the tool-change pose; this merged handover; afternoon: corner check, +X check per head, RRC settings, end park watched (all good) | **`sand_design_final.gh`** 주 파일; **129개 작업 6회**(1.04-1.05배; 13:52, 14:29, 15:30 = 현재 작업); 끝 위치 이동; 문서 통합; 오후: 코너 체크, +X 확인, RRC 설정, 끝 위치 이동 확인(모두 양호) | real PoWa, fake robot |
+| 16 Dec | Broken merged job replaced by JW's export (`8812c05`: sand Z −30, depth 12.5-25 mm, same 129 stamps); updated GH read: equals the job; the other computer's 54 run logs in Git: JW's job had already run three times on 14 Dec | 깨진 작업을 JW의 내보내기로 교체(모래 Z −30, 깊이 12.5-25 mm); 갱신된 GH 확인: 작업과 일치; 다른 컴퓨터의 로그 54개 Git에: JW 작업은 14일 이미 3회 실행 | fake robot |

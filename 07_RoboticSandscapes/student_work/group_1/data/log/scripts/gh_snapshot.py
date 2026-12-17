@@ -4,7 +4,7 @@ import Grasshopper
 # Snapshot of the open GH file for the day log: every design input (sliders, panels, value lists, graphs,
 # toggles, referenced geometry), the viewer panels (results), and per script component: lines, functions, classes, solve time.
 # Run inside Rhino (Script Editor, or the LAMCP bridge) while the GH file is open and solved. It only reads the canvas.
-# Writes MY/log/data/<date>_gh_parameters.json and MY/log/data/<date>_gh_components.csv
+# Writes data/log/data/<date>_gh_parameters.json and data/log/data/<date>_gh_components.csv
 
 HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else LOG_SCRIPTS   # LOG_SCRIPTS: set by the caller
 DATA = os.path.join(os.path.dirname(HERE), "data")

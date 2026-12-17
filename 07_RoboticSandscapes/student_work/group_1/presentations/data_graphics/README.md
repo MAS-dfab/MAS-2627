@@ -6,7 +6,7 @@ A local web page that reads the project's own logs and history and draws the fig
 ## 1. Open it / 열기
 
 - **With a local server (easiest):** in `group_1`, run `python -m http.server 18765 --bind 127.0.0.1`, then open `http://127.0.0.1:18765/presentations/data_graphics/index.html?autoload`. Never use port 8765 (Rhino's bridge).
-- **Without a server:** open `index.html` in Edge or Chrome and pick two folders: **Log** = `MY/log`, **History** = `presentations/data_graphics`.
+- **Without a server:** open `index.html` in Edge or Chrome and pick two folders: **Log** = `data/log`, **History** = `presentations/data_graphics`.
 - After a change to the files, reload with **Ctrl+Shift+R** (a plain reload can keep old scripts).
 
 ## 2. The final figures / 최종 그림
@@ -54,7 +54,7 @@ Run from `group_1` after new commits, runs or file changes, then reload:
 |---|---|---|
 | `python presentations/data_graphics/extract_history.py` | any Python 3 | `jobs/`, `git_commits.csv`, `git_activity.csv` |
 | `python presentations/data_graphics/extract_records.py` | `mas26_t1` (replays jobs on the **fake** robot) | `tests.csv`, `requests.csv`, `items.csv`, `replay.csv`, `code_tree.csv`, `deps.csv`, `folder_state.csv` |
-| `MY/log/scripts/log_metrics.py`, `gh_snapshot.py` | as in `MY/log/project_log.md` | `MY/log/data/` |
+| `data/log/scripts/log_metrics.py`, `gh_snapshot.py` | as in `data/log/project_log.md` | `data/log/data/` |
 
 `events.json` (milestones and phases) is edited by hand. Both extract scripts only read the project; they never commit or change other files.
 

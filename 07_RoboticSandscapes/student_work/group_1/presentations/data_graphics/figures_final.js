@@ -315,7 +315,7 @@ function infoX1(D, o) {
             ["fillet", `${o.fillet} %: round caps grow out of the box ends into the gap (straight sides stay flush with the flows), at most half the gap less 1`],
             ["flows", `strength ${o.flowOpacity}; white strand lines ${o.strand} wide; colour = ${["folder", "class", "cleaning state"][num(o.colourBy)]}`],
             ["class rules", "first match of: cache, pipeline code, design GH, job data, run logs, settings / setup, log & metrics, presentation, tool models, robot backup / station, teammate reference, copied library, backup / archive, docs, other scripts, other"],
-            ["state rules", "in use (named by the current setup's code or documented) → backup / duplicate (*bak, .rhl, backups) → generated (caches, MY/log/data, graphics outputs) → reference (teammates, copied library, records, presentations, fallback GH) → untracked (new) → archive candidate (the rest)"]]},
+            ["state rules", "in use (named by the current setup's code or documented) → backup / duplicate (*bak, .rhl, backups) → generated (caches, data/log/data, graphics outputs) → reference (teammates, copied library, records, presentations, fallback GH) → untracked (new) → archive candidate (the rest)"]]},
         {title: "Bands", columns: ["Folder", "Class", "State", "Files", "MB"], rows: groups.map(g => [...g.stages, g.files, (g.bytes / 1e6).toFixed(2)])},
         {title: "Every file", textOnly: true, columns: ["Path", "Folder", "Class", "State", "Rule", "Git", "KB"],
          rows: D.folderState.map(f => [f.path, f.folder, f.cls, f.state, f.rule, f.git, (num(f.bytes) / 1024).toFixed(1)])},
@@ -326,7 +326,7 @@ function infoX1(D, o) {
 function depNodes(D) {
     const kind = n => (/\.gh$/.test(n) ? "GH" : /\.py$/.test(n) ? "code" : /package|Rhino|git/.test(n) ? "external" : /\.md$|conversations/.test(n) ? "docs" : "data");
     const names = [...new Set(D.deps.flatMap(d => [d.source, d.target]))];
-    return names.map(n => ({name: n, kind: kind(n), short: n.replace("presentations/data_graphics", "data_graphics").replace("MY/log/scripts/", "")}))
+    return names.map(n => ({name: n, kind: kind(n), short: n.replace("presentations/data_graphics", "data_graphics").replace("data/log/scripts/", "")}))
         .sort((a, b) => NODE_KINDS.indexOf(a.kind) - NODE_KINDS.indexOf(b.kind) || a.name.localeCompare(b.name));
 }
 

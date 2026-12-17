@@ -26,8 +26,8 @@ const KINDS = [
     {kind: "fabric_runs", re: /^fabric_runs\.csv$/, label: "Runs with fabric, fixing, sand level (to fill in)", where: "fabrics"},
     {kind: "fabrics", re: /^fabrics\.csv$/, label: "Fabric types and their settings", where: "fabrics"},
 ];
-const WHERE = {log: "MY/log/data", fabrics: "MY/log/fabrics", history: "presentations/data_graphics"};
-const SERVER_DIRS = ["../../MY/log/data/", "../../MY/log/fabrics/", "./jobs/"];   // folders read by "Load from this server", relative to this page
+const WHERE = {log: "data/log/data", fabrics: "data/log/fabrics", history: "presentations/data_graphics"};
+const SERVER_DIRS = ["../../data/log/data/", "../../data/log/fabrics/", "./jobs/"];   // folders read by "Load from this server", relative to this page
 const SERVER_FILES = ["git_commits.csv", "git_activity.csv", "events.json", "tests.csv", "requests.csv", "items.csv", "replay.csv", "code_tree.csv", "deps.csv", "folder_state.csv"];   // next to this page (its folder shows index.html, not a list)
 
 // 2. The figures and the data each one needs: the final ones in board order, then the tabled ones (kept, closed, not for the final)

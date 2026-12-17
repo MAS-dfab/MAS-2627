@@ -2,7 +2,7 @@
 
 This file is self-contained. A person uses it with Rhino and an image AI (ChatGPT, Gemini or Stable Diffusion). The AI needs only the blocks marked **PASTE TO AI** and the attached base image.
 
-Facts come from `MY/conversations/progress_debrief.md` (9 Dec 2026) and the job that ran on the real robot, `data/out_stamps_3.json`. Paths start from `07_RoboticSandscapes/student_work/group_1/`.
+Facts come from `data/conversations/progress_debrief.md` (9 Dec 2026) and the job that ran on the real robot, `data/out_stamps_3.json`. Paths start from `07_RoboticSandscapes/student_work/group_1/`.
 
 ---
 

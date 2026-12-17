@@ -8,9 +8,9 @@ import ast, csv, glob, json, os, re, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GROUP = os.path.dirname(os.path.dirname(HERE))   # group_1
-LOG = os.path.join(GROUP, "MY", "log", "project_log.md")
-SESSIONS = os.path.join(GROUP, "MY", "conversations", "conversation_0*.md")
-HANDOVER = os.path.join(GROUP, "MY", "conversations", "Handover.md")
+LOG = os.path.join(GROUP, "data", "log", "project_log.md")
+SESSIONS = os.path.join(GROUP, "data", "conversations", "conversation_0*.md")
+HANDOVER = os.path.join(GROUP, "data", "conversations", "Handover.md")
 MONTHS = {"Nov": 11, "Dec": 12, "November": 11, "December": 12}
 PLACES = [("real", r"real robot|real powa|real gofa"), ("robotstudio", r"robotstudio"), ("fake", r"fake robot"),
           ("memory", r"in memory"), ("not tested", r"not tested|^–$")]   # most physical first
@@ -19,37 +19,37 @@ CODE = {"src/sand_operation_abb.py": "motion library", "send_to_robot_abb.py": "
         "src/abb_moves.py": "sender", "src/abb_lights.py": "sender", "tests/run_fake.py": "fake robot", "tests/fake_rrc.py": "fake robot"}   # the pipeline Python, as in log_metrics.py
 
 # Scripts of the current setup (pipeline, logging, these graphics), and what their names and path strings point to
-SCRIPTS = [*CODE, "MY/log/scripts/log_metrics.py", "MY/log/scripts/gh_snapshot.py",
+SCRIPTS = [*CODE, "data/log/scripts/log_metrics.py", "data/log/scripts/gh_snapshot.py",
            "presentations/data_graphics/extract_history.py", "presentations/data_graphics/extract_records.py"]
 MODULES = {"sand_operation_abb": "src/sand_operation_abb.py", "abb_checks": "src/abb_checks.py", "abb_lights": "src/abb_lights.py",
            "abb_moves": "src/abb_moves.py", "fake_rrc": "tests/fake_rrc.py", "compas_rrc": "compas_rrc (package)", "compas": "compas (package)",
            "Grasshopper": "Grasshopper (Rhino)"}
 TOKENS = [(r"^settings\.json$", "data/settings.json"), (r"^out_stamping_gradient\.json$", "data/out_stamping_gradient.json"),
-          (r"^docker-compose\.yml$", "docker/docker-compose.yml"), (r"^(logs|run_\*\.csv)$", "data/logs"),
-          (r"^send_to_robot_abb\.py$", "send_to_robot_abb.py"), (r"^run_fake\.py$", "tests/run_fake.py"), (r"^project_log\.md$", "MY/log/project_log.md"),
-          (r"^Handover\.md$", "MY/conversations/Handover.md"), (r"^conversation_0\*\.md$", "MY/conversations (session records)"), (r"^git$", "git (history)"),
+          (r"^docker-compose\.yml$", "docker/docker-compose.yml"), (r"^(logs|runs|run_\*\.csv)$", "data/log/runs"),
+          (r"^send_to_robot_abb\.py$", "send_to_robot_abb.py"), (r"^run_fake\.py$", "tests/run_fake.py"), (r"^project_log\.md$", "data/log/project_log.md"),
+          (r"^Handover\.md$", "data/conversations/Handover.md"), (r"^conversation_0\*\.md$", "data/conversations (session records)"), (r"^git$", "git (history)"),
           (r"^jobs$", "presentations/data_graphics/jobs")]
 CALLS = {"join", "open", "glob", "run", "copy", "json_load", "load", "spec_from_file_location"}   # only strings handed to these count as file or process use
-NAMES = {"MY/log/scripts": {"DATA": "MY/log/data"}, "presentations/data_graphics": {"JOBS": "presentations/data_graphics/jobs", "HERE": "presentations/data_graphics (tables)"}}
+NAMES = {"data/log/scripts": {"DATA": "data/log/data"}, "presentations/data_graphics": {"JOBS": "presentations/data_graphics/jobs", "HERE": "presentations/data_graphics (tables)"}}
 WRITES = r'"w"|"wb"|write\(|makedirs|LOGS\s*='                       # a line that writes (anything else that names a file reads it)
 DOCUMENTED = [("sand_design_final.gh", "src/sand_operation_abb.py", "loads", "Handover.md 2, 9.2: GH components load the library"),
               ("sand_design_final.gh", "data/settings.json", "reads", "Handover.md 3.1: box size only in settings.json; the GH reads it"),
               ("sand_design_final.gh", "data/out_stamping_gradient.json", "writes", "Handover.md 4.1: 07 Export writes the job"),
-              ("MY/log/scripts/gh_snapshot.py", "sand_design_final.gh", "reads", "project_log.md: run in Rhino on the open master GH")]   # links the code cannot show (.gh is not read)
+              ("data/log/scripts/gh_snapshot.py", "sand_design_final.gh", "reads", "project_log.md: run in Rhino on the open master GH")]   # links the code cannot show (.gh is not read)
 
 # Folder state: rule-based class (first match) and cleaning state of every file in group_1
 CLASSES = [("cache", r"__pycache__|\.pyc$"), ("pipeline code", r"^(send_to_robot_abb\.py|src/[^/]+\.py|tests/[^/]+\.py)$"),
-           ("design GH", r"\.(gh|ghx)$"), ("job data", r"^data/out_.*\.json$"), ("run logs", r"^data/logs/"),
-           ("settings / setup", r"^(data/settings\.json|docker/|\.vscode/|\.claude/settings|\.gitignore)"), ("log & metrics", r"^MY/log/"),
+           ("design GH", r"\.(gh|ghx)$"), ("job data", r"^data/out_.*\.json$"), ("run logs", r"^data/log/runs/"),
+           ("settings / setup", r"^(data/settings\.json|docker/|\.vscode/|\.claude/settings|\.gitignore)"), ("log & metrics", r"^data/log/"),
            ("presentation", r"^presentations/"), ("tool models", r"^tools/"), ("robot backup / station", r"^(robotstudio|robot)/"),
-           ("teammate reference", r"^(JW|PS)/"), ("copied library", r"^(compas_rrc_python|examples)/"), ("backup / archive", r"^MY/(backups|models)/"),
+           ("teammate reference", r"^(JW|PS)/"), ("copied library", r"^(compas_rrc_python|examples)/"), ("backup / archive", r"^(data/backups|MY/models)/"),
            ("docs", r"\.(md|txt|pdf)$"), ("other scripts", r"\.py$"), ("other", r".")]
 IN_USE = [r"^sand_design_final\.gh$", r"^tools/single/[346]leg_stamp\.(3dm|sat)$", r"^robotstudio/backup/MAS_Sand_Scoop_real_new\.modx$",
-          r"^(CLAUDE|AGENTS)\.md$", r"^\.claude/rules/", r"^MY/conversations/(Handover|abb_robot_guide_and_progress)\.md$", r"^MY/log/(project_log\.md|fabrics/)",
-          r"^presentations/data_graphics/[^/]+\.(html|js|css|py|json)$", r"^data/logs/"]   # used by the current setup but not named in code
-STATES = [("backup / duplicate", r"bak$|\.rhl$|/~\$|^~\$|^MY/backups/|^robotstudio/backup/(?!MAS_Sand_Scoop_real_new)|_JW\.cpython"),
-          ("generated (can be rebuilt)", r"__pycache__|\.pyc$|^MY/log/data/|^presentations/data_graphics/(jobs/|[^/]+\.csv$)"),
-          ("reference", r"^(JW|PS|examples|compas_rrc_python)/|^MY/(ref_scripts|conversations)/|^presentations/|^sand_design_stamping(_tilt)?\.gh$|^MY/models/gh/sand_design\.gh$")]   # in use and untracked are decided in code
+          r"^(CLAUDE|AGENTS)\.md$", r"^\.claude/rules/", r"^data/conversations/(Handover|abb_robot_guide_and_progress)\.md$", r"^data/log/(project_log\.md|fabrics/)",
+          r"^presentations/data_graphics/[^/]+\.(html|js|css|py|json)$", r"^data/log/runs/"]   # used by the current setup but not named in code
+STATES = [("backup / duplicate", r"bak$|\.rhl$|/~\$|^~\$|^data/backups/|^robotstudio/backup/(?!MAS_Sand_Scoop_real_new)|_JW\.cpython"),
+          ("generated (can be rebuilt)", r"__pycache__|\.pyc$|^data/log/data/|^presentations/data_graphics/(jobs/|[^/]+\.csv$)"),
+          ("reference", r"^(JW|PS|examples|compas_rrc_python)/|^MY/ref_scripts/|^data/conversations/|^presentations/|^sand_design_stamping(_tilt)?\.gh$|^MY/models/gh/sand_design\.gh$")]   # in use and untracked are decided in code
 
 # DEFINITIONS
 def git(*args):

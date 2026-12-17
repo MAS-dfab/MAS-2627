@@ -1,5 +1,6 @@
 id,group,status,closed_day,item
 A4,8A,open,,"Save the real controller's MAS_Sand_Scoop module (RobotStudio → One Click Connect → check it is the real controller, not the virtual one → RAPID → T_ROB1 → MAS_"
+A9,8A,open,,"Measure the sand level before the next real run (section 6, step 1: 3-5 points, box z, wall top = 0). The current job (data/out_stamping_gradient.json, 8812c05)"
 B1,8B,open,,"Measurements only the team can make, per real run: sand level and how it was levelled (9, 11, 14 Dec), accel and pendant speed override (11, 14 Dec; see C1), im"
 C2,8C,open,,"tests/run_fake.py: its summary pairs the recorded moves with the job's targets one by one, in order. The lift and joint moves of a head change (and now the end "
 C8,8C,open,,"GH canvas tidy-up in sand_design_final.gh, cosmetic only: the MODELS panel (05) shows a literal <br> (an HTML line break typed into the panel text); an ungroupe"
@@ -13,7 +14,7 @@ A3,8E,closed,2026-12-14,"Corner check on the real PoWa with t_Stamp in ob_MAS_Sa
 A5,8E,closed,2026-12-14,Pendant +X check per head: good
 A6,8E,closed,2026-12-11,"Head weights: t_Stamp keeps 1 kg at [0, 0, 48.7]; weigh only if the heads change (robot first, then settings.json) / 1 kg 유지"
 A7,8E,closed,2026-12-14,"Real controller: b_RRC_AutoIPAddress FALSE, ISH_b_FunctionalityIsUsed TRUE confirmed. Still never restore the RobotStudio backup onto the real robot."
-A8,8E,closed,2026-12-14,"End park at the tool-change pose watched on the real PoWa: good (run from another computer; its run logs are still there: data/logs/ is not in Git, so copy them"
+A8,8E,closed,2026-12-14,End park at the tool-change pose watched on the real PoWa: good (run from another computer; its run logs are in Git since 16 Dec: data/log/runs/ tracked from 13
 B2,8E,closed,2026-12-14,"Tilt direction in the 14 Dec imprint matches the design (MOTION panel: Left +, Right − = up-right)"
 B3,8E,closed,2026-12-14,RobotStudio rehearsal items of 9 Dec: not needed; the tool-change pose and the jobs were checked on the real robot and passed
 C1,8E,closed,2026-12-14,"Speed ratio 1.27 (11 Dec) vs 1.04 (14 Dec): the difference is only in the press moves; accel 30 % on both days, pendant speed override mostly 100 % (user), so t"

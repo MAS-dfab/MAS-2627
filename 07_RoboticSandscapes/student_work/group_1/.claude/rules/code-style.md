@@ -14,7 +14,7 @@ Claude Code(`.py` 파일과 함께, 그리고 `CLAUDE.md`의 안내로)와 Codex
 4. Show the test: the same inputs before and after (counts, targets, a fake robot run), and say what is not tested. / 테스트를 보여 주기: 변경 전후 같은 입력(개수, 타깃, 가짜 로봇), 테스트하지 않은 것도 밝히기.
 5. One change at a time; ask before the next. When something is a design choice, offer 2-4 options with a recommendation. / 한 번에 하나씩; 디자인 선택은 2-4개 옵션과 추천안.
 
-## 2. Style the code must follow / 코드 스타일 (see `MY/conversations/Handover.md` section 9.2)
+## 2. Style the code must follow / 코드 스타일 (see data/conversations/Handover.md section 9.2)
 - GH components: **plain script** (no `Script_Instance` class), inputs by name, outputs as variables, a function only if used twice. / 단순 스크립트, 클래스 없음.
 - **Numbered sections + one short comment per step** saying what it is for; no long docstrings or input-list headers. / 번호 섹션 + 단계마다 짧은 주석.
 - **Lean**: few lines; checks only where a wrong value could cause real harm (robot safety, bounds, angles). / 간결하게; 꼭 필요한 검사만.

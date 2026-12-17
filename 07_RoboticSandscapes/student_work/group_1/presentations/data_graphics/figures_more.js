@@ -82,7 +82,7 @@ function drawR1(D, o) {
     totals.forEach((t, i) => t && svg.append(T(x(i), y(t) - 8, t, {"text-anchor": "middle", fill: INK})));
     svg.append(TT(96, 62, "tests per day", {fill: INK}));
     legend(svg, keys.map(k => [o[`place_${k.replace(" ", "_")}`], PLACE_NAMES[k]]), 600, 62);
-    svg.append(TN(W - 60, H - 30, `${D.tests.length} tests from MY/log/project_log.md and the session records`, {"text-anchor": "end", "font-size": SIZE - 2}));
+    svg.append(TN(W - 60, H - 30, `${D.tests.length} tests from data/log/project_log.md and the session records`, {"text-anchor": "end", "font-size": SIZE - 2}));
     return svg;
 }
 
@@ -150,7 +150,7 @@ function drawR4(D, o) {
     svg.append(TT(96, 60, `items closed per day (${closed.length} closed)`, {fill: INK}));
     svg.append(TT(W - 480, 60, `still open (${open.length})`, {fill: o.open}));
     open.forEach((it, k) => svg.append(T(W - 480, 92 + k * 24, `${it.id}  ${it.item.slice(0, 52)}${it.item.length > 52 ? "…" : ""}`, {fill: INK, "font-size": SIZE - 1})));
-    svg.append(TN(W - 480, H - 30, "Source: MY/conversations/Handover.md, section 8", {"font-size": SIZE - 2}));
+    svg.append(TN(W - 480, H - 30, "Source: data/conversations/Handover.md, section 8", {"font-size": SIZE - 2}));
     return svg;
 }
 
@@ -204,7 +204,7 @@ function drawF1(D, o) {
     svg.append(T(100, H - 92, "sand Z", {"text-anchor": "end", "font-size": SIZE - 3}), T(100, H - 74, "stamps", {"text-anchor": "end", "font-size": SIZE - 3}));
     svg.append(TT(96, 62, "minutes per run", {fill: INK}));
     legend(svg, fabrics.map(f => [colour(f), f]), 600, 62);
-    svg.append(TN(W - 60, H - 30, "Source: MY/log/fabrics/fabric_runs.csv (fabric and fixing to be filled in)", {"text-anchor": "end", "font-size": SIZE - 2}));
+    svg.append(TN(W - 60, H - 30, "Source: data/log/fabrics/fabric_runs.csv (fabric and fixing to be filled in)", {"text-anchor": "end", "font-size": SIZE - 2}));
     return svg;
 }
 

@@ -4,9 +4,9 @@ Session 13, 16 December 2026 / 세션 13, 2026년 12월 16일
 Branch / 브랜치: `sand-group01` · last commit when written / 작성 시 마지막 커밋: `4cf364b` (16 Dec 12:44)
 Paths start from / 경로 기준: `07_RoboticSandscapes/student_work/group_1/`
 
-Related files / 관련 파일: `MY/conversations/Handover.md` (current state, open items 8A-8E / 현재 상태, 미결 항목), `MY/conversations/conversation_05.md` (previous session / 이전 세션), `MY/log/project_log.md` (day log / 일별 기록), `MY/log/fabrics/` (fabric tables to fill / 채울 패브릭 표), `CLAUDE.md` / `AGENTS.md` (AI rules / AI 규칙).
+Related files / 관련 파일: `data/conversations/Handover.md` (current state, open items 8A-8E / 현재 상태, 미결 항목), `data/conversations/conversation_05.md` (previous session / 이전 세션), `data/log/project_log.md` (day log / 일별 기록), `data/log/fabrics/` (fabric tables to fill / 채울 패브릭 표), `CLAUDE.md` / `AGENTS.md` (AI rules / AI 규칙).
 
-**Where a statement comes from / 출처:** **Real robot** (PoWa; `data/logs/`) · **Fake robot** (`tests/run_fake.py`) · **In memory** (computed without the robot / 로봇 없이 계산) · **Git** · **GH snapshot** (`MY/log/data/2026-12-16_final_gh_parameters.json`, read from the open `sand_design_final.gh` through the LAMCP bridge) · **User**.
+**Where a statement comes from / 출처:** **Real robot** (PoWa; `data/log/runs/`) · **Fake robot** (`tests/run_fake.py`) · **In memory** (computed without the robot / 로봇 없이 계산) · **Git** · **GH snapshot** (`data/log/data/2026-12-16_final_gh_parameters.json`, read from the open `sand_design_final.gh` through the LAMCP bridge) · **User**.
 
 ---
 
@@ -15,13 +15,13 @@ Related files / 관련 파일: `MY/conversations/Handover.md` (current state, op
 **EN**
 1. Read this file, sections 1 and 4 first. Then `Handover.md` sections 0, 7 and 8.
 2. `git status`, `git log --oneline -8`. Trust the files over this text.
-3. Check whether `MY/log/fabrics/fabric_runs.csv` and `fabrics.csv` have been filled (4.2). If yes: check them (every run has a `fabric` + `fixing` that exists in `fabrics.csv`, numbers read), then go on with 4.1 (records) and 4.3 (axonometric, Stage 1).
+3. Check whether `data/log/fabrics/fabric_runs.csv` and `fabrics.csv` have been filled (4.2). If yes: check them (every run has a `fabric` + `fixing` that exists in `fabrics.csv`, numbers read), then go on with 4.1 (records) and 4.3 (axonometric, Stage 1).
 4. Follow `CLAUDE.md`: propose, the user edits (also in `MY/axonometric.gh`, decision 5.7); test on the fake robot or in memory; say what was tested. Give old / new text **including the punctuation next to it**. Never open a `.gh` from a script: the user opens it, the bridge only reads open documents.
 
 **KO**
 1. 이 파일의 1장과 4장을 먼저 읽고, `Handover.md` 0, 7, 8장을 읽습니다.
 2. `git status`, `git log --oneline -8`. 이 글보다 실제 파일을 믿습니다.
-3. `MY/log/fabrics/fabric_runs.csv`와 `fabrics.csv`가 채워졌는지 확인(4.2). 채워졌으면 검사(모든 실행의 `fabric` + `fixing`이 `fabrics.csv`에 있고 숫자가 읽히는지) 후 4.1(기록)과 4.3(액소노메트릭 1단계) 진행.
+3. `data/log/fabrics/fabric_runs.csv`와 `fabrics.csv`가 채워졌는지 확인(4.2). 채워졌으면 검사(모든 실행의 `fabric` + `fixing`이 `fabrics.csv`에 있고 숫자가 읽히는지) 후 4.1(기록)과 4.3(액소노메트릭 1단계) 진행.
 4. `CLAUDE.md`를 따릅니다: 제안만 하고 사용자가 수정(`MY/axonometric.gh`도, 결정 5.7); 가짜 로봇이나 메모리에서 테스트; 무엇을 테스트했는지 밝히기. 바꿀 텍스트는 **옆의 문장부호까지 포함**. 스크립트로 `.gh`를 열지 않기: 사용자가 열고, 브리지는 열린 문서만 읽음.
 
 ---
@@ -37,11 +37,11 @@ Related files / 관련 파일: `MY/conversations/Handover.md` (current state, op
 |---|---|---|
 | Job / 작업 | `data/out_stamping_gradient.json` = `8812c05`: 129 Press, H 13 → R 16 → T 100, **sand Z −30**, depth 12.5-25 mm, tilt −30° to +30°, 20 mm/s, hover 80, travel Z 155.4, 7 vertical replacements | Git `e662722`; GH snapshot |
 | Job on the robot / 로봇 실행 | ran in full 14 Dec 13:52, 14:29, 15:30 (all targets = job, 0.0 mm), 1.04× planned | Real robot logs; In memory |
-| Planned time / 계획 시간 | 28.8 min, travel 46.1 m, in sand 13.9 m | `MY/log/data/2026-12-16_job_out_stamping_gradient.csv` |
-| GH snapshot / 스냅숏 | 176 objects, 197 wires, 11 scripts, 1,312 lines | `MY/log/data/2026-12-16_final_gh_*` |
-| Code / 코드 | 871 lines in 7 files (unchanged) | `MY/log/data/2026-12-16_code_metrics.csv` |
-| Run logs / 실행 로그 | 54 in `data/logs/` (tracked since `13686b7`); `runs_summary.csv` lists all 54 | Git `3577f6e`, `956de02` |
-| Settings / 설정 | equal to 14 Dec (`lift` 0, `count` 0, accel 30, `swap_joints` [135, 10, 10, 0, −20, 0]) | `MY/log/data/2026-12-16_settings.json` |
+| Planned time / 계획 시간 | 28.8 min, travel 46.1 m, in sand 13.9 m | `data/log/data/2026-12-16_job_out_stamping_gradient.csv` |
+| GH snapshot / 스냅숏 | 176 objects, 197 wires, 11 scripts, 1,312 lines | `data/log/data/2026-12-16_final_gh_*` |
+| Code / 코드 | 871 lines in 7 files (unchanged) | `data/log/data/2026-12-16_code_metrics.csv` |
+| Run logs / 실행 로그 | 54 in `data/log/runs/` (tracked since `13686b7`); `runs_summary.csv` lists all 54 | Git `3577f6e`, `956de02` |
+| Settings / 설정 | equal to 14 Dec (`lift` 0, `count` 0, accel 30, `swap_joints` [135, 10, 10, 0, −20, 0]) | `data/log/data/2026-12-16_settings.json` |
 
 ---
 
@@ -53,11 +53,11 @@ Related files / 관련 파일: `MY/conversations/Handover.md` (current state, op
 | 2 | Job fix: user took JW's whole export (`git checkout 8812c05 -- data/out_stamping_gradient.json`); the four `late/` drafts revised for this choice and applied (`e662722`). | 작업 수정: JW 내보내기 전체 선택; 초안 4개 수정 후 적용. |
 | 3 | Read the updated `sand_design_final.gh` (bridge, read only): canvas = job; seven sliders changed; snapshot `2026-12-16_final_gh_*`; `log_metrics.py` run. | 갱신된 GH 읽기: 캔버스 = 작업; 슬라이더 7개 변경; 스냅숏; 지표. |
 | 4 | Handover §0, 2, 4.1, 4.2, 7, 10 updated for the read GH (sand −30, new depth / tilt values, B2 closed in 4.2); day log 16 Dec section (`282c463`). | Handover와 일별 기록 갱신. |
-| 5 | Run logs from the other computer added (user un-ignored `data/logs/`, JW pushed them); `log_metrics.py` rerun with 54 runs; every 14 Dec run matched to a job (In memory). | 다른 컴퓨터 로그 추가; 54개로 지표 재실행; 14일 실행을 작업과 대조. |
+| 5 | Run logs from the other computer added (user un-ignored `data/log/runs/`, JW pushed them); `log_metrics.py` rerun with 54 runs; every 14 Dec run matched to a job (In memory). | 다른 컴퓨터 로그 추가; 54개로 지표 재실행; 14일 실행을 작업과 대조. |
 | 6 | Found: JW's commit `3577f6e` ("logs") also **deleted** `JW/sand_design_JW.gh`, `JW/send_to_robot_abb_JW.py` and `JW/conversations/*` (question Q1). | JW 커밋이 `JW/` 파일도 삭제함(질문 Q1). |
 | 7 | Feasibility for rebuilding runs from logs, tested in memory: stamp centre, sand level, tilt, and the shape from the 40 mm triangle grid (section 6). | 로그로 실행 재구성 가능성 확인(6장). |
 | 8 | `MY/axonometric.gh` plan agreed with the user's choices (4.3, decisions 5.4-5.8). | 액소노메트릭 계획 합의. |
-| 9 | Fabric format worked out; templates `MY/log/fabrics/fabric_runs.csv` (21 runs) and `fabrics.csv` (5 fabric + fixing rows, estimated settings) created on request (`ac9af6d`). | 패브릭 형식 정리; 템플릿 2개 생성(요청에 따라). |
+| 9 | Fabric format worked out; templates `data/log/fabrics/fabric_runs.csv` (21 runs) and `fabrics.csv` (5 fabric + fixing rows, estimated settings) created on request (`ac9af6d`). | 패브릭 형식 정리; 템플릿 2개 생성(요청에 따라). |
 
 ---
 
@@ -82,22 +82,23 @@ Related files / 관련 파일: `MY/conversations/Handover.md` (current state, op
 ## 4. Outstanding / 미결 항목
 
 ### 4.1 Records to correct (Stage 0) / 고칠 기록(0단계)
-Draft these for `Handover.md` and `MY/log/project_log.md`; the user applies them.
+Draft these for `Handover.md` and `data/log/project_log.md`; the user applies them.
+**Done 17 Dec (session 14):** A1-A5 applied to both files (user-reviewed drafts, written by Claude with the user's OK), plus A9 in Handover 8A (sand level, from Q2). A6 applied 17 Dec (Q1: JW deleted her files on purpose). Open: A7 (after Stage 1). Same day the user moved `MY/conversations`, `MY/log`, `MY/backups` into `data/` and `compas_rrc_python` (with `abb_send_trial`) into `examples/`; paths in the living docs were updated.
 
 | # | EN | KO |
 |---|---|---|
 | A1 | **JW's job already ran on the real robot**: in full on 14 Dec 13:52, 14:29, 15:30 (+ 15:23, 19 stamps), 1.04×. Handover §0 and §2 and the day log's 16 Dec section say "not yet run": wrong (written before the logs arrived). | JW 작업은 14일 이미 실제 실행; "아직 실행 안 함"은 틀림. |
 | A2 | **13 Dec was a robot day** (day log says "fake robot only"): 13:49 air test of the 11 Dec job; 14:05 partial (50); 14:25, 15:40, 16:14, 16:50, 17:55 full 104-stamp runs from `sand_design_final.gh` (user), photo runs, **fabric tests**, job files not kept. At a glance row too. | 13일 실제 로봇 작업(7회), 패브릭 테스트. |
 | A3 | 14 Dec 10:17 (sand −25, an in-between slider setting) and 11:25 (JW's sliders at sand −25): final GH, photo runs / fabric tests, no cast, job files not kept → **the logs are the record** (decision 5.2). Also 9 Dec 16:08-18:58 and 11 Dec 11:52 / 12:34 runs are not in the day log yet. | 작업 파일 없음 → 로그가 기록. |
-| A4 | **A8 done**: the afternoon logs are in Git (`data/logs/` tracked since `13686b7`). Handover 8A/8E and the A8 text ("copy by hand", "git-ignored") need updating. | A8 완료: 로그가 Git에 있음. |
+| A4 | **A8 done**: the afternoon logs are in Git (`data/log/runs/` tracked since `13686b7`). Handover 8A/8E and the A8 text ("copy by hand", "git-ignored") need updating. | A8 완료: 로그가 Git에 있음. |
 | A5 | **C1 note**: the same job ran at different speeds on the same day (13 Dec 1.26× at 14:25 → 1.04× from 15:40; 11 Dec 1.05× at 12:34 → 1.24 / 1.27×). The only settings change in between (`t_Stamp` load 0.8 → 1 kg) is never sent by the sender → the cause is outside the code. | C1: 같은 작업, 같은 날 속도 차이; 원인은 코드 밖. |
 | A6 | `JW/` references in Handover §2 and the guide, depending on Q1. | Q1에 따라 `JW/` 참조 수정. |
-| A7 | Add `MY/axonometric.gh` and `MY/log/fabrics/` to Handover §2 / §4.4 when Stage 1 is in (with the note that the surface code is a copy, 5.6). | 1단계 후 Handover에 새 파일 추가. |
+| A7 | Add `MY/axonometric.gh` and `data/log/fabrics/` to Handover §2 / §4.4 when Stage 1 is in (with the note that the surface code is a copy, 5.6). | 1단계 후 Handover에 새 파일 추가. |
 
 ### 4.2 Waiting for the user / 사용자를 기다림
 | # | EN | KO |
 |---|---|---|
-| W1 | **Fill the fabric tables** (committed empty in `ac9af6d`): `MY/log/fabrics/fabric_runs.csv` → `fabric` (`none` / `elastic` / `mesh` / `plastic`), `fixing` (`pinned` / `loose`), `notes`; `MY/log/fabrics/fabrics.csv` → `thickness_mm`, and change the estimated settings if they look wrong. The user sent `data/for_pasathorn.xlsx` to PS to collect this (`4cf364b`): once filled, either save the two CSVs from it or tell Claude to read it. Save as "CSV UTF-8 (Comma delimited)" (`;` is accepted too); keep `run` values and headers. | 패브릭 표 채우기; PS에게 엑셀 전달함. |
+| W1 | **Fill the fabric tables** (committed empty in `ac9af6d`): `data/log/fabrics/fabric_runs.csv` → `fabric` (`none` / `elastic` / `mesh` / `plastic`), `fixing` (`pinned` / `loose`), `notes`; `data/log/fabrics/fabrics.csv` → `thickness_mm`, and change the estimated settings if they look wrong. The user sent `data/for_pasathorn.xlsx` to PS to collect this (`4cf364b`): once filled, either save the two CSVs from it or tell Claude to read it. Save as "CSV UTF-8 (Comma delimited)" (`;` is accepted too); keep `run` values and headers. | 패브릭 표 채우기; PS에게 엑셀 전달함. |
 | W2 | **Measure the sand level** before the next real run: the job assumes Z −30 (5 mm lower than on 14 Dec morning). | 다음 실행 전 모래 높이 측정(작업은 −30 가정). |
 | W3 | **A4**: save the real controller's `MAS_Sand_Scoop` module under a new name (`MAS_Sand_Scoop_real_new.modx` is the virtual one). | A4: 실제 모듈 저장. |
 | W4 | **B1** measurements for the presentation (sand levels, imprint depths, photos, head-change times, corner readings). | B1 측정값. |
@@ -109,7 +110,7 @@ Each stage: Claude drafts one component in the scratchpad and tests it in memory
 | Stage | Group in `MY/axonometric.gh` | Content | Test |
 |---|---|---|---|
 | 0 | – | Records 4.1 | texts found once, tables complete |
-| 1 | 01 RUNS | **Run logs**: reads `data/logs/*.csv`; Runs panel prefilled with the 21 runs (below), editable; Hover above sand [mm] 80, 9 Dec [mm] 8; reads both fabric CSVs; per run: date, time, stamps, path length, sand level, fabric, fixing, data for later stages | equal to `runs_summary.csv` |
+| 1 | 01 RUNS | **Run logs**: reads `data/log/runs/*.csv`; Runs panel prefilled with the 21 runs (below), editable; Hover above sand [mm] 80, 9 Dec [mm] 8; reads both fabric CSVs; per run: date, time, stamps, path length, sand level, fabric, fixing, data for later stages | equal to `runs_summary.csv` |
 | 2 | 02 STAMPS | **Stamps from log**: centre (hover → bottom line at the sand level), tilt, depth, shape from the grid (Triangle side [mm] 40, grid origin point; 9 Dec own origin per run, head-block order chooses between labellings; 16:54 / 17:02 = hexagon), cell outline, pressed corners | 14 Dec 15:30 and 11 Dec 16:25 equal their job files; 15:30 pressed corners = the final GH's 442 |
 | 3 | 03 PADS | **Pad imprints**: head model per shape and day (9 Dec `stamp_1` hexagon / `stamp_5` rhombus / `stamp_4` triangle; later `6leg` / `4leg` / `3leg_stamp`), fitted onto the cell corners, tilted, moved to the bottom point; leg parts below the sand as solids; Show pads toggle; optional rounding by fabric thickness | every pad on its corner (0.00 mm) |
 | 4 | 04 SURFACES | **Sand + cast from log**: steps 3-5 of the final GH's `Sand + concrete surfaces` copied word for word (comment `# Copied from sand_design_final.gh, Sand + concrete surfaces, steps 3-5 (16 Dec)`); steps 1-2 replaced by the rebuilt stamps; fixed `1.5 × side` (influence) and `1 × side` (edge) become inputs; plus Depth kept [%] and Thickness [mm]; settings per run from its fabric, sliders as defaults | with defaults, the 15:30 surface equals the final GH's |
@@ -125,8 +126,8 @@ Left out: air tests (sand level above the wall top), partial runs (13 Dec 14:05,
 ### 4.4 Questions for the user / 사용자 질문
 | # | EN | KO |
 |---|---|---|
-| Q1 | Did JW mean to delete `JW/sand_design_JW.gh`, `JW/send_to_robot_abb_JW.py` and her notes in `JW/conversations/` (`3577f6e`)? They are still in Git history (e.g. `e662722`). | JW 파일 삭제가 의도였는지. |
-| Q2 | Should "measure the sand level before the next real run" become an item in Handover 8A? | 모래 높이 측정을 8A 항목으로? |
+| Q1 | Did JW mean to delete `JW/sand_design_JW.gh`, `JW/send_to_robot_abb_JW.py` and her notes in `JW/conversations/` (`3577f6e`)? They are still in Git history (e.g. `e662722`). **Answered 17 Dec: yes, on purpose (A6 applied).** | JW 파일 삭제가 의도였는지. |
+| Q2 | Should "measure the sand level before the next real run" become an item in Handover 8A? **Answered 17 Dec: yes, added as A9.** | 모래 높이 측정을 8A 항목으로? |
 | Q3 | Stage 7: layout A or B, labels upright or flat (can wait until Stage 7). | 7단계: 배치 A/B, 라벨 방향. |
 
 ### 4.5 Still open in `Handover.md`, paused or tabled / Handover 미결, 보류
@@ -140,7 +141,7 @@ A4 (8A); B1 (8B); C2 (deferred until asked), C8 (8C); D3 ideas (8D). Paused unti
 |---|---|---|
 | 1 | The job is JW's whole export `8812c05` (sand −30, depth 12.5-25 mm). | 작업 = JW의 내보내기 전체. |
 | 2 | Runs without a job file (13 Dec, 14 Dec 10:17 / 11:25): `sand_design_final.gh`, same job file name each time, photo runs, no cast, job files gone → **accept the logs as the record**. Air runs are told apart by their frame Z. | 작업 파일 없는 실행은 로그가 기록. |
-| 3 | `data/logs/` is tracked in Git (user un-ignored it). | 실행 로그를 Git에서 관리. |
+| 3 | `data/log/runs/` is tracked in Git (user un-ignored it). | 실행 로그를 Git에서 관리. |
 | 4 | `MY/axonometric.gh` shows points, paths, stamps, pad imprints, sand surface and cast (not the old fabric mesh), several runs in a grid, NE isometric, 3D and bakeable, labels date / time taken / stamps / path length + optional fields. | 액소노메트릭 내용과 형식. |
 | 5 | Complete runs in sand only; 9 Dec included with its own parameters (hover 8, `stamp_1/5/4`). | 완료된 모래 실행만; 9일 포함. |
 | 6 | The surface code is **copied** into the new file (no change to `sand_design_final.gh`); a later change in the original does not follow. | 표면 코드는 복사. |
@@ -168,7 +169,7 @@ A4 (8A); B1 (8B); C2 (deferred until asked), C8 (8C); D3 ideas (8D). Paused unti
 |---|---|---|
 | Line-ending check / 줄 끝 확인 | `grep -c $'\r'` in Git Bash reported CRLF for LF files | Check with Python (`b.count(b"\r\n")`) |
 | Job file line endings / 작업 파일 줄 끝 | After `git checkout` the job is CRLF (autocrlf), `git show` gives LF: not byte-equal, but the same JSON | Compare parsed JSON or use `git diff` |
-| Claims before the data / 데이터 전 주장 | "Not yet run on the real robot" was written before the other computer's logs arrived | Say where a "not run" comes from (logs in `data/logs/` only) |
+| Claims before the data / 데이터 전 주장 | "Not yet run on the real robot" was written before the other computer's logs arrived | Say where a "not run" comes from (logs in `data/log/runs/` only) |
 | Excel and CSV / 엑셀과 CSV | Excel may save with `;` and reformat dates / numbers; `~$…xlsx` lock files appear while open | Save as "CSV UTF-8"; the reader accepts `,` and `;`; never commit `~$` files |
 | Grid origin / 그리드 원점 | A triangle-only or one-shape run has several valid labellings | Use head-block order or the user's head list (9 Dec 16:54 / 17:02) |
 
@@ -186,17 +187,17 @@ A4 (8A); B1 (8B); C2 (deferred until asked), C8 (8C); D3 ideas (8D). Paused unti
 | File / 파일 | Change / 변경 | By / 누가 |
 |---|---|---|
 | `data/out_stamping_gradient.json` | = `8812c05` | user (`git checkout`) |
-| `MY/conversations/Handover.md` | job fix, A4 open, B3/C1/C6 closed; then §0, 2, 4.1, 4.2, 7, 10 for the read GH | user (Claude's tested drafts) |
-| `MY/conversations/abb_robot_guide_and_progress.md`, `conversation_05.md` | A4 open; answers, pitfalls | user (Claude's tested drafts) |
-| `MY/log/project_log.md` | 14 Dec evening; 16 Dec section and At a glance row | user (Claude's tested drafts) |
-| `MY/log/data/2026-12-16_*` | GH snapshot (bridge), code metrics, settings copy, job plan | Claude (`gh_snapshot.py`, `log_metrics.py`) |
-| `MY/log/data/runs_summary.csv`, `runs_operations.csv` | all 54 runs | Claude (`log_metrics.py`), committed by the user |
-| `.gitignore`, `data/logs/*.csv` | logs tracked; 46 logs added | user, JW |
+| `data/conversations/Handover.md` | job fix, A4 open, B3/C1/C6 closed; then §0, 2, 4.1, 4.2, 7, 10 for the read GH | user (Claude's tested drafts) |
+| `data/conversations/abb_robot_guide_and_progress.md`, `conversation_05.md` | A4 open; answers, pitfalls | user (Claude's tested drafts) |
+| `data/log/project_log.md` | 14 Dec evening; 16 Dec section and At a glance row | user (Claude's tested drafts) |
+| `data/log/data/2026-12-16_*` | GH snapshot (bridge), code metrics, settings copy, job plan | Claude (`gh_snapshot.py`, `log_metrics.py`) |
+| `data/log/data/runs_summary.csv`, `runs_operations.csv` | all 54 runs | Claude (`log_metrics.py`), committed by the user |
+| `.gitignore`, `data/log/runs/*.csv` | logs tracked; 46 logs added | user, JW |
 | `JW/…` | five files deleted (Q1) | JW (`3577f6e`) |
-| `MY/log/fabrics/fabric_runs.csv`, `fabrics.csv` | new templates | Claude (on request) |
+| `data/log/fabrics/fabric_runs.csv`, `fabrics.csv` | new templates | Claude (on request) |
 | `data/for_pasathorn.xlsx` | workbook for PS to fill | user |
 | `MY/axonometric.gh` | new, empty except LAMCP, a toggle and a panel; untracked | user |
-| `MY/conversations/conversation_06.md` | this file | Claude (on request) |
+| `data/conversations/conversation_06.md` | this file | Claude (on request) |
 
 ---
 
@@ -244,7 +245,7 @@ All in headless Edge with a fresh profile against a local server on port 18766, 
 | Exports | 0 failures; SVG stands alone (Arial, 1600 × 900), PNG 3200 × 1800 and 6400 × 3600 not blank; Export all = 51 files (17 SVG, 17 PNG, 17 TSV) | `?autoload&exporttest` |
 | Every image incl. tabled and single images | 68 of 68 parse as SVG and render to PNG | `?autoload&debug&tabled` |
 | Present mode | 17 slides in the order B1 S2 · C2a S4a S7 · C2b S4b · D1a · D1b · D2 S4c · X4 · X1 S3 · X3 S1 S5; build-up reveal / fade / off complete; hover tip; Esc | self test (figure id read on each slide) |
-| Companion numbers (S8) | 208 of 208 agree | scratchpad `audit_companions.py` vs git (`--no-renames`), `deps.csv`, `folder_state.csv`, job files, raw run logs `data/logs/` |
+| Companion numbers (S8) | 208 of 208 agree | scratchpad `audit_companions.py` vs git (`--no-renames`), `deps.csv`, `folder_state.csv`, job files, raw run logs `data/log/runs/` |
 | Final figures (Stage 6 rerun) | 166 of 168: D2 11 Dec triangle median 26.9 vs 26.8 (rounding of 26.85, same 138 presses); X1 819 vs 825 files (6 files added after the extraction, 9.7 G1) | scratchpad `audit_numbers.py` vs git, project_log At a glance, Handover §7, raw run logs, source files, file system |
 | Not tested / 테스트 안 함 | a real Copy click (headless cannot), Export all in a normal browser, the SVGs in Illustrator, the X1 classification rules and the S1 part grouping (need the user's eye) | – |
 
@@ -298,5 +299,5 @@ All in headless Edge with a fresh profile against a local server on port 18766, 
 |---|---|---|
 | `presentations/data_graphics/` (`index.html`, `app.js`, `figures.js`, `figures_more.js`, `figures_feature.js`, `figures_final.js`, `figures_series.js`, `present.js`, `style.css`, `README.md`, `extract_history.py`, `extract_records.py`, `events.json`, CSVs, `jobs/`) | new, untracked | Claude (on request) |
 | `presentations/data_graphics/reference/` | reference images | user |
-| `MY/conversations/conversation_06.md` | this section 9 appended; sections 0-8 unchanged | Claude (on request) |
+| `data/conversations/conversation_06.md` | this section 9 appended; sections 0-8 unchanged | Claude (on request) |
 | Every other project file | unchanged (only read) | – |

@@ -22,7 +22,7 @@ from abb_moves import Moves
 # FILE VARIABLES -------------------------------------------------------------------------------------------------------
 SETTINGS = json_load(os.path.join(ROOT, "data", "settings.json"))   # settings.json is the master settings/config file
 JOB = os.path.join(ROOT, "data", "out_stamping_gradient.json")      # change this file name for a new exported json
-LOGS = os.path.join(ROOT, "data", "logs")                           # one CSV file per run
+LOGS = os.path.join(ROOT, "data", "log", "runs")                           # one CSV file per run
 COMPOSE = os.path.join(ROOT, "docker", "docker-compose.yml")        # its active robot_ip line says where the commands go
 
 # SETTING VARIABLES -------------------------------------------------------------------------------------------------------
@@ -43,7 +43,7 @@ TARGET = "robotstudio" if ROBOT_IP in ("host.docker.internal", "127.0.0.1") else
 SWAP_Z = SETTINGS["swap_z"]                                # mm above the wall top (box z): the robot lifts to here before a tool change
 LIGHTS = SETTINGS["lights"]                                # PoWa light ring: signal names and colours (0xBBGGRR); enabled false = no light commands
 MOVES = Moves(SETTINGS)                                    # operations -> robot moves, with the speeds, zones, lift and turn limit of settings.json
-robot_moves, get_speed = MOVES.robot_moves, MOVES.get_speed   # the names run() and MY/log/scripts/log_metrics.py use
+robot_moves, get_speed = MOVES.robot_moves, MOVES.get_speed   # the names run() and data/log/scripts/log_metrics.py use
 
 # the physical tool an operation needs: its stamp head (hexagon, rhombus, triangle stamp) or the tool of its tool data.
 def tool_label(operation):

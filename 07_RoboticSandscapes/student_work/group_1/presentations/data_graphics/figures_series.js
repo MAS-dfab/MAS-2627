@@ -8,8 +8,8 @@
 // 1. Fixed values (not design values)
 const SERIES_PARTS = [   // parts of the current setup, in ring order (neighbours on the ring are neighbours in the pipeline)
     ["GH", /\.gh$/], ["motion library", /^src\/sand_operation_abb\.py$/], ["sender", /^send_to_robot_abb\.py$|^src\/abb_/],
-    ["fake robot", /^tests\//], ["data", /^data\/|^docker\//], ["logging", /^MY\/log\/(scripts|data)/], ["graphics", /^presentations\/data_graphics/],
-    ["docs", /\.md$|^MY\/conversations/], ["external", /package|Rhino|git/]];
+    ["fake robot", /^tests\//], ["data", /^data\/(?!log\/|conversations)|^data\/log\/runs|^docker\//], ["logging", /^data\/log\/(scripts|data)/], ["graphics", /^presentations\/data_graphics/],
+    ["docs", /\.md$|^data\/conversations/], ["external", /package|Rhino|git/]];
 const SERIES_COLOURS = ["#6f9bd1", "#fad23c", "#ff5a83", "#a9d153", "#f0884a", "#9b7fd1", "#4fc3c8", "#e86f6f", "#b5b5b5"];   // one per part, vivid (X1 reference)
 const NOTE_SPOTS = [[60, 70, "start"], [W - 60, 70, "end"], [60, H - 120, "start"], [W - 60, H - 120, "end"]];   // where call-out notes sit (corners)
 
@@ -504,8 +504,8 @@ const s4Options = key => [
 // 7. S5 "File-level edge bundling" (companion to X3, look of X4): every file or module of X3's links is a dot on a circle, grouped by part;
 //    each link curves from its sender through the sender's part hub, the centre and the receiver's part hub (hierarchical edge bundling)
 function shortName(n) {
-    // a file's own name; a folder keeps its parent (data/logs), a named source keeps its note (git (history))
-    const m = n.replace("presentations/data_graphics", "data_graphics").replace("MY/conversations", "conversations");
+    // a file's own name; a folder keeps its parent (data/log/runs), a named source keeps its note (git (history))
+    const m = n.replace("presentations/data_graphics", "data_graphics").replace("data/conversations", "conversations");
     if (m.includes(" (")) return m;
     const parts = m.split("/"), last = parts[parts.length - 1];
     return last.includes(".") || parts.length < 2 ? last : parts.slice(-2).join("/");

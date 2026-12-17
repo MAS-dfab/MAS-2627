@@ -3,14 +3,14 @@
 Last updated: 14 December 2026 (Part A for both robots, new B0, B8 and the PoWa pitfalls in C2). Before that: 7 December 2026, end of sessions 5-6 (last commit `dc45cd1`)
 Branch: `sand-group01`.
 Covers: session 1 (2 December), session 2 (3 December), session 3 (4-5 December), session 4 (5 December) and sessions 5-6 (6-7 December: RobotStudio, first real-robot carving, JW merge, 45° slicers).
-**Start at B0**, which points to `MY/conversations/Handover.md` for the current state. Robots: **GoFa CRB 15000** (2-8 Dec) and **PoWa CRB 1920** (since 8 Dec); Part A covers both.
+**Start at B0**, which points to `data/conversations/Handover.md` for the current state. Robots: **GoFa CRB 15000** (2-8 Dec) and **PoWa CRB 1920** (since 8 Dec); Part A covers both.
 All file paths start from `07_RoboticSandscapes/student_work/group_1/`, unless they say otherwise.
 
 ## Which part do you need?
 
 | You are | Read |
 |---|---|
-| **Continuing this project** (a person or Claude) | **B0 first** (it points to `MY/conversations/Handover.md`), then Part C |
+| **Continuing this project** (a person or Claude) | **B0 first** (it points to `data/conversations/Handover.md`), then Part C |
 | **Setting up the robot for the first time** | Part A |
 | **Fixing a problem** | A8 (connection), `Handover.md` 6.1 (RRC stays at Main) and C2 (pitfalls) |
 | **Setting up the virtual robot in RobotStudio** | `MY/models/python/robot_setup.md` (step by step, English + Korean; written for the GoFa, 7 Dec), plus A3 for the PoWa |
@@ -165,7 +165,7 @@ python MY/send_to_robot_abb_test.py
 | Socket closed, with no move running | Usually Stop, Manual or PP to Main was pressed | Start RRC again. If needed: `docker restart abb-driver` |
 | `No module named compas_rrc` | Wrong Python | Use the `mas26_t1` environment |
 | `no force readings` | The robot stopped the force job | Event log: `GetForce failed ERRNO` |
-| Real robot: all four tasks at `RRC Main`, never `RRC-Connected` (10 Dec, PoWa) | Docker down or `abb-driver` gave up; wrong `robot_ip` or no `up -d` after editing; network (port, laptop not in 192.168.125.x, VPN); `b_RRC_AutoIPAddress` TRUE on the real robot; a task not really running or `T_ROB1` waiting in the speed control START routine (scanner zone); another client connected | Full table and check order: `MY/conversations/Handover.md` 4.1 |
+| Real robot: all four tasks at `RRC Main`, never `RRC-Connected` (10 Dec, PoWa) | Docker down or `abb-driver` gave up; wrong `robot_ip` or no `up -d` after editing; network (port, laptop not in 192.168.125.x, VPN); `b_RRC_AutoIPAddress` TRUE on the real robot; a task not really running or `T_ROB1` waiting in the speed control START routine (scanner zone); another client connected | Full table and check order: `data/conversations/Handover.md` 4.1 |
 
 ### Disconnecting
 1. Make sure no move is running.
@@ -255,9 +255,9 @@ The comment lines in the module do not affect the robot. Keep them, they help pe
 
 ## B0. Pick up here (14 December 2026)
 
-**Current state, files, run steps, numbers and open items: `MY/conversations/Handover.md`** (merged with the former `progress_debrief.md` on 14 Dec). This guide keeps Part A (robot setup, GoFa and PoWa), the GoFa history of Part B (2-8 Dec) and Part C (decisions, pitfalls, log).
+**Current state, files, run steps, numbers and open items: `data/conversations/Handover.md`** (merged with the former `progress_debrief.md` on 14 Dec). This guide keeps Part A (robot setup, GoFa and PoWa), the GoFa history of Part B (2-8 Dec) and Part C (decisions, pitfalls, log).
 
-**In one paragraph:** since 8 Dec the project runs on an **ABB PoWa CRB 1920-20/1.67** (RobotWare 8.2.1, RRC v1.1.0, collaborative speed control) and does **point stamping** with three heads (`tools/single/3leg_stamp`, `4leg_stamp`, `6leg_stamp`, one tool data `t_Stamp`). Design file `sand_design_final.gh`, one sender `send_to_robot_abb.py` (head changes at the tool-change pose, end park, light ring). Full jobs ran in the sand on the real PoWa on 9 Dec (64 stamps), 11 Dec (104, twice) and 14 Dec (129, 1.04× the planned time). On 14 Dec the team checked the corners and each head's +X direction, confirmed the RRC and speed-control settings and watched the end park (user). Carving (`t_Carve`, `t_Carve45`, GoFa numbers) is paused. Day by day: `MY/log/project_log.md`; session records: `MY/conversations/conversation_01.md` to `conversation_05.md`.
+**In one paragraph:** since 8 Dec the project runs on an **ABB PoWa CRB 1920-20/1.67** (RobotWare 8.2.1, RRC v1.1.0, collaborative speed control) and does **point stamping** with three heads (`tools/single/3leg_stamp`, `4leg_stamp`, `6leg_stamp`, one tool data `t_Stamp`). Design file `sand_design_final.gh`, one sender `send_to_robot_abb.py` (head changes at the tool-change pose, end park, light ring). Full jobs ran in the sand on the real PoWa on 9 Dec (64 stamps), 11 Dec (104, twice) and 14 Dec (129, 1.04× the planned time). On 14 Dec the team checked the corners and each head's +X direction, confirmed the RRC and speed-control settings and watched the end park (user). Carving (`t_Carve`, `t_Carve45`, GoFa numbers) is paused. Day by day: `data/log/project_log.md`; session records: `data/conversations/conversation_01.md` to `conversation_05.md`.
 
 **How Claude starts a session:** follow `group_1/CLAUDE.md`; read `Handover.md`, then section 0 of the newest `conversation_0x.md`; `git status`, `git log --oneline -5`; check which GH file is open through the LAMCP bridge (never open a .gh from a script); state where things stand and ask which open item to take. Never contact the robot.
 
@@ -288,7 +288,7 @@ The comment lines in the module do not affect the robot. Keep them, they help pe
 | 5 | **Stamps in the job.** `data/out_operations_3.json` is set to Job = Both but has **0 stamps**: Large every = 1 makes every curve large and the Large pattern `34` has only digits | User (design) | Give some points a letter (e.g. Large every 2 so small curves take `R`, or a letter in the Large pattern like `3R4`), export with a new `file_name`, set the sender's `JOB` line, run `tests/run_fake.py`; Claude checks the order (all carving, tool change, stamps) |
 | 6 | **Ask the instructor how tool swaps must be done.** The sender lifts to `swap_z` (150 mm above the wall top) and waits for `go` with RRC running. If the rule is motors off / emergency stop during a swap, RRC stops: then run carving and stamps as two separate jobs | User + instructor | – |
 | 7 | **Real-robot runs with `t_Carve45`** and the first **tool change** | User (+ instructor) | Values only (type `no`; check line `0.00 mm, 0.00 deg`) -> `lift` 150 / `count` 1 -> in the sand `count` 1 -> a few -> all. Set `lift`/`count` back to 0 afterwards. |
-| 8 | **Send the run logs** (`data/logs/run_*.csv`) for checking; explain the 12:34 run on 7 Dec (its log stops after 9 moves of curve 3, which looks like Ctrl+C) | User | Claude compares planned and actual time per move |
+| 8 | **Send the run logs** (`data/log/runs/run_*.csv`) for checking; explain the 12:34 run on 7 Dec (its log stops after 9 moves of curve 3, which looks like Ctrl+C) | User | Claude compares planned and actual time per move |
 | 9 | **Weigh** the printed tools (slicer, 45° slicer, stamp) and, if possible, the Zimmer parts | User | Replace the estimated 0.8 kg loads: robot first, then `settings.json` |
 | 10 | **Check slice_7 and slice_8 shapes.** slice_7's tip is 36 mm wide across the blade (passes the GH check at 1.8x); slice_8 has a small tip and leaves 1 sine curve out at the wall (edge margin 40) | User | Look at the models / prints |
 | 11 | **Possible move to an ABB PoWa cobot (specifications to be advised).** See the list below. | Waiting on the specifications | – |
@@ -442,7 +442,7 @@ Rules: Claude shows code and line numbers, the user edits and commits. Tested on
 - [ ] **Stage 2. Stamp and carving TCPs.** Measure `flange_to_mount` for the **quad** tool and the **slicer**, weigh both (N3). Claude calculates `t_Stamp1-4` and `t_Carve` from the model TCPs. Put them in `MAS_Sand_Scoop` (instructor, A10), check N2 at the same time, sync to RobotStudio, place both tools (A11), fill `settings.json`.
 - [x] **Stage 3. Sending stamps.** `send_to_robot_abb.py` imports `sand_operation_abb`; `MultiToolStamp` -> TCP by `stamp_id`; shovel -> `default_tcp`. Stops before connecting if a TCP is missing, `null`, not allowed for the operation, or its model TCP (through `flange_to_mount`) is more than `tcp_tolerance` off. Fake robot: 3,977 moves, flange does not move at head changes; old shovel JSON still runs.
 - [x] **Stage 4. Run time.** `robot_moves()`: per stamp one straight transfer, then high -> hover -> press -> hover -> high. Travel 50 mm/s + `Z5` in the air, stamp speed + `fine` at the sand. Frames the robot passes anyway are left out (`thin`, 0.1 mm / 0.1 deg). A transfer keeps its planned frames if one straight move would take the mount more than 1 mm lower. `one_move` false: a whole stamp is sent at once. Fake robot: **935 moves, about 0.9 h** (was 3,977 and 7.1 h; acceleration and stops not included), path inside each stamp identical (0.0000 mm).
-- [x] **Stage 5. Log.** `data/logs/run_YYYYMMDD_HHMMSS.csv` (ignored by git, `group_1/.gitignore`): operation, type, tcp, move, x, y, z, speed, zone, planned_s, actual_s.
+- [x] **Stage 5. Log.** `data/log/runs/run_YYYYMMDD_HHMMSS.csv` (ignored by git, `group_1/.gitignore`): operation, type, tcp, move, x, y, z, speed, zone, planned_s, actual_s.
 - [ ] **Stage 6. Runs.** RobotStudio whole design (N8): check the wrist on transfers (up to about 140 deg turn in one move, now only about 25 mm above the box top because of the automatic travel height), carving drags, and the real run time. Real robot: values + `no` (N9), one stamp 150 mm above (N10), one stamp in sand, a few, all (N11).
 - [ ] **Stage 7. Guide** after each stage.
 - [x] **Stage 8. JW carving update** (`JW/261204/CARVING_CHANGES.txt`, commit `b76f9d7`). Took **all four** JW changes (J1 carving along curves with the slicer tool, J2 keyframe output for stamps, J3 Plate Rock motion, J4 angles up to 80 deg). Method: started from JW's new files and re-applied our edits. **JW files were not changed.** Copy of our files before the merge: `MY/backup_before_jw_merge_2026-12-04/`.
@@ -562,14 +562,14 @@ Answered on 5 December:
 | `tools/slicer/slice_4-6` | **Carving tools**; TCP [0, 0, 135]. `End_Effector_Slicer.3dm` = JW's old slicer, not used. |
 | `MY/backup_before_lite_2026-12-05/` | The pre-9f `sand_design.gh`, `send_to_robot_abb.py`, `src/sand_operation_abb.py` and `src/ref_python/` (reference only; the GH does not run from there) |
 | `MY/ref_scripts/` | The user's reference scripts for the writing style (B10) |
-| `MY/conversations/progress_debrief.md` | **For teammates** (English + Korean): changes since Friday 4 Dec, key specifications, the GH map, how to add design inputs, style, AI rules, outstanding steps |
+| `data/conversations/progress_debrief.md` | **For teammates** (English + Korean): changes since Friday 4 Dec, key specifications, the GH map, how to add design inputs, style, AI rules, outstanding steps |
 | `CLAUDE.md`, `AGENTS.md` | **AI harness** (Claude Code / Codex, same text, English + Korean): strict propose-only rules, style, test and answer checklists. They also apply to the owner's own Claude sessions in `group_1` |
 | `tests/fake_rrc.py`, `tests/run_fake.py` | **Fake robot**: `python tests/run_fake.py [job.json] [real]` from `group_1` (`mas26_t1`); sends nothing anywhere |
 | `tools/quad/`, `tools/single/assembly_single.3dm`, `stamp1.3dm` | Old quad and draft single stamp models (not used) |
 | `design.gh` | Template for the letter-pattern idea (shovel era); its `src/sand_operation.py` and `config.json` were removed, so it no longer runs. |
 | `JW/261204/` | JW's stamp GH, its own `src/` and `robot_job.py`. Reference only. Updated 4 Dec with carving (`CARVING_CHANGES.txt`): source for Stage 8. |
 | `MY/backup_before_jw_merge_2026-12-04/` | Copy of our adapted files before the Stage 8 merge |
-| `data/logs/` | Run logs (CSV), ignored by git through `group_1/.gitignore` |
+| `data/log/runs/` | Run logs (CSV), ignored by git through `group_1/.gitignore` |
 | `data/out_operations.json` | The job to send, written by Export JSON in `sand_design.gh` (`{"job": ..., "operations": [...]}`, indented). Now: the user's carving export of 5 Dec (7 curves). |
 | `docker/docker-compose.yml` | Connects the computer to the robot (now set to the real robot, `192.168.125.1`) |
 | **Since sessions 5-6:** | |
@@ -591,7 +591,7 @@ Answered on 5 December:
 ## B8. Rules for Claude
 
 The binding rules are in `group_1/CLAUDE.md` (Codex: `AGENTS.md`); where this list differs, they apply. Before session 4 (5 Dec) Claude also wrote `data/settings.json`, `src/sand_operation_abb.py` and this guide on request; since then it does not.
-- **Propose, never edit existing files.** Show tested changes as whole blocks or by their exact text (with the punctuation next to them), say exactly where they go; the user edits, saves and commits. New files only when asked (the day log in `MY/log/`, the session records).
+- **Propose, never edit existing files.** Show tested changes as whole blocks or by their exact text (with the punctuation next to them), say exactly where they go; the user edits, saves and commits. New files only when asked (the day log in `data/log/`, the session records).
 - **Never change anything in `JW/`. Never contact the real robot.** Test on the fake robot (`tests/run_fake.py`) or in memory, and say where each result comes from.
 - Prepare bigger changes as tested whole files in the scratchpad; after the user's edit, check it by a diff against the tested copy.
 - Test the **whole chain** a change can reach: GH changes through to the export and the fake robot; library changes (`src/sand_operation_abb.py`, also loaded by the GH) on an existing export.
@@ -643,7 +643,7 @@ Read from `sample_gh_1.gh` (10 Python components, through the bridge, unchanged)
 | TCP change | **No lift.** The stamp path changes heads high above the box (about z = 280). |
 | Moves sent to the robot | Only the frames the robot needs (Stage 4, option B). Option A (leaner GH output) comes with the JW keyframes in Stage 8. |
 | Speeds | Travel 50 mm/s and `Z5` in the air; stamp speed and `fine` at the sand; `one_move` false |
-| Run log | One CSV per run in `data/logs/`, not committed |
+| Run log | One CSV per run in `data/log/runs/`, not committed |
 | JW carving update | Taken in full (Stage 8), starting from JW's files, re-applying our edits; slimming down after (Stage 9) |
 | Carving tool | Separate physical tool (`slicer`, TCP `t_Carve`, own `flange_to_mount`) |
 | Stamp Movements controls | JW's fixed defaults (12 inputs removed); Single/Quad still from the Tool mode selector |
@@ -834,7 +834,7 @@ Read from `sample_gh_1.gh` (10 Python components, through the bridge, unchanged)
 | 4 Dec | `settings.json` made the one reference file. Both scripts updated (fake robot). |
 | 4 Dec | Route 1: GH box = robot box (401 x 599), `sand_box.py`, `fit_to_box`, attractors u/v. Follow test passed. 187 stamps, 0 blocked. |
 | 4 Dec | Background research: laser scanning possible with an added scanner (B6) |
-| 4 Dec, afternoon | Stamp design exported. Stages 3-5 in `send_to_robot_abb.py`, tested on a fake robot: 935 moves, about 0.9 h. `group_1/.gitignore` for `data/logs/`. |
+| 4 Dec, afternoon | Stamp design exported. Stages 3-5 in `send_to_robot_abb.py`, tested on a fake robot: 935 moves, about 0.9 h. `group_1/.gitignore` for `data/log/runs/`. |
 | 4 Dec, evening | JW carving update (`b76f9d7`) read. Decisions for Stage 8 made. Backup copy in `MY/backup_before_jw_merge_2026-12-04/`. |
 | 4 Dec, night | Stage 8 done: backend merged (8c), GH merged with CarveMapping (8d), sender handles carving (8e). Stamps 1,121 keyframe targets, carving mode 1 452 targets, all inside the box; fake robot runs all modes. Commits `a82e568` (backup), `782230c` (Stage 8). |
 | 5 Dec | Guide updated for handover (B0). Session 3 closed. Waiting on: reference scripts (Stage 9) and tool measurements (Stage 2). |
@@ -848,10 +848,10 @@ Read from `sample_gh_1.gh` (10 Python components, through the bridge, unchanged)
 | **7 Dec, afternoon** | Sine curves test design (02b) and Graph Mapper wiring explained; all-large curves need Edge margin 40 at Sand Z -35. JW's `sand_design_JW.gh` read through the bridge (not opened by script): spatial gradient, 08 PREVIEW and 06B copied into our file by the user; verified identical behaviour with Spatial = False; stale guide-curve reference cleared. |
 | **7 Dec, evening** | Tool change (lift to `swap_z` 150, type `go`) added to the sender. 45° slicers measured (tip 150, blade 45°): `t_Carve45` [0, 0, 189], 135°; tool data picked by model folder with a model-vs-tool-data check; `CarvePath` carries its tool name; Imprint and 06B fixed to choose by operation type. RobotStudio pack fixed (`Slice_45` at 39 mm, load 0.8 kg). Export 3 (`t_Carve45`, no stamps). The saved "real" module turned out to be the virtual one. Outstanding steps and the possible move to an ABB PoWa cobot logged in B0. Session 6 closed. |
 | **8 Dec** | Session 7. `MAS_Sand_Scoop` re-saved from the real controller: `t_Carve45` stored and matching `settings.json` (`on_robot: true`). Real robot: air test ±30 with `t_Carve` (0.02 / 0.04 mm, 45° slicer mounted) and `t_Carve45` (tilt along the blade, tip moved slightly); corner check with `t_Carve45`: about 6 mm offset in -Y at all four corners, box size right, Z within ~2 mm (recalibrate after the move to the PoWa). Export 3: 5 carving curves + 200 Rock stamps (one tool change), centre-out; fake robot passed. New **Curve order** component; JW's Gradient position, Preview geometry, Surface estimate (now with stamp dents, no fallback) and Motion values (carve) restyled with identical outputs (in memory + live checks).|
-| **8-14 Dec** | PoWa period: see the day log `MY/log/project_log.md`, `MY/conversations/conversation_02.md` to `conversation_05.md` and, for the current state, `MY/conversations/Handover.md`. |
+| **8-14 Dec** | PoWa period: see the day log `data/log/project_log.md`, `data/conversations/conversation_02.md` to `conversation_05.md` and, for the current state, `data/conversations/Handover.md`. |
 
 ## C4. Sources
-- Session 1 log: `MY/conversations/conversation_01.md` (old file places)
+- Session 1 log: `data/conversations/conversation_01.md` (old file places)
 - ABB manual 3HAC083267, "Force control Standard for GoFa" (from session 1)
 - Robot backups in `robotstudio/backup/`
 - JW stamp project: `JW/261204/` (README, `robot_job.py`, original GH)

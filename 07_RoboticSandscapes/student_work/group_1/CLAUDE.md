@@ -4,8 +4,8 @@ This file is for Claude Code. `AGENTS.md` holds the same rules for Codex. They a
 이 파일은 Claude Code용입니다. `AGENTS.md`에 Codex용으로 같은 규칙이 있습니다. `07_RoboticSandscapes/student_work/group_1/` 안의 모든 작업에 적용됩니다.
 
 ## 0. Read first / 먼저 읽기
-1. `MY/conversations/Handover.md` (what the system is, how to run a job, how inputs are added, the style, open items).
-2. `MY/conversations/abb_robot_guide_and_progress.md`, sections B0 (where to start), B8 (rules), B10 (style), C2 (pitfalls) and Part A (robot setup; GoFa and PoWa). Where it differs from this file or `Handover.md`, this file and `Handover.md` apply.
+1. `data/conversations/Handover.md` (what the system is, how to run a job, how inputs are added, the style, open items).
+2. `data/conversations/abb_robot_guide_and_progress.md`, sections B0 (where to start), B8 (rules), B10 (style), C2 (pitfalls) and Part A (robot setup; GoFa and PoWa). Where it differs from this file or `Handover.md`, this file and `Handover.md` apply.
 3. The code you are asked about: `sand_design_final.gh` (Grasshopper; fallback `sand_design_stamping_tilt.gh`, reference `sand_design_stamping.gh`, carving file `MY/models/gh/sand_design.gh`), `src/sand_operation_abb.py` (motion library), `send_to_robot_abb.py` (sender), `data/settings.json`.
 
 ## 1. Strict rules / 엄격한 규칙

@@ -1,5 +1,5 @@
 {
-    "_about": "Milestones and phases for the timeline graphics (B1, B2). DRAFT by Claude from MY/log/project_log.md and MY/conversations/Handover.md, 16 Dec 2026: check and edit before use. Dates = day of the event; an end date is the last day of the phase (null = still running).",
+    "_about": "Milestones and phases for the timeline graphics (B1, B2). DRAFT by Claude from data/log/project_log.md and data/conversations/Handover.md, 16 Dec 2026: check and edit before use. Dates = day of the event; an end date is the last day of the phase (null = still running).",
     "_lens": "code = Python / GH size and structure, robot = robot and setup, design = what was made in the sand, tools = end effectors, process = decisions and way of working",
     "_source": "Real robot, RobotStudio, Fake robot, In memory, Doc, Git: where the fact comes from, as in the project log",
 

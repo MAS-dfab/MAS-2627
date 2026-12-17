@@ -22,11 +22,11 @@ day,list,item,value,status
 2026-12-11,To fill in (user),Real module saved by the team (A4),outstanding,outstanding
 2026-12-14,To fill in (user),Accel of the 09:29 / 09:35 runs,"30 %, the same as on 11 Dec (user)",answered
 2026-12-14,To fill in (user),"Pendant speed override, and whether anyone was in the scanner zone, on 11 Dec 16:25 and 14 Dec 09:35 (explains 1.27 vs 1.04)",override mostly 100 % (user); scanner zone not known,answered
-2026-12-14,To fill in (user),"Run logs of the afternoon checks (other computer), copied into data/logs/",outstanding,outstanding
+2026-12-14,To fill in (user),"Run logs of the afternoon checks (other computer), copied into data/log/runs/",in Git since 16 Dec (3577f6e),answered
 2026-12-14,To fill in (user),"Corner-check readings of the afternoon (four corners, X / Y / Z)",outstanding,outstanding
 2026-12-14,To fill in (user),Why the 09:29 air test ended at stamp 3,outstanding,outstanding
 2026-12-14,To fill in (user),"Sand level measured before the 09:35 run (GH −25), and how it was levelled",outstanding,outstanding
 2026-12-14,To fill in (user),"Imprint depths and photos of the 09:35 job; concrete cast, if made",outstanding,outstanding
 2026-12-14,To fill in (user),Time per head change (log: about 1.5 min for the start prompt and both changes),outstanding,outstanding
 2026-12-16,To fill in (user),Sand level measured before the next real run (the job assumes −30),outstanding,outstanding
-2026-12-16,To fill in (user),"Real run of this job: where, time, imprint depths, photos",outstanding,outstanding
+2026-12-16,To fill in (user),"Imprint depths and photos of this job's runs (14 Dec 13:52, 14:29, 15:30)",outstanding,outstanding

@@ -13,7 +13,7 @@ const BOX = {x: 401, y: 599};     // inside of the sand box [mm] (settings.json 
 const DEPTH_MAX = 35;             // depth shading range [mm]: darkest at and beyond this
 const SIDE = 40;                  // triangle side of the heads [mm] when a job file does not give its own
 const TURNS = {hexagon: 0, triangle: 90, rhombus: 120};   // head outline turns in the frame [deg], from 9 Dec 15:30 on (fitted by shared corners)
-// C1 panels: job versions shown, where each ran (MY/log/project_log.md, Handover), and own turns where a version used other ones
+// C1 panels: job versions shown, where each ran (data/log/project_log.md, Handover), and own turns where a version used other ones
 const C1_PANELS = [
     {file: "2026-12-02_1221_9b68a86", ran: "fake robot"},
     {file: "2026-12-04_2208_a82e568", ran: "fake robot"},
