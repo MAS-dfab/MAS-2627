@@ -147,7 +147,14 @@ function drawD1a(D, o) {
     const svg = frame("Estimated and actual minutes per robot run"), runs = d1Runs(D, o), f = d1Frame(svg, runs, o);
     const s = step4(Math.max(...runs.map(r => Math.max(num(r.actual_min), num(r.planned_min))))), y = linear(0, 4 * s, f.bottom, f.top);
     for (let k = 0; k <= 4; k++) gridLine(svg, f.L, y(k * s), W - f.R, y(k * s), o, k ? 1 : 1.6);
-    if (o.gaps) for (const r of runs) svg.append(S("line", {x1: f.xOf.get(r.run), x2: f.xOf.get(r.run), y1: y(num(r.planned_min)), y2: y(num(r.actual_min)), stroke: o.gapColour, "stroke-width": 6}));
+    // the gap between estimated and actual as a line hatch: one band from the estimated line out and back along the actual line
+    if (o.hatch && runs.length > 1) {
+        const id = "d1a-hatch", gap = num(o.hatchSpacing);
+        svg.append(S("defs", {}, S("pattern", {id, width: gap, height: gap, patternUnits: "userSpaceOnUse", patternTransform: `rotate(${-num(o.hatchAngle)})`},
+            S("line", {x1: 0, x2: gap, y1: gap / 2, y2: gap / 2, stroke: o.hatchColour, "stroke-width": num(o.hatchWidth)}))));
+        const pts = [...runs.map(r => [f.xOf.get(r.run), y(num(r.planned_min))]), ...[...runs].reverse().map(r => [f.xOf.get(r.run), y(num(r.actual_min))])];
+        svg.append(S("polygon", {points: pts.map(q => q.join(",")).join(" "), fill: `url(#${id})`, "fill-rule": "evenodd", stroke: "none"}));
+    }
     for (const [key, colour] of [["planned_min", o.estimate], ["actual_min", o.actual]]) {
         svg.append(S("polyline", {points: runs.map(r => `${f.xOf.get(r.run)},${y(num(r[key]))}`).join(" "), fill: "none", stroke: colour, "stroke-width": 2.5, "stroke-linejoin": "round"}));
         for (const r of runs) svg.append(S("circle", {cx: f.xOf.get(r.run), cy: y(num(r[key])), r: 4.5, fill: colour, stroke: SURFACE, "stroke-width": 2}, S("title", {}, `${r.run}: ${r[key]} min`)));
@@ -173,7 +180,7 @@ function infoD1(D, o, which) {
     const s = step4(Math.max(...runs.map(r => Math.max(num(r.actual_min), num(r.planned_min)))));
     const grid = which === "minutes"
         ? [["horizontal lines", `0 (bottom, thick) to ${fmt(4 * s)} minutes (top), one line every ${fmt(s)} min`],
-           ["lines", "estimated (sender's plan from the job file) and actual (robot); grey bar = the gap between them"]]
+           ["lines", `estimated (sender's plan from the job file) and actual (robot); ${o.hatch ? `hatch (${o.hatchAngle}°) = the gap between them` : "no hatch"}`]]
         : [["horizontal lines", "0.75× (bottom) to 2.75× (top), one line every 0.25×; thick line = 1.0× (as planned)"],
            ["dots", "filled colour 1 = full stamping job on the real robot, filled colour 2 = other real run, open = RobotStudio; area = planned minutes"],
            ["line", o.connect === "off" ? "off" : o.connect === "full" ? "joins the full jobs" : "joins all runs in order"]];
@@ -416,7 +423,10 @@ Object.assign(DRAW, {
     D1a: {draw: drawD1a, info: (D, o) => infoD1(D, o, "minutes"), options: [gridOption(),
         {key: "runs", label: "Runs", type: "select", default: "all", choices: {all: "all runs (real + RobotStudio)", real: "all real runs", full: "full stamping jobs (real)"}},
         {key: "actual", label: "Actual", type: "color", default: INK}, {key: "estimate", label: "Estimated", type: "color", default: "#257de0"},
-        {key: "gaps", label: "Gap bars", type: "toggle", default: true}, {key: "gapColour", label: "Gap bar colour", type: "color", default: "#e3e3e3"}]},
+        {key: "hatch", label: "Hatch between the lines", type: "toggle", default: true}, {key: "hatchColour", label: "Hatch colour", type: "color", default: "#a3a3a3"},
+        {key: "hatchAngle", label: "Hatch angle [°]", type: "range", min: 0, max: 180, step: 5, default: 45},
+        {key: "hatchSpacing", label: "Hatch spacing", type: "range", min: 3, max: 20, step: 1, default: 7},
+        {key: "hatchWidth", label: "Hatch line width", type: "range", min: 0.5, max: 4, step: 0.25, default: 1.25}]},
     D1b: {draw: drawD1b, info: (D, o) => infoD1(D, o, "ratio"), options: [gridOption(),
         {key: "runs", label: "Runs", type: "select", default: "all", choices: {all: "all runs (real + RobotStudio)", real: "all real runs", full: "full stamping jobs (real)"}},
         {key: "full", label: "Full job, real", type: "color", default: "#f47230"}, {key: "real", label: "Real robot", type: "color", default: INK2},

@@ -55,7 +55,8 @@ const FIGURES = [
     {id: "A3", lens: "Computational bulk", title: "Blocks: lines of code and solve time per GH script component", needs: ["gh_components"]},
     {id: "X1", lens: "Folder state", title: "Alluvial: group_1 folder > rule-based class > cleaning state", needs: ["folder_state"]},
     {id: "X3", lens: "Script dependencies", title: "Chord: scripts of the current setup and what they import, load, run, read, write", needs: ["deps"]},
-    {id: "P1", lens: "Data flow", title: "Flowchart: from the GH file to the robot and back into the logs", needs: []},
+    {id: "P1", lens: "Data flow", title: "Exploded layers: one stamp job from design to sand", needs: ["job", "runs_summary", "fabric_runs"]},
+    {id: "P2", lens: "Data flow", title: "Flowchart: from the GH file to the robot and back into the logs (boxes and arrows)", needs: ["job", "gh_components", "runs_summary"]},
     // companion series: one visual family beside the finals (figures_series.js); companion = the final figure it goes with
     {id: "S2", lens: "Companion to B1", title: "Chord: areas of the project changed together in one commit", needs: ["git_activity"], companion: "B1"},
     {id: "S4a", lens: "Companion to C2a", title: "Chord: stamp heads and the depth of their stamps", needs: ["job"], companion: "C2a"},

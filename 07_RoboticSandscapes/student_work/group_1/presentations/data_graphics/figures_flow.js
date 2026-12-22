@@ -7,6 +7,18 @@ const NOT_FILLED = "not filled in";
 const FLOW_STAGES = [["input", "1 Inputs", "#8f8c86"], ["design", "2 Design", "#191919"], ["test", "3 Job + test", "#8a7d63"],
                      ["send", "4 Sender", "#a8701f"], ["robot", "5 Robot", "#1c8c7a"], ["after", "6 After the run (reads right to left)", "#6b5232"]];
 
+// headers and files of the workflow's members, used by P1 and P2 (names agreed 18 Dec)
+const FLOW_NAMES = {
+    settings: ["Configuration JSON", "data/settings.json"], tools: ["Tool 3D Models", "tools/single/*leg_stamp.3dm"], lib: ["Sand Operations", "src/sand_operation_abb.py"],
+    you: ["Human Input", ""], gh: ["GH Design File", "sand_design_final.gh"], snap: ["GH Snapshot", "data/log/scripts/gh_snapshot.py (in Rhino)"],
+    job: ["Stamp Job JSON", "data/out_stamping_gradient.json"], fake: ["Virtual Run", "tests/run_fake.py"], sender: ["Robot Sender", "send_to_robot_abb.py"],
+    robot: ["ABB PoWa CRB 1920", ""], docker: ["Robot Connection", "docker/docker-compose.yml"], helpers: ["Sender Helpers", "src/abb_*.py"],
+    runs: ["Run Logs", "data/log/runs/run_*.csv"], metrics: ["Run Metrics", "data/log/scripts/log_metrics.py"], logdata: ["Operation Data", "data/log/data/"],
+    book: ["Test Datasheet", "data/for_pasathorn.xlsx"], wb: ["Data Conversion", "data/log/scripts/workbook_to_csv.py"], fabrics: ["Membrane Data", "data/log/fabrics/"],
+    axon: ["Overall Visualiser", "MY/axonometric.gh"], extract: ["History Extraction", "extract_history.py, extract_records.py"],
+    page: ["Data Visualiser", "presentations/data_graphics/index.html"],
+};
+
 // 2. D5 Toolpath per run: travel to the left, pressing (hover -> bottom -> hover) to the right, one block = a round length
 function d5Rows(D, o) {
     const fabrics = [...new Set(D.fabricRuns.map(r => r.fabric || NOT_FILLED))];
@@ -98,35 +110,35 @@ function flowNodes(D, o) {
     const job = D.jobs[D.jobs.length - 1], snap = D.gh[D.gh.length - 1], real = D.runs.filter(r => r.where === "real").length;
     const n = o.numbers, ghLines = snap ? snap.components.reduce((a, c) => a + num(c.lines), 0) : 0;
     return [
-        {id: "settings", stage: "input", x: 40, y: 105, w: 250, h: 72, title: "data/settings.json", lines: ["box size, TCPs + model folders", "speeds, lift, count, change pose"]},
-        {id: "tools", stage: "input", x: 40, y: 195, w: 250, h: 72, title: "tools/single/*leg_stamp.3dm", lines: ["the pads of the three heads:", "hexagon, rhombus, triangle"]},
-        {id: "lib", stage: "input", x: 40, y: 285, w: 250, h: 72, title: "src/sand_operation_abb.py", lines: ["Press: frame, depth, tilt,", "speed, hover, head"]},
-        {id: "you", stage: "input", x: 40, y: 375, w: 250, h: 72, title: "You", lines: ["measured sand level Z", "shape curve, sliders, Export"]},
-        {id: "gh", stage: "design", x: 330, y: 105, w: 290, h: 342, title: "sand_design_final.gh", lines: [
+        {id: "settings", stage: "input", x: 40, y: 105, w: 250, h: 72, lines: ["box size, TCPs + model folders", "speeds, lift, count, change pose"]},
+        {id: "tools", stage: "input", x: 40, y: 195, w: 250, h: 72, lines: ["the pads of the three heads:", "hexagon, rhombus, triangle"]},
+        {id: "lib", stage: "input", x: 40, y: 285, w: 250, h: 72, lines: ["Press: frame, depth, tilt,", "speed, hover, head"]},
+        {id: "you", stage: "input", x: 40, y: 375, w: 250, h: 72, lines: ["measured sand level Z", "shape curve, sliders, Export"]},
+        {id: "gh", stage: "design", x: 330, y: 105, w: 290, h: 342, lines: [
             "01 BOX", "02 PATTERN", "03 DEPTH + TILT", "04 STAMP PLANES + OPERATIONS", "05 STAMP TOOL + TRAVEL CHECK", "07 STAMP JOB + EXPORT",
             "06, 08 previews only", "", "checks before Export:", "pads fit 6/6, 4/4, 3/3", "whole tool vs walls and floor", "floor + 5 mm, tilt within ±45°", "status Ready",
             ...(n && snap ? [`${snap.components.length} script components, ${ghLines.toLocaleString("en")} lines`] : [])]},
-        {id: "snap", stage: "design", x: 330, y: 465, w: 290, h: 72, title: "gh_snapshot.py (in Rhino)", lines: ["every input, viewer panels,", "lines and solve time per script"]},
-        {id: "job", stage: "test", x: 660, y: 105, w: 260, h: 90, title: "data/out_stamping_gradient.json",
+        {id: "snap", stage: "design", x: 330, y: 465, w: 290, h: 72, lines: ["every input, viewer panels,", "lines and solve time per script"]},
+        {id: "job", stage: "test", x: 660, y: 105, w: 260, h: 90,
          lines: [n && job ? `the job: ${job.operations.length} Press operations` : "the job: Press operations", "head order, route, hover"]},
-        {id: "fake", stage: "test", x: 660, y: 245, w: 260, h: 72, title: "tests/run_fake.py", lines: ["the sender on a fake robot:", "no hardware, prints the plan"]},
-        {id: "sender", stage: "send", x: 960, y: 105, w: 330, h: 290, title: "send_to_robot_abb.py", lines: [
+        {id: "fake", stage: "test", x: 660, y: 245, w: 260, h: 72, lines: ["the sender on a fake robot:", "no hardware, prints the plan"]},
+        {id: "sender", stage: "send", x: 960, y: 105, w: 330, h: 290, lines: [
             "a. load the job, check_job: targets", "    in the box, above the floor", "b. connect, check_stored: tool and box", "    frame on the robot within 1 mm / 1°",
             "c. mount the first head, type go", "d. work object, acceleration, open log", "e. per operation:", "    new head: lift, change pose, go, back",
             "    moves: travel, hover, press", "    tool turn at most 45°/s", "    log planned and actual seconds", "f. park at the change pose"]},
-        {id: "robot", stage: "robot", x: 1330, y: 105, w: 230, h: 90, title: "ABB PoWa CRB 1920", lines: ["RRC on the controller,", "or RobotStudio"]},
-        {id: "docker", stage: "send", x: 1330, y: 215, w: 230, h: 72, title: "docker/docker-compose.yml", lines: ["robot_ip: real or RobotStudio", "ros-master, bridge, driver"]},
-        {id: "helpers", stage: "send", x: 1330, y: 305, w: 230, h: 72, title: "src/abb_*.py", lines: ["checks, moves, light ring"]},
-        {id: "runs", stage: "after", x: 1330, y: 600, w: 230, h: 72, title: "data/log/runs/run_*.csv", lines: [n ? `one row per move; ${real} real runs` : "one row per move"]},
-        {id: "metrics", stage: "after", x: 1040, y: 600, w: 250, h: 72, title: "log_metrics.py", lines: ["data/log/scripts/; plans each job", "on the fake robot, sums the runs"]},
-        {id: "logdata", stage: "after", x: 750, y: 600, w: 250, h: 72, title: "data/log/data/", lines: ["runs_operations, runs_summary,", "job plans, code metrics, GH"]},
-        {id: "book", stage: "after", x: 1330, y: 690, w: 230, h: 72, title: "data/for_pasathorn.xlsx", lines: ["fabric, fixing, notes,", "toolpath lengths (by hand)"]},
-        {id: "wb", stage: "after", x: 1040, y: 690, w: 250, h: 72, title: "workbook_to_csv.py", lines: ["data/log/scripts/; checks,", "then writes with --write"]},
-        {id: "fabrics", stage: "after", x: 750, y: 690, w: 250, h: 72, title: "data/log/fabrics/", lines: ["fabric_runs.csv, fabrics.csv"]},
-        {id: "axon", stage: "after", x: 750, y: 780, w: 250, h: 72, title: "MY/axonometric.gh", lines: ["axonometric drawings", "of the runs for the boards"]},
-        {id: "extract", stage: "after", x: 460, y: 780, w: 250, h: 72, title: "extract_history / _records.py", lines: ["git history, docs,", "jobs replayed on the fake robot"]},
-        {id: "page", stage: "after", x: 40, y: 600, w: 250, h: 252, title: "index.html (this page)", lines: ["presentations/data_graphics/", "", "reads data/log/data,", "data/log/fabrics and", "its own CSVs", "", "figures, SVG / PNG,", "copy tables, Present"]},
-    ];
+        {id: "robot", stage: "robot", x: 1330, y: 105, w: 230, h: 90, lines: ["RRC on the controller,", "or RobotStudio"]},
+        {id: "docker", stage: "send", x: 1330, y: 215, w: 230, h: 72, lines: ["robot_ip: real or RobotStudio", "ros-master, bridge, driver"]},
+        {id: "helpers", stage: "send", x: 1330, y: 305, w: 230, h: 72, lines: ["checks, moves, light ring"]},
+        {id: "runs", stage: "after", x: 1330, y: 600, w: 230, h: 72, lines: [n ? `one row per move; ${real} real runs` : "one row per move"]},
+        {id: "metrics", stage: "after", x: 1040, y: 600, w: 250, h: 72, lines: ["data/log/scripts/; plans each job", "on the fake robot, sums the runs"]},
+        {id: "logdata", stage: "after", x: 750, y: 600, w: 250, h: 72, lines: ["runs_operations, runs_summary,", "job plans, code metrics, GH"]},
+        {id: "book", stage: "after", x: 1330, y: 690, w: 230, h: 72, lines: ["fabric, fixing, notes,", "toolpath lengths (by hand)"]},
+        {id: "wb", stage: "after", x: 1040, y: 690, w: 250, h: 72, lines: ["data/log/scripts/; checks,", "then writes with --write"]},
+        {id: "fabrics", stage: "after", x: 750, y: 690, w: 250, h: 72, lines: ["fabric_runs.csv, fabrics.csv"]},
+        {id: "axon", stage: "after", x: 750, y: 780, w: 250, h: 72, lines: ["axonometric drawings", "of the runs for the boards"]},
+        {id: "extract", stage: "after", x: 460, y: 780, w: 250, h: 72, lines: ["git history, docs,", "jobs replayed on the fake robot"]},
+        {id: "page", stage: "after", x: 40, y: 600, w: 250, h: 252, lines: ["this page", "", "reads data/log/data,", "data/log/fabrics and", "its own CSVs", "", "figures, SVG / PNG,", "copy tables, Present"]},
+    ].map(node => ({...node, title: FLOW_NAMES[node.id][0], file: FLOW_NAMES[node.id][1]}));
 }
 
 // arrows: from, to, label; side "h" = left/right edges, "v" = bottom to top, "p" = fixed corner points (path); dy = height on the source box;
@@ -185,7 +197,10 @@ function drawP1(D, o) {
         svg.append(S("rect", {x: n.x, y: n.y, width: n.w, height: n.h, rx: 4, fill: SURFACE, stroke: c, "stroke-width": 1.5}, S("title", {}, `${n.title}: ${n.lines.filter(Boolean).join("; ")}`)));
         if (band) svg.append(S("path", {d: `M${n.x},${n.y + 26} v-22 a4,4 0 0 1 4,-4 h${n.w - 8} a4,4 0 0 1 4,4 v22 z`, fill: c}));
         svg.append(TT(n.x + 10, n.y + 18, n.title, {fill: band ? SURFACE : c, "font-size": SIZE - 1}));
-        if (o.details !== false) n.lines.forEach((line, k) => line && svg.append(T(n.x + 10 + (line.length - line.trimStart().length) * 4, n.y + 44 + k * 17, line.trim(), {"font-size": SIZE - 3})));
+        // with the file names on, the file sits under the header and the lines move closer together
+        const file = o.files && n.file, y0 = file ? 52 : 44, dy = file ? 14 : 17;
+        if (file) svg.append(TN(n.x + 10, n.y + 38, n.file, {"font-size": SIZE - 4, fill: c}));
+        if (o.details !== false) n.lines.forEach((line, k) => line && svg.append(T(n.x + 10 + (line.length - line.trimStart().length) * 4, n.y + y0 + k * dy, line.trim(), {"font-size": SIZE - 3})));
     }
     return svg;
 }
@@ -193,7 +208,7 @@ function drawP1(D, o) {
 function infoP1(D, o) {
     const nodes = flowNodes(D, o), title = Object.fromEntries(nodes.map(n => [n.id, n.title])), stage = Object.fromEntries(FLOW_STAGES.map(([k, name]) => [k, name]));
     return [
-        {title: "Boxes", columns: ["Stage", "File or step", "What it holds or does"], rows: nodes.map(n => [stage[n.stage], n.title, n.lines.filter(Boolean).map(l => l.trim()).join("; ")])},
+        {title: "Boxes", columns: ["Stage", "Box", "File", "What it holds or does"], rows: nodes.map(n => [stage[n.stage], n.title, n.file, n.lines.filter(Boolean).map(l => l.trim()).join("; ")])},
         {title: "Arrows (data flow)", columns: ["From", "To", "What moves"], rows: FLOW_EDGES.map(([from, to, label, , extra = {}]) => [title[from], title[to], (label || "") + (extra.dashed ? " (read later)" : "")])},
     ];
 }
@@ -212,6 +227,7 @@ Object.assign(DRAW, {
     P1: {draw: drawP1, info: infoP1, options: [
         {key: "style", label: "Boxes", type: "select", default: "band", choices: {band: "coloured header", outline: "coloured outline only"}},
         {key: "details", label: "Lines inside the boxes", type: "toggle", default: true},
+        {key: "files", label: "File names in the boxes", type: "toggle", default: false},
         {key: "numbers", label: "Numbers from the data", type: "toggle", default: true},
         {key: "arrowLabels", label: "Arrow labels", type: "toggle", default: true},
         {key: "labels", label: "Title and stage names", type: "toggle", default: true},
