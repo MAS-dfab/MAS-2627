@@ -20,7 +20,7 @@ NAMESPACE = "/rob1"
 CYCLE_TIME = 0.1
 OUTPUT_FILE = os.path.join(
     os.path.dirname(os.path.abspath(__file__)),
-    f"scan_{time.strftime('%Y%m%d_%H%M%S')}.json",
+    f"scan_{time.strftime('%Y%m%d_%H%M%S')}.txt",
 )
 
 P1 = (-30.56, 1219.47, 919.20)
@@ -30,6 +30,7 @@ if __name__ == "__main__":
     logging.basicConfig(
         level=logging.INFO,
         format="%(message)s",
+        filename=OUTPUT_FILE,
     )
     logger = logging.getLogger(__name__)
 
