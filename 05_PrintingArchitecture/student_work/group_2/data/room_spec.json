@@ -1,0 +1,105 @@
+{
+  "spec_version": 1,
+  "status": "DRAFT plan C (corner), to confirm",
+  "units": "mm",
+
+  "room": {
+    "length": 15600,
+    "depth": 14400,
+    "soffit": 3400,
+    "clear_min": 3000,
+    "floor_level": 7400
+  },
+
+  "windows": [
+    {"wall": "front", "sill": 800, "head": 3000, "glass_share": 0.85, "bay": 1500},
+    {"wall": "left",  "sill": 800, "head": 3000, "glass_share": 0.85, "bay": 1500}
+  ],
+  "skylights": [],
+  "glazing_vt": 0.6,
+  "interior_glazing_vt": 0.88,
+  "exterior_shade_reflectance": 0.35,
+  "reflectance": {"floor": 0.2, "walls": 0.5, "ceiling": 0.8},
+
+  "partitions": [
+    {"name": "meeting",   "from": [11600, 14400], "to": [11600, 9400],  "height": 3400, "type": "full",   "design": false},
+    {"name": "meeting",   "from": [11600, 9400],  "to": [15600, 9400],  "height": 3400, "type": "glass",  "design": false},
+    {"name": "booths",    "from": [9600, 14400],  "to": [9600, 10400],  "height": 3400, "type": "full",   "design": false},
+    {"name": "booths",    "from": [9600, 12400],  "to": [11600, 12400], "height": 3400, "type": "full",   "design": false},
+    {"name": "booths",    "from": [9600, 10400],  "to": [11600, 10400], "height": 3400, "type": "full",   "design": false},
+    {"name": "model",     "from": [12600, 4400],  "to": [12600, 9400],  "height": 1800, "type": "screen", "design": true},
+    {"name": "desk_screen", "from": [6300, 1500], "to": [6300, 4500],   "height": 1400, "type": "screen", "design": true}
+  ],
+
+  "zones": [
+    {"name": "desks_front", "rect": [0, 0, 12600, 6000],         "sensor_height": 800},
+    {"name": "desks_left",  "rect": [0, 6000, 5600, 14400],      "sensor_height": 800},
+    {"name": "meeting",     "rect": [11600, 9400, 15600, 14400], "sensor_height": 750},
+    {"name": "kitchen",     "rect": [5600, 10650, 9600, 14400],  "sensor_height": 900},
+    {"name": "model",       "rect": [12600, 4400, 15600, 9400],  "sensor_height": 900},
+    {"name": "booths_1",    "rect": [9600, 12400, 11600, 14400], "sensor_height": 800},
+    {"name": "booths_2",    "rect": [9600, 10400, 11600, 12400], "sensor_height": 800}
+  ],
+
+  "views": [
+    {"name": "desk_front", "at": [6300, 3000],  "height": 1200, "dir": [0, -1]},
+    {"name": "desk_left",  "at": [2800, 10000], "height": 1200, "dir": [-1, 0]},
+    {"name": "desk_deep",  "at": [9000, 5000],  "height": 1200, "dir": [-1, -1]}
+  ],
+
+  "ceiling_services": {
+    "items": [
+      {"type": "light",    "shape": "line", "from": [1000, 1800],  "to": [11600, 1800],  "width": 100, "keep_clear": 100},
+      {"type": "light",    "shape": "line", "from": [1000, 4200],  "to": [11600, 4200],  "width": 100, "keep_clear": 100},
+      {"type": "light",    "shape": "line", "from": [1800, 6600],  "to": [1800, 13800],  "width": 100, "keep_clear": 100},
+      {"type": "light",    "shape": "line", "from": [4000, 6600],  "to": [4000, 13800],  "width": 100, "keep_clear": 100},
+      {"type": "diffuser", "shape": "rect", "at": [4000, 3000],   "size": [600, 600], "keep_clear": 200},
+      {"type": "diffuser", "shape": "rect", "at": [9000, 3000],   "size": [600, 600], "keep_clear": 200},
+      {"type": "diffuser", "shape": "rect", "at": [3000, 10000],  "size": [600, 600], "keep_clear": 200},
+      {"type": "diffuser", "shape": "rect", "at": [13600, 11900], "size": [600, 600], "keep_clear": 200},
+      {"type": "diffuser", "shape": "rect", "at": [14100, 6900],  "size": [600, 600], "keep_clear": 200},
+      {"type": "smoke_detector", "shape": "point", "at": [7800, 4000], "keep_clear": 500},
+      {"type": "smoke_detector", "shape": "point", "at": [3000, 12000], "keep_clear": 500},
+      {"type": "access_hatch", "shape": "rect", "at": [8000, 7200], "size": [600, 600], "keep_clear": 0}
+    ],
+    "grids": [
+      {"type": "sprinkler", "spacing": [3000, 3000], "start": [1500, 1500], "keep_clear": 300}
+    ],
+    "runs": [
+      {"type": "duct", "from": [0, 7200], "to": [15600, 7200], "width": 600, "height": 300}
+    ]
+  },
+
+  "acoustics": {
+    "materials_file": "acoustic_materials.json",
+    "floor": "linoleum_on_concrete",
+    "ceiling": "unpainted_concrete",
+    "walls": "hard_surface",
+    "windows": "double_glazing_30mm",
+    "partitions_full": "plasterboard",
+    "partitions_glass": "glass_window",
+    "screens": "wood_16mm",
+    "default_target": "B4",
+    "targets": {"meeting": "A3", "booths": "none"}
+  },
+
+  "context": {
+    "ground_reflectance": 0.2,
+    "own_building": {
+      "floors_below": 2,
+      "floors_above": 3,
+      "floor_to_floor": 3700,
+      "wall_thickness": 400,
+      "reflectance": 0.35,
+      "extend": {"front": 0, "back": 6000, "left": 0, "right": 10000}
+    },
+    "blocks": [
+      {"name": "opposite_front", "box": [-12200, -32000, 0, 40000, 12000, 21000], "reflectance": 0.2},
+      {"name": "opposite_left",  "box": [-32000, -12800, 0, 12000, 40000, 18000], "reflectance": 0.2}
+    ],
+    "overhangs": [],
+    "fins": [],
+    "trees": [],
+    "blinds": {"use": false}
+  }
+}
