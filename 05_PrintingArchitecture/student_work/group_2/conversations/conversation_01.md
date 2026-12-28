@@ -1,6 +1,6 @@
 # Conversation 01: design_ladybug_v2, interior ceiling and wall landscape
 
-Dates: 2026-12-23 to 2026-12-24. Branch `print-group02`.
+Dates: 2026-12-23 to 2026-12-25. Branch `print-group02`.
 Canvas file: `group_2/design_ladybug_v2.gh` (the user's Save As copy of `design_ladybug.gh`; the user saves it).
 Main reference: `group_2/design_ladybug_v2_brief.md`. Section 9 holds every stage result and test table. This file records how the conversation went and where it stopped.
 
@@ -8,28 +8,26 @@ Main reference: `group_2/design_ladybug_v2_brief.md`. Section 9 holds every stag
 
 ## 0. Resume here
 
-**State when the conversation closed:**
-- Stages 0–4, 5a, 5b, 6, 7a and 7b have passed. Results are in brief section 9.
-- Stage **7c (speech tuning of cavities and perforation)** is **in progress, and nothing from it is on the canvas yet**.
-- The `lumens` slider (group `v2 S7b · LIGHTING`, left column, just below the `annual_results_folder` panel, at about canvas (62, 5145)) is set to **4000 lm**. That gives 46 lights. All zones pass, but desks_left is over-lit at 1157 lx. The brief's 7b table still shows the 2000 lm run (72 lights).
-- All `run_*` toggles are OFF.
+**Superseded: the work continues in `conversation_02.md`. Resume from its section 0.**
 
-**7c work in progress:**
-- `src/design_ladybug_v2_scripts/WIP_ceiling_landscape_v2.py` is the working script. It is a copy of the scratchpad file, so it survives a scratchpad clean-up.
-- `src/design_ladybug_v2_scripts/WIP_patch_tuning.py` is the patch that turned v1 into v2.
+**State when the conversation closed:**
+- Stages 0–7 are done. Glare and direct sun miss their targets; no overhangs or fins (user decision). Results are in brief section 9.
+- Stage **7c (speech tuning)** was **closed on 2026-12-25: tested, no gain with 1.3 mm holes**. Nothing from it is on the canvas. Results are in brief section 9.
+- The `lumens` slider (group `v2 S7b · LIGHTING`, left column, just below the `annual_results_folder` panel, at about canvas (62, 5145)) is set to **4000 lm**. Since 2026-12-25 that gives 37 lights (zones solved together), all targets met. The brief's 7b table still shows the 2000 lm run (72 lights).
+- All `run_*` toggles and `send_elements` are OFF.
+- **Daylight now uses 10 light bounces.** The Stage 3 baseline (2 bounces) is too dark at the back: desks sDA 74 % → 99 %. See brief section 9, Stage 7d.
+
+**7c scripts (kept, not on the canvas):**
+- `src/design_ladybug_v2_scripts/WIP_ceiling_landscape_v2.py` is the final 7c script (floor + speech weights, real cavities).
 - Test T1 passed: with `tuning_on=False`, the result is identical to v1 (report identical; per-cell α and area difference 0.0).
-- With tuning on, the result is **not acceptable yet**. See section 5.1.
+- With tuning on, the optimiser leaves the whole ceiling untuned. See section 5.
 
 **Next steps, in order:**
-1. Fix the tuning objective (section 5.1).
-2. Run the remaining 7c known-answer tests (section 5.2).
-3. Place `ceiling_landscape v2` on the canvas as a new copy:
-   - wire the same inputs as v1, plus the new sliders, a `tuning_on` toggle and a `talker_points` panel;
-   - add a tuning-map preview;
-   - archive the script, then remove or disable v1;
-   - check that the canvas output matches the bridge test.
-4. Update brief section 9 and memory, and capture an image of the tuning map.
-5. Stage 7d: daylight with the ceiling and walls in the HB model as clear PETG.
+1. Decided: build one full-size section; the full model is for drawings (plans, axonometrics, fabrication instructions) and animations. The section is the free end of the model corner wall, where it grows into the ceiling (user decision 2026-12-28).
+2. Stage 8: textures grown out of the ceiling (no attachments, all clear). Blades give +42 % speech absorption, +83 % when longest at the windows (brief section 9). All six are on the canvas behind the `texture` list. The user finds drops and cells the most distinct. Next: user picks one; the light effects of clear geometry (rendered views) are still to do.
+3. Drawings and videos, 16:9, in Arctic style with edges (group `v2 ARCTIC VIEW`): plans, axonometrics, fabrication instructions; animations of assembly, results before and after, design process.
+4. Stage 10: clean seams for the corner section, joints; the panel seams are a first cut.
+5. Absorption gap (section 5): more absorbing area, a 0.8 mm test print, or a lower target.
 
 ---
 
@@ -113,7 +111,10 @@ Full tables are in brief section 9; this is the summary.
 | Clean-up | About 116 obsolete objects removed; every v2 script archived |
 | Booths | Booth zones added to both plans; all four daylight recipes and the acoustics re-run; `daylight_readings v2` (its cache now stores the grid names) |
 | 7b | `lighting_layout`: photometry tests all pass. 2000 lm gives 72 lights; **4000 lm (current) gives 46** |
-| 7c | Started; see sections 0 and 5 |
+| 7c | Closed 2026-12-25: tested, no gain with 1.3 mm holes; the ceiling stays untuned |
+| 7e | Glare over 5 % at all four desk seats, with or without PETG |
+| 7f | `wall_landscape` replaces the pleated walls (disabled); +11 % speech-weighted absorption |
+| 7d | Clear PETG ceiling and walls in the daylight model: desks sDA 99 → 94 %, ASE unchanged at 50 %; the baseline needed 10 bounces instead of 2 |
 
 ---
 
@@ -128,9 +129,11 @@ Full tables are in brief section 9; this is the summary.
 
 ---
 
-## 5. Open problem in Stage 7c
+## 5. Stage 7c: the tuning problem (closed 2026-12-25)
 
-### 5.1 Tuning trade-off (must fix before 7c passes)
+**Outcome:** options (a) and (c) were combined, and every mix is scored with the real cavities. The optimiser then keeps the ceiling untuned in all four spaces, so tuning gives no gain with 1.3 mm holes. All tests in 5.2 passed. Numbers are in brief section 9. Sections 5.1 and 5.2 below are the record from 2026-12-24.
+
+### 5.1 Tuning trade-off (as found on 2026-12-24)
 
 **Library and result with tuning on:**
 - 500 Hz: D 25 mm, σ 0.75 %.
@@ -149,7 +152,7 @@ Full tables are in brief section 9; this is the summary.
 
 **Booths:** the talker grid (1600 mm) gives one point per booth, so there are no talker pairs there and the shares are equal. Either add booth talker points or record that equal shares apply.
 
-### 5.2 Tests still to run
+### 5.2 Tests (all passed on 2026-12-25)
 
 - Each library tuning's first resonance falls within its target octave.
 - Per-band absorption A in the report equals the sum of face area × α.
@@ -189,11 +192,11 @@ Full tables are in brief section 9; this is the summary.
 ## 7. Outstanding items
 
 **Stage 7 remainder**
-- **7c**: sections 0 and 5.
-- **7d**: put the ceiling and walls into the HB model as clear PETG shades (sliders: about 85 % transmission, 9 % reflection, 50 % diffuse), then re-run the daylight recipes one at a time.
-- **7e**: glare with the elements in place.
-- **7f**: wall landscape (views and privacy, absorption toward the desks, more texture to reduce light).
-- **7g**: full circular check, including the acoustic job with the ceiling and wall α.
+- **7c**: closed (section 5). Open from it: the absorption gap.
+- **7d**: done (brief section 9). Open from it: Stage 3 annual results and the 7b daylight share at 10 bounces.
+- **7e**: done; target missed, needs measures at the windows.
+- **7f**: built; privacy and light softening not proven by simulation.
+- **7g**: done (brief section 9).
 
 **Later stages**
 - **Stage 8**: Galapagos optimisation, including the desks_left over-lighting at 4000 lm (fewer lights, or zone dimming).
@@ -223,4 +226,4 @@ Full tables are in brief section 9; this is the summary.
 
 **Code**
 - `src/acoustics_pra.py`: the acoustics back end, run in conda env `mas26_t1` (`C:\Users\micha\miniconda3\envs\mas26_t1\python.exe`).
-- `src/design_ladybug_v2_scripts/`: every canvas script. `REMOVED_*` = taken off the canvas; `WIP_*` = not on the canvas yet.
+- `src/design_ladybug_v2_scripts/`: every canvas script. `WIP_ceiling_landscape_v2.py` = the closed 7c tuning, not on the canvas. Scripts taken off the canvas are in git history.

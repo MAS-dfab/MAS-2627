@@ -1,9 +1,9 @@
-# Archived from design_ladybug_v2.gh on 2026-12-24, component 'daylight_readings' (1c6e59cf-05cd-40be-acf8-682c5bd652e4)
+# Archived from design_ladybug_v2.gh on 2026-12-25, component 'daylight_readings' (325fee41-9dc5-442e-9d41-dbe99cd90069)
 """
-DAYLIGHT READINGS (Stage 3). Turns the Honeybee results into the readings of the brief (section 6), per zone.
-Every result input is cached: a recipe with its _run toggle off sends nothing, so the last results are used,
+DAYLIGHT READINGS. Turns the Honeybee results into the readings of the brief (section 6), per zone.
+Results are cached per case (bare room / PETG, from send_elements in daylight_elements): a recipe with its _run toggle off sends nothing, so the last results are used,
 marked with their time. If model_key is not the one stored with a result, the result is marked STALE.
-Grids come in sensor_prep order: dl_* (zones), gl_* (views), chk_sky. A run's tree has the grid as its last
+Grids come in sensor_prep order: dl_* (zones), gl_* (views). A run's tree has the grid as its last
 path index; several runs sharing one path (Point-In-Time) are split by the sensor count.
 Keep the outputs: report, heat_values / heat_meshes / heat_range / heat_title (for LB Spatial Heatmap).
 """
@@ -13,8 +13,9 @@ import scriptcontext as sc
 import Rhino.Geometry as rg
 from ghpythonlib import treehelpers as th
 
-store = sc.sticky.setdefault(f"readings_{ghenv.Component.InstanceGuid}", {})
-mkey = "|".join(str(k) for k in model_key.AllData())  # tree input: two reports on different paths
+mkey = "|".join(str(k) for k in model_key.AllData())  # tree input: several reports on different paths
+case = "PETG ceiling and walls" if "elements ON" in mkey else "bare room"
+store = sc.sticky.setdefault(f"readings_{ghenv.Component.InstanceGuid}_{case}", {})
 names = [str(n) for n in grid_names]
 size = dict(zip(names, [int(c) for c in counts]))
 dl = [n for n in names if n.startswith("dl_")]
@@ -34,13 +35,16 @@ def branches(tree):
 
 
 def cached(name, tree):
-    """Live results when there are any, otherwise the last stored ones. Returns (branches, note)."""
+    """Live results when there are any, otherwise the last stored ones. Returns (branches, note).
+    A cache stored for other sensor grids (zones added or removed) is not used: run again."""
     live = branches(tree)
     if live:
-        store[name] = (live, time.strftime("%d %b %H:%M"), mkey)
+        store[name] = (live, time.strftime("%d %b %H:%M"), mkey, list(names))
         return live, "live"
     if name in store:
-        data, stamp, key = store[name]
+        data, stamp, key, grids_then = store[name]
+        if grids_then != names:
+            return [], f"cached {stamp} belongs to other sensor grids: run again"
         return data, f"cached {stamp}" + ("" if key == mkey else " | STALE: the model changed since")
     return [], "no results yet"
 
@@ -97,18 +101,16 @@ def joined(res, grids, run=0):
     return [v for g in grids for v in (res[g][run] if len(res.get(g, [])) > run else [])]
 
 
-lines, heat = [], {}
+lines, heat = [f"CASE: {case}"], {}
 
-# ===== Point-in-time design days: mean / min / uniformity / depth ratio; sky check; glare sensors =====
+# ===== Point-in-time design days: mean / min / uniformity / depth ratio; glare sensors =====
 pit_data, note = cached("pit", pit)
 lines.append(f"POINT-IN-TIME DESIGN DAYS ({note})")
 if pit_data:
     res = by_grid(pit_data, names)
     labels = [str(s) for s in sky_labels]
     for k, label in enumerate(labels):
-        chk = res["chk_sky"][k][0] if len(res["chk_sky"]) > k else 0
-        exp = float(sky_expected[k])
-        lines.append(f"  {label}: sky check {chk:,.0f} lx vs expected {exp:,.0f} ({100 * (chk / exp - 1):+.1f} %)")
+        lines.append(f"  {label}")
         for zone, grids in groups:
             v = joined(res, grids, k)
             if v:
@@ -191,6 +193,6 @@ heat_meshes = joined_mesh
 heat_values = [v for zone in heat.get(metric, []) for v in zone]
 title, lo, hi = titles.get(metric, (metric, 0, 100))
 heat_range = [lo, hi]
-heat_title = f"{title} | " + ("no data yet" if metric not in heat else "empty room baseline")
+heat_title = f"{title} | " + ("no data yet" if metric not in heat else case)
 report = "\n".join(lines)
-ghenv.Component.Message = f"{len(dl)} zones | heatmap: {metric}"
+ghenv.Component.Message = f"{case} | heatmap: {metric}"

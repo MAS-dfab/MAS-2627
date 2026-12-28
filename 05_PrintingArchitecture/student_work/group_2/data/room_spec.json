@@ -42,7 +42,7 @@
   ],
 
   "views": [
-    {"name": "desk_front", "at": [6300, 3000],  "height": 1200, "dir": [0, -1]},
+    {"name": "desk_front", "at": [5500, 3000],  "height": 1200, "dir": [0, -1]},
     {"name": "desk_left",  "at": [2800, 10000], "height": 1200, "dir": [-1, 0]},
     {"name": "desk_deep",  "at": [9000, 5000],  "height": 1200, "dir": [-1, -1]}
   ],

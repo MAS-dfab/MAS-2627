@@ -64,7 +64,7 @@ To go back to the file's value, unplug the slider. The `plan` list picks the fil
 
 **`zones`**: where readings are measured. `rect` = [x_min, y_min, x_max, y_max], `sensor_height` = height of the sensor grid (800 for desks). Zones must not overlap.
 
-**`views`**: camera positions for glare (a target): `at` [x, y], eye `height`, and `dir` [dx, dy], the direction the person faces.
+**`views`**: camera positions for glare (a target): `at` [x, y], eye `height`, and `dir` [dx, dy], the direction the person faces. Keep a view at least 300 mm from any partition taller than the eye; `room_spec` warns otherwise.
 
 **`ceiling_services`**: what the ceiling has to leave room for.
 | Part | Shape | Fields | What the ceiling generator does |
@@ -102,6 +102,18 @@ Going from A back to C is the same steps in reverse.
 - The file must stay valid JSON: no trailing commas, double quotes, no comments.
 
 `room_spec` will also print these checks. The current drafts pass all of them.
+
+## 3b. Moving programs about (zones, rooms, partitions)
+
+See the layout in the group `v2 PLAN · START HERE`: `plan_drawing` shows it beside the model. Wall heights are the `h_*_mm` sliders there and override the `height` in the plan file (3400 = meets the ceiling). `data/room_spec_live.json` is written by `plan_editor`; do not edit it.
+
+1. Edit `zones` and the matching `partitions` in the plan file. Keep the zone names: `desk`, `meeting`, `booths`, `kitchen`, `model` in a name set the lighting and acoustic targets, and `desk` zones get the lower ceiling.
+2. Sprinklers, detectors, air outlets, ducts and glare views follow by themselves (`services_layout`, `services_auto` ON). Only with `services_auto` OFF are the `views` and `ceiling_services` of the plan file used; then move them yourself.
+3. Recompute (F5). Room, spaces, sensors, lights, ceiling and walls follow in a few seconds. Check `room_report` and `services_layout_report` for warnings.
+4. `lighting_layout` warns when a zone has moved since the annual run, and then takes that zone's daylight as zero. With `send_elements` OFF, switch `run_annual` on once and off again. The lights and the ceiling then settle.
+5. Switch `send_elements` ON and run the PETG daylight, one recipe at a time.
+
+Tested on 2026-12-25 with temporary copies: plan C with the meeting room widened, booths, desk screen, kitchen and model corner moved; and plan A. Both gave valid ceilings, walls and lights.
 
 ## 4. Context: what to include
 

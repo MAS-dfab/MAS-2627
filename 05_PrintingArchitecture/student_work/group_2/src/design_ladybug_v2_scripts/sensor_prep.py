@@ -1,10 +1,9 @@
-# Archived from design_ladybug_v2.gh on 2026-12-24, component 'sensor_prep' (555c3c49-db35-49bd-816c-a7051f9290b4)
+# Archived from design_ladybug_v2.gh on 2026-12-25, component 'sensor_prep' (555c3c49-db35-49bd-816c-a7051f9290b4)
 """
 SENSOR GRIDS (Stage 3). One branch per grid, in the same order in every output:
 - dl_<zone>: one grid per zone, cell centres of about grid_mm, pointing up (daylight metrics);
-- gl_<view>: one sensor per view, pointing along the view (imageless glare);
-- chk_sky: one sensor high above everything, pointing up (compare with EXPECTED READINGS).
-The meshes (one quad per sensor, same order as the points) are for the heatmaps; glare and check grids have none.
+- gl_<view>: one sensor per view, pointing along the view (imageless glare).
+The meshes (one quad per sensor, same order as the points) are for the heatmaps; glare grids have none.
 """
 import Rhino.Geometry as rg
 from ghpythonlib import treehelpers as th
@@ -40,13 +39,6 @@ for p, d, view_name in zip(view_pts, view_dirs, view_names):
     points.append([p])
     vectors.append([d])
     meshes.append(None)
-
-# ===== Sky check: above the middle of the room, higher than any context =====
-centre = room_brep.GetBoundingBox(True).Center
-names.append("chk_sky")
-points.append([rg.Point3d(centre.X, centre.Y, check_height_mm)])
-vectors.append([rg.Vector3d.ZAxis])
-meshes.append(None)
 
 grid_names = th.list_to_tree([[n] for n in names])
 positions = th.list_to_tree(points)

@@ -1,9 +1,9 @@
-# Archived from design_ladybug_v2.gh on 2026-12-24, component 'room_spec' (b3aa6565-8ce5-4e6c-b366-f5a72ee2c003)
+# Archived from design_ladybug_v2.gh on 2026-12-25, component 'room_spec' (b3aa6565-8ce5-4e6c-b366-f5a72ee2c003)
 """
 ROOM SPEC (Stage 2). Reads data/room_spec.json and builds the office for the daylight model.
 Wired sliders override the file (orientation, context_on, window heights and share, soffit, clear height,
-wall thickness, glazing and reflectances). Length, depth, partitions, zones, views and services come from the file.
-Keep the outputs: room, windows, the shade groups, context, zones, views, services and the values.
+wall thickness, glazing and reflectances). Length, depth, partitions and zones come from the file; services and views from services_layout.
+Keep the outputs: room, windows, the shade groups, context, zones and the values.
 All lengths in mm. Orientation 0 = front wall faces south (Ladybug north = +Y), 90 = east, -90 = west.
 """
 import os
@@ -125,7 +125,7 @@ for p in spec["partitions"]:
     else:
         part_opaque.append(srf)
 
-# ===== Zones (sensor planes, normal up) and glare views =====
+# ===== Zones (sensor planes, normal up) =====
 zones, zone_names, zone_area = [], [], 0.0
 for z in spec["zones"]:
     x_0, y_0, x_1, y_1 = z["rect"]
@@ -134,54 +134,6 @@ for z in spec["zones"]:
     zones.append(rect_srf(rg.Point3d(x_0, y_0, z0 + z["sensor_height"]), rg.Vector3d.XAxis, rg.Vector3d.YAxis, x_1 - x_0, y_1 - y_0))
     zone_names.append(z["name"])
     zone_area += (x_1 - x_0) * (y_1 - y_0)
-view_pts, view_dirs, view_names = [], [], []
-for v in spec["views"]:
-    view_pts.append(rg.Point3d(v["at"][0], v["at"][1], z0 + v["height"]))
-    d = rg.Vector3d(v["dir"][0], v["dir"][1], 0)
-    d.Unitize()
-    view_dirs.append(d)
-    view_names.append(v["name"])
-
-# ===== Ceiling services: keep-clear outlines on the lowest ceiling plane, runs as boxes under the soffit =====
-zc = z0 + clear_min
-services, keep_clear, service_types, runs = [], [], [], []
-sv = spec.get("ceiling_services", {})
-for it in sv.get("items", []):
-    k = it.get("keep_clear", 0)
-    if it["shape"] == "point":
-        c = rg.Point3d(it["at"][0], it["at"][1], zc)
-        services.append(c)
-        keep_clear.append(rg.Circle(c, max(k, 1)).ToNurbsCurve())
-    elif it["shape"] == "rect":
-        (cx, cy), (w, d) = it["at"], it["size"]
-        services.append(rg.Rectangle3d(rg.Plane(rg.Point3d(cx, cy, zc), up), rg.Interval(-w / 2, w / 2), rg.Interval(-d / 2, d / 2)).ToNurbsCurve())
-        keep_clear.append(rg.Rectangle3d(rg.Plane(rg.Point3d(cx, cy, zc), up), rg.Interval(-w / 2 - k, w / 2 + k), rg.Interval(-d / 2 - k, d / 2 + k)).ToNurbsCurve())
-    else:  # line: a strip of width + 2 x keep_clear along the line
-        a = rg.Point3d(it["from"][0], it["from"][1], zc)
-        b = rg.Point3d(it["to"][0], it["to"][1], zc)
-        services.append(rg.LineCurve(a, b))
-        half = it["width"] / 2 + k
-        keep_clear.append(rg.Rectangle3d(rg.Plane(a, b - a, rg.Vector3d.CrossProduct(up, b - a)), rg.Interval(0, a.DistanceTo(b)), rg.Interval(-half, half)).ToNurbsCurve())
-    service_types.append(it["type"])
-    if not all(inside(*p) for p in ([it["at"]] if "at" in it else [it["from"], it["to"]])):
-        warnings.append(f"service {it['type']} is outside the room")
-for g in sv.get("grids", []):
-    (sx, sy), (dx, dy) = g["spacing"], g["start"]
-    xs = [dx + i * sx for i in range(int((L - dx) // sx) + 1)]
-    ys = [dy + j * sy for j in range(int((D - dy) // sy) + 1)]
-    for x in xs:
-        for y in ys:
-            c = rg.Point3d(x, y, zc)
-            services.append(c)
-            keep_clear.append(rg.Circle(c, max(g["keep_clear"], 1)).ToNurbsCurve())
-            service_types.append(g["type"])
-for r in sv.get("runs", []):
-    a = rg.Point3d(r["from"][0], r["from"][1], z0 + soffit - r["height"])
-    b = rg.Point3d(r["to"][0], r["to"][1], z0 + soffit - r["height"])
-    pl = rg.Plane(a, b - a, rg.Vector3d.CrossProduct(up, b - a))
-    runs.append(rg.Box(pl, rg.Interval(0, a.DistanceTo(b)), rg.Interval(-r["width"] / 2, r["width"] / 2), rg.Interval(0, r["height"])).ToBrep())
-    if soffit - r["height"] < clear_min:
-        warnings.append(f"{r['type']} run hangs below clear_min")
 
 # ===== Context: neighbour blocks and the rest of the own building (both switched by context_on) =====
 context, context_refl = [], []
@@ -230,10 +182,7 @@ ground_ref = ctx.get("ground_reflectance", 0.2)
 room_brep = turn(room_brep)
 windows, reveals, exterior = [turn(g) for g in windows], [turn(g) for g in reveals], [turn(g) for g in exterior]
 part_opaque, part_glass, part_design = [turn(g) for g in part_opaque], [turn(g) for g in part_glass], [turn(g) for g in part_design]
-zones, context, runs = [turn(g) for g in zones], [turn(g) for g in context], [turn(g) for g in runs]
-services, keep_clear = [turn(g) for g in services], [turn(g) for g in keep_clear]
-view_pts = [turn(g) for g in view_pts]
-view_dirs = [turn(g) for g in view_dirs]
+zones, context = [turn(g) for g in zones], [turn(g) for g in context]
 
 # ===== Report =====
 floor_m2 = L * D / 1e6
@@ -247,8 +196,7 @@ lines += [f"  {k}: glass {v / 1e6:.1f} m2 = {v / (walls[k][2] * soffit):.1%} of 
 lines += [
     f"reveals {len(reveals)} (wall {wall_t:.0f} mm) | exterior shades {len(exterior)}",
     f"partitions: opaque {len(part_opaque)}, glass {len(part_glass)}, design {len(part_design)}",
-    f"zones {len(zones)} ({zone_area / 1e6:.1f} m2) | views {len(view_pts)}",
-    f"services {len(services)} | keep-clear {len(keep_clear)} | runs {len(runs)}",
+    f"zones {len(zones)} ({zone_area / 1e6:.1f} m2)",
     f"reflectance floor {r_floor} / walls {r_walls} / ceiling {r_ceiling} | ground {ground_ref}",
 ]
 lines += [f"WARNING: {w}" for w in warnings] or ["checks: all passed"]

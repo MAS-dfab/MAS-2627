@@ -113,6 +113,7 @@ The user doesn't build the room in Rhino. A new component, `room_spec` (Stage 2)
   - interior: the ceiling and wall elements themselves (baffles, light shelves, tilted fins) in Stages 5–6.
 
   A glare result without any of these is the worst case.
+- **Layout must stay movable (user, 2026-12-25):** programs can be moved about in the finished file, and the simulations then show which ceiling and wall system suits the layout. New components read zones and partitions from the plan file; no fixed plan coordinates in scripts. Steps are in the room spec guide, section 3b.
 - **PENDING**: real ceiling services positions (the current ones are placeholders).
 
 ## 6. Readings
@@ -663,6 +664,304 @@ Result (2000 lm, 90°): **72 lights** (the conservative first pass gave 102). Al
 - With 4000 lm fittings it would be 46 lights.
 - The ceiling then has 104 fixture troughs (55 lights in the open office), and the open office's Sabine estimate at 500 Hz is about 1.12 s.
 - Image `data/v2_stage7b_lights_landscape.png`.
+
+**Stage 7c, speech tuning (2026-12-25): closed, tested, no gain with 1.3 mm holes.** Tested off the canvas only. `ceiling_landscape` v1 stays on the canvas and no tuning is used. The script is kept as `src/design_ladybug_v2_scripts/WIP_ceiling_landscape_v2.py`.
+
+What was tried (user decision: options a and c together):
+- **Floor (a):** no speech band may absorb less than the untuned ceiling. "Untuned" is one of the choices.
+- **Speech weights (c):** 500 / 1000 / 2000 Hz weighted 0.230 / 0.233 / 0.309 (IEC 60268-16, octave factors).
+- **Real cavities:** every mix is scored with the cavities its cells really have (base + fold). The first version used each tuning's nominal α, which the folds (up to 100 mm) do not reach: 2000 Hz tuning 0.26 nominal → 0.15 real; 500 Hz tuning 0.49 → 0.32 (untuned 0.315).
+- Booths have no DIN target: same floor and weights on the absorption itself, instead of equal shares.
+
+Result: the optimiser leaves 100 % of the ceiling untuned in all four spaces.
+
+| Open office, Sabine estimate | 500 Hz | 1000 Hz | 2000 Hz |
+|---|---|---|---|
+| First tuning (weakest band) | 1.86 s | 2.14 s | 2.26 s |
+| Floor + speech weights (= untuned) | 1.14 s | 1.99 s | 2.83 s |
+
+| Test (known answer) | Expected | Result |
+|---|---|---|
+| `tuning_on` off against v1 | identical | report identical; per-cell α, area and cavity difference 0.0 |
+| Floor, absorption summed again from the cells | no band below untuned | held in every case |
+| Poor untuned settings (15 % open) | the optimiser moves | weighted coverage 21.5 → 30.9 % |
+| Independent brute-force search (live, poor and mixed cases) | same absorption | difference 0.0 |
+| Resonance of each tuning | inside its octave | 444 / 821 / 1650 Hz |
+| One talker pair, flat ceiling | strongest reflection at the midpoint | 53 mm off, on a 75 mm grid |
+| Orientation 0° against 90° | identical | identical |
+
+Why tuning can't close the gap:
+- With any cavity and open area per cell, all three bands together could rise by at most about 6 %.
+- Letting 500 Hz drop by up to 50 % gave no better mix. Flatter folds (0 and 30 mm) also stayed untuned.
+- Opening size decides: weighted coverage of the DIN target is 36 % with 1.3 mm holes, 52 % with 0.8 mm and 67 % with 0.5 mm.
+- **Open:** more absorbing area (baffles, the 7f walls), a test print of 0.8 mm holes, or a lower target than DIN.
+
+**Stage 7d, daylight with the ceiling and walls as clear PETG (2026-12-25): passed.** New group `v2 S7d · DAYLIGHT WITH PETG CEILING + WALLS`, new copies only; nothing in S2 or S3 was changed.
+- `daylight_elements`: `send_elements` ON sends the ceiling and wall meshes (triangulated) as PETG and leaves out the two flat design partitions they replace. OFF gives the empty-room baseline. It must be ON for a PETG run.
+- PETG per sheet (sliders, literature values): T 0.85, R 0.09, 50 % of the transmitted light scattered. A closed ceiling tray is 2 sheets, modelled as one surface with T 0.728, R 0.156, 75 % scattered. Perforation and light fittings are not modelled.
+- The model has its own name (`office_v2_petg`), so the baseline results in `~/simulation/office_v2` are not overwritten. `daylight_readings PETG` has its own cache.
+- **10 light bounces (`-ab 10`)**, see below. The annual and design-day results were run outside Rhino with the same recipe and settings; on the canvas only the daylight factor was run.
+
+| Test (known answer) | Expected | Result |
+|---|---|---|
+| Bare room off the canvas, 2 bounces, desk mean DF | 3.620 % (Stage 3 files) | 3.621 % |
+| Bare room ASE, desks | 50.3 % | 50.3 % |
+| One PETG sheet under a uniform sky | T 0.850 | 0.850 |
+| Two sheets against the one-surface equivalent | 0.728 | 0.725 (two real sheets), 0.728 (equivalent) |
+| Fully clear ceiling (T 1), front desks, sensor subset | 5.365 % (bare room) | 5.342 % |
+| Canvas model against the test model | 8 meshes, 86,292 triangles, same materials | identical |
+| Canvas daylight factor against the test run | 4.12 % | 4.12 % |
+| `send_elements` OFF | 123 flat shades, no PETG; cached result STALE | model built with the 2 partitions back and no PETG; STALE shown |
+
+**The Stage 3 baseline used too few light bounces.** With 2 bounces the back of the room is too dark. The bare room settles at about 6, the room with PETG at about 10. Both cases below use 10:
+
+| Reading | Bare, 2 bounces (Stage 3) | Bare, 10 | PETG, 10 |
+|---|---|---|---|
+| Desks mean daylight factor | 3.62 % | 4.35 % | 4.12 % |
+| Desks sDA 300/50 | 73.9 % | 99.4 % | 94.3 % |
+| Desks ASE 1000 lx / 250 h (target ≤ 10 %) | 50.3 % | 50.3 % | 50.5 % |
+| Desks UDI useful / too dark / too bright | 76 / 13 / 10.5 % | 78.5 / 8.6 / 12.8 % | 78.5 / 9.3 / 12.1 % |
+| Kitchen mean daylight factor | 0.11 % | 0.50 % | 0.37 % |
+| Model corner mean daylight factor | 0.09 % | 0.37 % | 0.33 % |
+| Meeting room mean daylight factor | 0.015 % | 0.10 % | 0.07 % |
+
+What it says:
+- The desks have enough daylight with or without the PETG. The Stage 3 conclusion that daylight never reaches the back of the desk zones was mostly an effect of the 2 bounces. The meeting room, kitchen and model corner stay dark.
+- The PETG costs little at the desks and about a quarter in the kitchen and meeting room. The ceiling does this: light passes through it to the soffit and back.
+- **Direct sun is unchanged** (ASE about 50 %). This ceiling and these walls do not block it. It stays the main daylight task (7e, 7f, facade).
+- To redo at 10 bounces: Stage 3 annual results, the 7b daylight share and full-load hours, glare (7e).
+
+**Why the ceiling reads as disjointed (measured on the open office, 2026-12-25).** The mesh is continuous in each space. Shares overlap:
+- 46 %: fixture craters (78 fixtures in all spaces, one trough each) interrupt the folds.
+- 24 %: folds are gone on steep slopes (narrower than `min_fold_mm`), and partly faded on another 20 %.
+- 24 %: flat plates, because folds follow height changes and level areas have none.
+- 13 %: duct runs override the landscape. Creases form where craters overlap or meet a run.
+- Heights on both sides of the partitions are nearly the same.
+
+Options with the existing sliders (tested off the canvas; **the third was applied on 2026-12-25**):
+
+| Setting | Flat | Full folds | A 500 / 1000 / 2000 Hz |
+|---|---|---|---|
+| Now | 24 % | 38 % | 69 / 32 / 15 m² |
+| `bg_pitch_mm` 600 | 2 % | 39 % | 77 / 35 / 13 m² |
+| `bg_pitch_mm` 600, `contour_mm` 200, `dimple_radius_mm` 1200 | 5 % | 71 % | 74 / 32 / 12 m² |
+
+Fine ceiling texture (ribs, bead relief) is in no stage yet; proposed for 7f, together with the walls.
+
+**Ceiling shape, clean-up and lighting (2026-12-25, user decisions).**
+
+Ceiling: `bg_pitch_mm` 600, `contour_mm` 200, `dimple_radius_mm` 1200 (the third option above). Image `data/v2_stage7d_landscape_continuous.png` (taken before the lights moved).
+
+Clean-up, canvas 242 → 213 objects:
+- **One daylight chain.** The old S3 chain (2 bounces) was removed. In group `v2 S3 / S7d`, `send_elements` OFF is the bare room (`office_v2_bare`) and ON is PETG (`office_v2_petg`). `daylight_readings` keeps the results of each case separately. The Stage 3 notes on the old toggles and readings no longer apply.
+- `ceiling_landscape` rewritten with numpy: 7.8 → 1.7 s on the canvas, 414 → 322 lines. Compared with the old script at the old sliders, the new sliders, and rotated 90° with a peak: same report, same mesh vertices; largest cell difference 0.0001 mm.
+- Removed: Validate, Visualize, the sky check sensor with its inputs, and `panel_absorber` (the ceiling and wall scripts contain the same model; its sliders stay).
+- Script files: `daylight_readings.py` replaces the v2 file; `WIP_patch_tuning.py` deleted (both in git); `REMOVED_panel_absorber.py` archived.
+
+Lighting: `annual_results_folder` now points to the bare room at 10 bounces (`~/simulation/office_v2_bare/annual_daylight_enhanced/results`). Still 46 lights at 4000 lm; 11 moved, and the ceiling troughs with them. All zones meet their targets. `desks_front` is right at its evenness limit (U0 0.60 against 0.60).
+
+| Zone | Daylight meets Em, 2 → 10 bounces | Full-load hours / year, 2 → 10 bounces |
+|---|---|---|
+| desks_front | 55.9 → 73.2 % | 1148 → 697 |
+| desks_left | 47.3 → 65.6 % | 1369 → 895 |
+| kitchen | 2.2 → 53.5 % | 2542 → 1208 |
+| model | 0.2 → 3.5 % | 2596 → 2510 |
+| meeting, booths | 0 → 0 % | about 2600, unchanged |
+
+**Services, lighting search, glare and walls (2026-12-25).**
+
+**Services computed from the plan.** New group `v2 S7 · SERVICES LAYOUT`, component `services_layout`. Sprinklers, air outlets, detectors, ducts and glare views follow the zones and partitions; `services_auto` OFF uses the positions in the plan file.
+- Per enclosed space: an even grid whose points settle until each serves an equal share of floor; every space gets at least one of each. Views: per desk zone, facing the nearest window wall, 500 mm clear of tall partitions.
+- Ducts: one trunk at the middle of the outlets, clear of the window band, with a branch to each outlet. The riser side (wall farthest from the windows) is an assumption.
+- Sliders: sprinklers 3200, outlets 8000, detectors 10000, gap 1000 mm (less in the booths, 707 mm). **Placeholders, not code values.**
+- Plan C: 28 sprinklers, 8 outlets, 6 detectors, 4 views.
+
+**Lighting search rewritten.** The zones of a space are now solved together. Before, the first zone was packed with lights to pass on its own (up to 50 lights at 1828 lx when rooms were moved). Now **37 lights instead of 46** at 4000 lm, desks about 550 lx, all targets met; 0.4 s instead of 3 s. The over-lit desks_left noted for Stage 8 is solved.
+
+| Test (known answer) | Expected | Result |
+|---|---|---|
+| `services_auto` OFF, old light search | lights and ceiling as before | identical |
+| 9 × 6 m room, 3000 mm spacing | 3 × 2 grid | exact |
+| L-shape, 45 m² | 5 equal areas | 5 × 400 floor points |
+| Orientation 0° against 90° (services, walls) | same plan positions, turned | identical |
+| Plan C, plan C with rooms moved, plan A | valid ceilings, all light targets met | 37 / 34 / 33 lights, all met |
+| Flat wall (no bulge, folds or ribs), desk screen | 4.2 m² per face | 4.2 |
+
+**Stage 7e, glare (annual, 10 bounces): done, target missed.** Share of occupied hours with DGP > 0.35 (target < 5 %):
+
+| Seat | Bare room | PETG ceiling and walls |
+|---|---|---|
+| desks_front_1 (3150, 3000) | 14.8 % | 12.8 % |
+| desks_front_2 (9450, 3000) | 8.2 % | 7.8 % |
+| desks_left_1 (2800, 8100) | 20.5 % | 19.2 % |
+| desks_left_2 (2800, 12300) | 16.2 % | 16.9 % |
+
+- Repeat runs with three times the rays differ by up to about 1 point, so the PETG effect is small at best.
+- The old front view stood inside the desk screen; its earlier values (5.7–6.3 %) are not valid. 800 mm to either side it was 7.9–8.7 % in the bare room.
+- The PETG case used the pleated walls, before 7f.
+- **Glare and direct sun (ASE 50 %) have to be solved at the windows.**
+
+**Stage 7d with the final ceiling shape** (46 lights, before the services moved): desks daylight factor 4.13 %, sDA 93.4 %, ASE 50.5 %.
+
+**Stage 7f, wall landscape: built.** New group `v2 S7f · WALL LANDSCAPE`, component `wall_landscape`; `pleated_wall` is disabled, not deleted. Image `data/v2_stage7f_wall_landscape.png`.
+- Faces bulge where they look at desks, folds are deepest at seated eye height and near windows, fine ribs grow toward the windows. The ridges line up with the ceiling's background folds (three per fold).
+- Absorption of both walls at 500 / 1000 / 2000 Hz: 9.2 / 6.5 / 2.2 m², against 7.2 / 6.1 / 2.6 m² for the pleated walls; +11 % weighted for speech. The open office needs about 145 m², so the two walls cannot close the gap.
+- Not in the daylight results yet. Rib refraction is not modelled, so privacy and light softening are not proven.
+- Fine ceiling ribs are not possible on the 75 mm ceiling mesh; they belong in slicing (Stage 11).
+
+**Plan drawing, wall heights, walls to the ceiling (2026-12-25, user decisions).**
+- **No overhangs or fins.** Glare and direct sun can only be reduced by the ceiling and walls.
+- New group `v2 PLAN · START HERE`, left of `v2 S2 · ROOM SPEC`:
+  - `plan_drawing`: labelled plan beside the model (rooms and areas, wall names and heights, windows, lights, services, ducts, glare views). Image `data/v2_plan_drawing.png`.
+  - `plan_editor`: wall height sliders. It writes `data/room_spec_live.json`, which every component now reads. Edit the plan files, never the live file.
+- **All walls reach the ceiling except the divider between the two booths** (1800 mm, assumed). A wall under the soffit no longer closes its room, so the two booths are one acoustic space.
+- `wall_landscape`: top edges follow the ceiling surface (typically within 20 mm). With `line_full_walls` ON, the meeting and booth plaster walls are lined with the folded PETG on both sides; the glass wall stays glass. Doors are not in the plan file and not modelled. Image `data/v2_stage7f_walls_full_height.png`.
+- Wall absorption at 500 Hz, all six shaped walls: 42.9 m² (two low walls before: 9.2 m²). In the open office the walls alone take the Sabine estimate at 500 Hz from 4.50 to 2.64 s. The 125 Hz estimates are too pessimistic: the lining is assumed to cancel the plaster behind it.
+- Tested off the canvas on plan C, plan C with rooms moved, and plan A: valid geometry, all light targets met (37 / 34 / 32 lights); and with lower walls.
+- **Daylight, glare and the lighting's daylight input were computed with the low walls: all are out of date until 7g.**
+
+**Merged landscape: ceiling and walls as one surface (2026-12-25, user decision; built before 7g because it changes the surfaces 7g measures).**
+- User confirmed: booth divider 1800 mm, desk screen 1800 mm (free-standing, rounded top); every other wall meets the ceiling.
+- `ceiling_landscape` and `wall_landscape` now only describe shapes (`field` outputs). `landscape_merge` makes one surface from them: a rounded transition of `blend_radius_mm` (500, tighter beside fixtures), corners and wall ends joined automatically, round openings stitched in. `volume_on` also gives the closed solid.
+- `landscape_panels` (`cut_panels` ON) cuts it into closed trays that fit the bed (420 × 297 × 200 mm). `panel_index` shows one tray, also lying on the bed.
+- `daylight_elements` now takes the merged surface; every face is a tray of 2 sheets.
+- Services and lights keep `wall_clear_mm` (500) from walls that reach the ceiling. Before, an air outlet sat on the model wall. Fixture rims now follow the trough they are in; before, some sprinklers hung as small spikes.
+- Fine wall ribs were dropped: too small for the 60 mm voxels, they belong in slicing (Stage 11).
+
+| Test | Plan C | C with rooms moved | Plan A |
+|---|---|---|---|
+| Surface | 352 m², valid | 338 m², valid | 346 m², valid |
+| Solid | closed | closed | closed |
+| Lights, all targets met | 37 | 34 | 32 |
+| Panels, all fit the bed (measured before the last fixture-rim fix) | 4528 | 4378 | 4468 |
+
+- After that fix plan C has 4522 panels. Eleven trays sampled from the first version were all closed solids.
+- Voxels of 50 and 60 mm agree within 1 % on area and absorption. Neighbouring faces in the transition meet at a median angle of 7°, no sharper than in the folds.
+- Open office: landscape A 92 m² at 500 Hz, Sabine estimate 0.95 s at 500, 1.66 s at 1000, 3.12 s at 2000 Hz. The 125 Hz values are too pessimistic (the plaster behind the lining is taken as gone).
+- **Fabrication: about 4500 trays at full size for plan C.** Stage 9 (scale) and Stage 10 (joints) have to deal with that. About 40 slivers under 0.02 m² remain; one sprinkler rim still hangs about 60 mm when the rooms are moved.
+- Images: `data/v2_stage7f_merged_landscape.png`, `data/v2_stage7f_merged_landscape_wide.png`, `data/v2_stage7f_panels.png`.
+
+**Second clean-up (2026-12-25, user request).** Canvas 280 → 253 objects.
+- Removed: `pleated_wall` with its sliders, the old mesh previews, and the ceiling's tray and margin sliders. `ceiling_landscape` only describes the surface now (324 → 182 lines, 1.7 → 0.2 s); the merged surface is identical, vertex by vertex.
+- Script files deleted: `pleated_wall.py` and every `REMOVED_*` file. All are in git history (`REMOVED_panel_absorber.py` as `panel_absorber.py`). `WIP_ceiling_landscape_v2.py` stays, because its final 7c version is not in git.
+- New previews: the single tray in place and on the bed (`panel_index`), and the closed solid (`volume_on`).
+- Panel colours only tell neighbours apart. They carry no meaning.
+
+**Stage 7g, full check (2026-12-25).** Today's walls: all to the ceiling, desk screen and booth divider 1800 mm.
+
+Acoustics (pyroomacoustics 0.10.1, `mas26_t1`). The landscape's absorption is spread evenly over the ceiling and the lined walls, and the room volume is reduced. The free-standing walls are not in the simulated geometry. Range: scattering 0.1 to 0.5.
+
+| Space | T30 at 500 / 1000 / 2000 Hz, bare | With the landscape | STI bare → landscape |
+|---|---|---|---|
+| Open office | 3.4 / 3.4 / 3.3 s | 0.9–1.5 / 1.6–1.8 / 2.1–2.4 s | 0.36 → 0.45 |
+| Meeting room | 3.3 / 3.4 / 3.1 s | 1.1–1.2 / 1.6–1.7 / 2.2–2.3 s | 0.39 → 0.46–0.48 |
+| Booths (joined) | 1.2 / 1.6 / 1.5 s | 0.5 / 0.8–0.9 / 1.2–1.3 s | 0.56 → 0.59–0.63 |
+
+- A clear improvement, most of all at 500 Hz. The DIN targets are still missed: the open office has 92 m² at 500 Hz of the 145 m² needed, and only 16 m² at 2000 Hz.
+- Compare options with these numbers; do not use them as proof of compliance.
+
+Daylight and glare, annual, 10 bounces, run outside Rhino with today's walls in both cases; the landscape is clear PETG:
+
+| Reading | Target | Bare room | With the landscape |
+|---|---|---|---|
+| Desks sDA 300/50 | ≥ 55 %, preferably 75 % | 98.6 % | 93.8 % |
+| Desks mean daylight factor | — | 4.32 % | 4.14 % |
+| Desks ASE 1000 lx / 250 h | ≤ 10 % | 50.3 % | 50.3 % |
+| Desks UDI useful / too dark / too bright | — | 78.7 / 8.6 / 12.7 % | 78.7 / 9.3 / 12.1 % |
+| Kitchen, mean DA 300 lx | — | 26.8 % | 11.4 % |
+| Model corner, mean DA 300 lx | — | 10.2 % | 12.0 % |
+| Glare, DGP > 0.35, desks_front_1 / _2 | < 5 % of hours | 13.8 / 7.6 % | 12.5 / 7.3 % |
+| Glare, DGP > 0.35, desks_left_1 / _2 | < 5 % of hours | 20.4 / 16.8 % | 18.5 / 16.5 % |
+
+**7g result: done.** What each part of the design moves:
+- **Sound: clearly**, but short of the DIN targets.
+- **Desk daylight: almost nothing lost.** The kitchen loses more than half of its hours above 300 lx.
+- **Direct sun: not at all. Glare: at most 2 points** (repeat runs differ by about 1). Without overhangs, fins or blinds both targets stay missed; they are not useful goals for the Stage 8 optimiser.
+- Panels: slivers down from 43 to 1; 4522 trays, none in loose parts.
+
+**Stage 8, first look: do the folds matter? (2026-12-25, off the canvas, nothing changed).** Open office, landscape absorption in m²; speech = 500 / 1000 / 2000 Hz weighted by the STI factors.
+
+| Variant | 500 | 1000 | 2000 | Speech | Panels |
+|---|---|---|---|---|---|
+| Now (folds 100 deep, 600 pitch) | 92.0 | 45.7 | 15.7 | 47.5 | 4522 |
+| No folds | 74.1 | 61.4 | 17.4 | 47.6 | 4362 |
+| Folds 50 / 150 deep | 93.6 / 90.1 | 48.4 / 44.9 | 14.7 / 16.2 | 48.4 / 46.9 | 4410 / 4695 |
+| Pitch 300 / 900 | 94.1 / 91.1 | 45.5 / 45.1 | 16.0 / 15.6 | 48.2 / 47.0 | 4540 / 4528 |
+| Sharp creases / turned 90° | 93.2 / 91.9 | 44.1 / 45.5 | 15.5 / 15.7 | 47.3 / 47.4 | 4506 / 4496 |
+| Egg-crate / weave | 93.5 / 93.6 | 49.4 / 45.5 | 15.2 / 16.1 | 48.8 / 48.1 | 4457 / 4514 |
+| Dunes / facets | 92.2 / 93.7 | 45.5 / 45.0 | 15.9 / 15.3 | 47.6 / 47.6 | 4608 / 4595 |
+| Base cavity 15 / 80 mm | 71.3 / 83.5 | 64.9 / 38.7 | 17.3 / 17.0 | 47.8 / 43.4 | — |
+| Holes 1.0 / 0.8 / 0.5 mm | 117 / 143 / 201 | 62 / 78 / 122 | 22 / 28 / 47 | 62 / 77 / 115 | — |
+
+- **The fold pattern changes total absorption by about 3 % at most.** It moves absorption between 500 and 1000 Hz through the cavity depth. Hole size is what counts.
+- Desk daylight factor for now / flat / egg-crate / deep / weave: 4.37–4.39 %. Milky or white material: 4.45 / 4.60 %.
+- **Not covered by these models:** refraction and glitter in the folds, and how much a pattern scatters sound. In 7g, scattering 0.1 → 0.5 took the open office from 1.5 to 0.9 s at 500 Hz, so scattering may be the real effect of the folds.
+- Section to build (user decision: a full-size section, with the full model for drawings and animations). Proposed: model corner wall and ceiling, x 11.7–13.5 m, y 6.2–7.4 m, from 1.7 m up: 73 trays, 5.6 m², with both wall faces, both transitions and an air outlet. To the floor: 123 trays, 10.3 m². To be confirmed.
+
+**Stage 8, textures grown out of the ceiling (2026-12-28, off the canvas, nothing changed).**
+
+User decisions: explore zones (B), scattering (C) and light effects (D); baffles only as an extreme texture that is part of the surface, no attachments. All material stays clear. No test print of 0.8 mm holes for now. Drawings and videos: 16:9, extremely clear; animations show assembly, simulation results before and after, and the design process.
+
+Section to build: replaced the same day by the corner of the wall, see below.
+
+Scattering: Kirchhoff estimate, the share of sound leaving the mirror direction, patches of 1.5 m. Checked against the textbook case of a 30 mm sine surface: 0.07 / 0.25 / 0.67 against 0.07 / 0.26 / 0.68 at 500 / 1000 / 2000 Hz. For deep blades it is only indicative.
+
+| Texture (picture `data/v2_stage8_textures.png`) | A 500 / 1000 / 2000 Hz | Speech | Scattering | Trays | Desks DF |
+|---|---|---|---|---|---|
+| Today's folds | 92 / 46 / 16 | 47.5 | 0.37 / 0.70 / 0.91 | 4522 | 4.37 % |
+| No folds in the ceiling | 89 / 53 / 16 | 48.9 | 0.26 / 0.51 / 0.75 | 4373 | — |
+| Drops, 400 mm | 105 / 63 / 18 | 57.6 | 0.46 / 0.67 / 0.84 | 6231 | — |
+| Cells, 300 mm | 112 / 66 / 19 | 61.0 | 0.61 / 0.79 / 0.91 | 6664 | — |
+| Blades, 120–400 mm, deepest over desks | 113 / 67 / 19 | 61.7 | 0.53 / 0.75 / 0.90 | 5890 | — |
+| Blades, 400 mm | 125 / 73 / 21 | 67.4 | 0.59 / 0.78 / 0.91 | 6829 | 4.33 % |
+| Blades, 400 mm, two cavity depths (18 / 40) | 92 / 95 / 24 | 65.6 | 0.59 / 0.78 / 0.91 | 6829 | — |
+| Blades, up to 1000 mm at the windows | 161 / 95 / 26 | 86.9 | 0.75 / 0.89 / 0.96 | 9227 | 4.18 % |
+
+- Blades: a rounded ridge every 400 mm, about 220 mm wide at the root, slightly wavy, hollow with a 40 mm cavity on each side; they fade out at fixtures. Lowest point 2200 mm (window version), 2300 mm (others).
+- The window version is the first to pass the 145 m² that DIN asks of the open office at 500 Hz. 1000 and 2000 Hz still miss it.
+- In the "no folds" row only the ceiling is flat; the walls keep their folds (the earlier table had flat walls too).
+- Direct sun, window version: desks ASE 49.5 % (bare room and today's folds 50.3 %). No real effect: the sun comes in under the blades.
+- Glare, DGP > 0.35, window version: 11.7 / 6.0 / 17.3 / 14.7 % of hours (front_1, front_2, left_1, left_2), against 12.5 / 7.3 / 18.5 / 16.5 % with today's folds and 13.8 / 7.6 / 20.4 / 16.8 % in the bare room. Lower at every seat, but by 1–2 points; repeat runs differ by about 1. The target (< 5 %) is still missed everywhere.
+
+**Texture selector, corner section, Arctic view (2026-12-28, user request).**
+- **Section to build (user decision): the free end of the model corner wall**, where it wraps round and grows into the ceiling. It replaces the earlier 73-tray piece. It follows the wall when the plan changes (`section_wall` and the `section_*` sliders in `v2 S7f · MERGED LANDSCAPE`). From 1.9 m up: folds 55, drops 88, cells 90, blades desks 83, blades 88, blades windows 88 trays; all closed solids. Pictures `data/v2_section_corner.png` and `data/v2_section_corner_trays.png`.
+- **Textures on the canvas:** value list `texture` in `v2 S7a`, with `texture_depth_x`, `texture_pitch_x` and `texture_cavity_mm`. All six give the study's numbers. Set to `folds` until the user decides.
+- **Arctic view:** group `v2 ARCTIC VIEW`, component `arctic_preview`. Grasshopper previews are not drawn in Arctic, so it puts real objects on Rhino layers under `v2 PREVIEW`, one layer per item type, with a `show_*` switch each, and makes the display mode "Arctic + Edges". `send_to_rhino` OFF removes the objects.
+- **Where the textures differ** (`data/v2_stage8_differences.png`, `data/v2_stage8_textures.png`). Speech absorption per m² of floor (`folds` 0.18 / 0.23 / 0.17):
+
+| Texture | Within 1.5 m of the windows | Desks behind that | Middle of the room |
+|---|---|---|---|
+| Drops | 0.18 | 0.29 | 0.28 |
+| Cells | 0.18 | 0.31 | 0.31 |
+| Blades, deepest over desks | 0.19 | 0.34 | 0.26 |
+| Blades everywhere | 0.19 | 0.34 | 0.36 |
+| Blades, longest at the windows | 0.66 | 0.35 | 0.36 |
+
+- The three blade versions are the same over the desks. They differ in the middle of the room and at the windows. Sound maps show this more clearly than the form; daylight does not show it.
+- Open: the panel seams in the wall-to-ceiling curve are stepped (they follow the voxels). They need clean cuts before the section is built (Stage 10).
+
+**Same absorption everywhere: drops, cells and blades (2026-12-28, user request).** New group `v2 S8 · TEXTURES`. Picture `data/v2_stage8_even_level.png`.
+- `even_level` ON: `ceiling_landscape` solves the texture depth place by place until the ceiling absorbs `target_level` (0.35 m² of speech absorption per m² of floor), between 0 and `max_depth_mm`, never below `lowest_mm`. `landscape_merge` measures the result by zone.
+- `even_level` OFF: depth by hand with `window_depth_x`, `desk_depth_x` and `other_depth_x`.
+- `window_pitch_x` (0.75) tightens the pattern beside the glass, so drops and cells distort there.
+- The list is now folds, drops, cells, blades. The former "deepest over desks" and "longest at the windows" are set with the by-hand factors.
+
+| Speech level per m² of floor, ceiling only | Windows | Desks | Rest | Meeting | Booths | Open office, speech / 500 Hz | Trays | Desks DF |
+|---|---|---|---|---|---|---|---|---|
+| Folds | 0.18 | 0.19 | 0.17 | 0.17 | 0.15 | 47.5 / 92 m² | 4522 | 4.37 % |
+| Drops | 0.34 | 0.36 | 0.35 | 0.33 | 0.23 | 80.6 / 150 m² | 12177 | 4.27 % |
+| Cells | 0.35 | 0.36 | 0.34 | 0.33 | 0.27 | 79.6 / 149 m² | 10766 | 4.27 % |
+| Blades | 0.35 | 0.36 | 0.34 | 0.34 | 0.26 | 80.4 / 150 m² | 8861 | 4.28 % |
+
+- All three pass the 145 m² DIN asks of the open office at 500 Hz. 1000 and 2000 Hz still miss it.
+- The booth ceilings stay lower (fixtures fill a 2 × 4 m ceiling), but their lined walls make them the most absorbing space: 1.06 with walls.
+- With rooms moved and on plan A every zone except the booths stays between 0.33 and 0.37; all surfaces valid.
+- Which parameters matter: `target_level` and depth do nearly everything. A smaller pitch or root width gives about 4 % more. `texture_cavity_mm` moves absorption between bands: 25 / 40 / 60 mm gives 99 / 149 / 168 m² at 500 Hz with the same speech level. `window_pitch_x` changes the look more than the sound.
+- Not checked: annual daylight and glare, and pyroomacoustics, with these textures. The 37 lights and the sprinklers now sit between deep relief; blocked light and spray are not modelled.
+
+**Review (2026-12-28):** the same level everywhere is a design tool, not a need. Weights, print hours, costs and alternatives are in `conversations/conversation_02.md` section 9.
+
+Fixes made on the way: a sealed one-voxel air bubble inside a wall is now filled; rim points of an opening could coincide and made the surface invalid (also with folds, when rooms were moved or on plan A); panel cutting is about three times faster (cells 56 → 11 s on the canvas), with identical panels.
 
 **Before Stage 7:**
 - The booths have no sensor zone yet, which lighting needs. Adding one changes the room file, so Stage 3 has to be re-run.

@@ -1,4 +1,4 @@
-# Archived from design_ladybug_v2.gh on 2026-12-24, component 'acoustic_spaces' (d88edb92-48b5-4644-8da0-fb05b0ea0ed5)
+# Archived from design_ladybug_v2.gh on 2026-12-25, component 'acoustic_spaces' (d88edb92-48b5-4644-8da0-fb05b0ea0ed5)
 """
 ACOUSTIC SPACES (Stage 4). Splits the office into enclosed spaces at the full and glass partitions, collects every
 surface's area and material, and gives the reverberation time per octave band with Sabine and Eyring (the same
@@ -47,9 +47,9 @@ walls_2d, objects = [], []
 for p in spec["partitions"]:
     a = rg.Point3d(p["from"][0] / 1000, p["from"][1] / 1000, 0)
     b = rg.Point3d(p["to"][0] / 1000, p["to"][1] / 1000, 0)
-    if p["type"] in ("full", "glass"):
+    if p["type"] in ("full", "glass") and p["height"] / 1000 >= H - 1e-6:
         walls_2d.append((rg.Line(a, b), p["type"], p["name"]))
-    else:  # screens and railings: objects inside a space
+    else:  # screens, railings and walls under the soffit: objects inside a space
         objects.append((rg.Line(a, b), min(p["height"] / 1000, H), p["name"]))
 curves = [outline.ToNurbsCurve()] + [rg.LineCurve(w[0]) for w in walls_2d]
 regions = rg.Curve.CreateBooleanRegions(curves, rg.Plane.WorldXY, False, tol)

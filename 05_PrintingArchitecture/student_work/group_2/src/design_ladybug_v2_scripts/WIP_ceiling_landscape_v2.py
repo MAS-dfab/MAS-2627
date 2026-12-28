@@ -19,12 +19,15 @@ H is clamped so the surface stays >= lowest_mm above the floor. Mesh: grid_mm pl
 tray_y_mm plan grid (<= A3 bed). Every face: alpha from the panel model at its own cavity.
 SPEECH TUNING (tuning_on): every tray cell gets one of three tunings (base cavity D, open area sigma), each the best
 panel for one speech band (500 / 1000 / 2000 Hz) from the Stage 5a model, D in tune_cav_min_mm..max_cavity_mm, sigma
-in tune_open_min_pct..tune_open_max_pct. The mix per space comes closest to its DIN 18041 target in all three bands
-(B: A/V for the open office, A3: T_soll for the meeting room; no target: equal shares). Placement is geometric: the
+in tune_open_min_pct..tune_open_max_pct, or stays untuned (base_cavity_mm, open_pct). The mix per space maximises the
+speech-weighted coverage of its DIN 18041 target (STI_WEIGHTS; B: A/V for the open office, A3: T_soll for the meeting
+room; no target: the weighted absorption itself), and no speech band may absorb less than the untuned ceiling (floor).
+Every mix is scored with the real cavities of its cells (base + fold), not the tuning's nominal alpha: the folds detune
+the shallow tunings. If no mix beats the floor, the ceiling stays untuned. Placement is geometric: the
 first ceiling reflection between every pair of talker / listener points (talker_points "x,y", or a talker_spacing_mm
 grid over the space's zones, at talker_height_mm, pairs up to pair_max_mm apart) is traced; faces within reflect_tol_deg
 of the mirror direction collect 1 / path^2. Cells that carry the most speech reflections get the 2000 Hz tuning, then
-1000, then 500. A cell's base cavity is set so its mean cavity (base + fold) hits the tuning depth.
+1000, then untuned, then 500. A cell's base cavity is set so its mean cavity (base + fold) hits the tuning depth.
 Keep the outputs: ceiling_mesh, fixtures, openings, cell_outlines, cell_area, cell_alpha, cell_cavity, cell_drop,
 cell_band, tuning_map, report.
 """
@@ -232,6 +235,9 @@ def fold_phase(x, y, h):
 
 
 TUNE_BANDS = (500, 1000, 2000)
+STI_WEIGHTS = (0.230, 0.233, 0.309)  # IEC 60268-16:2020 Table A.1, octave factors alpha (used relative to each other)
+TUNE_ORDER = (2000, 1000, 0, 500)    # placement order from most to least speech reflections; 0 = untuned
+MIX_STEPS = 20                       # mixes in 1 / 20 = 5 % steps
 
 
 def tuning_library():
@@ -249,6 +255,11 @@ def tuning_library():
         lib_[fb] = (-best[1], best[2], alpha_at(-best[1], best[2]))
     tables[key] = lib_
     return lib_
+
+
+def tuned_cavity(base, room_up, fold):
+    """Cavity (mm) behind a face of a tuned cell: the cell's base cavity (limited by the space to the soffit) + the fold."""
+    return min(max_cavity_mm, min(base, room_up) + fold)
 
 
 def required_absorption(sp, V0):
@@ -447,23 +458,11 @@ for sp in job["spaces"]:
     # ===== Absorption per face: the panel's open area, or the tray cell's speech tuning (7c) =====
     cell_tune, cell_base, tune_lines = {}, {}, []
     if tuning_on and faces_rec:
-        lib = tuning_library()
+        tunings = tuning_library()
         speech = [bands.index(f) for f in TUNE_BANDS]
         A0, V0 = sp["absorption"], sp["volume"]
-        P = sum(f_[1] for f_ in faces_rec)
         A_other = [A0[b] - alpha_concrete[b] * kept_plan for b in range(nb)]
         A_req = required_absorption(sp, V0)
-        # mix: shares of the three tunings, closest to the target in the weakest speech band
-        best_x, best_s = (1 / 3, 1 / 3, 1 / 3), None
-        if A_req:
-            for i2 in range(21):
-                for i1 in range(21 - i2):
-                    x = (1 - (i2 + i1) / 20, i1 / 20, i2 / 20)       # 500, 1000, 2000
-                    cov = [(A_other[b] + P * sum(x[t] * lib[TUNE_BANDS[t]][2][b] for t in range(3))) / A_req[k_]
-                           for k_, b in enumerate(speech)]
-                    sc_ = (min(cov), sum(cov))
-                    if best_s is None or sc_ > best_s:
-                        best_x, best_s = x, sc_
         # speech reflections between talker / listener pairs, per face
         pts_t = talkers_in(sp)
         C = np.array([f_[7] for f_ in faces_rec]); Nn = np.array([f_[8] for f_ in faces_rec])
@@ -492,25 +491,54 @@ for sp in job["spaces"]:
             cell_f[ck] = cell_f.get(ck, 0.0) + f_[5] * f_[1]
         order = sorted(cell_a, key=lambda k_: (-cell_w[k_], k_))
         total_a = sum(cell_a.values())
-        limits = [best_x[2], best_x[2] + best_x[1]]                # 2000 first, then 1000, then 500
-        acc = 0.0
-        for ck in order:
-            share = acc / total_a
-            fb = 2000 if share < limits[0] else (1000 if share < limits[1] else 500)
-            D_t, sg_t, _al = lib[fb]
-            cell_tune[ck] = (fb, D_t, sg_t)
-            cell_base[ck] = max(2.0, D_t - cell_f[ck] / cell_a[ck])
-            acc += cell_a[ck]
+        # real absorption of every cell under every option, summed along the placement order
+        rank = {ck: n_ for n_, ck in enumerate(order)}
+        base_of = {(ck, fb): max(2.0, tunings[fb][0] - cell_f[ck] / cell_a[ck]) for ck in order for fb in TUNE_BANDS}
+        A_cell = np.zeros((len(TUNE_ORDER), len(order), 3))
+        for f_ in faces_rec:
+            ck, area = f_[0], f_[1]
+            for o_, fb in enumerate(TUNE_ORDER):
+                al = alpha_at(tuned_cavity(base_of[(ck, fb)], f_[6], f_[5]), tunings[fb][1]) if fb else alpha_at(f_[3])
+                A_cell[o_, rank[ck]] += [al[b] * area for b in speech]
+        A_run = np.concatenate([np.zeros((len(TUNE_ORDER), 1, 3)), np.cumsum(A_cell, axis=1)], axis=1)
+        area_run = np.concatenate([[0.0], np.cumsum([cell_a[ck] for ck in order])])
+        # (c) speech weights on (a) the coverage of the target, with the untuned ceiling as floor in every band
+        wgt = np.array(STI_WEIGHTS) / sum(STI_WEIGHTS)
+        other = np.array([A_other[b] for b in speech])
+        need = np.array(A_req) if A_req else None
+        floor = A_run[TUNE_ORDER.index(0), -1]
+
+        def mix_score(A_sp):
+            """Speech-weighted coverage (a band past its target counts as 1); without a target the weighted absorption."""
+            return float((wgt * (np.minimum(1.0, (other + A_sp) / need) if A_req else A_sp)).sum())
+
+        ends = [int(n_) for n_ in np.searchsorted(area_run, np.arange(MIX_STEPS + 1) / MIX_STEPS * total_a - 1e-9)]
+        best_s, best_ends, best_A = mix_score(floor), (0, 0, len(order), len(order)), floor     # start: all untuned
+        for i1 in range(MIX_STEPS + 1):
+            for i2 in range(i1, MIX_STEPS + 1):
+                for i3 in range(i2, MIX_STEPS + 1):
+                    cuts = (0, ends[i1], ends[i2], ends[i3], len(order))
+                    A_sp = sum(A_run[o_, cuts[o_ + 1]] - A_run[o_, cuts[o_]] for o_ in range(len(TUNE_ORDER)))
+                    if (A_sp >= floor - 1e-9).all() and mix_score(A_sp) > best_s + 1e-9:
+                        best_s, best_ends, best_A = mix_score(A_sp), cuts[1:], A_sp
+        for n_, ck in enumerate(order):
+            fb = TUNE_ORDER[next(o_ for o_, e_ in enumerate(best_ends) if n_ < e_)]
+            if fb:
+                cell_tune[ck] = (fb, tunings[fb][0], tunings[fb][1])
+                cell_base[ck] = base_of[(ck, fb)]
+        mix = {fb: sum(cell_a[ck] for ck in order if cell_tune.get(ck, (0,))[0] == fb) / total_a for fb in TUNE_ORDER}
         reflective = sum(1 for ck in cell_a if cell_w[ck] > 0)
-        tune_lines.append(f"    tuning mix 500 / 1000 / 2000 Hz: {best_x[0]:.0%} / {best_x[1]:.0%} / {best_x[2]:.0%} of the ceiling"
-                          + (f" (weakest speech band reaches {best_s[0]:.0%} of its DIN target)" if best_s else " (no target: equal shares)")
+        tune_lines.append(f"    tuning mix 500 / 1000 / 2000 Hz / untuned: {mix[500]:.0%} / {mix[1000]:.0%} / {mix[2000]:.0%} / {mix[0]:.0%} of the ceiling"
                           + f" | {len(pts_t)} talker points, {n_pairs} pairs, {reflective} of {len(cell_a)} cells carry speech reflections")
+        tune_lines.append("    speech A m2, untuned -> tuned " + " | ".join(f"{f}: {floor[k_]:.2f}->{best_A[k_]:.2f}" for k_, f in enumerate(TUNE_BANDS))
+                          + (f" | speech-weighted coverage of the DIN target {mix_score(floor):.1%} -> {best_s:.1%}" if A_req else
+                             f" | no target: weighted absorption {mix_score(floor):.2f} -> {best_s:.2f} m2"))
     cells = {}
     A_faces = [0.0] * nb
     for (ck, area, plan, cav, hh, fold, room_up, cen, nrm) in faces_rec:
         if ck in cell_tune:
             fb, D_t, sg_t = cell_tune[ck]
-            cav = min(max_cavity_mm, min(cell_base[ck], room_up) + fold)
+            cav = tuned_cavity(cell_base[ck], room_up, fold)
             al = alpha_at(cav, sg_t)
         else:
             al = alpha_at(cav)
@@ -575,7 +603,7 @@ for sp in job["spaces"]:
 
 if tuning_on:
     lib_ = tuning_library()
-    lines.insert(0, "speech tunings (cavity D, open area -> alpha 500 / 1000 / 2000 Hz): " + " | ".join(
+    lines.insert(0, "speech tunings (cavity D, open area -> nominal alpha 500 / 1000 / 2000 Hz): " + " | ".join(
         f"{fb} Hz: D {lib_[fb][0]:.0f} mm, {lib_[fb][1]:g} % -> {lib_[fb][2][bands.index(500)]:.2f} / {lib_[fb][2][bands.index(1000)]:.2f} / {lib_[fb][2][bands.index(2000)]:.2f}"
         for fb in TUNE_BANDS))
 lines.insert(0, f"tray base cavity {base_cavity_mm:.0f} mm{' (set per cell by the speech tuning)' if tuning_on else ''} | landscape: base {base_drop_mm:.0f}, desks +{desk_drop_mm:.0f} (falloff {desk_falloff_mm:.0f}), window band {window_band_mm:.0f}, "
