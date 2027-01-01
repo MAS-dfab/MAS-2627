@@ -1,4 +1,4 @@
-# Archived from design_ladybug_v2.gh on 2026-12-28, component 'ceiling_landscape' (0172d16f-c232-4c0a-be4e-720d2e95b11b)
+# Archived from design_ladybug_v2.gh on 2026-12-31, component 'ceiling_landscape' (0172d16f-c232-4c0a-be4e-720d2e95b11b)
 """
 CEILING LANDSCAPE (Stage 7a). The ceiling of every space as one landscape of hanging closed PETG trays.
 Words (as the user defines them): TROUGH = the surface rises towards the soffit; PEAK = it hangs down towards the floor.
@@ -18,11 +18,15 @@ Where contour folds would be narrower than min_fold_mm (steep flanks) they fade 
   at most max_cavity_mm (the back plate sits that far behind the face; base_cavity_mm is the speech-tuning lever).
 texture replaces the folds by a relief grown out of the ceiling (Stage 8); nothing is attached: folds | drops | cells |
   blades. Depth, pitch and root width come from TEXTURES, times texture_depth_x, texture_pitch_x and texture_root_x.
+  texture_stretch_x makes drops and cells longer along x, the direction their trays are built in (no supports: relief there
+  may lean 30 degrees at most); 1 = square cells, round drops. Blades run along x anyway.
   At the windows (window_reach_mm) the pattern tightens to window_pitch_x of its pitch, so drops and cells distort there.
   Around fixtures it fades out, over texture_calm_x of the fixture's trough. Hollow trays, texture_cavity_mm behind the face.
 even_level ON: the depth is solved place by place until the ceiling absorbs target_level everywhere (speech, m2 per m2 of
   floor, averaged over level_radius_mm), between 0 and max_depth_mm and never below lowest_mm. Absorption is estimated
   here from the slope and the panel model; landscape_merge measures the result.
+needs (from space_needs, replaces target_level): the depth is solved until the ceiling of every space brings the absorption it
+  needs at 500 Hz in total. window_depth_x, desk_depth_x and other_depth_x share it out: 0 = plain, equal = even.
 even_level OFF: depth x window_depth_x, desk_depth_x or other_depth_x, by zone.
 H is clamped so the surface stays >= lowest_mm above the floor. The surface is calculated on a grid_mm plan grid.
 landscape_merge joins it with the walls, cuts the openings and gives the areas, absorption and panels.
@@ -170,17 +174,18 @@ def field_at(x, y, fix_list):
 
 # ===== Textures: depth, pitch, root width (mm) =====
 TEXTURES = {"drops": (400, 450, 330), "cells": (300, 500, 220), "blades": (400, 400, 220)}
+NEED_TRIM = {"drops": 1.06, "cells": 1.0, "blades": 1.0}  # the same for needs, at 500 Hz
 TRIM = {"drops": 1.07, "cells": 0.98, "blades": 0.97}  # measured by landscape_merge against the estimate here
 SPEECH = {500: 0.230, 1000: 0.233, 2000: 0.309}  # IEC 60268-16 octave factors
 
 
-def speech_alpha():
-    """Speech-weighted alpha of a tray for every cavity depth 0, 2, 4 ... max_cavity_mm (cached)."""
-    key = ("speech", str(opening_type), opening_mm, thickness_mm, open_pct, max_cavity_mm)
+def weighted_alpha(weights):
+    """Alpha of a tray, averaged over the octaves in weights, for every cavity depth 0, 2, 4 ... max_cavity_mm (cached)."""
+    key = (tuple(weights), str(opening_type), opening_mm, thickness_mm, open_pct, max_cavity_mm)
     store = sc.sticky.setdefault("texture_alpha", {})
     if key not in store:
-        store[key] = np.array([sum(w * band_alpha(f, key[1], opening_mm / 1000, thickness_mm / 1000, open_pct / 100, max(2, d) / 1000, 344.02) for f, w in SPEECH.items())
-                               for d in range(0, int(max_cavity_mm) + 2, 2)]) / sum(SPEECH.values())
+        store[key] = np.array([sum(w * band_alpha(f, key[1], opening_mm / 1000, thickness_mm / 1000, open_pct / 100, max(2, d) / 1000, 344.02) for f, w in weights.items())
+                               for d in range(0, int(max_cavity_mm) + 2, 2)]) / sum(weights.values())
     return store[key]
 
 
@@ -213,13 +218,14 @@ def relief_shape(x, y):
     share = texture_root_x * root / pitch / 2  # half root width in pattern units
     (u, pu), (v, pv) = tightened(x, y + (60 * np.sin(2 * math.pi * x / 1700) if texture == "blades" else 0), pitch * texture_pitch_x)
     off = lambda t: np.abs(t - np.floor(t) - 0.5)
+    u = u / texture_stretch_x  # longer along x, the direction the trays are built in: relief there stays under the lean limit
     if texture == "drops":
         return cosfall(np.hypot(off(u), off(v)), 0.06, share)
     return cosfall(np.minimum(off(u), off(v)) if texture == "cells" else off(v), 0.06, share)
 
 
-def relief(x, y, H, my_fix, mask, gx, gy):
-    """Protrusion of the texture (mm) and, with even_level, the share of the floor that reaches the target."""
+def relief(x, y, H, my_fix, mask, gx, gy, need):
+    """Protrusion of the texture (mm) and, what the solve reached (None by hand)."""
     depth = TEXTURES[texture][0] * texture_depth_x
     calm = np.zeros(x.shape)
     for t_, fx, fy, r, r_col, R, h_rim in my_fix:
@@ -228,11 +234,12 @@ def relief(x, y, H, my_fix, mask, gx, gy):
     room = np.minimum(max_depth_mm, np.maximum(0, h_cap - H))
     window = np.min([seg_dist(x, y, a, b) for a, b in window_lines], axis=0) if window_lines else np.full(x.shape, 1e9)
     near = 1 - smooth((window - window_reach_mm + 700) / 700)
-    if not even_level:
+    if need is not None or not even_level:
         desk = np.max([smooth(1 + np.minimum(np.minimum(x - r[0], r[2] - x), np.minimum(y - r[1], r[3] - y)) / 700) for r in desk_rects] or [np.zeros(x.shape)], axis=0)
         factor = window_depth_x * near + (1 - near) * (desk_depth_x * desk + other_depth_x * (1 - desk))
-        return np.minimum(depth * factor, room) * shape, None
-    alpha, cells = speech_alpha(), max(1, int(level_radius_mm / ((gx + gy) / 2)))
+        if need is None:
+            return np.minimum(depth * factor, room) * shape, None
+    alpha, cells = weighted_alpha(SPEECH if need is None else {500: 1.0}), max(1, int(level_radius_mm / ((gx + gy) / 2)))
 
     def level(F):
         area = np.sqrt(1 + np.gradient(H + F, gx, axis=0) ** 2 + np.gradient(H + F, gy, axis=1) ** 2)
@@ -241,15 +248,27 @@ def relief(x, y, H, my_fix, mask, gx, gy):
 
     amp = np.full(x.shape, min(depth, max_depth_mm), float)
     flat = level(np.zeros(x.shape))
+    if need is not None:
+        # share = m2 per m2 of floor where the factor is 1; it follows the total until the whole ceiling fits the need
+        total = lambda F: float(level(F)[mask].sum()) * gx * gy / 1e6 / NEED_TRIM[texture]
+        share, amp = need / max(float(factor[mask].sum()) * gx * gy / 1e6, 1e-6), amp * (need > 0)
+        for _ in range(60 if need > 0 else 0):
+            gain = np.maximum(level(np.minimum(amp, room) * shape) - flat, 1e-3)
+            amp = np.clip(around(np.maximum(amp, 5) * np.clip((share * factor - flat) / gain, 0.6, 1.6), mask, 3), 0, max_depth_mm)
+            share *= min(1.1, max(0.9, need / max(total(np.minimum(amp, room) * shape), 1e-6))) ** 0.4
+        F = np.minimum(amp, room) * shape
+        return F, f"ceiling {total(F):.1f} m2 at 500 Hz, needs {need:.1f} (estimate; plain ceiling {total(0 * F):.1f})"
     for _ in range(25):
         gain = np.maximum(level(np.minimum(amp, room) * shape) - flat, 1e-4)
         amp = np.clip(around(amp * np.clip((TRIM[texture] * target_level - flat) / gain, 0.6, 1.6), mask, 3), 0, max_depth_mm)
     F = np.minimum(amp, room) * shape
-    return F, float((level(F) >= 0.95 * TRIM[texture] * target_level)[mask].mean())
+    reached = float((level(F) >= 0.95 * TRIM[texture] * target_level)[mask].mean())
+    return F, f"{reached:.0%} of the floor reaches the target level {target_level:.2f} (estimate)"
 
 
 # ===== The surface of every space =====
 lines, fields, clamped, narrowest = [], [], 0, 1e9
+need_of = json.loads(needs) if needs else {}
 for sp in job["spaces"]:
     corners = [(x * 1000, y * 1000) for x, y in zip(*sp["corners"])]
     edges = list(zip(corners, corners[1:] + corners[:1]))
@@ -285,7 +304,7 @@ for sp in job["spaces"]:
     F = D * profile(phase - np.floor(phase))
     if texture != "folds":
         H = np.minimum(H, h_cap)
-        F, reached = relief(X, Y, H, my_fix, inside(X, Y, 1), gx, gy)
+        F, reached = relief(X, Y, H, my_fix, inside(X, Y, 1), gx, gy, need_of[sp["name"]]["ceiling"] if sp["name"] in need_of else None)
     # tray cavity: base cavity behind the face (limited by the space up to the soffit) + the fold
     C = np.minimum(max_cavity_mm, np.minimum(base_cavity_mm, H + ridge_gap_mm) + F)
     if texture != "folds":
@@ -294,7 +313,7 @@ for sp in job["spaces"]:
     low = (soffit_mm - ridge_gap_mm - H - F)[inside(X, Y, 1)]
     kinds = [f[0] for f in my_fix]
     if texture != "folds" and reached is not None:
-        lines.append(f"{sp['name']}: {reached:.0%} of the floor reaches the target level {target_level:.2f} (estimate)")
+        lines.append(f"{sp['name']}: {reached}")
     lines.append(f"{sp['name']}: {low.min():.0f}..{low.max():.0f} mm above the floor | " + ", ".join(f"{kinds.count(k)} {k}" for k in sorted(set(kinds))))
 
 lines.insert(0, f"tray base cavity {base_cavity_mm:.0f} mm | landscape: base {base_drop_mm:.0f}, desks +{desk_drop_mm:.0f} (falloff {desk_falloff_mm:.0f}), window band {window_band_mm:.0f}, "

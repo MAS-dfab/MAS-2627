@@ -1,20 +1,22 @@
-# Archived from design_ladybug_v2.gh on 2026-12-28, component 'landscape_panels' (6ccfc21d-f006-4e26-8bb3-7e7e3e1070b2)
+# Archived from design_ladybug_v2.gh on 2026-12-31, component 'landscape_panels' (6ccfc21d-f006-4e26-8bb3-7e7e3e1070b2)
 """
-LANDSCAPE PANELS (Stage 7f, towards Stage 10). Cuts the merged landscape into closed trays that fit the print bed.
-Ceiling faces: the plan grid of landscape_merge (at most its panel_x_mm x panel_y_mm, in whole voxels). Wall faces: the
-short side along the wall, the long side up. The seam
-between ceiling and wall panels runs along the middle of the rounded transition.
-A panel that does not fit bed_x_mm x bed_y_mm x bed_z_mm is halved until it does; one under min_panel_m2 joins the
-neighbour it shares the longest edge with, if the two still fit together. Otherwise the pair is re-cut into
-two even halves.
-A tray = the panel's face + a flat back plate back_gap_mm behind its deepest point + side walls (closed solid). Sizes are
-measured on the tray, in its own frame (back plate on the bed).
+LANDSCAPE PANELS (Stage 8b / 8c, towards Stage 10). Cuts the merged landscape into trays that are printed standing on one
+end, without supports. Every layer is one open line: face, one side wall, (second wall,) back with ribs. The next tray closes
+the open side and the open end, so side walls are shared.
+Cut: square blocks (panel_x_mm = panel_y_mm in landscape_merge), two trays each, split across the direction they are built
+in: along a grid axis, turned into the slope of the tray. Chosen so that the least face leans more than max_lean_deg.
+  too large or not stable (higher than slender_x times the shorter side of the base): halved
+  leaning too much: halved where that helps;  under min_panel_m2: joins a neighbour
+  stack_trays: two trays on top of each other become one, up to bed_z_mm high, where the base is wide enough
+The back follows the face at the cavity depth. Tray ends are shown on the grid; they are cut square to the build direction in
+slicing. Fine creases (under 60 mm) are not in this surface.
+Weight and hours: walls of one bead (3 mm), ribs every rib_mm, three layers to close the end; extrusion only, 10-20 mm/s.
 Section to build: the trays around the free end of section_wall, where it wraps round and grows into the ceiling:
 section_in_mm along the wall, section_out_mm beyond its end, section_side_mm to each side, from section_from_mm above
 the floor. It follows the wall when the plan changes (a wall without a free end: its middle).
-Colours only tell neighbours apart. panel_index shows one tray. Joints, wall thickness and holes come in Stage 10 / 11.
-Keep the outputs: panels (one mesh per colour), colours, tray, tray_on_bed, panel_size (x, y, z, area per panel), section (its trays, one mesh per
-colour), section_rest (everything else, one mesh), section_trays (closed trays), report.
+Colours only tell neighbours apart. panel_index shows one tray.
+Keep the outputs: panels (one mesh per colour), colours, tray, tray_on_bed (standing), panel_size (long, short, height, area,
+share leaning), section (its trays, one mesh per colour), section_rest (everything else, one mesh), section_trays, report.
 """
 import ctypes
 import numpy as np
@@ -23,16 +25,268 @@ import System.Drawing as sd
 import Rhino.Geometry as rg
 from System.Runtime.InteropServices import GCHandle, GCHandleType
 
+
+# ===== The cut =====
+def cut_standing(V, Q, normal, mid, area, is_wall, cavity, size, panel, walls, bed_long, bed_short, bed_up, max_lean, min_m2, slender, stack, refine=True):
+    F = len(Q)
+    corners = V[Q]
+    lean = np.degrees(np.arcsin(np.clip(np.abs(normal), 0, 1))) > max_lean      # per face and build axis x, y, z
+    others = np.array([(1, 2), (2, 0), (0, 1)])
+
+    # neighbouring faces
+    E = np.sort(np.concatenate([Q[:, [0, 1]], Q[:, [1, 2]], Q[:, [2, 3]], Q[:, [3, 0]]]), axis=1)
+    face, order = np.tile(np.arange(F), 4), np.lexsort((E[:, 1], E[:, 0]))
+    E, face = E[order], face[order]
+    same = (E[1:] == E[:-1]).all(axis=1)
+    fa, fb, edge = face[1:][same], face[:-1][same], E[1:][same]
+    long = np.linalg.norm(V[edge[:, 0]] - V[edge[:, 1]], axis=1)
+
+    def pieces(label):
+        """Every separate piece of a label gets its own number."""
+        root = np.arange(F)
+        keep = label[fa] == label[fb]
+        a, b = fa[keep], fb[keep]
+        while True:
+            low, new = np.minimum(root[a], root[b]), root.copy()
+            np.minimum.at(new, a, low)
+            np.minimum.at(new, b, low)
+            new = new[new]
+            if (new == root).all():
+                return np.unique(root, return_inverse=True)[1].reshape(-1)
+            root = new
+
+    def builds(N):
+        """Build directions to try (n x 9 x 3): each grid axis, turned into the tray's slope by 0, half and all of it."""
+        n_ = N / np.maximum(np.linalg.norm(N, axis=1), 1e-9)[:, None]
+        out = []
+        for b in range(3):
+            flat = np.eye(3)[b] - n_ * n_[:, b:b + 1]
+            size_ = np.linalg.norm(flat, axis=1)
+            flat = np.where(size_[:, None] > 0.7, flat / np.maximum(size_, 1e-9)[:, None], np.eye(3)[b])  # at most 45 degrees
+            half = flat + np.eye(3)[b]
+            out += [np.broadcast_to(np.eye(3)[b], flat.shape), half / np.linalg.norm(half, axis=1)[:, None], flat]
+        return np.stack(out, axis=1)
+
+    def measure(label):
+        """For every tray and build direction: size (long, short, up), share of its face that leans too much."""
+        order = np.argsort(label, kind="stable")
+        lab = label[order]
+        start = np.flatnonzero(np.r_[True, lab[1:] != lab[:-1]])
+        n, a_, n_, c_ = len(start), area[order], normal[order], corners[order]
+        lab = np.repeat(np.arange(n), np.diff(np.r_[start, len(lab)]))
+        A = np.add.reduceat(a_, start)
+        N = np.add.reduceat(n_ * a_[:, None], start)
+        cav = np.add.reduceat(cavity[order] * a_, start) / A
+        B = builds(N)
+        sizes, share = np.zeros((n, 9, 3)), np.zeros((n, 9))
+        for k in range(9):
+            up = B[:, k]
+            d = N - up * (N * up).sum(axis=1)[:, None]
+            d = np.where(np.linalg.norm(d, axis=1)[:, None] > 1e-9, d, np.roll(up, 1, axis=1))
+            d = d / np.linalg.norm(d, axis=1)[:, None]
+            ext = []
+            for v in (np.cross(d, up), d, np.broadcast_to(np.eye(3)[k // 3], d.shape)):
+                w = v[lab]
+                h = c_[:, :, 0] * w[:, :1] + c_[:, :, 1] * w[:, 1:2] + c_[:, :, 2] * w[:, 2:]
+                ext.append(np.maximum.reduceat(h.max(axis=1), start) - np.minimum.reduceat(h.min(axis=1), start))
+            w, dp = ext[0], ext[1] + cav + 6
+            # the ends are cut square to the build direction, so the height is the grid length along the slope
+            sizes[:, k] = np.stack([np.maximum(w, dp), np.minimum(w, dp), ext[2] / np.maximum(up[:, k // 3], 0.7)], axis=1)
+            share[:, k] = np.add.reduceat((np.abs((n_ * up[lab]).sum(axis=1)) > np.sin(np.radians(max_lean))) * a_, start) / A
+        return A, sizes, share, B
+
+    def too_much(sizes):
+        """How far a tray is over the bed, the height or the stable height (slender x the shorter side of its base)."""
+        return np.maximum((sizes / bed).max(axis=-1), sizes[..., 2] / (slender * sizes[..., 1])) - 1.0005
+
+    bed = np.array([bed_long, bed_short, bed_up])
+
+    def choose(label):
+        """Build axis per tray: the least leaning face among the axes that fit, else among all."""
+        A, sizes, share, B = measure(label)
+        over = np.maximum(too_much(sizes), 0)
+        score = np.round(share, 3) + 10 * (over > 0) + np.arange(9) * 1e-4
+        b = score.argmin(axis=1)
+        r = np.arange(len(b))
+        return b // 3, over[r, b] <= 0, share[r, b], A, sizes[r, b], B[r, b]
+
+    def small_measure(sub, num):
+        nonlocal corners, normal, area, cavity
+        keep = corners, normal, area, cavity
+        corners, normal, area, cavity = corners[sub], normal[sub], area[sub], cavity[sub]
+        A, sizes, share, B = measure(num)
+        corners, normal, area, cavity = keep
+        ok = too_much(sizes) <= 0
+        return ok.any(axis=1), np.where(ok, share, 9).min(axis=1)
+
+    # first cut: square blocks, two trays each, split across the axis they are built along
+    key = np.zeros((F, 4), int)
+    on = mid + size / 2
+    block = np.floor(on / panel).astype(int)
+    key[:, 1:3] = block[:, :2]
+    best, free, run = np.full(F, 1e12), np.zeros((F, 2), int), np.zeros(F, int)
+    free[:] = (0, 1)
+    for k, w in enumerate(walls):
+        s, p = [(mid[:, 0] - w["A"][0]) * w[a][0] + (mid[:, 1] - w["A"][1]) * w[a][1] for a in ("u", "n")]
+        away = np.hypot(p, np.maximum(0, np.maximum(-s, s - w["length"]))) + np.where(mid[:, 2] > w["height"] + 300, 1e6, 0)
+        mine = is_wall & (away < best)
+        best[mine] = away[mine]
+        along = 1 if abs(w["u"][1]) > 0.7 else 0
+        key[mine] = np.column_stack([np.where(p >= 0, 2 * k + 1, 2 * k + 2), block[:, along], block[:, 2], np.zeros(F, int)])[mine]
+        free[mine] = (along, 2)
+    label = pieces(np.unique(key, axis=0, return_inverse=True)[1].reshape(-1))
+    n = label.max() + 1
+    A = np.bincount(label, area, n)
+    lay = np.zeros((n, 2), int)
+    lay[label] = free
+    share = np.stack([np.bincount(label, lean[:, k] * area, n) / A for k in range(3)], axis=1)
+    r = np.arange(n)
+    # equal: up the wall; on the ceiling along the first axis
+    second = share[r, lay[:, 1]] + np.where(lay[:, 1] == 2, -1e-3, 1e-3) < share[r, lay[:, 0]]
+    b = np.where(second, lay[:, 1], lay[:, 0])[label]
+    f = np.arange(F)
+    half = np.floor(on[f, b] / (panel[b] / 2)).astype(int)
+    label = pieces(np.unique(np.column_stack([label, half]), axis=0, return_inverse=True)[1].reshape(-1))
+
+    def groups(label):
+        o = np.argsort(label, kind="stable")
+        return np.split(o, np.flatnonzero(np.diff(label[o])) + 1)
+
+    def halve(faces, axis_dir):
+        v = mid[faces] @ axis_dir
+        return v > (v.min() + v.max()) / 2
+
+    def directions(faces, b):
+        p, q = others[b]
+        d = (normal[faces] * area[faces, None]).sum(axis=0)
+        d[b] = 0
+        d = d / max(np.linalg.norm(d), 1e-9)
+        up = np.eye(3)[b]
+        return np.cross(d, up), up, d
+
+    # what does not fit is halved; what leans too much is halved where that helps
+    for step in range(9):
+        b, fit, bad, A, sizes, up_of = choose(label)
+        G, split = groups(label), 0
+        new = label.copy()
+        top = label.max() + 1
+        for k in np.flatnonzero(~fit | ((bad > 0.02) & (A > 2.2 * min_m2) & refine)):
+            faces = G[k]
+            if len(faces) < 2:
+                continue
+            wide, up, deep = directions(faces, b[k])
+            if not fit[k]:
+                cut = halve(faces, up if sizes[k, 2] > min(bed[2], slender * sizes[k, 1]) else wide)
+                if not cut.any() or cut.all():
+                    cut = halve(faces, deep)
+            else:
+                cut, least = None, 0.6 * bad[k] * A[k]
+                for d in (wide, up, deep):
+                    h = halve(faces, d)
+                    if not h.any() or h.all() or min(area[faces[h]].sum(), area[faces[~h]].sum()) < min_m2:
+                        continue
+                    left = sum(min((lean[faces[m]] * area[faces[m], None]).sum(axis=0)) for m in (h, ~h))
+                    if left < least:
+                        cut, least = h, left
+                if cut is None:
+                    continue
+            if cut.any() and not cut.all():
+                new[faces[cut]] = top
+                top += 1
+                split += 1
+        label = pieces(new)
+        if not split:
+            break
+
+    # small ones join the neighbour that still fits and leans least
+    for _ in range(4):
+        b, fit, bad, A, sizes, up_of = choose(label)
+        small = np.flatnonzero(A < min_m2)
+        if not len(small):
+            break
+        la, lb = label[fa], label[fb]
+        m = la != lb
+        pair, where = np.unique(np.sort(np.stack([la[m], lb[m]], axis=1), axis=1), axis=0, return_inverse=True)
+        shared = np.bincount(where.reshape(-1), long[m])
+        G, done, joined = groups(label), set(), 0
+        new = label.copy()
+        near = {}
+        for (p, q), l in zip(pair.tolist(), shared.tolist()):
+            near.setdefault(p, []).append((q, l))
+            near.setdefault(q, []).append((p, l))
+        cand = [(k, o, l) for k in small.tolist() for o, l in near.get(k, [])]
+        tests = {}
+        rest, busy = list(cand), None
+        while rest:  # batches in which every tray appears once
+            busy, batch, later = set(), [], []
+            for c in rest:
+                (later if c[0] in busy or c[1] in busy else batch).append(c)
+                if later and later[-1] is c:
+                    continue
+                busy |= {c[0], c[1]}
+            sub = np.concatenate([np.concatenate([G[k], G[o]]) for k, o, l in batch])
+            num = np.repeat(np.arange(len(batch)), [len(G[k]) + len(G[o]) for k, o, l in batch])
+            fit_, bad_ = small_measure(sub, num)
+            for c, ok, bd in zip(batch, fit_, bad_):
+                if ok and bd <= max(0.05, bad[c[1]]):
+                    tests.setdefault(c[0], []).append((round(float(bd), 2), -c[2], c[1]))
+            rest = later
+        for k in small[np.argsort(A[small])].tolist():
+            for bd, l, o in sorted(tests.get(k, [])):
+                if k not in done and o not in done:
+                    new[G[k]] = o
+                    done |= {k, o}
+                    joined += 1
+        label = pieces(new)
+        if not joined:
+            break
+    # taller trays: two that stand on each other become one, where the base is wide enough
+    for _ in range(2 if stack else 0):
+        b, fit, bad, A, sizes, up_of = choose(label)
+        la, lb = label[fa], label[fb]
+        m = (la != lb) & (b[la] == b[lb])
+        pair, where = np.unique(np.sort(np.stack([la[m], lb[m]], axis=1), axis=1), axis=0, return_inverse=True)
+        shared = np.bincount(where.reshape(-1), long[m])
+        centre = np.stack([np.bincount(label, mid[:, k] * area) for k in range(3)], axis=1) / A[:, None]
+        step = np.abs(centre[pair[:, 0]] - centre[pair[:, 1]])
+        good = (step.argmax(axis=1) == b[pair[:, 0]]) & (sizes[pair, 2].sum(axis=1) <= bed[2] * 1.05)
+        pair, shared = pair[good], shared[good]
+        G, used, take = groups(label), set(), []
+        for q in np.argsort(-shared / np.maximum(sizes[pair[:, 0], 0], sizes[pair[:, 1], 0])).tolist():  # best matching ends first
+            p, o = pair[q].tolist()
+            if p not in used and o not in used:
+                used |= {p, o}
+                take.append((p, o))
+        if not take:
+            break
+        sub = np.concatenate([np.concatenate([G[p], G[o]]) for p, o in take])
+        num = np.repeat(np.arange(len(take)), [len(G[p]) + len(G[o]) for p, o in take])
+        fit_, bad_ = small_measure(sub, num)
+        joined = 0
+        for (p, o), ok, bd in zip(take, fit_, bad_):
+            if ok and bd <= max(0.01, (bad[p] * A[p] + bad[o] * A[o]) / (A[p] + A[o])):
+                label[G[o]] = p
+                joined += 1
+        label = pieces(label)
+        if not joined:
+            break
+    b, fit, bad, A, sizes, up_of = choose(label)
+    return label, b, fit, bad, A, sizes, up_of, (fa, fb, edge, long)
+
+
+# ===== Main =====
 panels, colours, tray, tray_on_bed, panel_size, section, section_rest, section_trays = [], [], [], [], [], [], [], []
 report = "switched off: turn cut_panels on in the merged landscape"
 ghenv.Component.Message = "off"
 if data is not None:
     d = data.Value if hasattr(data, "Value") else data
-    V, Q, normal, mid, area, is_wall, walls = [d[k] for k in ("V", "Q", "normal", "mid", "area", "is_wall", "walls")]
+    V, Q, normal, mid, area, is_wall, cavity, second, walls = [d[k] for k in ("V", "Q", "normal", "mid", "area", "is_wall", "cavity", "second", "walls")]
     z0, turn = d["z0"], d["to_world"]
-    step_x, step_y, step_z = d["panel"]  # whole voxels: at most panel_x_mm, panel_y_mm, panel_x_mm
-    step_w = d["size"][0] * max(1, round(step_y / d["size"][0] - 0.3))  # along walls parallel to x
-
+    label, axis, fit, bad, A, sizes, up, (fa, fb, edge, long) = cut_standing(V, Q, normal, mid, area, is_wall, cavity, d["size"], np.array(d["panel"]), walls,
+        max(bed_x_mm, bed_y_mm), min(bed_x_mm, bed_y_mm), bed_z_mm, max_lean_deg, min_panel_m2, slender_x, stack_trays)
+    n = len(A)
+    order = np.argsort(label, kind="stable")
+    panel = np.split(order, np.flatnonzero(np.diff(label[order])) + 1)
 
     def net_array(values, kind):
         """A .NET array of points or mesh faces, filled in one block."""
@@ -51,172 +305,28 @@ if data is not None:
         return m
 
 
-    def frame(faces):
-        """The panel's own axes: along, across, out of the face."""
-        n = (normal[faces] * area[faces, None]).sum(axis=0)
-        n = n / np.linalg.norm(n)
-        a = np.array([1.0, 0, 0]) if abs(n[0]) < 0.6 else np.array([0, 1.0, 0])
-        a = a - n * a.dot(n)
-        a = a / np.linalg.norm(a)
-        return np.array([a, np.cross(n, a), n])
-
-
-    def tray_size(faces):
-        p = V[np.unique(Q[faces])] @ frame(faces).T
-        x, y, z = p.max(axis=0) - p.min(axis=0)
-        return np.array([max(x, y), min(x, y), z + back_gap_mm])
-
-
-    bed = np.array([max(bed_x_mm, bed_y_mm), min(bed_x_mm, bed_y_mm), bed_z_mm])
-    fits = lambda faces: bool((tray_size(faces) <= bed).all())
-
-    # ===== First cut: plan grid for the ceiling, wall grid for the walls =====
-    key = np.zeros((len(Q), 4), int)
-    on = mid + d["size"] / 2  # faces sit on the voxel lines: cut half a voxel beside them
-    key[:, 1], key[:, 2] = on[:, 0] // step_x, on[:, 1] // step_y
-    best = np.full(len(Q), 1e12)
-    for k, w in enumerate(walls):
-        s, p = [(mid[:, 0] - w["A"][0]) * w[a][0] + (mid[:, 1] - w["A"][1]) * w[a][1] for a in ("u", "n")]
-        away = np.hypot(p, np.maximum(0, np.maximum(-s, s - w["length"]))) + np.where(mid[:, 2] > w["height"] + 300, 1e6, 0)
-        mine = is_wall & (away < best)
-        best[mine] = away[mine]
-        key[mine] = np.column_stack([np.where(p >= 0, 2 * k + 1, 2 * k + 2), np.where(abs(w["u"][1]) > 0.7, on[:, 1] // step_y, on[:, 0] // step_w), on[:, 2] // step_z, np.zeros(len(Q))])[mine].astype(int)
-    label = np.unique(key, axis=0, return_inverse=True)[1].reshape(-1)
-
-    # neighbouring faces: pairs that share an edge
-    E = np.sort(np.concatenate([Q[:, [0, 1]], Q[:, [1, 2]], Q[:, [2, 3]], Q[:, [3, 0]]]), axis=1)
-    face, order = np.tile(np.arange(len(Q)), 4), np.lexsort((E[:, 1], E[:, 0]))
-    E, face = E[order], face[order]
-    same = (E[1:] == E[:-1]).all(axis=1)
-    fa, fb, long = face[1:][same], face[:-1][same], np.linalg.norm(V[E[1:][same][:, 0]] - V[E[1:][same][:, 1]], axis=1)
-
-
-    def in_one_piece(label):
-        """Gives every separate piece of a label its own number."""
-        root = np.arange(len(Q))
-        a, b = [q[label[fa] == label[fb]] for q in (fa, fb)]
-        while True:
-            low = np.minimum(root[a], root[b])
-            new = root.copy()
-            np.minimum.at(new, a, low)
-            np.minimum.at(new, b, low)
-            new = new[new]
-            if (new == root).all():
-                return np.unique(root, return_inverse=True)[1].reshape(-1)
-            root = new
-
-
-    # every face's direct neighbours (up to 8, -1 = none)
-    one, two = np.concatenate([fa, fb]), np.concatenate([fb, fa])
-    order_ = np.argsort(one, kind="stable")
-    one, two = one[order_], two[order_]
-    slot = np.arange(len(one)) - np.searchsorted(one, one)
-    beside = np.full((len(Q), 8), -1)
-    beside[one[slot < 8], slot[slot < 8]] = two[slot < 8]
-    own = np.full(len(Q) + 1, -1)  # the last entry stays -1: "no neighbour"
-
-    def joined(faces):
-        """True when the faces hang together edge to edge."""
-        own[faces] = np.arange(len(faces))
-        near = own[beside[faces]]
-        own[faces] = -1
-        reach, front = np.zeros(len(faces), bool), np.array([0])
-        while len(front):
-            reach[front] = True
-            front = np.unique(near[front])
-            front = front[front >= 0]
-            front = front[~reach[front]]
-        return bool(reach.all())
-
-    def all_sizes(label):
-        """Tray size of every panel at once (n x 3), as tray_size gives it."""
-        n = label.max() + 1
-        out = np.stack([np.bincount(label, normal[:, k] * area, n) for k in range(3)], axis=1)
-        out = out / np.linalg.norm(out, axis=1)[:, None]
-        along = np.where(np.abs(out[:, :1]) < 0.6, [[1.0, 0, 0]], [[0, 1.0, 0]])
-        along = along - out * (along * out).sum(axis=1)[:, None]
-        along = along / np.linalg.norm(along, axis=1)[:, None]
-        axes = np.stack([along, np.cross(out, along), out], axis=1)
-        corners = np.einsum("fij,fcj->fci", axes[label], V[Q])
-        low, high = np.full((n, 3), 1e12), np.full((n, 3), -1e12)
-        np.minimum.at(low, label, corners.min(axis=1))
-        np.maximum.at(high, label, corners.max(axis=1))
-        d3 = high - low
-        return np.column_stack([d3[:, :2].max(axis=1), d3[:, :2].min(axis=1), d3[:, 2] + back_gap_mm])
-
-    def groups(label):
-        order = np.argsort(label, kind="stable")
-        return np.split(order, np.flatnonzero(np.diff(label[order])) + 1)
-
-
-    # ===== Halve what does not fit, join what is too small =====
-    label = in_one_piece(label)
-    for _ in range(6):
-        split = 0
-        too_large = (all_sizes(label) > bed).any(axis=1)
-        for k, faces in enumerate(groups(label)):
-            if too_large[k] and len(faces) > 1:
-                p = mid[faces] @ frame(faces).T
-                axis = int(np.argmax((p.max(axis=0) - p.min(axis=0))[:2] / bed[:2]))
-                if tray_size(faces)[2] > bed[2] and tray_size(faces)[0] <= bed[0] and tray_size(faces)[1] <= bed[1]:
-                    axis = int(np.argmax([abs(np.corrcoef(p[:, k], p[:, 2])[0, 1]) for k in (0, 1)]))
-                label[faces[p[:, axis] > np.median(p[:, axis])]] = label.max() + 1
-                split += 1
-        label = in_one_piece(label)
-        if not split:
-            break
-    members = {k: f for k, f in enumerate(groups(label))}
-    link = {}
-    for a, b, l in zip(label[fa].tolist(), label[fb].tolist(), long.tolist()):
-        if a != b:
-            link.setdefault(a, {})[b] = link.setdefault(a, {}).get(b, 0) + l
-            link.setdefault(b, {})[a] = link.setdefault(b, {}).get(a, 0) + l
-    for k in sorted(members, key=lambda k: area[members[k]].sum()):
-        if area[members[k]].sum() >= min_panel_m2:
-            break
-        for other in sorted(link.get(k, {}), key=lambda o: -link[k][o]):
-            both = np.concatenate([members[k], members[other]])
-            if fits(both):
-                members[other] = both
-                for q, l in link.pop(k).items():
-                    link[q].pop(k)
-                    if q != other:
-                        link[q][other] = link[other][q] = link[q].get(other, 0) + l
-                del members[k]
-                break
-    # a sliver that fits with no neighbour as a whole: the pair is re-cut into two even halves
-    for k in [k for k in members if area[members[k]].sum() < min_panel_m2]:
-        for other in sorted(link.get(k, {}), key=lambda o: -link[k][o]):
-            both = np.concatenate([members[k], members[other]])
-            q = mid[both] @ frame(both).T
-            halves = []
-            for axis in (0, 1):
-                upper = q[:, axis] > np.median(q[:, axis])
-                pair = (both[~upper], both[upper])
-                if all(len(h) and fits(h) and area[h].sum() >= min_panel_m2 and joined(h) for h in pair):
-                    halves.append((max(tray_size(h)[0] for h in pair), axis, pair))
-            if halves:
-                members[k], members[other] = min(halves, key=lambda h: h[:2])[2]
-                break
-    panel = [members[k] for k in sorted(members)]
+    # the back: every point moved into the solid by the cavity, the same for all trays that share it
+    P_n, P_c = np.zeros(V.shape), np.zeros(len(V))
+    for k in range(4):
+        for i in range(3):
+            P_n[:, i] += np.bincount(Q[:, k], normal[:, i] * area, len(V))
+        P_c += np.bincount(Q[:, k], cavity * area, len(V))
+    weight = sum(np.bincount(Q[:, k], area, len(V)) for k in range(4))
+    P_c = P_c / np.maximum(weight, 1e-12)
+    behind = V - P_n / np.maximum(np.linalg.norm(P_n, axis=1), 1e-9)[:, None] * P_c[:, None]
 
     # ===== Colours: no neighbour shares one =====
     palette = [(214, 122, 98), (236, 196, 120), (134, 170, 150), (110, 140, 180), (190, 160, 190), (225, 225, 215), (150, 150, 150), (90, 110, 110)]
-    colour_of = {}
-    for k in sorted(members):
-        used = {colour_of.get(q) for q in link.get(k, {})}
+    apart = label[fa] != label[fb]
+    near = [set() for _ in range(n)]
+    for p, q in np.unique(np.stack([label[fa][apart], label[fb][apart]], axis=1), axis=0).tolist():
+        near[p].add(q)
+        near[q].add(p)
+    colour_of = np.full(n, -1)
+    for k in range(n):
+        used = {colour_of[q] for q in near[k]}
         colour_of[k] = next((i for i in range(len(palette)) if i not in used), len(palette) - 1)
     lift = np.array([0, 0, z0])
-    panels, colours = [], []
-    for i, rgb in enumerate(palette):
-        mine = [members[k] for k in sorted(members) if colour_of[k] == i]
-        if mine:
-            q = Q[np.concatenate(mine)]
-            used, new = np.unique(q, return_inverse=True)
-            m = to_mesh(V[used] + lift, new.reshape(-1, 4))
-            m.Transform(turn)
-            panels.append(m)
-            colours.append(sd.Color.FromArgb(*rgb))
 
     def sub_mesh(faces):
         used, new = np.unique(Q[faces], return_inverse=True)
@@ -224,9 +334,15 @@ if data is not None:
         m.Transform(turn)
         return m
 
+    for i, rgb in enumerate(palette):
+        mine = np.flatnonzero(colour_of[label] == i)
+        if len(mine):
+            panels.append(sub_mesh(mine))
+            colours.append(sd.Color.FromArgb(*rgb))
+
     # ===== Section to build =====
     centre = np.array([(mid[f] * area[f, None]).sum(axis=0) / area[f].sum() for f in panel])
-    in_section = np.zeros(len(panel), bool)
+    in_section = np.zeros(n, bool)
     for w in [w for w in walls if w["name"] == section_wall][:1]:
         s, p = [(centre[:, 0] - w["A"][0]) * w[a][0] + (centre[:, 1] - w["A"][1]) * w[a][1] for a in ("u", "n")]
         if not w["joined"][0]:
@@ -237,51 +353,59 @@ if data is not None:
             along = np.abs(s - w["length"] / 2) - section_out_mm
         in_section = (along > -section_in_mm) & (along < section_out_mm) & (np.abs(p) < section_side_mm) & (centre[:, 2] > section_from_mm)
     if in_section.any():
-        keys = sorted(members)
-        chosen = [k for k, i in zip(keys, in_section) if i]
         for i in range(len(palette)):
-            mine = [members[k] for k in chosen if colour_of[k] == i]
-            if mine:
-                section.append(sub_mesh(np.concatenate(mine)))
-        section_rest = sub_mesh(np.concatenate([f for f, i in zip(panel, in_section) if not i]))
+            mine = np.flatnonzero(in_section[label] & (colour_of[label] == i))
+            if len(mine):
+                section.append(sub_mesh(mine))
+        section_rest = sub_mesh(np.flatnonzero(~in_section[label]))
 
-    # ===== Trays: face, flat back, side walls =====
+    # ===== Trays: face, back, side walls =====
     def tray_solid(faces):
-        """Closed tray in its own frame (back plate at z = 0) and its axes."""
-        axes = frame(faces)
         used, new = np.unique(Q[faces], return_inverse=True)
-        new, n = new.reshape(-1, 4), len(used)
-        P = V[used] @ axes.T
-        back = P.copy()
-        back[:, 2] = P[:, 2].min() - back_gap_mm
+        new, m = new.reshape(-1, 4), len(used)
         sides = np.concatenate([new[:, [0, 1]], new[:, [1, 2]], new[:, [2, 3]], new[:, [3, 0]]])
         pairs = {tuple(e) for e in sides.tolist()}
         rim = np.array([e for e in sides.tolist() if (e[1], e[0]) not in pairs])
-        F = np.vstack([new, new[:, ::-1] + n, np.column_stack([rim[:, 1], rim[:, 0], rim[:, 0] + n, rim[:, 1] + n])])
-        return np.vstack([P, back]), F, axes
+        F = np.vstack([new, new[:, ::-1] + m, np.column_stack([rim[:, 1], rim[:, 0], rim[:, 0] + m, rim[:, 1] + m])])
+        return np.vstack([V[used], behind[used]]), F
 
-    P, F, axes = tray_solid(panel[int(panel_index) % len(panel)])
-    tray = to_mesh(P @ axes + lift, F)
+    one = int(panel_index) % n
+    P, F = tray_solid(panel[one])
+    tray = to_mesh(P + lift, F)
     tray.Transform(turn)
+    out = (normal[panel[one]] * area[panel[one], None]).sum(axis=0)
+    wide = np.cross(out, up[one])
+    wide = wide / np.linalg.norm(wide)
+    P = P @ np.array([wide, np.cross(up[one], wide), up[one]]).T
     tray_on_bed = to_mesh(P - P.min(axis=0) + np.array([-1500.0, 0, z0]), F)
     for k in np.flatnonzero(in_section):
-        P, F, axes = tray_solid(panel[k])
-        section_trays.append(to_mesh(P @ axes + lift, F))
+        P, F = tray_solid(panel[k])
+        section_trays.append(to_mesh(P + lift, F))
         section_trays[-1].Transform(turn)
 
+    # ===== Weight and hours =====
+    BEAD, LAYER, KG = 3.0, 1.3, 1.27e-6
+    deep = np.bincount(label, cavity * area, n) / A
+    sheets = np.bincount(label, area * (2 + second + 2 * np.maximum(cavity - BEAD, 0) / rib_mm), n) * 1e6
+    la, lb = label[fa][apart], label[fb][apart]
+    seam = long[apart] * (cavity[fa][apart] + cavity[fb][apart]) / 2
+    shared = axis[la] == axis[lb]
+    # half a shared wall for each of the two; a whole one each where the build directions differ
+    sheets += np.bincount(la, seam * np.where(shared, 0.5, 1.0), n) + np.bincount(lb, seam * np.where(shared, 0.5, 1.0), n)
+    kg = (sheets * BEAD + 3 * LAYER * sizes[:, 0] * deep) * KG
+    hours = kg / KG / (BEAD * LAYER) / 3600
+
     # ===== Report =====
-    final = np.empty(len(Q), int)
-    for k, f in enumerate(panel):
-        final[f] = k
-    sizes = all_sizes(final)
-    areas = np.array([area[f].sum() for f in panel])
-    on_wall = np.array([is_wall[f].mean() > 0.5 for f in panel])
-    too_big = int((sizes > bed).any(axis=1).sum())
-    panel_size = [f"{x:.0f},{y:.0f},{z:.0f},{a:.4f}" for (x, y, z), a in zip(sizes, areas)]
+    on_wall = np.bincount(label, is_wall * area, n) / A > 0.5
+    ratio = sizes[:, 2] / sizes[:, 1]
+    panel_size = [f"{x:.0f},{y:.0f},{z:.0f},{a:.4f},{s:.3f}" for (x, y, z), a, s in zip(sizes, A, bad)]
+    total = lambda pick: f"{kg[pick].sum():.0f} kg, {hours[pick].sum() / 20:.0f}-{hours[pick].sum() / 10:.0f} h"
+    every = np.ones(n, bool)
     report = "\n".join([
-        f"{len(panel)} panels ({(~on_wall).sum()} ceiling, {on_wall.sum()} wall), {areas.sum():.1f} m2 | bed {bed[0]:.0f} x {bed[1]:.0f} x {bed[2]:.0f} mm",
-        f"trays: median {np.median(sizes[:, 0]):.0f} x {np.median(sizes[:, 1]):.0f} x {np.median(sizes[:, 2]):.0f} mm, largest {sizes[:, 0].max():.0f} x {sizes[:, 1].max():.0f} x {sizes[:, 2].max():.0f} mm",
-        f"{too_big} do not fit the bed | {(areas < min_panel_m2).sum()} smaller than {min_panel_m2:g} m2 (smallest {areas.min():.4f} m2)",
-        f"section at {section_wall}: {in_section.sum()} trays ({(in_section & on_wall).sum()} wall, {(in_section & ~on_wall).sum()} ceiling), {areas[in_section].sum():.1f} m2",
-        f"tray {int(panel_index) % len(panel)}: {sizes[int(panel_index) % len(panel)].round().astype(int).tolist()} mm, {'closed solid' if tray.IsClosed else 'NOT closed'}"])
-    ghenv.Component.Message = f"{len(panel)} panels"
+        f"{n} standing trays ({(~on_wall).sum()} ceiling, {on_wall.sum()} wall), {A.sum():.1f} m2, {total(every)} | base {max(bed_x_mm, bed_y_mm):.0f} x {min(bed_x_mm, bed_y_mm):.0f}, up to {bed_z_mm:.0f} mm high",
+        f"trays: median {np.median(sizes[:, 0]):.0f} x {np.median(sizes[:, 1]):.0f}, {np.median(sizes[:, 2]):.0f} mm high, highest {sizes[:, 2].max():.0f} mm; {(sizes[:, 2] > 200).sum()} over 200 mm",
+        f"{(~fit).sum()} do not fit or are not stable (height over {slender_x:g} x base) | {(A < min_panel_m2).sum()} smaller than {min_panel_m2:g} m2 | side walls shared: {seam[shared].sum() / seam.sum():.0%}",
+        f"leaning over {max_lean_deg:.0f} degrees: {(bad * A).sum() / A.sum():.1%} of the face, in {(bad > 0.01).sum()} trays; {(bad > 0.05).sum()} trays with more than 5 %",
+        f"section at {section_wall}: {in_section.sum()} trays ({(in_section & on_wall).sum()} wall, {(in_section & ~on_wall).sum()} ceiling), {A[in_section].sum():.1f} m2, {total(in_section)}; {(in_section & (bad > 0.01)).sum()} lean somewhere",
+        f"tray {one}: {sizes[one].round().astype(int).tolist()} mm, {kg[one]:.2f} kg, {bad[one]:.1%} leaning, {'closed solid' if tray.IsClosed else 'NOT closed'}"])
+    ghenv.Component.Message = f"{n} standing trays"

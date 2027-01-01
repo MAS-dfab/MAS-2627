@@ -1,9 +1,11 @@
-# Archived from design_ladybug_v2.gh on 2026-12-25, component 'wall_landscape' (65a73591-29ff-440e-8f5b-73cff3d1095d)
+# Archived from design_ladybug_v2.gh on 2026-12-30, component 'wall_landscape' (65a73591-29ff-440e-8f5b-73cff3d1095d)
 """
 WALL LANDSCAPE (Stage 7f). The shape of every wall face, in the same language as the ceiling; landscape_merge turns it
 into one solid with the ceiling. Walls: partitions marked design = true and, with line_full_walls ON, the full (plaster)
-walls. Glass walls stay glass. Heights come from plan_editor. Wall coordinates: s along the wall from its "from" point,
-t height above the floor. Each face stands off the wall's centre by core_mm / 2 + O(s, t) + folds:
+walls; with line_room_walls ON also the room's own walls without windows, on their room side. Plaster walls stay: they
+close the rooms and carry the trays, so they keep a core of plaster_core_mm. Glass walls stay glass. Heights come from plan_editor. Wall coordinates: s along the wall from its "from" point,
+t height above the floor. Each face stands off the wall's centre by core / 2 + O(s, t) + folds
+(core: core_mm for printed walls, plaster_core_mm for plaster, 0 on a room wall, whose surface is the room's edge):
   O  absorption: bulge_mm where the face looks at a desk zone (1 m in front of it), back_share of that elsewhere, over
      desk_fade_mm in between; 0 over edge_fall_mm at a free end and a free top edge
   folds: ridges run up the wall and meet the ceiling's background folds (same bg_pitch_mm and bg_axis_deg at the same
@@ -54,6 +56,17 @@ def at_desks(x, y):
 
 # ===== Walls =====
 field, lines = [], []
+todo = [w for w in spec["partitions"] if w.get("design") or (line_full_walls and w["type"] == "full")]
+if line_room_walls:
+    # one piece per room: cut where a partition meets the wall
+    ends_at = [p[k] for p in spec["partitions"] if p["height"] >= soffit_mm for k in ("from", "to")]
+    for name, a, b in (("front", (0, 0), (L, 0)), ("right", (L, 0), (L, Dp)), ("back", (L, Dp), (0, Dp)), ("left", (0, Dp), (0, 0))):
+        if name in [w["wall"] for w in spec["windows"]]:
+            continue
+        k = 0 if a[1] == b[1] else 1
+        cuts = sorted({a[k], b[k]} | {e[k] for e in ends_at if abs(e[1 - k] - a[1 - k]) < 50}, reverse=a[k] > b[k])
+        for p, q in zip(cuts, cuts[1:]):
+            todo.append({"name": "room_" + name, "from": [p, a[1]] if k == 0 else [a[0], p], "to": [q, a[1]] if k == 0 else [a[0], q], "height": soffit_mm, "type": "room"})
 segments = [(np.array(p["from"], float), np.array(p["to"], float)) for p in spec["partitions"] if p["height"] >= soffit_mm]
 
 
@@ -68,9 +81,8 @@ def joined(P, own):
     return False
 
 
-for wall in spec["partitions"]:
-    if not (wall.get("design") or (line_full_walls and wall["type"] == "full")):
-        continue
+for wall in todo:
+    core = 0.0 if wall["type"] == "room" else plaster_core_mm if wall["type"] == "full" else core_mm
     A, B = np.array(wall["from"], float), np.array(wall["to"], float)
     Lw, Hw = float(np.hypot(*(B - A))), min(wall["height"], soffit_mm)
     u = (B - A) / Lw
@@ -94,11 +106,11 @@ for wall in spec["partitions"]:
         O = bulge_mm * ends * (back_share + (1 - back_share) * looks)
         phase = ridges_per_fold * ridge / max(bg_pitch_mm, 100) + O / max(contour_mm, 1e-6)
         folds = wall_fold_mm * ends * (0.5 + 0.5 * np.maximum(private, light)) * profile(phase - np.floor(phase))
-        offset.append(core_mm / 2 + O + folds)
+        offset.append(core / 2 + O + folds)
         cavity.append(np.minimum(wall_max_cavity_mm, np.minimum(wall_base_cavity_mm, O) + folds))
         desk_side.append(float(looks.mean()))
     field.append(dict(name=wall["name"], A=A, u=u, n=n, length=Lw, height=Hw, meets=meets, joined=ends_joined, offset=offset, cavity=cavity,
-                      plain="partitions_full" if wall["type"] == "full" and meets else "screens"))
+                      plain="walls" if wall["type"] == "room" else "partitions_full" if wall["type"] == "full" and meets else "screens"))
     lines.append(f"{wall['name']}: {Lw / 1000:.2f} x {Hw / 1000:.2f} m, {'meets the ceiling' if meets else 'free top'}, thickness {offset[0].min() + offset[1].min():.0f}..{(offset[0] + offset[1]).max():.0f} mm | "
                  f"left face looks at desks {desk_side[0]:.0%}, right face {desk_side[1]:.0%}")
 field = [GH_ObjectWrapper(f) for f in field]

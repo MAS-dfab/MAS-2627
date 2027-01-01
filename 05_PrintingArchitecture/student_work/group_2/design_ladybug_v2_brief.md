@@ -160,6 +160,43 @@ The user doesn't build the room in Rhino. A new component, `room_spec` (Stage 2)
 | 11 | Slicing and print JSON (learning from the bridge chain) | Path rules; UR5 simulation; dry run |
 | 12 | Report and documentation | The user reviews it |
 
+### 7b. Revised stages from Stage 8 on (2026-12-30, approved by the user)
+
+Replaces rows 8–12 above. Galapagos is dropped as the main tool: the depth is already solved directly from the target.
+
+**User decisions (2026-12-30)**
+1. Absorption by need, not evenly. Every design option has to fit the needs.
+2. Everything is printed, with an infill designed for structure and optics. Neighbouring trays share side walls. No bought sheets.
+3. Drops, cells and blades all go on as design options, each pushed to its fullest extent.
+4. Trays are printed standing on an edge, as long as no tray needs supports (the print scripts have no support functions).
+5. Lowest point stays 2200 mm everywhere.
+6. All three options are developed digitally; one is built as the corner section.
+7. Plaster walls stay, because they are the backing of the PETG trays. Every similar wall is lined with PETG as well.
+8. Steepest overhang without supports: 30° from vertical (confirmed).
+9. Drops and cells may be stretched along the build direction.
+10. Trays may be higher than 200 mm where the base is wide enough to stay stable. 1.3 mm holes by stopping the extruder: possible according to the user; not measured.
+11. A second perforated wall is added as a switch.
+12. Trays may be up to 360 mm high, as long as the base is large enough. Base sizes have to be specified before Stage 8d.
+13. **Fully digital until the user says otherwise (2027-01-01):** no test prints; sound, strength and holes stay calculated values.
+
+| Stage | Work | Check |
+|---|---|---|
+| 8a Needs (**done 2026-12-30**, section 9) | One target per room and zone instead of one `target_level`: open office about 133 m² from the landscape at 500 Hz, meeting room 0.34–0.50 s, booths no target. Furniture, people and floor as a switch | All targets equal gives today's even level; each option meets each room's target; also with rooms moved and on plan A |
+| 8b Tray principle (**done 2026-12-30 off the canvas**, section 9) | Print orientation, shared walls and infill path, tried on 3 trays: flat, wall-to-ceiling curve, deepest relief | One continuous path per layer; fits the bed; weight and hours against today's tray |
+| 8c Options to the extreme (**done 2026-12-31**, section 9) | Drops, cells and blades: same totals per room, relief concentrated where it works and calm elsewhere, down to `lowest_mm` | Needs met; lowest point respected; trays, weight and hours per option |
+| 8d Infill | Rib pattern and density per tray, from three demands: acoustic (cavity stays open to the holes, ribs separate cavity depths), structure (own weight, hanging points, handling), optics (scatter and redirect light) | Hand calculation for one tray; optical model against a flat clear sheet; no loss of absorption |
+| 8e Full check | Per option: annual daylight, glare, pyroomacoustics, rendered light effects | Same tables as 7g, against the bare room |
+| 9 Scale and printability | Smallest radius, overhang, bead width; optional model scale | At scale 1 nothing changes; every change is listed |
+| 10 Corner section | Clean seams, shared walls, joints, hangers, assembly order | Trays tile without gaps; every tray can be put in after its neighbours |
+| 11 Slicing and print JSON | Face, infill and back as one path; holes; one test tray, then the section | Path rules; UR5 simulation; dry run; test tray before the rest |
+| 12 Drawings, videos, report | 16:9, Arctic with edges; assembly, before and after, design process | The user reviews it |
+
+**Why 8b comes before the shapes are pushed.** `landscape_panels` lays each tray with its back on the bed. The face is then a roof printed over a hollow. Printed standing on an edge, each layer is a section through face, ribs and back, as in the bridge walls, and a hole is one skipped piece of a layer. The bed then limits a tray to about 420 mm along × 200 mm up, with up to 297 mm for its depth, so the panel cutting changes. The plate on the bed closes one end and the next tray closes the other: the shared wall.
+
+**Not met by any option:** DIN at 1000 and 2000 Hz (1.3 mm holes), glare and direct sun (no measures at the windows). "Fits the needs" therefore means 500 Hz, light and clear height, unless 8d shows a gain.
+
+**Weight:** infill adds plastic, so the savings from 8a and the shared walls are not final until 8d.
+
 ## 8. Known risks
 
 - **PETG is combustible and drips.** Interior linings need a fire class (VKF/AEAI, EN 13501-1). This is listed as a project limit.
@@ -962,6 +999,110 @@ Scattering: Kirchhoff estimate, the share of sound leaving the mirror direction,
 **Review (2026-12-28):** the same level everywhere is a design tool, not a need. Weights, print hours, costs and alternatives are in `conversations/conversation_02.md` section 9.
 
 Fixes made on the way: a sealed one-voxel air bubble inside a wall is now filled; rim points of an opening could coincide and made the surface invalid (also with folds, when rooms were moved or on plan A); panel cutting is about three times faster (cells 56 → 11 s on the canvas), with identical panels.
+
+**Stage 8a, absorption by need (2026-12-30): done, one open point.** New group `v2 S8a · NEEDS`, component `space_needs`; `ceiling_landscape` and `landscape_merge` got one input, `needs`.
+- `by_need` ON: for every space the DIN target at 500 Hz, minus what the room and the shaped walls bring, is what its ceiling has to absorb. The texture depth is solved until the total fits. `window_depth_x`, `desk_depth_x`, `other_depth_x` share it out (now 1 / 1 / 0.4). No target = plain ceiling.
+- `need_margin` 1.05 covers the error of the estimate. `people_on` (OFF) adds seated people: 15 + 6 people lower the open office need by 8 m². Another floor is set in the plan file.
+- The landscape has to bring 133 m² to the open office. The 128 m² in the review was slightly low: the lined walls also cover plaster that absorbed a little.
+- `by_need` OFF gives the earlier surface, identical vertex by vertex.
+
+| Plan C, 500 Hz | Open office (needs 133 m²) | Meeting (at most 0.50 s) | Area | Trays (even level) | Section trays |
+|---|---|---|---|---|---|
+| Drops | 140.6 m² | 0.47 s | 510 m² | 10849 (12177) | 116 |
+| Cells | 140.2 m² | 0.43 s | 509 m² | 9769 (10766) | 91 |
+| Blades | 141.7 m² | 0.43 s | 517 m² | 8495 (8861) | 113 |
+| Cells, plaster walls not lined | 139.0 m² (needs 131.8) | 0.41 s | 467 m² | 9591 | 98 |
+| Folds | 92.0 m², not met | 0.70 s, not met | 352 m² | 4522 | 55 |
+
+- Rooms moved (meeting and booths 500 mm to the right, meeting 500 mm deeper): all three meet both needs. Plan A: all meet the open office need; **drops miss the meeting room by 0.01 s (0.51 s)**, because they are already at full depth. A tighter pitch gives about 0.4 m² more. To be solved in 8c.
+- **The saving is small with the walls lined:** cells 4 % less surface and 9 % fewer trays than the even level. Without the plaster lining (`line_full_walls` OFF) it is 12 % less surface. The 19–24 % of the review also counted plain booth and meeting walls. Weights are not recalculated: the tray design changes in 8b.
+- Tray counts still assume trays lying on their backs.
+
+**Plaster walls and lining (2026-12-30, user decision).**
+- Why they exist: the draft plan needed walls that close off the meeting room and the booths (type `full`, `plasterboard` in the material list: double 13 mm board, 50 mm frame with mineral wool). They split the acoustic spaces and are the core the trays back onto. The PETG faces are perforated, so they do not replace the plaster as a sound barrier.
+- `plaster_core_mm` 100 (new): the model gave these walls a 60 mm core, too thin for that build-up.
+- `line_room_walls` ON (new, `wall_landscape`): the room's own walls without windows are lined on their room side (plan C: back and right). Not lined: the glass wall of the meeting room and the solid strips of the window walls.
+- Both off / 60 mm: walls identical to before.
+
+| 500 Hz | Plan C open office (needs 134.9) / meeting (max 0.50 s) | Plan A open office (needs 139.7) / meeting | Area C | Trays C | Section trays |
+|---|---|---|---|---|---|
+| Drops | 140.9 m² / 0.44 s | 145.4 m² / 0.44 s | 533 m² | 9333 | 99 |
+| Cells | 139.2 m² / 0.44 s | 143.3 m² / 0.45 s | 525 m² | 8171 | 74 |
+| Blades | 140.3 m² / 0.44 s | 143.4 m² / 0.44 s | 529 m² | 7739 | 98 |
+
+- All needs are met on both plans; the 8a miss of the drops on plan A is solved. The walls take over part of the ceiling's work, so the area grows by only 2–4 % and the trays get fewer. The price: the ceilings get calmer, the meeting room's nearly plain. With the rooms moved all needs are met too.
+
+**Stage 8b, first check: can the trays stand on an edge without supports? (2026-12-30, off the canvas).** Per tray, the best build direction within 30° of its face plane; share of trays whose whole face (99 %) leans at most 30° from the build direction:
+
+| | All trays | Ceiling | Corner section | Face area over 30° |
+|---|---|---|---|---|
+| Blades | 97 % | 96 % | 93 % | 0.1 % |
+| Cells | 85 % | 79 % | 85 % | 1.0 % |
+| Drops | 83 % | 77 % | 87 % | 1.2 % |
+
+- At 45°: 97–100 % of the trays. Blades suit standing best: their ridges run along the build direction.
+- **The trays have to be re-cut:** only 22–27 % also stay under 200 mm height in that direction. `landscape_panels` still cuts for trays on their backs.
+- Limits of the check: faces of about 60 mm, so finer creases are not seen. Side walls, ribs and stability on the bed are not checked yet.
+
+**Stage 8b, tray principle (2026-12-30): works; nothing on the canvas yet.** Scripts: the cut is now in `landscape_panels`; paths in `WIP_tray_paths.py`; picture `data/v2_stage8b_tray_sections.png`.
+- **Principle:** a tray stands on one end, at most 200 mm high. Every layer is one open path: face, one side wall, back with U ribs (as in `facade infill (v3)`). The next tray closes the open side and the open end. The back follows the face at the cavity depth, as the acoustic model assumes; the old flat backs did not. Layers follow the slope of the tray, so the ends are not parallel: this needs the non-planar chain of the bridge.
+- **Cut of the whole room** (blocks of about 355 mm, two trays each). Every tray fits. It replaces the lying trays; the earlier overhang check allowed any build direction and tall trays, so its numbers were too good.
+
+| Option | Trays | Face leaning over 30° | Side walls that can be shared |
+|---|---|---|---|
+| Blades | 9858 | 1.3 % | 94 % |
+| Cells / stretched 2 × / 3 × | 10886 / 10640 / 10220 | 3.9 / 2.8 / 2.1 % | 76 / 82 / 88 % |
+| Drops / stretched 2 × / 3 × | 11803 / 11622 / 11392 | 5.5 / 3.8 / 3.2 % | 72 / 79 / 85 % |
+
+- **Relief may be steep across the build direction, but at most 30° along it.** Blades do this by nature. Cells and drops need stretching along it (`texture_stretch_x`, tested off the canvas, all needs still met). The rest that leans has to be solved locally before printing.
+- **Test trays** (six of nine; three were not sliced completely and are left out). Ribs every 110 mm, 40 mm cavity, 3 solid layers at the closed end:
+
+| Tray | Path per layer | Leaning over 30° | Weight | Same tray lying, no infill | Hours at 20–10 mm/s |
+|---|---|---|---|---|---|
+| Flat (blades / cells, drops) | 731 / 967 mm | 0 % | 0.55 / 0.72 kg | 0.50 / 0.57 kg | 1.5–3.1 / 2.0–4.0 |
+| Wall-to-ceiling curve (cells / drops) | 725 / 1001 mm | 2.7 / 0 % | 0.60 / 0.78 kg | 0.64 / 0.83 kg | 1.7–3.4 / 2.2–4.4 |
+| Deepest relief (blades) | 1742 mm | 1.5 % | 1.30 kg | 1.02 kg | 3.7–7.3 |
+
+- **No weight is saved overall:** sharing walls and the closer back save plastic, the ribs use it again (a quarter of the path in the flat tray). About 11–13 kg per m² of face, so roughly 6–7 t for the room and 50–65 kg for the corner section. Fewer or lighter ribs are the lever: Stage 8d.
+- Turns up to 107° at rib corners (limit 104°; one tray 162° at a crease): to be rounded in slicing.
+- Not checked: stability on the bed, robot reach, bonding of the open side, finer geometry than 60 mm faces.
+
+**Stage 8c, first part: what can be done to each line of cells? (2026-12-31)** On the canvas: `texture_stretch_x` (3) in `v2 S8`; needs met, surface identical to the test. The rest was tested off the canvas (cells, plan C, by need).
+
+| Operation on a line | Surface needed | Open office 500 / 1000 / 2000 Hz | Verdict |
+|---|---|---|---|
+| None (stretched 3 ×) | 526 m² | 140 / 83 / 23 m² | reference |
+| Every other line shifted, lower, skewed or waved | 523–524 m² | 139 / 82 / 23 m² | look only; shifted and lower lines lean more |
+| Holes 1 % instead of 2 % | 446 m² | 139 / 35 / 10 m² | less plastic, but speech bands get much worse |
+| Lines with different holes or cavities | — | no pair beats today's in all three bands | moves absorption, adds none |
+| **Second perforated wall in the cavity**, plain ceiling | 441 m² | 150 / 108 / 67 m² | better in every band |
+| **Second perforated wall, relief kept** | 526 m² | 193 / 136 / 84 m² | meets about 135 m² at 500 and, for the first time, at 1000 Hz; 2000 Hz still misses |
+
+- Second wall: face with 3 % holes, 15 mm air, inner wall with 1 % holes, 25 mm air, all holes 1.3 mm. Panel model per m² at 500 / 1000 / 2000 Hz: 0.50 / 0.34 / 0.20 against 0.37 / 0.19 / 0.05. Fully open inner wall = today's values (check). Blades and drops give the same picture.
+- Reverberation, relief kept: open office 0.48 / 0.66 / 1.00 s (now 0.64 / 1.0 / 2.6 s). Meeting room 0.32 / 0.44 / 0.68 s; 0.32 s is just under the DIN range (0.34–0.50 s), so it needs less there.
+- It is one more pass of the same line (face, inner wall, back), about 4 kg per m² of face more (about a third), before savings on ribs.
+- Not measured. Needs true 1.3 mm holes, also in the hidden wall, and closed cavities. Test piece before it is relied on.
+- Stability: standing trays are 1.5 times as high as their base is deep (median); 5 % exceed 3 times. At 300 mm height about a third would exceed 3.
+
+**Stage 8c, second wall, standing trays on the canvas, options at full extent (2026-12-31): done.** In `v2 S7f · MERGED LANDSCAPE`.
+- `second_wall` (ON): inner perforated wall everywhere in the open office, only in the ceiling of the meeting room (it would get too dry), none in the booths. The relief stays as solved for one wall. OFF = surface and report identical to before.
+- `landscape_panels` rewritten: standing trays (8b) replace the lying ones. New: `max_lean_deg` 30, `slender_x` 3 (height at most 3 x the shorter side of the base), `stack_trays` ON (two trays become one where the base allows), `rib_mm` 110. `bed_z_mm` is now the greatest tray height, **360 mm: an assumption, robot reach not checked**. `panel_x_mm`, `panel_y_mm` 360. `back_gap_mm` removed. The report gives weight, hours, leaning and shared walls. About 25 s per solve; `cut_panels` OFF while designing.
+
+| Plan C, second wall ON | Open office 500 / 1000 / 2000 Hz | Meeting 500 Hz | Trays | Face leaning over 30° | Side walls shared | Weight |
+|---|---|---|---|---|---|---|
+| Drops | 191 / 143 / 79 m² | 0.39 s | 9032 | 3.3 % | 75 % | 8.6 t |
+| Cells | 188 / 140 / 77 m² | 0.40 s | 8260 | 2.3 % | 81 % | 8.4 t |
+| Blades | 187 / 140 / 77 m² | 0.40 s | 7870 | 1.8 % | 89 % | 8.3 t |
+
+- Needs: 135 m² in the open office (met at 500 and 1000 Hz, not at 2000), 0.34–0.50 s in the meeting room. Also met with rooms moved (8341 trays) and on plan A (8371), cells. Every tray fits and is within the stability rule.
+- **The relief is at its full extent:** 1175–1200 mm below the slab, the 2200 mm limit. Setting the middle of the room to 0 changes nothing. 30 % more depth overall was tried and rejected: 10–11 t, and the meeting room falls to 0.29 s (cells, blades). Picture `data/v2_stage8c_relief_plans.png`.
+- The second wall is about 1.5 t of the 8.4 t (cells).
+- Corner section (cells): 78 trays, 4.5 m², 73 kg, 204–409 h of extrusion; 22 trays still lean somewhere.
+- Open: the leaning spots (about 2–3 % of the face, 1592 trays with cells), mostly to be solved with the finer surface of Stage 10.
+
+**Base sizes (2027-01-01, PROPOSED, waiting for approval; nothing changed on the canvas).** The stability rule of 8c (`slender_x`) uses the outline of the whole tray. Measured on the end that stands on the bed, it is too generous: of the cell trays over 200 mm, about 70 % are higher than 3 times their real base, and for about a fifth the weight is not above the base.
+- Proposed rule: short side of the real base at least a third of the height (200 mm: 67, 300 mm: 100, 360 mm: 120), and the weight far enough inside it that the tray tips only beyond 10 degrees. Largest base 420 x 297. A tray that fails is cut lower.
+- 3:1 and 10 degrees are assumptions, not test results. Estimate from 60 mm faces; irregular ends are judged too strictly.
 
 **Before Stage 7:**
 - The booths have no sensor zone yet, which lighting needs. Adding one changes the room file, so Stage 3 has to be re-run.

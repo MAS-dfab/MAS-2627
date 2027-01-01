@@ -1,4 +1,4 @@
-# Archived from design_ladybug_v2.gh on 2026-12-28, component 'landscape_merge' (b887b61f-cf51-424e-b4c9-545275ba5c9a)
+# Archived from design_ladybug_v2.gh on 2026-12-31, component 'landscape_merge' (b887b61f-cf51-424e-b4c9-545275ba5c9a)
 """
 LANDSCAPE MERGE (Stage 7f). Ceiling and walls as one solid: everything above the ceiling surface and inside the walls,
 joined with a rounded transition of blend_radius_mm (tighter beside fixtures), so both are one continuous surface. A wall under the
@@ -10,7 +10,10 @@ cut_panels: hands the surface to landscape_panels, which then shows it panel by 
 volume_on: also the closed solid, its back flat at the soffit (heavier; to look at, or to export).
 Every face: alpha from the panel model at the tray cavity of the ceiling or wall it belongs to; absorption per space,
 replacing the concrete soffit and the plain walls behind it. The report also gives the speech level per m2 of floor by
-zone, to see whether it is the same everywhere.
+zone, to see whether it is the same everywhere, and whether every space gets what it needs (needs, from space_needs).
+second_wall ON: a second perforated wall inside the cavity (3/8 of the depth in front of it, 5/8 behind; 1.5 x and 0.5 x
+the hole share, same holes). It goes where it is needed: everywhere in rooms with an area target, only in the ceiling of
+rooms with a time limit (they would get too dry), nowhere in rooms without a target. The relief stays as it is.
 Keep the outputs: landscape, shown (preview: the solid when volume_on, nothing while the panels are shown), volume, data (arrays for landscape_panels), space_alpha, report.
 """
 import os
@@ -44,7 +47,12 @@ def panel_z(f, kind, a, t, sigma, c):
 
 
 def alpha_random(f, kind, a, t, sigma, D, c, n=15):
-    z = panel_z(f, kind, a, t, sigma, c) - 1j / math.tan(2 * math.pi * f * D / c)
+    if kind == "double":
+        g = 2 * math.pi * f * 0.375 * D / c
+        inner = panel_z(f, "hole", a, t, sigma * 0.5, c) - 1j / math.tan(2 * math.pi * f * 0.625 * D / c)
+        z = panel_z(f, "hole", a, t, sigma * 1.5, c) + (inner + 1j * math.tan(g)) / (1 + 1j * inner * math.tan(g))
+    else:
+        z = panel_z(f, kind, a, t, sigma, c) - 1j / math.tan(2 * math.pi * f * D / c)
     h = (math.pi / 2) / n
     total = 0.0
     for i in range(n):
@@ -66,16 +74,16 @@ with open(job_file, encoding="utf-8") as f:
 with open(os.path.join(folder, spec["acoustics"]["materials_file"]), encoding="utf-8") as f:
     lib = json.load(f)
 bands, air, c = lib["bands_hz"], np.array(lib["air"]["attenuation_m"]), lib["air"]["sound_speed_m_s"]
-plain_alpha = {k: np.array(lib["materials"][spec["acoustics"][k]]["alpha"]) for k in ("ceiling", "screens", "partitions_full")}
+plain_alpha = {k: np.array(lib["materials"][spec["acoustics"][k]]["alpha"]) for k in ("ceiling", "screens", "partitions_full", "walls")}
 L, Dp, z0 = spec["room"]["length"], spec["room"]["depth"], spec["room"]["floor_level"]
 to_world = rg.Transform.Rotation(math.radians(orientation_deg or 0.0), rg.Vector3d.ZAxis, rg.Point3d.Origin)
 kind = str(opening_type)
-key = (kind, round(opening_mm, 3), round(thickness_mm, 3), round(open_pct, 3), tuple(bands), round(c, 3))
-table = sc.sticky.setdefault("pleated_ceiling_alpha", {}).setdefault(key, {})
 
 
-def alpha_at(depths):
+def alpha_at(depths, kind):
     """Alpha per band (n x bands) for an array of cavity depths (2 mm steps, cached)."""
+    key = (kind, round(opening_mm, 3), round(thickness_mm, 3), round(open_pct, 3), tuple(bands), round(c, 3))
+    table = sc.sticky.setdefault("pleated_ceiling_alpha", {}).setdefault(key, {})
     d = np.maximum(2, np.rint(np.asarray(depths) / 2.0).astype(int) * 2)
     used, back = np.unique(d, return_inverse=True)
     for u in used.tolist():
@@ -273,9 +281,18 @@ area = area / 1e6
 idx = tuple(np.clip(np.rint(mid / size).astype(int), 0, np.array(gap.shape) - 1).T)
 is_wall = walls_gap[idx] < np.abs((top[idx[0], idx[1]] - mid[:, 2]) / steep[idx[0], idx[1]])
 cavity = np.where(is_wall, walls_cav[idx], tray[idx[0], idx[1]])
-alpha = alpha_at(cavity)
+alpha = alpha_at(cavity, kind)
 front = mid[:, :2] + normal[:, :2] * 150
+second = np.zeros(len(Q), bool)
+if second_wall:
+    for sp in job["spaces"]:
+        goal = next((t for k, t in spec["acoustics"].get("targets", {}).items() if k in sp["name"]), spec["acoustics"].get("default_target", "none"))
+        if goal != "none":
+            second |= within([(x * 1000, y * 1000) for x, y in zip(*sp["corners"])], front[:, 0], front[:, 1]) & (~is_wall if goal == "A3" else True)
+    second &= cavity >= 25  # room for two walls
+    alpha[second] = alpha_at(cavity[second], "double")
 lines, space_alpha, k_sab = [], [], 24 * math.log(10) / c
+need_of = json.loads(needs) if needs else {}
 for sp in job["spaces"]:
     corners = [(x * 1000, y * 1000) for x, y in zip(*sp["corners"])]
     mine = within(corners, front[:, 0], front[:, 1])
@@ -293,6 +310,16 @@ for sp in job["spaces"]:
     space_alpha.append((A_new / area[mine].sum()).tolist())
     lines.append(f"{sp['name']}: {area[mine].sum():.1f} m2 of landscape on {plan:.1f} m2 of floor, {solid:.1f} m3 taken from the room")
     lines.append("    landscape A m2 " + " | ".join(f"{b}: {a:.1f}" for b, a in zip(bands, A_new)))
+    need = need_of.get(sp["name"])
+    if need and need["must"] > 0:
+        b5 = bands.index(500)
+        got, on_walls = A_new[b5], float((alpha[mine & is_wall, b5] * area[mine & is_wall]).sum())
+        if need["limit_s"]:  # a time limit: checked with the smaller volume of the finished room
+            have = k_sab * V1 / (A0 - A_old + A_new + need["people"] + 4 * air * V1)[b5]
+            verdict = f"{have:.2f} s, at most {need['limit_s']:.2f} s -> {'met' if have <= need['limit_s'] else 'NOT met'}"
+        else:
+            verdict = f"needs {need['must']:.1f} m2 -> {'met' if got >= need['must'] else 'NOT met'} ({got / need['must'] - 1:+.1%})"
+        lines.append(f"    need at 500 Hz: landscape {got:.1f} m2 (walls {on_walls:.1f}), {verdict}")
     lines.append("    Sabine est.  " + " | ".join(f"{b}: {p:.2f}->{q:.2f}" for b, p, q in zip(bands, t0, t1)) + " s")
 # speech absorption per m2 of floor: is it the same everywhere?
 SPEECH = {500: 0.230, 1000: 0.233, 2000: 0.309}  # IEC 60268-16 octave factors
@@ -311,9 +338,11 @@ for name, rule in zones:
     floor_m2, there = rule(floor_xy).sum() * dx * dy / 1e6, rule(face_xy)
     if floor_m2 > 0.5:
         levels[name] = (speech[there & ~is_wall].sum() / floor_m2, speech[there].sum() / floor_m2)
+if second_wall:
+    lines.append(f"second wall behind {area[second].sum():.1f} of {area.sum():.1f} m2")
 lines.append("speech level, m2 per m2 of floor, ceiling only (with walls): " + " | ".join(f"{k} {a:.2f} ({b:.2f})" for k, (a, b) in levels.items()))
 landscape = to_mesh(V, Q)
-data = GH_ObjectWrapper(dict(V=V, Q=Q, normal=normal, mid=mid, area=area, is_wall=is_wall, cavity=cavity, size=size, panel=(dx * per_x, dy * per_y, dz * per_x), walls=walls, z0=z0, to_world=to_world)) if cut_panels else []
+data = GH_ObjectWrapper(dict(V=V, Q=Q, normal=normal, mid=mid, area=area, is_wall=is_wall, cavity=cavity, second=second, size=size, panel=(dx * per_x, dy * per_y, dz * per_x), walls=walls, z0=z0, to_world=to_world)) if cut_panels else []
 volume = []
 if volume_on:
     # one layer of air around the room, so the solid ends 2 % of a voxel outside it (never at zero thickness)
