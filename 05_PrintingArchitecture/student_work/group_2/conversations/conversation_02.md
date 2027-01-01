@@ -8,6 +8,8 @@ Main reference: `group_2/design_ladybug_v2_brief.md`. Section 9 holds every stag
 
 ## 0. Resume here
 
+**Superseded: the work continues in `conversation_03.md`. Resume from its section 0.**
+
 **State when the conversation closed:**
 - Stages 0–7 are done. Stage 8 (textures) is under way. Results are in brief section 9.
 - Ceiling and walls are **one merged surface**, cut into closed trays that fit the A3 bed (420 × 297 × 200 mm).

@@ -1,11 +1,12 @@
-# Archived from design_ladybug_v2.gh on 2026-12-30, component 'wall_landscape' (65a73591-29ff-440e-8f5b-73cff3d1095d)
+# Archived from design_ladybug_v2.gh on 2027-01-01, component 'wall_landscape' (65a73591-29ff-440e-8f5b-73cff3d1095d)
 """
 WALL LANDSCAPE (Stage 7f). The shape of every wall face, in the same language as the ceiling; landscape_merge turns it
 into one solid with the ceiling. Walls: partitions marked design = true and, with line_full_walls ON, the full (plaster)
 walls; with line_room_walls ON also the room's own walls without windows, on their room side. Plaster walls stay: they
 close the rooms and carry the trays, so they keep a core of plaster_core_mm. Glass walls stay glass. Heights come from plan_editor. Wall coordinates: s along the wall from its "from" point,
 t height above the floor. Each face stands off the wall's centre by core / 2 + O(s, t) + folds
-(core: core_mm for printed walls, plaster_core_mm for plaster, 0 on a room wall, whose surface is the room's edge):
+(core: core_mm for printed walls, plaster_core_mm for plaster, 0 on a room wall, whose surface is the room's edge;
+joint_gap_mm more on every side of plaster, for the tongues and nuts behind the trays):
   O  absorption: bulge_mm where the face looks at a desk zone (1 m in front of it), back_share of that elsewhere, over
      desk_fade_mm in between; 0 over edge_fall_mm at a free end and a free top edge
   folds: ridges run up the wall and meet the ceiling's background folds (same bg_pitch_mm and bg_axis_deg at the same
@@ -82,7 +83,7 @@ def joined(P, own):
 
 
 for wall in todo:
-    core = 0.0 if wall["type"] == "room" else plaster_core_mm if wall["type"] == "full" else core_mm
+    core = 2 * joint_gap_mm if wall["type"] == "room" else plaster_core_mm + 2 * joint_gap_mm if wall["type"] == "full" else max(core_mm, 2 * joint_gap_mm)
     A, B = np.array(wall["from"], float), np.array(wall["to"], float)
     Lw, Hw = float(np.hypot(*(B - A))), min(wall["height"], soffit_mm)
     u = (B - A) / Lw

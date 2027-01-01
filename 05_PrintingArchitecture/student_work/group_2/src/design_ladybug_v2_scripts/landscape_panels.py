@@ -7,13 +7,19 @@ Cut: square blocks (panel_x_mm = panel_y_mm in landscape_merge), two trays each,
 in: along a grid axis, turned into the slope of the tray. Chosen so that the least face leans more than max_lean_deg.
   too large or not stable: halved. Stable = the end on the bed, with its brim, has a shorter side of at least height /
     slender_x, and the weight lies so far inside it that the tray tips only beyond tip_deg
+  tongue_mm: the M4 joint (Stage 8d-1). The back runs on this far behind the next tray, at one side and at the end that is
+    printed last. Sizes include it; the visible face is that much shorter. 0 = no joint
   brim_mm: one layer of loops offset outwards from the base outline, trimmed off afterwards (drawn in slicing); the bed
     is that much smaller on every side
   leaning too much: halved where that helps;  under min_panel_m2: joins a neighbour
   stack_trays: two trays on top of each other become one, up to bed_z_mm high, where the base is wide enough
 The back follows the face at the cavity depth. Tray ends are shown on the grid; they are cut square to the build direction in
 slicing. Fine creases (under 60 mm) are not in this surface.
-Weight and hours: walls of one bead (3 mm), ribs every rib_mm, three layers to close the end; extrusion only, 10-20 mm/s.
+Infill (Stage 8d-2): one more pass of the same line, perforated as the second acoustic wall. Nearly flat trays (flat_from: 1 =
+  flat): a wave of wave_mm that touches face and back, which stiffens the face and spreads the light. Folded trays: parallel
+  to the face, because a wave would lean too much there. Two bolt channels per tray, where this line follows the back.
+Weight and hours: walls of one bead (3 mm), infill, tongues of two beads, three layers to close the end, brim; extrusion only,
+10-20 mm/s. Bolt seats and the loose strips are not counted.
 Section to build: the trays around the free end of section_wall, where it wraps round and grows into the ceiling:
 section_in_mm along the wall, section_out_mm beyond its end, section_side_mm to each side, from section_from_mm above
 the floor. It follows the wall when the plan changes (a wall without a free end: its middle).
@@ -30,7 +36,7 @@ from System.Runtime.InteropServices import GCHandle, GCHandleType
 
 
 # ===== The cut =====
-def cut_standing(V, Q, normal, mid, area, is_wall, cavity, size, panel, walls, bed_long, bed_short, bed_up, max_lean, min_m2, slender, stack, brim, tip, refine=True):
+def cut_standing(V, Q, normal, mid, area, is_wall, cavity, size, panel, walls, bed_long, bed_short, bed_up, max_lean, min_m2, slender, stack, brim, tip, tongue, refine=True):
     F = len(Q)
     corners = V[Q]
     backs = corners - (normal * cavity[:, None])[:, None, :]
@@ -113,9 +119,10 @@ def cut_standing(V, Q, normal, mid, area, is_wall, cavity, size, panel, walls, b
                     l_, h_, at = np.minimum.reduceat(h.min(axis=1), start_m), np.maximum.reduceat(h.max(axis=1), start_m), (centre * v).sum(axis=1)
                     side, inside = np.minimum(side, h_ - l_), np.minimum(inside, np.minimum(at - l_, h_ - at))
                 stable = np.maximum(stable, np.minimum(slender * (side + 2 * brim), 2 * np.maximum(inside + brim, 0.5) / np.tan(np.radians(tip))))
-            w, dp = ext[0], ext[1] + cav + 6
+            # with the joint: side tongue beside the tray, nut pocket behind it, end tongue on top of it
+            w, dp = ext[0] + tongue, ext[1] + cav + 6 + (14 if tongue else 0)
             # the ends are cut square to the build direction, so the height is the grid length along the slope
-            sizes[:, k] = np.stack([np.maximum(w, dp), np.minimum(w, dp), ext[2] / np.maximum(up[:, k // 3], 0.7), stable], axis=1)
+            sizes[:, k] = np.stack([np.maximum(w, dp), np.minimum(w, dp), ext[2] / np.maximum(up[:, k // 3], 0.7) + tongue, stable], axis=1)
             share[:, k] = np.add.reduceat((np.abs((n_ * up[lab]).sum(axis=1)) > np.sin(np.radians(max_lean))) * a_, start) / A
         return A, sizes, share, B
 
@@ -225,7 +232,7 @@ def cut_standing(V, Q, normal, mid, area, is_wall, cavity, size, panel, walls, b
             wide, up, deep = directions(faces, b[k])
             if not fit[k]:
                 flat = max(sizes[k, 0] / bed[0], sizes[k, 1] / bed[1]) > 1.0005
-                if not flat and sizes[k, 2] <= bed[2] and sizes[k, 2] < 90:
+                if not flat and sizes[k, 2] <= bed[2] and sizes[k, 2] - tongue < 90:
                     continue  # one row of faces: cannot be cut lower here
                 cut = halve(faces, wide if flat and sizes[k, 2] <= min(bed[2], sizes[k, 3]) else up)
                 if not cut.any() or cut.all():
@@ -300,7 +307,7 @@ def cut_standing(V, Q, normal, mid, area, is_wall, cavity, size, panel, walls, b
         shared = np.bincount(where.reshape(-1), long[m])
         centre = np.stack([np.bincount(label, mid[:, k] * area) for k in range(3)], axis=1) / A[:, None]
         step = np.abs(centre[pair[:, 0]] - centre[pair[:, 1]])
-        good = (step.argmax(axis=1) == b[pair[:, 0]]) & (sizes[pair, 2].sum(axis=1) <= bed[2] * 1.05)
+        good = (step.argmax(axis=1) == b[pair[:, 0]]) & (sizes[pair, 2].sum(axis=1) - tongue <= bed[2] * 1.05)
         pair, shared = pair[good], shared[good]
         G, used, take = groups(label), set(), []
         for q in np.argsort(-shared / np.maximum(sizes[pair[:, 0], 0], sizes[pair[:, 1], 0])).tolist():  # best matching ends first
@@ -334,7 +341,7 @@ if data is not None:
     V, Q, normal, mid, area, is_wall, cavity, second, walls = [d[k] for k in ("V", "Q", "normal", "mid", "area", "is_wall", "cavity", "second", "walls")]
     z0, turn = d["z0"], d["to_world"]
     label, axis, fit, bad, A, sizes, up, (fa, fb, edge, long) = cut_standing(V, Q, normal, mid, area, is_wall, cavity, d["size"], np.array(d["panel"]), walls,
-        max(bed_x_mm, bed_y_mm), min(bed_x_mm, bed_y_mm), bed_z_mm, max_lean_deg, min_panel_m2, slender_x, stack_trays, brim_mm, tip_deg)
+        max(bed_x_mm, bed_y_mm), min(bed_x_mm, bed_y_mm), bed_z_mm, max_lean_deg, min_panel_m2, slender_x, stack_trays, brim_mm, tip_deg, tongue_mm)
     n = len(A)
     order = np.argsort(label, kind="stable")
     panel = np.split(order, np.flatnonzero(np.diff(label[order])) + 1)
@@ -437,7 +444,14 @@ if data is not None:
     # ===== Weight and hours =====
     BEAD, LAYER, KG = 3.0, 1.3, 1.27e-6
     deep = np.bincount(label, cavity * area, n) / A
-    sheets = np.bincount(label, area * (2 + second + 2 * np.maximum(cavity - BEAD, 0) / rib_mm), n) * 1e6
+    # infill: in nearly flat trays a wave between face and back, elsewhere an inner wall parallel to the face; both with two
+    # bolt channels (one in narrow trays), whose two walls cross from face to back
+    N_ = np.stack([np.bincount(label, normal[:, k] * area, n) for k in range(3)], axis=1)
+    waved = np.linalg.norm(N_, axis=1) / A >= flat_from
+    high = np.maximum(sizes[:, 2] - tongue_mm, 1)
+    broad, gap_ = A * 1e6 / high, np.maximum(deep - 2 * BEAD, 0)
+    sheets = A * 1e6 * (2 + np.where(waved, np.sqrt(1 + (2 * gap_ / wave_mm) ** 2), 1)) + np.where(broad > 110, 4, 2) * gap_ * high
+    sheets += 2 * tongue_mm * (high + np.minimum(broad, sizes[:, 0]))  # tongues: two beads
     la, lb = label[fa][apart], label[fb][apart]
     seam = long[apart] * (cavity[fa][apart] + cavity[fb][apart]) / 2
     shared = axis[la] == axis[lb]
@@ -456,6 +470,7 @@ if data is not None:
         f"trays: median {np.median(sizes[:, 0]):.0f} x {np.median(sizes[:, 1]):.0f}, {np.median(sizes[:, 2]):.0f} mm high, highest {sizes[:, 2].max():.0f} mm; {(sizes[:, 2] > 200).sum()} over 200 mm",
         f"{(~fit).sum()} do not fit or are not stable (base with {brim_mm:g} mm brim: short side at least height / {slender_x:g}, tips beyond {tip_deg:g} degrees) | {(A < min_panel_m2).sum()} smaller than {min_panel_m2:g} m2 | side walls shared: {seam[shared].sum() / seam.sum():.0%}",
         f"leaning over {max_lean_deg:.0f} degrees: {(bad * A).sum() / A.sum():.1%} of the face, in {(bad > 0.01).sum()} trays; {(bad > 0.05).sum()} trays with more than 5 %",
+        f"infill: wave in {waved.sum()} trays ({A[waved].sum() / A.sum():.0%} of the face), parallel wall in {(~waved).sum()}",
         f"section at {section_wall}: {in_section.sum()} trays ({(in_section & on_wall).sum()} wall, {(in_section & ~on_wall).sum()} ceiling), {A[in_section].sum():.1f} m2, {total(in_section)}; {(in_section & (bad > 0.01)).sum()} lean somewhere",
         f"tray {one}: {sizes[one, :3].round().astype(int).tolist()} mm, {kg[one]:.2f} kg, {bad[one]:.1%} leaning, {'closed solid' if tray.IsClosed else 'NOT closed'}"])
     ghenv.Component.Message = f"{n} standing trays"
