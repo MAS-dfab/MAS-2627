@@ -1,4 +1,4 @@
-# Archived from design_ladybug_v2.gh on 2026-12-25, component 'daylight_elements' (7b69a4f8-3046-4aca-a06c-7b120748202f)
+# Archived from design_ladybug_v2.gh on 2027-01-02, component 'daylight_elements' (7b69a4f8-3046-4aca-a06c-7b120748202f)
 """
 DAYLIGHT ELEMENTS (Stage 7d). Hands the merged landscape (ceiling and walls) to the Honeybee model as clear PETG.
 send_elements ON : the landscape goes to HB Shade; the flat design partitions it replaces are left out. Plaster walls
@@ -14,6 +14,7 @@ through the ceiling to the soffit and back is lost with fewer.
 Keep the outputs: elements, partitions, model_name, c_ref / c_diff / c_spec (for HB Translucent Modifier: reflected,
 transmitted diffuse, transmitted straight), report.
 """
+
 import Rhino.Geometry as rg
 
 if petg_T + petg_R >= 1:
@@ -34,5 +35,10 @@ report = "\n".join([
     f"elements {'ON: PETG ceiling and walls' if elements else 'OFF: bare room'} | model {model_name}",
     f"tray of {int(tray_sheets)} sheets: T {t:.3f}, R {r:.3f}, scattered {scattered:.0%}",
     # the area is here so that a changed shape marks the cached results STALE
-    f"{elements.Faces.Count} triangles, {rg.AreaMassProperties.Compute(elements).Area / 1e6:.4f} m2" if elements else "no triangles"])
+    (
+        f"{elements.Faces.Count} triangles, {rg.AreaMassProperties.Compute(elements).Area / 1e6:.4f} m2"
+        if elements
+        else "no triangles"
+    ),
+])
 ghenv.Component.Message = "PETG on" if elements else "bare room"

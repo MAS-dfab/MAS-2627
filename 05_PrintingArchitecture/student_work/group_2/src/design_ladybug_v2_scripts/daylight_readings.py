@@ -1,4 +1,4 @@
-# Archived from design_ladybug_v2.gh on 2026-12-25, component 'daylight_readings' (325fee41-9dc5-442e-9d41-dbe99cd90069)
+# Archived from design_ladybug_v2.gh on 2027-01-02, component 'daylight_readings' (325fee41-9dc5-442e-9d41-dbe99cd90069)
 """
 DAYLIGHT READINGS. Turns the Honeybee results into the readings of the brief (section 6), per zone.
 Results are cached per case (bare room / PETG, from send_elements in daylight_elements): a recipe with its _run toggle off sends nothing, so the last results are used,
@@ -7,6 +7,7 @@ Grids come in sensor_prep order: dl_* (zones), gl_* (views). A run's tree has th
 path index; several runs sharing one path (Point-In-Time) are split by the sensor count.
 Keep the outputs: report, heat_values / heat_meshes / heat_range / heat_title (for LB Spatial Heatmap).
 """
+
 import time
 import statistics as stats
 import scriptcontext as sc
@@ -59,7 +60,7 @@ def by_grid(data, grids):
         for k in range(len(vals) // total):
             i = k * total
             for g in grids:
-                out[g].append(vals[i:i + size[g]])
+                out[g].append(vals[i : i + size[g]])
                 i += size[g]
         return out
     for path, vals in data:
@@ -67,7 +68,7 @@ def by_grid(data, grids):
             continue
         g = grids[path[-1]]
         n = size[g]
-        out[g] += [vals[k * n:(k + 1) * n] for k in range(len(vals) // n)]
+        out[g] += [vals[k * n : (k + 1) * n] for k in range(len(vals) // n)]
     return out
 
 
@@ -115,11 +116,15 @@ if pit_data:
             v = joined(res, grids, k)
             if v:
                 dr = stats.mean([depth_ratio(g, res[g][k]) for g in grids])
-                lines.append(f"    {zone:12s} mean {stats.mean(v):7.0f} | min {min(v):6.0f} | max {max(v):7.0f} | "
-                             f"U0 {min(v) / stats.mean(v):.2f} | back/front {dr:.2f}")
+                lines.append(
+                    f"    {zone:12s} mean {stats.mean(v):7.0f} | min {min(v):6.0f} | max {max(v):7.0f} | "
+                    f"U0 {min(v) / stats.mean(v):.2f} | back/front {dr:.2f}"
+                )
         ev = [(g[3:], res[g][k][0]) for g in gl if len(res[g]) > k]
-        lines.append("    glare views (vertical lux -> simplified DGP): " +
-                     ", ".join(f"{n} {e:,.0f} -> {6.22e-5 * e + 0.184:.2f}" for n, e in ev))
+        lines.append(
+            "    glare views (vertical lux -> simplified DGP): "
+            + ", ".join(f"{n} {e:,.0f} -> {6.22e-5 * e + 0.184:.2f}" for n, e in ev)
+        )
     for k in range(len(labels)):
         heat[f"pit{k}"] = [res[g][k] for g in dl]
 
@@ -130,7 +135,10 @@ if df_data:
     res = by_grid(df_data, dl)
     for zone, grids in groups:
         v = joined(res, grids)
-        lines.append(f"    {zone:12s} mean DF {stats.mean(v):5.2f} % | area >= 2 %: {share(v, lambda x: x >= 2):5.1f} % | >= 1 %: {share(v, lambda x: x >= 1):5.1f} %")
+        lines.append(
+            f"    {zone:12s} mean DF {stats.mean(v):5.2f} % | area >= 2 %: {share(v, lambda x: x >= 2):5.1f} % | >= 1"
+            f" %: {share(v, lambda x: x >= 1):5.1f} %"
+        )
     heat["df"] = [res[g][0] for g in dl]
 
 # ===== Annual daylight (occupied hours): sDA 300/50, DA, UDI =====
@@ -141,8 +149,10 @@ if ann["da"][0]:
     for zone, grids in groups:
         v = joined(res["da"], grids)
         u = [stats.mean(joined(res[m], grids)) for m in ("udi", "udi_low", "udi_up")]
-        lines.append(f"    {zone:12s} sDA300/50 {share(v, lambda x: x >= 50):5.1f} % | mean DA {stats.mean(v):5.1f} % | "
-                     f"UDI {u[0]:5.1f} / too dark {u[1]:5.1f} / too bright {u[2]:5.1f} %")
+        lines.append(
+            f"    {zone:12s} sDA300/50 {share(v, lambda x: x >= 50):5.1f} % | mean DA {stats.mean(v):5.1f} % | "
+            f"UDI {u[0]:5.1f} / too dark {u[1]:5.1f} / too bright {u[2]:5.1f} %"
+        )
     for m in ("da", "udi", "udi_low", "udi_up"):
         heat[m] = [res[m][g][0] for g in dl]
 
@@ -153,7 +163,9 @@ if ase_data:
     res = by_grid(ase_data, dl)
     for zone, grids in groups:
         v = joined(res, grids)
-        lines.append(f"    {zone:12s} ASE {share(v, lambda x: x > 250):5.1f} % of area | mean hours above {stats.mean(v):6.0f}")
+        lines.append(
+            f"    {zone:12s} ASE {share(v, lambda x: x > 250):5.1f} % of area | mean hours above {stats.mean(v):6.0f}"
+        )
     heat["ase_hours"] = [res[g][0] for g in dl]
 
 # ===== EN 17037 levels (daylight hours): share of area reaching each threshold for half the daylight hours =====
@@ -166,8 +178,11 @@ if en_data:
     for zone, grids in groups:
         reach = {t: share(joined(res, grids, k), lambda x: x >= 50) for k, t in enumerate(thr)}
         passed = [lv for lv, target, low in levels if reach.get(target, 0) >= 50 and reach.get(low, 0) >= 95]
-        lines.append(f"    {zone:12s} " + " | ".join(f"{t:.0f} lx: {reach[t]:5.1f} %" for t in thr) +
-                     f" -> {passed[-1] if passed else 'below minimum'}")
+        lines.append(
+            f"    {zone:12s} "
+            + " | ".join(f"{t:.0f} lx: {reach[t]:5.1f} %" for t in thr)
+            + f" -> {passed[-1] if passed else 'below minimum'}"
+        )
 
 # ===== Annual glare per view: share of occupied hours above each DGP threshold =====
 ga_data, note = cached("ga", ga)
@@ -176,18 +191,28 @@ if ga_data:
     res = by_grid(ga_data, gl)
     thr = [float(t) for t in glare_thresholds]
     for g in gl:
-        lines.append(f"    {g[3:]:12s} " + " | ".join(f"DGP > {t:.2f}: {100 - res[g][k][0]:5.1f} % of hours" for k, t in enumerate(thr) if len(res[g]) > k) +
-                     (" -> pass (< 5 % above 0.35)" if res[g] and 100 - res[g][0][0] < 5 else " -> fail"))
+        lines.append(
+            f"    {g[3:]:12s} "
+            + " | ".join(
+                f"DGP > {t:.2f}: {100 - res[g][k][0]:5.1f} % of hours" for k, t in enumerate(thr) if len(res[g]) > k
+            )
+            + (" -> pass (< 5 % above 0.35)" if res[g] and 100 - res[g][0][0] < 5 else " -> fail")
+        )
 
 # ===== Heatmap of the chosen reading: all zones in one mesh, one fixed range per reading =====
 metric = str(heat_metric) if heat_metric else "df"
-titles = {"df": ("daylight factor (%)", 0, 10), "da": ("DA 300 lx, occupied hours (%)", 0, 100),
-          "udi": ("UDI 100-3000 lx (%)", 0, 100), "udi_low": ("UDI too dark < 100 lx (%)", 0, 100),
-          "udi_up": ("UDI too bright > 3000 lx (%)", 0, 100), "ase_hours": ("hours above 1000 lx direct (h)", 0, 1000)}
+titles = {
+    "df": ("daylight factor (%)", 0, 10),
+    "da": ("DA 300 lx, occupied hours (%)", 0, 100),
+    "udi": ("UDI 100-3000 lx (%)", 0, 100),
+    "udi_low": ("UDI too dark < 100 lx (%)", 0, 100),
+    "udi_up": ("UDI too bright > 3000 lx (%)", 0, 100),
+    "ase_hours": ("hours above 1000 lx direct (h)", 0, 1000),
+}
 for k, s in enumerate(sky_labels):
     titles[f"pit{k}"] = (f"illuminance {s} 12:00 (lux)", 0, 3000)
 joined_mesh = rg.Mesh()
-for m in th.tree_to_list(grid_meshes)[:len(dl)]:
+for m in th.tree_to_list(grid_meshes)[: len(dl)]:
     joined_mesh.Append(m[0] if isinstance(m, list) else m)
 heat_meshes = joined_mesh
 heat_values = [v for zone in heat.get(metric, []) for v in zone]

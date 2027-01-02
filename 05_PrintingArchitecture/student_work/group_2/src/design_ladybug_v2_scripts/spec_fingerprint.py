@@ -1,9 +1,10 @@
-# Archived from design_ladybug_v2.gh on 2026-12-24, component 'spec_fingerprint' (55182a65-0bce-4972-bd08-9a7abb11d5cc)
+# Archived from design_ladybug_v2.gh on 2027-01-02, component 'spec_fingerprint' (55182a65-0bce-4972-bd08-9a7abb11d5cc)
 """
 SPEC FINGERPRINT (Stage 3). A short hash of the room file (data/<spec_file>), so daylight_readings can tell that cached
 results belong to an older version of the file (partitions, zones, windows ...), not only to other slider values.
 Grasshopper does not watch the file: after editing it, recompute (F5) so room_spec and this component read it again.
 """
+
 import os
 import hashlib
 

@@ -1,4 +1,4 @@
-# Archived from design_ladybug_v2.gh on 2026-12-24, component 'occupancy' (b7832b65-94c4-4ee7-8421-6bb5aadf55de)
+# Archived from design_ladybug_v2.gh on 2027-01-02, component 'occupancy' (b7832b65-94c4-4ee7-8421-6bb5aadf55de)
 """
 OCCUPANCY + DAYLIGHT HOURS (Stage 3). Two 8760-hour schedules of 0 / 1 from the EPW:
 - occupancy: weekdays (or every day) from start_hour to end_hour; used for sDA, UDI and glare.
@@ -12,7 +12,7 @@ with open(epw_file, encoding="utf-8", errors="ignore") as f:
     lines = f.read().splitlines()
 day_names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 first_day = day_names.index(lines[7].split(",")[4].strip())
-ghi_lux = [float(line.split(",")[16]) for line in lines[8:8 + 8760]]
+ghi_lux = [float(line.split(",")[16]) for line in lines[8 : 8 + 8760]]
 
 # ===== Occupancy: weekday check per day (0 = Sunday), hours start_hour <= h < end_hour =====
 occupancy = []

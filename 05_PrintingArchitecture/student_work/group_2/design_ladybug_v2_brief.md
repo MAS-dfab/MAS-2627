@@ -72,6 +72,10 @@ Analyse the environmental conditions in an interior space. Generate a ceiling an
 - Every new component or copy is tested against a known answer before it is used.
 - All `_run` toggles stay OFF by default. `run_radiation` stays OFF for now.
 - The user saves the .gh file.
+- **Housekeeping (user, 2027-01-02): declutter at the start and at the end of every session.**
+  - Scripts: rewrite dense or duplicated code in the code style below; the result must be identical to the old script.
+  - Files: remove only own superseded studies and generated files. Files from teammates, and anything not clearly superseded, are listed for the user and not deleted.
+  - Record what was cleared in the conversation file.
 - Code style follows the scripts already in this file (`base_surface`, `placeholder_rooms`, `before_numbers`):
   - a header docstring that says what the component does and which outputs must be kept;
   - `# ===== Section =====` comments;
@@ -170,7 +174,7 @@ Replaces rows 8–12 above. Galapagos is dropped as the main tool: the depth is 
 3. Drops, cells and blades all go on as design options, each pushed to its fullest extent.
 4. Trays are printed standing on an edge, as long as no tray needs supports (the print scripts have no support functions).
 5. Lowest point stays 2200 mm everywhere.
-6. All three options are developed digitally; one is built as the corner section.
+6. All three options are developed digitally, **with infill and connections for all segments of all three** (user, 2027-01-02). Which one is built is decided only when the user gives the go-ahead for printing.
 7. Plaster walls stay, because they are the backing of the PETG trays. Every similar wall is lined with PETG as well.
 8. Steepest overhang without supports: 30° from vertical (confirmed).
 9. Drops and cells may be stretched along the build direction.
@@ -181,7 +185,7 @@ Replaces rows 8–12 above. Galapagos is dropped as the main tool: the depth is 
 13. **Fully digital until the user says otherwise (2027-01-01):** no test prints; sound, strength and holes stay calculated values.
 14. Stage plan changed: connection concept before the infill. Trays are joined with M4 bolts in printed slots: joints line up when trays meet, bolts go in from outside and stay accessible; the user designs how they are concealed (an end cap is enough).
 15. **Two M4 bolts per joint** (user; confirmed by the stability check). Trays hang from the slab on M4 threaded rods.
-16. Light: **soft glow** (user). The infill scatters light and hides bolts and rods.
+16. Light: **soft glow** (user), from an extra light in the existing fixture troughs; no individual desk lamps (2027-01-02). The infill scatters light and hides bolts and rods.
 
 | Stage | Work | Check |
 |---|---|---|
@@ -1118,7 +1122,7 @@ Fixes made on the way: a sealed one-voxel air bubble inside a wall is now filled
 
 - The rest misses the stricter check by 5 mm (median), less than the 60 mm faces can show; to be settled on the fine surface (Stage 10). Cells with rooms moved 8597 trays, plan A 8517. The table was calculated outside Rhino; the canvas (older numpy) gives 8568 trays for cells, 2813 of them tall, 5 of which do not pass the rule (shown in the report). Corner section: 79 trays, 74 kg.
 
-**Stage 8d-1, connection concept (2027-01-01): worked out, nothing on the canvas.** Drawing `data/v2_stage8d_joint.png`; scripts `WIP_joint_seams.py`, `WIP_joint_joint.py`.
+**Stage 8d-1, connection concept (2027-01-01): worked out, nothing on the canvas.** Drawing `data/v2_stage8d_joint.png`; now in `tray_details.py`.
 - **Tongue joint:** the back line of a tray runs on about 35 mm behind its neighbour (two beads). One M4 x 16 goes from the room through the neighbour's back into a nut in a printed pocket. Two ribs around the bolt make a channel that guides it and keeps the cavity closed. Slots are longer than the bolt, for play.
 - Side seams: the tongue is part of the layer line. End seams: it is the last part of the print and leans under 30°, so no supports. Access holes need a pointed top (sides within 30°), or they have to bridge about 12 mm.
 - "From outside" is read as from the room: behind the trays are slab and plaster.
@@ -1160,7 +1164,7 @@ Fixes made on the way: a sealed one-voxel air bubble inside a wall is now filled
 - More trays because the tongue takes 36 of the 360 mm and about 35 mm of the bed. Tongues, bolt seats and channels are not in the weight yet (8d-2).
 - Drops: one drop runs into the model wall down to about 2070 mm (9 small faces, within 260 mm of the wall centre).
 
-**Stage 8d-2, infill (2027-01-01): on the canvas in `landscape_panels`.** Picture `data/v2_stage8d_infill.png`; scripts `WIP_infill_*.py`.
+**Stage 8d-2, infill (2027-01-01): on the canvas in `landscape_panels`.** Picture `data/v2_stage8d_infill.png`; now in `print_paths.py`.
 - **One extra pass of the same line** is second acoustic wall, rib and bolt channel together: face, side wall, infill, back. Nearly flat trays (`flat_from` 0.9; 7414 cell trays, 60 % of the face): a wave of `wave_mm` 80 between face and back. Folded trays (3093): a wall parallel to the face, because the wave leaned too much there (4–41 % over 30°); they are stiff by their shape. `rib_mm` removed.
 - Two bolt channels per tray, 17 mm wide. There the line follows the back, which gives the two beads under the bolts.
 - **Sound** (panel model, per m² at 500 / 1000 / 2000 Hz): wave 0.48 / 0.42 / 0.15, parallel wall 0.50 / 0.34 / 0.20. The canvas still uses the second for all trays. Where no second wall is wanted (meeting room walls, booths) the infill gets about 10 % holes and acts like a single wall.
@@ -1195,10 +1199,90 @@ Room acoustics (pyroomacoustics 0.10.1, scattering 0.1 / 0.5 / 0.7, range of T30
 
 - **The three options perform the same** within the accuracy of the models. The choice can rest on look, printing and assembly.
 - **Open office: clearly better** than with the folds (7g: 0.9–1.5 s at 500 Hz, STI 0.45). 2000 Hz stays long.
-- **Meeting room: target missed in the simulation.** About 0.9 s at 500 Hz against the 0.40 s of the Sabine estimate and the allowed 0.34–0.50 s. Probable reason, not tested: the absorption is uneven and the glass wall, floor and plain surfaces keep reflecting; Sabine assumes an even sound field. "Needs met" in 8a–8d is therefore only the Sabine estimate for this room. The second wall is switched off on its walls.
+- **Meeting room: target missed in the simulation (corrected on 2027-01-02, see below: a reading error, the target is met).** About 0.9 s at 500 Hz against the 0.40 s of the Sabine estimate and the allowed 0.34–0.50 s. Probable reason, not tested: the absorption is uneven and the glass wall, floor and plain surfaces keep reflecting; Sabine assumes an even sound field. "Needs met" in 8a–8d is therefore only the Sabine estimate for this room. The second wall is switched off on its walls.
 - **Daylight:** desks still pass; the kitchen and the model corner lose most of theirs and need electric light.
 - **Sun and glare:** unchanged, differences of 1–2 points are noise (see 7e).
 - **Rendered look** (`data/v2_stage8e_render_*.png`): overcast sky, lamps off, evenly diffusing PETG. The landscape reads matt and grey, not glowing: nothing lights it from behind. Layer lines and sparkle are not in the model.
+
+**Check of the meeting room, lamps, tray details (2027-01-02).** Off the canvas; scripts `check_meeting_room.py`, `check_reverberation.py`, `check_glow.py`, `tray_details.py`.
+- **The meeting room meets its target.** The 0.8-0.9 s of 8e was a reading error: the octave filters overlap, and the slow decay at 250 Hz (about 3 s as read) leaked into the T30 at 500 Hz. With every band simulated on its own (scattering 0.1 / 0.5 / 0.7), T30 in s:
+
+| | 500 Hz | 1000 Hz | 2000 Hz |
+|---|---|---|---|
+| Meeting room as designed: drops / cells / blades (allowed 0.34-0.50) | 0.36-0.47 / 0.35-0.48 / 0.35-0.47 | 0.51-0.61 / 0.53-0.61 / 0.51-0.62 | 1.14-1.37 / 1.18-1.37 / 1.18-1.40 |
+| with a second wall on its walls | 0.29-0.34 / 0.28-0.36 / 0.27-0.33: mostly too dry | 0.41-0.48 / 0.41-0.49 / 0.42-0.50 | 0.67-0.74 / 0.69-0.74 / 0.68-0.73 |
+| with carpet and six people (assumed) | 0.28-0.47 / 0.30-0.47 / 0.28-0.44 | 0.34-0.55 / 0.34-0.58 / 0.33-0.55 | 0.50-1.03 / 0.51-1.07 / 0.51-1.05 |
+| Open office: drops / cells / blades | 0.33-0.91 / 0.33-0.86 / 0.32-0.90 | 0.43-1.03 / 0.49-0.90 / 0.45-0.94 | 0.72-1.41 / 0.76-1.35 / 0.71-1.35 |
+| Booths | 0.23-0.27 | 0.31-0.37 | 0.97-1.03 |
+
+  These values replace the T30 table of 8e for the three options; the bare room stays as it was. STI was not recalculated. The design of the meeting room stays as it is: 1000 and 2000 Hz are still too long, which a second wall would improve at the price of 500 Hz.
+- **Lamps in the troughs** (`data/v2_glow_lamps_desks.png`): the 37 lights of `lighting_layout` sit in their troughs, 75 mm under the slab. Evening, no daylight. Planned downlights light the relief around each trough; the surface between them stays dark. With half of the light leaving sideways into the cavity, the surface around the troughs glows from behind, but the front desks get about 305 lx instead of 544 lx (new lamps, 500 lx wanted after ageing). So the glow needs extra light, not a share of the desk light.
+  **Added (user, 2027-01-02):** every trough gets an extra light sideways into the cavity, on top of the downlights, for all three options. New slider `glow_lumens` (2000, 0 = off) in `v2 S7b · LIGHTING`; it is reported and not counted in the targets. Front desks with new lamps: 574-579 lx at 2000 lm, 607-614 lx at 4000 lm, which looks almost the same, so 2000 is used. 37 x 2000 = 74 klm extra. The downlights are ceiling lights above the desks; **no individual desk lamps** (user). Quick pictures (one light bounce); infill, backs and layer lines are not modelled. PETG softens at about 80 C: heat at the lamps is not checked.
+- **Bolts and infill for every tray of all three options** (surface and cut of the re-cut of 2027-01-01; picture `data/v2_tray_details_sections.png`, lists in `~/simulation/office_v2_8e_joints`):
+
+| | Trays | Infill: wave / parallel | Bolts | Joints with a tongue / loose strip | Fail 3 bolts to 2 neighbours | Corner section: trays, bolts, failing |
+|---|---|---|---|---|---|---|
+| Drops | 11 458 | 8058 / 3400 | 49 928 | 18 609 / 8184 | 56 | 117, 458, 0 |
+| Cells | 10 485 | 7399 / 3086 | 45 700 | 18 798 / 5299 | 19 | 105, 432, 0 |
+| Blades | 10 063 | 6380 / 3683 | 43 855 | 19 958 / 3272 | 20 | 107, 437, 0 |
+
+  Two changes made this table (before: 129 / 61 / 79 failing trays): trays that cannot be bolted well enough join a neighbour where the two fit (`tray_cut.py`, on the canvas), and the screwdriver test was corrected. It called joints beside a convex corner unreachable, such as the rounded free wall ends; it now checks whether the path of the screwdriver comes near a face, so the reach in 8d-1 (86-91 %) is too low. With cells and blades nearly all that still fail are under 0.02 m2; with drops half are. Not done yet: infill and channels as print paths for all trays (Stage 11), seats, rods, assembly order (Stage 10).
+- **Stage 9, first pass** (`printability.py`, 53 mm surface; the fine surface is still to be checked):
+
+| | Face leaning over 30 / 45 degrees | Trays with more than 5 % leaning | Too shallow for face, infill and back (under 15 mm) | Trays that do not fit or tip over | Slivers under 0.005 m2 | Sharpest fold |
+|---|---|---|---|---|---|---|
+| Drops | 2.7 / 1.9 % | 1115 | 1.5 % of the face, 478 trays | 16 | 53 | 94 degrees |
+| Cells | 1.7 / 1.1 % | 788 | 1.1 %, 323 trays | 20 | 41 | 93 degrees |
+| Blades | 1.4 / 1.0 % | 468 | 1.3 %, 418 trays | 13 | 41 | 96 degrees |
+
+  Most of the leaning face is over 45 degrees, so it needs another cut or another shape, not a looser limit. Half of it is in 137-234 trays per option. Robot reach at 360 mm: no problem (user, 2027-01-02).
+- **Declutter:** the canvas scripts are reformatted; shared helpers are in `panel_absorber.py`, `surface_tools.py`, `mesh_tools.py` and `tray_cut.py`. `landscape_panels` has about 230 lines (594), `landscape_merge` about 310 (417). Removed from the canvas: `acoustic_iso` (its speech index is now in `acoustic_check`), two note panels, 12 outputs that nothing received. All other outputs were identical before the new cut.
+- **Stage 9, leaning and tipping trays (on the canvas, `tray_cut.py`).** The cut now also tries build directions turned 15 degrees to either side, and halves a leaning tray where both halves fit and lean less than half as much. Trays that tip over join a neighbour.
+
+| | Trays (before) | Leaning over 30 degrees (before) | Trays over 5 % (before) | Tip over (before) | Corner section: trays, bolts |
+|---|---|---|---|---|---|
+| Drops | 12 286 (11 458) | 1.0 % (2.7 %) | 339 (1115) | 11 (16) | 128, 504 |
+| Cells | 11 048 (10 485) | 0.4 % (1.7 %) | 150 (788) | 12 (20) | 108, 443 |
+| Blades | 10 316 (10 063) | 0.5 % (1.4 %) | 121 (468) | 9 (13) | 115, 460 |
+
+  Calculated outside Rhino; the canvas (older numpy) gives 11 040 trays and 10.6 t for cells. The cut takes about a minute longer. A tray turned 15 degrees needs its lower end cut square, so a wedge of about 30 mm goes to its neighbour in slicing. Places under 15 mm deep lie at the slab and at thin wall ends, where there is no room behind: proposed rule for slicing, no infill there, and solid under 9 mm.
+- **Stage 10, loads, seats and building order of all trays** (`assembly.py`, replaces `WIP_joint_assembly`; lists in `~/simulation/office_v2_8e_joints`). Rule: a tray gets a rod, an anchor or (free walls) a tie of its own when it has no 3 bolts to 2 neighbours, sags over 20 mm, or drops over 10 mm after one of its bolts fails; up to three where that is not enough. Three trays in drops (at the windows, in slots between deep drops) have no reachable bolt and hang on three rods only: if one of these fails they tip, so they need a fourth rod or a safety wire.
+
+| | Rods / anchors (held on their own) | Sag 99 % | Bolts median / 99 % | Seats with 3 beads (the rest 2) | End joints with a loose strip for the order | One bolt fails: worst | One rod fails: worst |
+|---|---|---|---|---|---|---|---|
+| Drops | 1079 / 890 (109) | 3.5 mm | 9 / 62 N | 220 | 1699 of 10 028 | 219 N, 1.5 mm | 312 N; three trays at the windows tip |
+| Cells | 963 / 884 (30) | 3.3 mm | 9 / 62 N | 190 | 1776 of 9832 | 180 N, 1.4 mm | 295 N, 1.7 mm |
+| Blades | 972 / 882 (38) | 3.0 mm | 9 / 62 N | 169 | 1973 of 10 152 | 171 N, 1.2 mm | 313 N, 3.5 mm |
+
+  Every tray can go up with its own support or two bolts to trays that hang already (checked separately). Not checked: loads while only part of it hangs, whether each tray also stands on the end the order asks for, and the face a rod passes through. First round of failures: every bolt of trays with four bolts or fewer (500 to 1100), the 40 highest and 10 random ones; after the supports were added, those that had failed and the 40 highest again. A design check with assumed stiffness; a structural engineer has to verify it.
+- **Stage 11, print paths, first version** (`print_paths.py`, replaces `WIP_infill_paths2`; picture `data/v2_print_paths_layers.png`). One line per layer: face, side wall, infill, back, side tongue; end tongue above the top; three solid layers and a brim below; the extruder stops for sound holes and for bolt and screwdriver holes with pointed tops. Seams are smooth and both trays agree on them. Tested for the corner section and for 60 random trays of the whole room:
+
+| | Corner section: trays with a valid path | Random trays of the room | Face not printed / printed twice (corner section) | Line leaning over 32 degrees: face / infill / back / tongue | Corner section: weight, time at 10 mm/s |
+|---|---|---|---|---|---|
+| Drops | 123 of 128 | 58 of 60 | 2.2 / 0.0 % | 2.1 / 3.3 / 2.0 / 3.0 % | 68 kg, 394 h |
+| Cells | 107 of 108 | 60 of 60 | 1.5 / 0.0 % | 2.1 / 2.8 / 2.0 / 2.9 % | 67 kg, 392 h |
+| Blades | 115 of 115 | 57 of 60 | 2.2 / 0.0 % | 2.5 / 3.3 / 2.3 / 3.7 % | 69 kg, 399 h |
+
+  - **Level lower ends:** every tray starts where it is at least 85 % as wide as in its middle; what lies below goes to the neighbour there, by a rule all trays share. The missing wedges (up to 80 mm high) are gone. The rest (1.5-2.2 %, measured on the surface, over 6 mm from any printed line) are small corner patches and the trays without a valid path. An earlier figure of 8-10 % missing was too high: it did not count that leaning faces have more area per layer.
+  - A tray too long for the bed gets a loose strip instead of its side tongue.
+  - Weight per m2 of face is about 14 kg against 20 in the canvas estimate. The canvas weight is on the safe side.
+  - Infill stands upright when channels and waves keep their place across the tray; placed along the curved line, they drifted (8 % leaning).
+  - The random trays were run before the joints below were added.
+  - Not in it yet: the loose strips themselves, tool tilt, flow. Sharp turns are rounded by the robot's blend radius (at most 1.5 mm).
+- **Joints in the print paths (2027-01-02).** As in the drawing of 8d-1: the nut lies in a cup behind the tongue, open at the top; its lower side leans 27 degrees. Bolts are laid out on the printed tray, not on the rough cut: channels follow the sides of the tray, every bolt, rod and anchor moves into a channel, at least 20 mm from the next one, and the earlier tray makes its tongue hole and pocket at the same point. Rods, anchors and bolts over 75 N get a third bead on the seat. The first check showed that half of the bolts missed their tongue, because seams had moved since the bolts were set.
+
+| Corner section | Into a tongue | Into a loose strip | No place found | Trays held by fewer than 3 |
+|---|---|---|---|---|
+| Drops | 158 | 316 | 98 | 6 |
+| Cells | 149 | 308 | 56 | 1 (a sliver) |
+| Blades | 158 | 288 | 83 | 3 |
+
+  - **Two thirds of the bolts need a loose strip**, and each of these needs a second bolt in the earlier tray. Strips are needed where trays are built in different directions, stand head to head, or where the tongue does not reach. This is more work on site than the concept of 8d-1 assumed (about one joint in five).
+  - Hanging calculated again with the lost bolts missing, and the same share missing in the rest of the room: no tray sags over 20 mm in any option, with more rods: drops 1476 (1079 before), cells 1051 (963), blades 1198 (972). Bolts 99 %: 75 / 72 / 79 N. Failure of one bolt: at most 31 / 9 / 4 mm more sag; of one rod: drops up to 265 mm (few trays that hang on rods only), cells 11, blades 2 mm. In drops 2 of 12 286 trays find no step in the building order. Drops is the most demanding option to hang.
+  - The cups lean over 32 degrees on about 14-16 % of their line (short pieces, 20-30 mm long).
+  - One sample file per option in PrintPath format in `~/simulation/office_v2_8e_joints`, readable by `src/print_class.py`. **Nothing was written to `data/out_printpoints*.json` and nothing was sent to the robot.**
+- **The workflow after the tidying was tested against the original scripts** on the canvas: drops with closed solid; blades with slits and one wall; folds by hand with PETG in the model; plan A without lining. 99 outputs each, all identical except the two report lines added on purpose. Room acoustics (43 s) and daylight factor (41 s) were run from the canvas and work: desks 4.34 %. Annual daylight and glare were not run again; their scripts were only reformatted.
+- **Orange components** (9): they wait for a run that is switched off. Daylight, glare and the heatmap need them; they stay.
 
 **Before Stage 7:**
 - The booths have no sensor zone yet, which lighting needs. Adding one changes the room file, so Stage 3 has to be re-run.

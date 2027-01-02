@@ -1,4 +1,4 @@
-# Archived from design_ladybug_v2.gh on 2026-12-25, component 'services_layout' (1fd93a0b-ec49-4cbe-b728-ddbf7e9ae1d9)
+# Archived from design_ladybug_v2.gh on 2027-01-02, component 'services_layout' (1fd93a0b-ec49-4cbe-b728-ddbf7e9ae1d9)
 """
 SERVICES LAYOUT (Stage 7). Positions of sprinklers, smoke detectors, air outlets, ducts and glare views, computed from
 the plan, so they follow when zones or partitions move. services_auto OFF: the positions in the plan file are used.
@@ -14,6 +14,7 @@ Spacings are design sliders, not code values: the sprinkler, fire and ventilatio
 Keep the outputs: services (text for ceiling_landscape and lighting_layout), view_pts, view_dirs, view_names, points,
 ducts, report.
 """
+
 import os
 import json
 import math
@@ -28,7 +29,12 @@ with open(job_file, encoding="utf-8") as f:
     job = json.load(f)
 L, Dp, z0 = spec["room"]["length"], spec["room"]["depth"], spec["room"]["floor_level"]
 to_world = rg.Transform.Rotation(math.radians(orientation_deg or 0.0), rg.Vector3d.ZAxis, rg.Point3d.Origin)
-room_walls = {"front": ((0, 0), (L, 0)), "back": ((0, Dp), (L, Dp)), "left": ((0, 0), (0, Dp)), "right": ((L, 0), (L, Dp))}
+room_walls = {
+    "front": ((0, 0), (L, 0)),
+    "back": ((0, Dp), (L, Dp)),
+    "left": ((0, 0), (0, Dp)),
+    "right": ((L, 0), (L, Dp)),
+}
 facing = {"front": (0, -1), "back": (0, 1), "left": (-1, 0), "right": (1, 0)}
 window_walls = [w["wall"] for w in spec["windows"]]
 lines, warnings = [], []
@@ -56,7 +62,9 @@ def floor_points(corners, step=150):
     odd, edge = np.zeros(len(P), bool), np.full(len(P), 1e12)
     for a, b in zip(corners, corners[1:] + corners[:1]):
         if a[1] != b[1]:
-            odd ^= ((a[1] > P[:, 1]) != (b[1] > P[:, 1])) & (P[:, 0] < a[0] + (P[:, 1] - a[1]) * (b[0] - a[0]) / (b[1] - a[1]))
+            odd ^= ((a[1] > P[:, 1]) != (b[1] > P[:, 1])) & (
+                P[:, 0] < a[0] + (P[:, 1] - a[1]) * (b[0] - a[0]) / (b[1] - a[1])
+            )
         edge = np.minimum(edge, seg_dist(P, a, b))
     return P[odd], edge[odd]
 
@@ -86,7 +94,9 @@ def step_aside(Q, F, distance, gap):
     gap, or to the one farthest away where the room is too small for it."""
     done = []
     for q in Q:
-        if distance(q[None], done)[0] < gap or to_nearest(q[None], F)[0][0] > 110:  # too close, or outside the allowed floor
+        if (
+            distance(q[None], done)[0] < gap or to_nearest(q[None], F)[0][0] > 110
+        ):  # too close, or outside the allowed floor
             d = distance(F, done)
             ok = F[d >= gap]
             q = ok[np.linalg.norm(ok - q, axis=1).argmin()] if len(ok) else F[d.argmax()]
@@ -104,8 +114,17 @@ if services_auto:
             edge = np.minimum(edge, seg_dist(F, p["from"], p["to"]))
         inner = F[edge >= min(wall_clear_mm, edge.max() * 0.7)]  # room for an opening beside the walls
         taken, text = [], []
-        for kind, spacing in (("sprinkler", sprinkler_spacing_mm), ("diffuser", outlet_spacing_mm), ("smoke_detector", detector_spacing_mm)):
-            Q = step_aside(even_spread(F, spacing), inner, lambda P, done: to_nearest(P, np.array(taken + done))[0] if taken + done else np.full(len(P), 1e9), service_gap_mm)
+        for kind, spacing in (
+            ("sprinkler", sprinkler_spacing_mm),
+            ("diffuser", outlet_spacing_mm),
+            ("smoke_detector", detector_spacing_mm),
+        ):
+            Q = step_aside(
+                even_spread(F, spacing),
+                inner,
+                lambda P, done: to_nearest(P, np.array(taken + done))[0] if taken + done else np.full(len(P), 1e9),
+                service_gap_mm,
+            )
             taken += list(Q)
             items += [{"type": kind, "shape": "point", "at": q.round(1).tolist()} for q in Q]
             text.append(f"{len(Q)} {kind} (farthest floor {to_nearest(F, Q)[0].max() / 1000:.1f} m)")
@@ -120,7 +139,13 @@ if services_auto:
     O, options = np.array(outlets), []
     for k in (0, 1):
         size, low, high = (L, Dp)[1 - k], ("front", "left")[k], ("back", "right")[k]
-        across = float(np.clip(np.median(O[:, 1 - k]), window_band_mm if low in window_walls else 0, size - (window_band_mm if high in window_walls else 0)))
+        across = float(
+            np.clip(
+                np.median(O[:, 1 - k]),
+                window_band_mm if low in window_walls else 0,
+                size - (window_band_mm if high in window_walls else 0),
+            )
+        )
         options.append((np.abs(O[:, 1 - k] - across).sum(), k, across))
     branch_length, k, across = min(options)
     ends = [O[:, k].min(), O[:, k].max()]
@@ -129,11 +154,29 @@ if services_auto:
     else:
         ends = [0.0, ends[1]]
     on_plan = lambda along, side: [round(float(v), 1) for v in ((along, side) if k == 0 else (side, along))]
-    runs = [{"type": "duct", "from": on_plan(ends[0], across), "to": on_plan(ends[1], across), "width": duct_width_mm, "height": duct_height_mm}]
-    runs += [{"type": "branch", "from": on_plan(o[k], across), "to": on_plan(o[k], o[1 - k]), "width": branch_width_mm, "height": branch_height_mm}
-             for o in O if abs(o[1 - k] - across) > duct_width_mm / 2]
+    runs = [{
+        "type": "duct",
+        "from": on_plan(ends[0], across),
+        "to": on_plan(ends[1], across),
+        "width": duct_width_mm,
+        "height": duct_height_mm,
+    }]
+    runs += [
+        {
+            "type": "branch",
+            "from": on_plan(o[k], across),
+            "to": on_plan(o[k], o[1 - k]),
+            "width": branch_width_mm,
+            "height": branch_height_mm,
+        }
+        for o in O
+        if abs(o[1 - k] - across) > duct_width_mm / 2
+    ]
     sv = {"items": items, "grids": [], "runs": runs}
-    lines.append(f"ducts: trunk {abs(ends[1] - ends[0]) / 1000:.1f} m along {'xy'[k]}, {len(runs) - 1} branches, {branch_length / 1000:.1f} m")
+    lines.append(
+        f"ducts: trunk {abs(ends[1] - ends[0]) / 1000:.1f} m along {'xy'[k]}, {len(runs) - 1} branches,"
+        f" {branch_length / 1000:.1f} m"
+    )
     # views
     views = []
     tall = [p for p in spec["partitions"] if p["height"] > view_height_mm]
@@ -141,10 +184,19 @@ if services_auto:
         if "desk" in z["name"]:
             a, b, c, d = z["rect"]
             F, edge = floor_points([(a, b), (c, b), (c, d), (a, d)])
-            Q = step_aside(even_spread(F, view_spacing_mm), F, lambda P, done: np.min([seg_dist(P, p["from"], p["to"]) for p in tall], axis=0) if tall else np.full(len(P), 1e9), view_gap_mm)
+            Q = step_aside(
+                even_spread(F, view_spacing_mm),
+                F,
+                lambda P, done: (
+                    np.min([seg_dist(P, p["from"], p["to"]) for p in tall], axis=0) if tall else np.full(len(P), 1e9)
+                ),
+                view_gap_mm,
+            )
             for i, q in enumerate(Q):
                 wall = min(window_walls, key=lambda w: seg_dist(q[None], *room_walls[w])[0])
-                views.append({"name": f"{z['name']}_{i + 1}", "at": q.tolist(), "height": view_height_mm, "dir": facing[wall]})
+                views.append(
+                    {"name": f"{z['name']}_{i + 1}", "at": q.tolist(), "height": view_height_mm, "dir": facing[wall]}
+                )
 else:
     sv, views = spec.get("ceiling_services", {}), spec["views"]
     lines.append("positions from the plan file")
@@ -164,7 +216,9 @@ ducts = []
 for r in sv.get("runs", []):
     a, b = [rg.Point3d(*r[e], z0 + soffit_mm - r["height"]) for e in ("from", "to")]
     pl = rg.Plane(a, b - a, rg.Vector3d.CrossProduct(rg.Vector3d.ZAxis, b - a))
-    box = rg.Box(pl, rg.Interval(0, a.DistanceTo(b)), rg.Interval(-r["width"] / 2, r["width"] / 2), rg.Interval(0, r["height"])).ToBrep()
+    box = rg.Box(
+        pl, rg.Interval(0, a.DistanceTo(b)), rg.Interval(-r["width"] / 2, r["width"] / 2), rg.Interval(0, r["height"])
+    ).ToBrep()
     box.Transform(to_world)
     ducts.append(box)
 report = "\n".join(lines + [f"WARNING: {w}" for w in warnings])

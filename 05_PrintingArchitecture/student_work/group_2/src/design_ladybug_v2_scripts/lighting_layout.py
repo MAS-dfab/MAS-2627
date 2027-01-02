@@ -1,4 +1,4 @@
-# Archived from design_ladybug_v2.gh on 2026-12-25, component 'lighting_layout' (a14426f8-3e3f-4a14-9f1d-bb1c38e8b3ba)
+# Archived from design_ladybug_v2.gh on 2027-01-02, component 'lighting_layout' (a14426f8-3e3f-4a14-9f1d-bb1c38e8b3ba)
 """
 LIGHTING LAYOUT (Stage 7b). Generic round downlights per zone, so the lighting target is met AT NIGHT (no daylight).
 - Luminaire: lumens, beam_deg (full angle at half intensity) -> I(theta) = I0 cos^n theta, n = ln 0.5 / ln cos(beam/2),
@@ -14,8 +14,11 @@ LIGHTING LAYOUT (Stage 7b). Generic round downlights per zone, so the lighting t
   daylight falls short most (share of occupied hours below Em, from the annual results).
 - Report per zone: lights, night mean / min / U0 (all lights of the space), daylight autonomy at Em, estimated yearly
   full-load hours of the zone's lights (daylight-linked dimming).
-Keep the outputs: light_points ("x,y" local plan mm, for ceiling_landscape), lights, e_night, shortfall, report.
+- glow_lumens: an extra light in the same troughs, out of the side of the lamp into the cavity, so the PETG glows from
+  behind. It comes on top and is not counted in the targets: the downlights meet them alone. 0 = off.
+Keep the outputs: light_points ("x,y" local plan mm, for ceiling_landscape), lights, report.
 """
+
 import os
 import json
 import math
@@ -33,12 +36,18 @@ z0 = spec["room"]["floor_level"]
 angle = 0.0 if orientation_deg is None else orientation_deg
 to_world = rg.Transform.Rotation(math.radians(angle), rg.Vector3d.ZAxis, rg.Point3d.Origin)
 to_local = rg.Transform.Rotation(-math.radians(angle), rg.Vector3d.ZAxis, rg.Point3d.Origin)
-z_mount = soffit_mm - ridge_gap_mm - fixture_drop_mm          # above the floor
+z_mount = soffit_mm - ridge_gap_mm - fixture_drop_mm  # above the floor
 half = math.radians(beam_deg / 2)
 n_exp = math.log(0.5) / math.log(math.cos(half))
-I0 = lumens * (n_exp + 1) / (2 * math.pi)                       # cd
-targets = {"desks": (Em_desks_lx, U0_work), "drawing": (Em_drawing_lx, U0_drawing), "meeting": (Em_meeting_lx, U0_work),
-           "booths": (Em_booths_lx, U0_work), "model": (Em_model_lx, U0_work), "kitchen": (Em_kitchen_lx, U0_kitchen)}
+I0 = lumens * (n_exp + 1) / (2 * math.pi)  # cd
+targets = {
+    "desks": (Em_desks_lx, U0_work),
+    "drawing": (Em_drawing_lx, U0_drawing),
+    "meeting": (Em_meeting_lx, U0_work),
+    "booths": (Em_booths_lx, U0_work),
+    "model": (Em_model_lx, U0_work),
+    "kitchen": (Em_kitchen_lx, U0_kitchen),
+}
 
 
 def target_for(zone_name):
@@ -85,7 +94,9 @@ for g_name, pts in zip(names, pos):
     zs = zone_spec[zname]
     loc = []
     for p in pts:
-        q = rg.Point3d(p); q.Transform(to_local); loc.append((q.X, q.Y))
+        q = rg.Point3d(p)
+        q.Transform(to_local)
+        loc.append((q.X, q.Y))
     loc = np.array(loc)
     Em, U0 = target_for(zname)
     npy = os.path.join(results_folder, "__static_apertures__", "default", "total", g_name + ".npy")
@@ -98,7 +109,8 @@ for g_name, pts in zip(names, pos):
             warnings.append(f"{zname}: the zone moved since the annual daylight run, shortfall taken as 1: re-run it")
             short = np.ones(len(loc))
         else:
-            full = np.zeros((ill.shape[0], 8760)); full[:, sun_up] = ill
+            full = np.zeros((ill.shape[0], 8760))
+            full[:, sun_up] = ill
             short = (full[:, occ] < Em).mean(axis=1)
     else:
         warnings.append(f"{zname}: no annual results, shortfall taken as 1")
@@ -112,7 +124,18 @@ for g_name, pts in zip(names, pos):
             poly.Add(x * 1000, y * 1000, 0)
         if poly.ToNurbsCurve().Contains(rg.Point3d(cx, cy, 0), rg.Plane.WorldXY, 0.1) == rg.PointContainment.Inside:
             space = sp
-    zones.append(dict(name=zname, rect=zs["rect"], loc=loc, Em=Em, U0=U0, short=short, h_m=z_mount - zs["sensor_height"], space=space))
+    zones.append(
+        dict(
+            name=zname,
+            rect=zs["rect"],
+            loc=loc,
+            Em=Em,
+            U0=U0,
+            short=short,
+            h_m=z_mount - zs["sensor_height"],
+            space=space,
+        )
+    )
 
 # reflectance per space: floor, ceiling = plan area; walls = the rest of the job's surface
 for z in zones:
@@ -128,7 +151,9 @@ def indirect(n_lights, rho, S):
     return n_lights * lumens * rho / (S * (1 - rho))
 
 
-to_ceiling = [(np.array(p["from"], float), np.array(p["to"], float)) for p in spec["partitions"] if p["height"] >= soffit_mm]
+to_ceiling = [
+    (np.array(p["from"], float), np.array(p["to"], float)) for p in spec["partitions"] if p["height"] >= soffit_mm
+]
 
 
 def wall_near(x, y):
@@ -146,11 +171,22 @@ def nudge(lx, ly, rect):
     Where that leaves the zone or meets another fixture, the nearest free place around the light is taken."""
     lx, ly = lx.copy(), ly.copy()
     for k in range(len(lx)):
+
         def free(x, y):
-            return rect[0] <= x <= rect[2] and rect[1] <= y <= rect[3] and wall_near(x, y) >= wall_clear_mm and (not len(other) or np.hypot(other[:, 0] - x, other[:, 1] - y).min() >= min_gap_mm)
+            return (
+                rect[0] <= x <= rect[2]
+                and rect[1] <= y <= rect[3]
+                and wall_near(x, y) >= wall_clear_mm
+                and (not len(other) or np.hypot(other[:, 0] - x, other[:, 1] - y).min() >= min_gap_mm)
+            )
+
         if free(lx[k], ly[k]):
             continue
-        tries = [(lx[k] + r * math.cos(a), ly[k] + r * math.sin(a)) for r in range(50, int(2 * min_gap_mm) + 1, 50) for a in np.arange(24) * math.pi / 12]
+        tries = [
+            (lx[k] + r * math.cos(a), ly[k] + r * math.sin(a))
+            for r in range(50, int(2 * min_gap_mm) + 1, 50)
+            for a in np.arange(24) * math.pi / 12
+        ]
         spot = next((p for p in tries if free(*p)), None)
         if spot is None:
             return None, None
@@ -160,7 +196,8 @@ def nudge(lx, ly, rect):
 
 # task area: sensors at least border_mm from the walls of their space (EN 12464-1 border band)
 for z in zones:
-    xs_ = [x * 1000 for x in z["space"]["corners"][0]]; ys_ = [y * 1000 for y in z["space"]["corners"][1]]
+    xs_ = [x * 1000 for x in z["space"]["corners"][0]]
+    ys_ = [y * 1000 for y in z["space"]["corners"][1]]
     edges = list(zip(list(zip(xs_, ys_)), list(zip(xs_[1:] + xs_[:1], ys_[1:] + ys_[:1]))))
 
     def wall_dist(x, y):
@@ -170,6 +207,7 @@ for z in zones:
             t = max(0.0, min(1.0, ((x - ax_) * vx + (y - ay_) * vy) / (vx * vx + vy * vy)))
             best_ = min(best_, math.hypot(x - (ax_ + t * vx), y - (ay_ + t * vy)))
         return best_
+
     mask = np.array([wall_dist(x, y) >= border_mm for x, y in z["loc"]])
     z["task"] = mask if mask.any() else np.ones(len(z["loc"]), dtype=bool)
 
@@ -195,8 +233,11 @@ def options(z):
         for nc, nr in shapes:
             for ox in (-0.25, 0.0, 0.25):
                 for oy in (-0.25, 0.0, 0.25):
-                    lx, ly = nudge(np.array([x0 + (i + 0.5 + ox) * (x1 - x0) / nc for i in range(nc) for j in range(nr)]),
-                                   np.array([y0 + (j + 0.5 + oy) * (y1 - y0) / nr for i in range(nc) for j in range(nr)]), z["rect"])
+                    lx, ly = nudge(
+                        np.array([x0 + (i + 0.5 + ox) * (x1 - x0) / nc for i in range(nc) for j in range(nr)]),
+                        np.array([y0 + (j + 0.5 + oy) * (y1 - y0) / nr for i in range(nc) for j in range(nr)]),
+                        z["rect"],
+                    )
                     if lx is not None:
                         near = np.argmin((sx_[:, None] - lx) ** 2 + (sy_[:, None] - ly) ** 2, axis=0)
                         z["cache"][count].append((lx, ly, e_direct(sx_, sy_, lx, ly, z["h_m"]), z["short"][near].sum()))
@@ -207,7 +248,9 @@ def night(z, direct, n_own):
     """Maintained illuminance at z's sensors: its own lights (direct, count) + the other zones of its space."""
     for w in zones:
         if w["space"] is z["space"] and w is not z and len(w["lx"]):
-            direct, n_own = direct + e_direct(z["loc"][:, 0], z["loc"][:, 1], w["lx"], w["ly"], z["h_m"]), n_own + len(w["lx"])
+            direct, n_own = direct + e_direct(z["loc"][:, 0], z["loc"][:, 1], w["lx"], w["ly"], z["h_m"]), n_own + len(
+                w["lx"]
+            )
     return mf * (direct + indirect(n_own, z["rho"], z["S"]))
 
 
@@ -230,7 +273,11 @@ for _round in range(200):
     for z in zones:
         settle(z)
     for z in zones:
-        z["reached"] = reached(z, night(z, e_direct(z["loc"][:, 0], z["loc"][:, 1], z["lx"], z["ly"], z["h_m"]), len(z["lx"]))) if len(z["lx"]) else 0.0
+        z["reached"] = (
+            reached(z, night(z, e_direct(z["loc"][:, 0], z["loc"][:, 1], z["lx"], z["ly"], z["h_m"]), len(z["lx"])))
+            if len(z["lx"])
+            else 0.0
+        )
     # the zone farthest from its targets gets the next larger grid
     short_of = [z for z in zones if z["reached"] < 1 and z["step"] + 1 < len(z["grids"])]
     if not short_of:
@@ -238,9 +285,12 @@ for _round in range(200):
     min(short_of, key=lambda z: z["reached"])["step"] += 1
 
 # ===== Final check per zone with every light of its space =====
-lines = [f"task areas exclude {border_mm:.0f} mm along the walls | luminaire {lumens:.0f} lm, beam {beam_deg:.0f} deg (I0 {I0:.0f} cd, n {n_exp:.2f}), mounted {z_mount:.0f} mm above the floor, "
-         f"mf {mf:.2f}, spacing <= {shr:.2f} x mounting height, gap to other fixtures >= {min_gap_mm:.0f} mm"]
-light_points, lights, e_night, shortfall = [], [], [], []
+lines = [
+    f"task areas exclude {border_mm:.0f} mm along the walls | luminaire {lumens:.0f} lm, beam {beam_deg:.0f} deg (I0"
+    f" {I0:.0f} cd, n {n_exp:.2f}), mounted {z_mount:.0f} mm above the floor, mf {mf:.2f}, spacing <= {shr:.2f} x"
+    f" mounting height, gap to other fixtures >= {min_gap_mm:.0f} mm"
+]
+light_points, lights = [], []
 total = 0
 for z in zones:
     E = night(z, e_direct(z["loc"][:, 0], z["loc"][:, 1], z["lx"], z["ly"], z["h_m"]), len(z["lx"]))
@@ -249,16 +299,24 @@ for z in zones:
     ok = Et.mean() >= z["Em"] and Et.min() / Et.mean() >= z["U0"]
     da = 100 * (1 - z["short"].mean())
     hours = float(z["short"].mean() * occ.sum())
-    lines.append(f"{z['name']:12s} {len(z['lx']):3d} lights | task area ({int(z['task'].sum())} of {len(E)} sensors) night mean {Et.mean():5.0f} lx, min {Et.min():5.0f}, U0 {Et.min() / Et.mean():.2f} "
-                 f"(target {z['Em']:.0f} lx / {z['U0']:.2f}) {'ok' if ok else 'FAILS'} | daylight meets {z['Em']:.0f} lx {da:4.1f} % of occupied hours "
-                 f"-> about {hours:.0f} full-load hours a year")
+    lines.append(
+        f"{z['name']:12s} {len(z['lx']):3d} lights | task area ({int(z['task'].sum())} of {len(E)} sensors) night mean"
+        f" {Et.mean():5.0f} lx, min {Et.min():5.0f}, U0 {Et.min() / Et.mean():.2f} (target {z['Em']:.0f} lx /"
+        f" {z['U0']:.2f}) {'ok' if ok else 'FAILS'} | daylight meets {z['Em']:.0f} lx {da:4.1f} % of occupied hours ->"
+        f" about {hours:.0f} full-load hours a year"
+    )
     for x, y in zip(z["lx"], z["ly"]):
         light_points.append(f"{x:.0f},{y:.0f}")
-        p = rg.Point3d(float(x), float(y), z0 + z_mount); p.Transform(to_world); lights.append(p)
-    e_night.append([float(v) for v in E]); shortfall.append([float(v) for v in z["short"]])
+        p = rg.Point3d(float(x), float(y), z0 + z_mount)
+        p.Transform(to_world)
+        lights.append(p)
     total += len(z["lx"])
 lines.insert(1, f"{total} lights in {len(zones)} zones; the zones of a space are solved together")
+if glow_lumens:
+    lines.append(
+        f"glow: {glow_lumens:.0f} lm extra in each of the {total} troughs, {total * glow_lumens / 1000:.0f} klm,"
+        " sideways into the cavity; not counted in the targets"
+    )
 lines += [f"WARNING: {w}" for w in warnings]
 report = "\n".join(lines)
-e_night, shortfall = th.list_to_tree(e_night), th.list_to_tree(shortfall)
 ghenv.Component.Message = f"{total} lights"

@@ -1,4 +1,4 @@
-# Archived from design_ladybug_v2.gh on 2026-12-25, component 'acoustic_spaces' (d88edb92-48b5-4644-8da0-fb05b0ea0ed5)
+# Archived from design_ladybug_v2.gh on 2027-01-02, component 'acoustic_spaces' (d88edb92-48b5-4644-8da0-fb05b0ea0ed5)
 """
 ACOUSTIC SPACES (Stage 4). Splits the office into enclosed spaces at the full and glass partitions, collects every
 surface's area and material, and gives the reverberation time per octave band with Sabine and Eyring (the same
@@ -7,13 +7,13 @@ Materials: data/acoustic_materials.json (pyroomacoustics database), chosen in ro
 Targets (DIN 18041, check against the standard): A3 = T_soll 0.32 lg V - 0.17 s, +-20 % at 250-2000 Hz;
 B3 / B4 / B5 = A/V at least 1 / (k + 4.69 lg h) with k 3.13 / 2.13 / 1.47 (h > 2.5 m; else 0.20 / 0.25 / 0.30).
 Screens and railings count as absorbing objects (both faces) in the space they stand in. Lengths in metres here.
-Keep the outputs: report, spaces, rt_sabine, rt_eyring, job_file.
+Keep the outputs: report, job_file.
 """
+
 import os
 import json
 import math
 import Rhino.Geometry as rg
-from ghpythonlib import treehelpers as th
 
 # ===== Read the spec and the materials =====
 folder = os.path.join(os.path.dirname(ghenv.Component.OnPingDocument().FilePath), "data")
@@ -53,7 +53,11 @@ for p in spec["partitions"]:
         objects.append((rg.Line(a, b), min(p["height"] / 1000, H), p["name"]))
 curves = [outline.ToNurbsCurve()] + [rg.LineCurve(w[0]) for w in walls_2d]
 regions = rg.Curve.CreateBooleanRegions(curves, rg.Plane.WorldXY, False, tol)
-region_curves = [regions.RegionCurves(i)[0] for i in range(regions.RegionCount)] if regions and regions.RegionCount else [outline.ToNurbsCurve()]
+region_curves = (
+    [regions.RegionCurves(i)[0] for i in range(regions.RegionCount)]
+    if regions and regions.RegionCount
+    else [outline.ToNurbsCurve()]
+)
 
 # ===== Windows in local plan: (wall line, interval along it, height) =====
 win = []
@@ -67,10 +71,10 @@ def glass_on(p, q):
     """Window area on the wall segment p-q (axis-aligned room walls): overlap length x window height."""
     area = 0.0
     for cx, cy, wx, wy, h in win:
-        if abs(p.Y - q.Y) < tol and abs(cy - p.Y) < 0.5 and wy < tol:      # wall along x
+        if abs(p.Y - q.Y) < tol and abs(cy - p.Y) < 0.5 and wy < tol:  # wall along x
             lo, hi = sorted((p.X, q.X))
             area += max(0.0, min(hi, cx + wx / 2) - max(lo, cx - wx / 2)) * h
-        elif abs(p.X - q.X) < tol and abs(cx - p.X) < 0.5 and wx < tol:    # wall along y
+        elif abs(p.X - q.X) < tol and abs(cx - p.X) < 0.5 and wx < tol:  # wall along y
             lo, hi = sorted((p.Y, q.Y))
             area += max(0.0, min(hi, cy + wy / 2) - max(lo, cy - wy / 2)) * h
     return area
@@ -92,8 +96,11 @@ def target_for(name):
 
 
 # ===== Every space: surfaces, absorption per band, reverberation, target =====
-zones_local = [(z["name"], rg.Point3d((z["rect"][0] + z["rect"][2]) / 2000, (z["rect"][1] + z["rect"][3]) / 2000, 0)) for z in spec["zones"]]
-spaces, sab_all, eyr_all, lines, job_spaces = [], [], [], [], []
+zones_local = [
+    (z["name"], rg.Point3d((z["rect"][0] + z["rect"][2]) / 2000, (z["rect"][1] + z["rect"][3]) / 2000, 0))
+    for z in spec["zones"]
+]
+spaces, lines, job_spaces = [], [], []
 for crv in region_curves:
     if crv.ClosedCurveOrientation(rg.Plane.WorldXY) == rg.CurveOrientation.Clockwise:
         crv.Reverse()
@@ -142,12 +149,17 @@ for crv in region_curves:
     if t == "A3":
         t_soll = 0.32 * math.log10(V) - 0.17
         ok_t = all(0.8 * t_soll <= sab[b] <= 1.2 * t_soll for b in mid_b)
-        verdict = f"A3: T_soll {t_soll:.2f} s, 250-2000 Hz {'within' if ok_t else 'outside'} +-20 %" + ("" if 30 <= V <= 5000 else " (V outside 30-5000 m3)")
+        verdict = f"A3: T_soll {t_soll:.2f} s, 250-2000 Hz {'within' if ok_t else 'outside'} +-20 %" + (
+            "" if 30 <= V <= 5000 else " (V outside 30-5000 m3)"
+        )
     elif t in ("B3", "B4", "B5"):
         k = {"B3": 3.13, "B4": 2.13, "B5": 1.47}[t]
         need = 1 / (k + 4.69 * math.log10(H)) if H > 2.5 else {"B3": 0.20, "B4": 0.25, "B5": 0.30}[t]
         have = sum(A[b] for b in mid_b) / len(mid_b) / V
-        verdict = f"{t}: A/V {have:.3f} needs >= {need:.3f} -> {'pass' if have >= need else 'fail'} (needs {need * V:.0f} m2, has {have * V:.0f} m2 at 250-2000 Hz)"
+        verdict = (
+            f"{t}: A/V {have:.3f} needs >= {need:.3f} -> {'pass' if have >= need else 'fail'} (needs {need * V:.0f} m2,"
+            f" has {have * V:.0f} m2 at 250-2000 Hz)"
+        )
     else:
         verdict = "no target"
     # source and receivers: interior points at least 0.6 m from the walls, 1.2 m high
@@ -157,13 +169,26 @@ for crv in region_curves:
     src = min(grid, key=lambda g: g.DistanceTo(centre)) if grid else centre
     far = sorted(grid, key=lambda g: g.DistanceTo(src))
     rcv = [far[-1], far[len(far) // 2]] if len(far) >= 3 else [centre + rg.Vector3d(0.6, 0, 0)]
-    job_spaces.append({"name": name, "corners": [[p.X for p in pts], [p.Y for p in pts]], "height": H,
-                       "walls_alpha": walls_alpha, "floor_alpha": floor_eff, "ceiling_alpha": alpha("ceiling"),
-                       "source": [src.X, src.Y, 1.2], "receivers": [[r.X, r.Y, 1.2] for r in rcv],
-                       "volume": V, "surface": S, "absorption": A, "sabine": sab, "eyring": eyr, "target": verdict})
-    sab_all.append(sab)
-    eyr_all.append(eyr)
-    lines.append(f"{name}: {area:.1f} m2, V {V:.0f} m3, S {S:.0f} m2 (walls {wall_area:.0f}, of which glass {glass_area:.1f}), screens {obj_area:.1f} m2")
+    job_spaces.append({
+        "name": name,
+        "corners": [[p.X for p in pts], [p.Y for p in pts]],
+        "height": H,
+        "walls_alpha": walls_alpha,
+        "floor_alpha": floor_eff,
+        "ceiling_alpha": alpha("ceiling"),
+        "source": [src.X, src.Y, 1.2],
+        "receivers": [[r.X, r.Y, 1.2] for r in rcv],
+        "volume": V,
+        "surface": S,
+        "absorption": A,
+        "sabine": sab,
+        "eyring": eyr,
+        "target": verdict,
+    })
+    lines.append(
+        f"{name}: {area:.1f} m2, V {V:.0f} m3, S {S:.0f} m2 (walls {wall_area:.0f}, of which glass {glass_area:.1f}),"
+        f" screens {obj_area:.1f} m2"
+    )
     lines.append("    A m2    " + " | ".join(f"{bands[b]}: {A[b]:5.1f}" for b in range(nb)))
     lines.append("    Sabine  " + " | ".join(f"{bands[b]}: {sab[b]:4.2f}" for b in range(nb)) + " s")
     lines.append("    Eyring  " + " | ".join(f"{bands[b]}: {eyr[b]:4.2f}" for b in range(nb)) + " s")
@@ -175,14 +200,21 @@ for crv in region_curves:
     spaces.append(out_crv)
 
 # ===== Job file for the pyroomacoustics check =====
-job = {"fs": 16000, "bands_hz": bands, "scattering": 0.1, "max_order": 3, "n_rays": 20000, "receiver_radius": 0.5,
-       "temperature_c": lib["air"]["temperature_c"], "humidity_pct": lib["air"]["humidity_pct"], "spaces": job_spaces}
+job = {
+    "fs": 16000,
+    "bands_hz": bands,
+    "scattering": 0.1,
+    "max_order": 3,
+    "n_rays": 20000,
+    "receiver_radius": 0.5,
+    "temperature_c": lib["air"]["temperature_c"],
+    "humidity_pct": lib["air"]["humidity_pct"],
+    "spaces": job_spaces,
+}
 job_file = os.path.join(folder, "acoustic_job.json")
 with open(job_file, "w", encoding="utf-8") as f:
     json.dump(job, f, indent=1)
 total = sum(rg.AreaMassProperties.Compute(cv).Area for cv in region_curves)
 lines.insert(0, f"{len(spaces)} spaces, {total:.2f} m2 in total (room {L * D:.2f} m2) | materials: {lib['source']}")
 report = "\n".join(lines)
-rt_sabine = th.list_to_tree(sab_all)
-rt_eyring = th.list_to_tree(eyr_all)
 ghenv.Component.Message = f"{len(spaces)} spaces | job written"

@@ -1,4 +1,4 @@
-# Archived from design_ladybug_v2.gh on 2026-12-31, component 'ceiling_landscape' (0172d16f-c232-4c0a-be4e-720d2e95b11b)
+# Archived from design_ladybug_v2.gh on 2027-01-02, component 'ceiling_landscape' (0172d16f-c232-4c0a-be4e-720d2e95b11b)
 """
 CEILING LANDSCAPE (Stage 7a). The ceiling of every space as one landscape of hanging closed PETG trays.
 Words (as the user defines them): TROUGH = the surface rises towards the soffit; PEAK = it hangs down towards the floor.
@@ -32,54 +32,21 @@ H is clamped so the surface stays >= lowest_mm above the floor. The surface is c
 landscape_merge joins it with the walls, cuts the openings and gives the areas, absorption and panels.
 Keep the outputs: field (one per space: the surface as arrays), report.
 """
+
 import os
+import sys
 import json
 import math
-import cmath
 import scriptcontext as sc
 import numpy as np
 from Grasshopper.Kernel.Types import GH_ObjectWrapper
 
-# ===== Panel absorber (Stage 5a formulas) =====
-RHO, ETA = 1.204, 1.81e-5
-
-
-def panel_z(f, kind, a, t, sigma, c):
-    w = 2 * math.pi * f
-    s = (a / 2) * math.sqrt(w * RHO / ETA)
-    if kind == "hole":
-        r = 32 * ETA * t / (sigma * RHO * c * a ** 2) * (math.sqrt(1 + s ** 2 / 32) + math.sqrt(2) / 32 * s * a / t)
-        x = w * t / (sigma * c) * (1 + 1 / math.sqrt(9 + s ** 2 / 2) + 0.85 * a / t)
-        return complex(r, x)
-    q = s * cmath.sqrt(1j)
-    z = 1j * w * RHO * t / (1 - cmath.tanh(q) / q) / (sigma * RHO * c)
-    end_mass = -(2 * a / math.pi) * math.log(math.sin(math.pi * sigma / 2))
-    return z + complex(math.sqrt(2) * s * ETA / (sigma * RHO * c * a), w * end_mass / (sigma * c))
-
-
-def alpha_random(f, kind, a, t, sigma, D, c, n=15):
-    z = panel_z(f, kind, a, t, sigma, c) - 1j / math.tan(2 * math.pi * f * D / c)
-    h = (math.pi / 2) / n
-    total = 0.0
-    for i in range(n):
-        k = math.cos((i + 0.5) * h)
-        total += 4 * z.real * k / ((1 + z.real * k) ** 2 + (z.imag * k) ** 2) * math.sin(2 * (i + 0.5) * h) * h
-    return total
-
-
-def band_alpha(fc, kind, a, t, sigma, D, c, pts=12):
-    return sum(alpha_random(fc / math.sqrt(2) * 2 ** (i / (pts - 1)), kind, a, t, sigma, D, c) for i in range(pts)) / pts
-
-
-def smooth(t):
-    t = np.clip(t, 0.0, 1.0)
-    return t * t * (3 - 2 * t)
-
-
-def cosfall(r, r_in, r_out):
-    """1 inside r_in, cosine down to 0 at r_out."""
-    return 0.5 * (1 + np.cos(math.pi * np.clip((r - r_in) / (r_out - r_in), 0.0, 1.0)))
-
+# ===== Shared helpers =====
+scripts = os.path.join(os.path.dirname(ghenv.Component.OnPingDocument().FilePath), "src", "design_ladybug_v2_scripts")
+if scripts not in sys.path:
+    sys.path.append(scripts)
+from panel_absorber import band_alpha  # the formulas, shared by all components
+from surface_tools import smooth, cosfall
 
 # ===== Inputs =====
 folder = os.path.join(os.path.dirname(ghenv.Component.OnPingDocument().FilePath), "data")
@@ -90,8 +57,7 @@ with open(job_file, encoding="utf-8") as f:
 room = spec["room"]
 L, Dp = room["length"], room["depth"]
 fold_d = min(max(fold_depth_mm, 0.0), max_cavity_mm)
-h_cap = soffit_mm - ridge_gap_mm - lowest_mm            # largest drop of the tray top so the face stays >= lowest
-
+h_cap = soffit_mm - ridge_gap_mm - lowest_mm  # largest drop of the tray top so the face stays >= lowest
 
 
 def profile(fr):
@@ -105,17 +71,30 @@ def rows(panel):
 
 
 # ===== Landscape ingredients from the spec (local plan mm) =====
-walls_xy = {"front": ((0, 0), (L, 0)), "back": ((0, Dp), (L, Dp)), "left": ((0, 0), (0, Dp)), "right": ((L, 0), (L, Dp))}
+walls_xy = {
+    "front": ((0, 0), (L, 0)),
+    "back": ((0, Dp), (L, Dp)),
+    "left": ((0, 0), (0, Dp)),
+    "right": ((L, 0), (L, Dp)),
+}
 window_lines = [walls_xy[w["wall"]] for w in spec["windows"]]
 desk_rects = [z["rect"] for z in spec["zones"] if "desk" in z["name"]]
 peaks = [v for v in rows(peak_points) if len(v) == 4 and v[3] > 0]
 sv = json.loads(services)  # from services_layout
 radius_by_type = {"sprinkler": r_sprinkler_mm, "smoke_detector": r_detector_mm, "diffuser": r_diffuser_mm}
-fixtures = [(it["type"], it["at"][0], it["at"][1]) for it in sv.get("items", []) if it["type"] in radius_by_type and it["shape"] in ("point", "rect")]
+fixtures = [
+    (it["type"], it["at"][0], it["at"][1])
+    for it in sv.get("items", [])
+    if it["type"] in radius_by_type and it["shape"] in ("point", "rect")
+]
 for g in sv.get("grids", []):
     if g["type"] in radius_by_type:
         (sx, sy), (dx, dy) = g["spacing"], g["start"]
-        fixtures += [(g["type"], dx + i * sx, dy + j * sy) for i in range(int((L - dx) // sx) + 1) for j in range(int((Dp - dy) // sy) + 1)]
+        fixtures += [
+            (g["type"], dx + i * sx, dy + j * sy)
+            for i in range(int((L - dx) // sx) + 1)
+            for j in range(int((Dp - dy) // sy) + 1)
+        ]
 fixtures += [("light", v[0], v[1]) for v in rows(light_points) if len(v) >= 2]
 radius_by_type["light"] = r_light_mm
 runs = [(r["from"], r["to"], r["width"] / 2, r["height"]) for r in sv.get("runs", [])]
@@ -184,13 +163,22 @@ def weighted_alpha(weights):
     key = (tuple(weights), str(opening_type), opening_mm, thickness_mm, open_pct, max_cavity_mm)
     store = sc.sticky.setdefault("texture_alpha", {})
     if key not in store:
-        store[key] = np.array([sum(w * band_alpha(f, key[1], opening_mm / 1000, thickness_mm / 1000, open_pct / 100, max(2, d) / 1000, 344.02) for f, w in weights.items())
-                               for d in range(0, int(max_cavity_mm) + 2, 2)]) / sum(weights.values())
+        store[key] = np.array([
+            sum(
+                w
+                * band_alpha(
+                    f, key[1], opening_mm / 1000, thickness_mm / 1000, open_pct / 100, max(2, d) / 1000, 344.02
+                )
+                for f, w in weights.items()
+            )
+            for d in range(0, int(max_cavity_mm) + 2, 2)
+        ]) / sum(weights.values())
     return store[key]
 
 
 def around(v, mask, cells):
     """Mean over a square of the space around every point."""
+
     def run(a):
         for ax in (0, 1):
             pad = [(cells + 1, cells) if k == ax else (0, 0) for k in (0, 1)]
@@ -198,6 +186,7 @@ def around(v, mask, cells):
             n = a.shape[ax]
             a = np.take(c, np.arange(2 * cells + 1, 2 * cells + 1 + n), axis=ax) - np.take(c, np.arange(n), axis=ax)
         return a
+
     return run(v * mask) / np.maximum(run(mask * 1.0), 1e-9)
 
 
@@ -206,9 +195,15 @@ def tightened(x, y, pitch):
     out = []
     for v, size, low, high in ((x, L, "left", "right"), (y, Dp, "front", "back")):
         t = np.linspace(0, size, 1500)
-        away = np.zeros(1500) + np.minimum(t if any(w["wall"] == low for w in spec["windows"]) else 1e9, size - t if any(w["wall"] == high for w in spec["windows"]) else 1e9)
+        away = np.zeros(1500) + np.minimum(
+            t if any(w["wall"] == low for w in spec["windows"]) else 1e9,
+            size - t if any(w["wall"] == high for w in spec["windows"]) else 1e9,
+        )
         step = pitch * (window_pitch_x + (1 - window_pitch_x) * smooth(away / window_reach_mm))
-        out.append((np.interp(v, t, np.concatenate([[0], np.cumsum((1 / step[1:] + 1 / step[:-1]) / 2 * np.diff(t))])), np.interp(v, t, step)))
+        out.append((
+            np.interp(v, t, np.concatenate([[0], np.cumsum((1 / step[1:] + 1 / step[:-1]) / 2 * np.diff(t))])),
+            np.interp(v, t, step),
+        ))
     return out
 
 
@@ -216,9 +211,13 @@ def relief_shape(x, y):
     """The pattern, 0 .. 1."""
     depth, pitch, root = TEXTURES[texture]
     share = texture_root_x * root / pitch / 2  # half root width in pattern units
-    (u, pu), (v, pv) = tightened(x, y + (60 * np.sin(2 * math.pi * x / 1700) if texture == "blades" else 0), pitch * texture_pitch_x)
+    (u, pu), (v, pv) = tightened(
+        x, y + (60 * np.sin(2 * math.pi * x / 1700) if texture == "blades" else 0), pitch * texture_pitch_x
+    )
     off = lambda t: np.abs(t - np.floor(t) - 0.5)
-    u = u / texture_stretch_x  # longer along x, the direction the trays are built in: relief there stays under the lean limit
+    u = (
+        u / texture_stretch_x
+    )  # longer along x, the direction the trays are built in: relief there stays under the lean limit
     if texture == "drops":
         return cosfall(np.hypot(off(u), off(v)), 0.06, share)
     return cosfall(np.minimum(off(u), off(v)) if texture == "cells" else off(v), 0.06, share)
@@ -235,11 +234,20 @@ def relief(x, y, H, my_fix, mask, gx, gy, need):
     window = np.min([seg_dist(x, y, a, b) for a, b in window_lines], axis=0) if window_lines else np.full(x.shape, 1e9)
     near = 1 - smooth((window - window_reach_mm + 700) / 700)
     if need is not None or not even_level:
-        desk = np.max([smooth(1 + np.minimum(np.minimum(x - r[0], r[2] - x), np.minimum(y - r[1], r[3] - y)) / 700) for r in desk_rects] or [np.zeros(x.shape)], axis=0)
+        desk = np.max(
+            [
+                smooth(1 + np.minimum(np.minimum(x - r[0], r[2] - x), np.minimum(y - r[1], r[3] - y)) / 700)
+                for r in desk_rects
+            ]
+            or [np.zeros(x.shape)],
+            axis=0,
+        )
         factor = window_depth_x * near + (1 - near) * (desk_depth_x * desk + other_depth_x * (1 - desk))
         if need is None:
             return np.minimum(depth * factor, room) * shape, None
-    alpha, cells = weighted_alpha(SPEECH if need is None else {500: 1.0}), max(1, int(level_radius_mm / ((gx + gy) / 2)))
+    alpha, cells = weighted_alpha(SPEECH if need is None else {500: 1.0}), max(
+        1, int(level_radius_mm / ((gx + gy) / 2))
+    )
 
     def level(F):
         area = np.sqrt(1 + np.gradient(H + F, gx, axis=0) ** 2 + np.gradient(H + F, gy, axis=1) ** 2)
@@ -254,13 +262,17 @@ def relief(x, y, H, my_fix, mask, gx, gy, need):
         share, amp = need / max(float(factor[mask].sum()) * gx * gy / 1e6, 1e-6), amp * (need > 0)
         for _ in range(60 if need > 0 else 0):
             gain = np.maximum(level(np.minimum(amp, room) * shape) - flat, 1e-3)
-            amp = np.clip(around(np.maximum(amp, 5) * np.clip((share * factor - flat) / gain, 0.6, 1.6), mask, 3), 0, max_depth_mm)
+            amp = np.clip(
+                around(np.maximum(amp, 5) * np.clip((share * factor - flat) / gain, 0.6, 1.6), mask, 3), 0, max_depth_mm
+            )
             share *= min(1.1, max(0.9, need / max(total(np.minimum(amp, room) * shape), 1e-6))) ** 0.4
         F = np.minimum(amp, room) * shape
         return F, f"ceiling {total(F):.1f} m2 at 500 Hz, needs {need:.1f} (estimate; plain ceiling {total(0 * F):.1f})"
     for _ in range(25):
         gain = np.maximum(level(np.minimum(amp, room) * shape) - flat, 1e-4)
-        amp = np.clip(around(amp * np.clip((TRIM[texture] * target_level - flat) / gain, 0.6, 1.6), mask, 3), 0, max_depth_mm)
+        amp = np.clip(
+            around(amp * np.clip((TRIM[texture] * target_level - flat) / gain, 0.6, 1.6), mask, 3), 0, max_depth_mm
+        )
     F = np.minimum(amp, room) * shape
     reached = float((level(F) >= 0.95 * TRIM[texture] * target_level)[mask].mean())
     return F, f"{reached:.0%} of the floor reaches the target level {target_level:.2f} (estimate)"
@@ -304,27 +316,53 @@ for sp in job["spaces"]:
     F = D * profile(phase - np.floor(phase))
     if texture != "folds":
         H = np.minimum(H, h_cap)
-        F, reached = relief(X, Y, H, my_fix, inside(X, Y, 1), gx, gy, need_of[sp["name"]]["ceiling"] if sp["name"] in need_of else None)
+        F, reached = relief(
+            X, Y, H, my_fix, inside(X, Y, 1), gx, gy, need_of[sp["name"]]["ceiling"] if sp["name"] in need_of else None
+        )
     # tray cavity: base cavity behind the face (limited by the space up to the soffit) + the fold
     C = np.minimum(max_cavity_mm, np.minimum(base_cavity_mm, H + ridge_gap_mm) + F)
     if texture != "folds":
         C = np.minimum(texture_cavity_mm, np.maximum(H + F, 2))
-    fields.append(dict(corners=corners, x0=x0, y0=y0, gx=gx, gy=gy, height=soffit_mm - ridge_gap_mm - H - F, cavity=C, fixtures=my_fix, rim=soffit_mm - ridge_gap_mm))
+    fields.append(
+        dict(
+            corners=corners,
+            x0=x0,
+            y0=y0,
+            gx=gx,
+            gy=gy,
+            height=soffit_mm - ridge_gap_mm - H - F,
+            cavity=C,
+            fixtures=my_fix,
+            rim=soffit_mm - ridge_gap_mm,
+        )
+    )
     low = (soffit_mm - ridge_gap_mm - H - F)[inside(X, Y, 1)]
     kinds = [f[0] for f in my_fix]
     if texture != "folds" and reached is not None:
         lines.append(f"{sp['name']}: {reached}")
-    lines.append(f"{sp['name']}: {low.min():.0f}..{low.max():.0f} mm above the floor | " + ", ".join(f"{kinds.count(k)} {k}" for k in sorted(set(kinds))))
+    lines.append(
+        f"{sp['name']}: {low.min():.0f}..{low.max():.0f} mm above the floor | "
+        + ", ".join(f"{kinds.count(k)} {k}" for k in sorted(set(kinds)))
+    )
 
-lines.insert(0, f"tray base cavity {base_cavity_mm:.0f} mm | landscape: base {base_drop_mm:.0f}, desks +{desk_drop_mm:.0f} (falloff {desk_falloff_mm:.0f}), window band {window_band_mm:.0f}, "
-                f"{len(peaks)} peak points, runs +{run_clear_mm:.0f} | folds: contour {contour_mm:.0f} mm, depth {fold_d:.0f}, blend {blend:.2f}"
-                + (f", background pitch {bg_pitch_mm:.0f}" if bg_pitch_mm > 0 else "") +
-                f" | {len(fix_data)} fixtures | grid {grid_mm:.0f}")
+lines.insert(
+    0,
+    f"tray base cavity {base_cavity_mm:.0f} mm | landscape: base {base_drop_mm:.0f}, desks +{desk_drop_mm:.0f} (falloff"
+    f" {desk_falloff_mm:.0f}), window band {window_band_mm:.0f}, {len(peaks)} peak points, runs +{run_clear_mm:.0f} |"
+    f" folds: contour {contour_mm:.0f} mm, depth {fold_d:.0f}, blend {blend:.2f}"
+    + (f", background pitch {bg_pitch_mm:.0f}" if bg_pitch_mm > 0 else "")
+    + f" | {len(fix_data)} fixtures | grid {grid_mm:.0f}",
+)
 if clamped:
     lines.append(f"drop clamped at {clamped} vertices (surface kept >= {lowest_mm:.0f} mm above the floor)")
 if min_fold_mm < 3 * grid_mm:
-    lines.append(f"NOTE: min_fold_mm {min_fold_mm:.0f} is under 3 grid cells ({3 * grid_mm:.0f} mm): folds that narrow alias on the mesh")
-lines.append(f"folds narrower than {min_fold_mm:.0f} mm faded out (narrowest contour spacing in the field {narrowest:.0f} mm)")
+    lines.append(
+        f"NOTE: min_fold_mm {min_fold_mm:.0f} is under 3 grid cells ({3 * grid_mm:.0f} mm): folds that narrow alias on"
+        " the mesh"
+    )
+lines.append(
+    f"folds narrower than {min_fold_mm:.0f} mm faded out (narrowest contour spacing in the field {narrowest:.0f} mm)"
+)
 report = "\n".join(lines)
 field = [GH_ObjectWrapper(f) for f in fields]
 ghenv.Component.Message = texture

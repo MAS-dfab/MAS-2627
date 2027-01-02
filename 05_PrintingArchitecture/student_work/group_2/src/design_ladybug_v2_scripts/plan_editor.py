@@ -1,4 +1,4 @@
-# Archived from design_ladybug_v2.gh on 2026-12-25, component 'plan_editor' (103cb71c-e07d-4b9c-945b-8601b8b71e65)
+# Archived from design_ladybug_v2.gh on 2027-01-02, component 'plan_editor' (103cb71c-e07d-4b9c-945b-8601b8b71e65)
 """
 PLAN EDITOR. Reads the plan file, sets the wall heights from the sliders and writes data/room_spec_live.json, which every
 other component reads. Edit zones and wall positions in the plan file, never in the live file: it is overwritten.
@@ -8,6 +8,7 @@ Heights in mm from the floor, at most the soffit: a wall at the soffit meets the
 A full or glass wall under the soffit no longer closes its room: acoustics then joins the two spaces.
 Keep the outputs: spec_file (name of the live file), report.
 """
+
 import os
 import json
 
@@ -31,7 +32,10 @@ for p in spec["partitions"]:
     if divider:
         p["name"] = "booth_divider"
     p["height"] = min(h_booth_divider_mm if divider else heights.get(p["name"], h_other_mm), soffit_mm)
-    lines.append(f"{p['name']}: {p['type']}, {length / 1000:.1f} m long, {p['height']:.0f} mm" + (" (meets the ceiling)" if p["height"] >= soffit_mm else ""))
+    lines.append(
+        f"{p['name']}: {p['type']}, {length / 1000:.1f} m long, {p['height']:.0f} mm"
+        + (" (meets the ceiling)" if p["height"] >= soffit_mm else "")
+    )
 text = json.dumps(spec, indent=1)
 path = os.path.join(folder, "room_spec_live.json")
 if not os.path.isfile(path) or open(path, encoding="utf-8").read() != text:

@@ -1,10 +1,11 @@
-# Archived from design_ladybug_v2.gh on 2026-12-25, component 'sensor_prep' (555c3c49-db35-49bd-816c-a7051f9290b4)
+# Archived from design_ladybug_v2.gh on 2027-01-02, component 'sensor_prep' (555c3c49-db35-49bd-816c-a7051f9290b4)
 """
 SENSOR GRIDS (Stage 3). One branch per grid, in the same order in every output:
 - dl_<zone>: one grid per zone, cell centres of about grid_mm, pointing up (daylight metrics);
 - gl_<view>: one sensor per view, pointing along the view (imageless glare).
 The meshes (one quad per sensor, same order as the points) are for the heatmaps; glare grids have none.
 """
+
 import Rhino.Geometry as rg
 from ghpythonlib import treehelpers as th
 
@@ -26,8 +27,11 @@ for zone, zone_name in zip(zones, zone_names):
             a = i * (nv + 1) + j
             mesh.Faces.AddFace(a, a + nv + 1, a + nv + 2, a + 1)
     mesh.Normals.ComputeNormals()
-    centres = [face.PointAt(du.Min + du.Length * (i + 0.5) / nu, dv.Min + dv.Length * (j + 0.5) / nv)
-               for i in range(nu) for j in range(nv)]
+    centres = [
+        face.PointAt(du.Min + du.Length * (i + 0.5) / nu, dv.Min + dv.Length * (j + 0.5) / nv)
+        for i in range(nu)
+        for j in range(nv)
+    ]
     names.append(f"dl_{zone_name}")
     points.append(centres)
     vectors.append([up] * len(centres))

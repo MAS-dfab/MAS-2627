@@ -1,4 +1,4 @@
-# Archived from design_ladybug_v2.gh on 2026-12-28, component 'arctic_preview' (22c6bd70-14fb-43f9-ac1e-d638eab39be3)
+# Archived from design_ladybug_v2.gh on 2027-01-02, component 'arctic_preview' (22c6bd70-14fb-43f9-ac1e-d638eab39be3)
 """
 ARCTIC PREVIEW. Sends the model to Rhino for drawings and videos, one layer per type of item under "v2 PREVIEW", and shows
 it in the display mode "Arctic + Edges" (soft white shading, panel seams and edges as thin lines, white background).
@@ -10,15 +10,19 @@ Shaded. Choose what is shown with the show_* switches here, or with the layers i
   trays: the section as closed trays, pulled apart by explode_mm.
 Keep the outputs: report.
 """
+
 import scriptcontext as sc
-import System
 import System.Drawing as sd
 import Rhino
 import Rhino.Geometry as rg
 import Rhino.Display as rd
 
 doc = Rhino.RhinoDoc.ActiveDoc
-WHITE, INK, ACCENT = sd.Color.FromArgb(255, 245, 245, 245), sd.Color.FromArgb(255, 40, 40, 40), sd.Color.FromArgb(255, 240, 150, 95)
+WHITE, INK, ACCENT = (
+    sd.Color.FromArgb(255, 245, 245, 245),
+    sd.Color.FromArgb(255, 40, 40, 40),
+    sd.Color.FromArgb(255, 240, 150, 95),
+)
 MODE, PARENT, TAG = "Arctic + Edges", "v2 PREVIEW", "v2_preview"
 
 
@@ -80,19 +84,28 @@ some = lambda items: [g for g in (items or []) if g is not None]
 floor = []
 if room_brep:
     b = room_brep.GetBoundingBox(True)
-    floor = [rg.Mesh.CreateFromBox(rg.BoundingBox(rg.Point3d(b.Min.X, b.Min.Y, b.Min.Z - 60), rg.Point3d(b.Max.X, b.Max.Y, b.Min.Z - 1)), 1, 1, 1)]
+    floor = [
+        rg.Mesh.CreateFromBox(
+            rg.BoundingBox(rg.Point3d(b.Min.X, b.Min.Y, b.Min.Z - 60), rg.Point3d(b.Max.X, b.Max.Y, b.Min.Z - 1)),
+            1,
+            1,
+            1,
+        )
+    ]
 whole = some(panels) if show_seams and some(panels) else some(landscape)
 hidden_by_section = show_section or show_trays
-items = [("landscape", WHITE, show_landscape, some([section_rest]) if hidden_by_section and section_rest else whole),
-         ("section", ACCENT, show_section and not show_trays, some(section)),
-         ("trays", ACCENT, show_trays, pulled_apart(some(section_trays)) if show_trays and some(section_trays) else []),
-         ("floor", WHITE, show_floor, floor),
-         ("windows", INK, show_windows, some(windows)),
-         ("glass wall", INK, show_glass_wall, some(part_glass)),
-         ("lights", INK, show_lights, [disc(p, 95, 25) for p in some(lights)]),
-         ("services", INK, show_services, [disc(p + rg.Vector3d(0, 0, -40), 60, 40) for p in some(service_points)]),
-         ("ducts", INK, show_ducts, some(ducts)),
-         ("plan drawing", INK, show_plan, some(plan_curves))]
+items = [
+    ("landscape", WHITE, show_landscape, some([section_rest]) if hidden_by_section and section_rest else whole),
+    ("section", ACCENT, show_section and not show_trays, some(section)),
+    ("trays", ACCENT, show_trays, pulled_apart(some(section_trays)) if show_trays and some(section_trays) else []),
+    ("floor", WHITE, show_floor, floor),
+    ("windows", INK, show_windows, some(windows)),
+    ("glass wall", INK, show_glass_wall, some(part_glass)),
+    ("lights", INK, show_lights, [disc(p, 95, 25) for p in some(lights)]),
+    ("services", INK, show_services, [disc(p + rg.Vector3d(0, 0, -40), 60, 40) for p in some(service_points)]),
+    ("ducts", INK, show_ducts, some(ducts)),
+    ("plan drawing", INK, show_plan, some(plan_curves)),
+]
 
 # ===== Replace the objects =====
 undo, doc.UndoRecordingEnabled = doc.UndoRecordingEnabled, False
@@ -124,10 +137,22 @@ if sc.sticky.get(key) != bool(arctic_view):
     if arctic_view:
         view.ActiveViewport.DisplayMode = display_mode()
     elif key in sc.sticky:
-        view.ActiveViewport.DisplayMode = {m.EnglishName: m for m in rd.DisplayModeDescription.GetDisplayModes()}["Shaded"]
+        view.ActiveViewport.DisplayMode = {m.EnglishName: m for m in rd.DisplayModeDescription.GetDisplayModes()}[
+            "Shaded"
+        ]
     sc.sticky[key] = bool(arctic_view)
 doc.Views.Redraw()
 missing = [n for n, _c, on, shapes in items if on and not shapes]
-report = "\n".join(["sent to Rhino: " + ", ".join(f"{n} ({k})" for n, k in count.items() if k) if send_to_rhino else "off: nothing in Rhino"]
-                   + ([f"nothing to show for: {', '.join(missing)} (seams, section and trays need cut_panels ON)"] if send_to_rhino and missing else []))
+report = "\n".join(
+    [
+        "sent to Rhino: " + ", ".join(f"{n} ({k})" for n, k in count.items() if k)
+        if send_to_rhino
+        else "off: nothing in Rhino"
+    ]
+    + (
+        [f"nothing to show for: {', '.join(missing)} (seams, section and trays need cut_panels ON)"]
+        if send_to_rhino and missing
+        else []
+    )
+)
 ghenv.Component.Message = "in Rhino" if send_to_rhino else "off"

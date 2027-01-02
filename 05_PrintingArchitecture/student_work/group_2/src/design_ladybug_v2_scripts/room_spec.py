@@ -1,4 +1,4 @@
-# Archived from design_ladybug_v2.gh on 2026-12-25, component 'room_spec' (b3aa6565-8ce5-4e6c-b366-f5a72ee2c003)
+# Archived from design_ladybug_v2.gh on 2027-01-02, component 'room_spec' (b3aa6565-8ce5-4e6c-b366-f5a72ee2c003)
 """
 ROOM SPEC (Stage 2). Reads data/room_spec.json and builds the office for the daylight model.
 Wired sliders override the file (orientation, context_on, window heights and share, soffit, clear height,
@@ -6,6 +6,7 @@ wall thickness, glazing and reflectances). Length, depth, partitions and zones c
 Keep the outputs: room, windows, the shade groups, context, zones and the values.
 All lengths in mm. Orientation 0 = front wall faces south (Ladybug north = +Y), 90 = east, -90 = west.
 """
+
 import os
 import json
 import math
@@ -105,11 +106,11 @@ for fin in ctx.get("fins", []):
     out = rg.Vector3d.CrossProduct(u, up)
     w = next(x for x in spec["windows"] if x["wall"] == fin["wall"])
     sill, head = pick(sill_mm, w["sill"]), pick(head_mm, w["head"])
-    for s in bay_edges[fin["wall"]][::fin.get("every_n_bays", 1)]:
+    for s in bay_edges[fin["wall"]][:: fin.get("every_n_bays", 1)]:
         exterior.append(rect_srf(o + u * s + up * sill + out * wall_t, out, up, fin["depth"], head - sill))
 
 # ===== Partitions: vertical surfaces; design = True ones are kept apart for the wall generator (Stage 6) =====
-part_opaque, part_glass, part_design, part_names = [], [], [], []
+part_opaque, part_glass, part_design = [], [], []
 for p in spec["partitions"]:
     if not (inside(*p["from"]) and inside(*p["to"])):
         warnings.append(f"partition {p['name']} is outside the room")
@@ -119,7 +120,6 @@ for p in spec["partitions"]:
     srf = rect_srf(a, b - a, up, a.DistanceTo(b), min(p["height"], soffit))
     if p.get("design"):
         part_design.append(srf)
-        part_names.append(p["name"])
     elif p["type"] == "glass":
         part_glass.append(srf)
     else:
@@ -131,7 +131,11 @@ for z in spec["zones"]:
     x_0, y_0, x_1, y_1 = z["rect"]
     if not (inside(x_0, y_0) and inside(x_1, y_1)):
         warnings.append(f"zone {z['name']} is outside the room")
-    zones.append(rect_srf(rg.Point3d(x_0, y_0, z0 + z["sensor_height"]), rg.Vector3d.XAxis, rg.Vector3d.YAxis, x_1 - x_0, y_1 - y_0))
+    zones.append(
+        rect_srf(
+            rg.Point3d(x_0, y_0, z0 + z["sensor_height"]), rg.Vector3d.XAxis, rg.Vector3d.YAxis, x_1 - x_0, y_1 - y_0
+        )
+    )
     zone_names.append(z["name"])
     zone_area += (x_1 - x_0) * (y_1 - y_0)
 
@@ -175,22 +179,36 @@ glazing = pick(glazing_vt, spec["glazing_vt"])
 int_glazing = spec["interior_glazing_vt"]
 ext_shade_refl = spec["exterior_shade_reflectance"]
 refl = spec["reflectance"]
-r_floor, r_walls, r_ceiling = pick(refl_floor, refl["floor"]), pick(refl_walls, refl["walls"]), pick(refl_ceiling, refl["ceiling"])
+r_floor, r_walls, r_ceiling = (
+    pick(refl_floor, refl["floor"]),
+    pick(refl_walls, refl["walls"]),
+    pick(refl_ceiling, refl["ceiling"]),
+)
 ground_ref = ctx.get("ground_reflectance", 0.2)
 
 # ===== Turn everything to the orientation =====
 room_brep = turn(room_brep)
 windows, reveals, exterior = [turn(g) for g in windows], [turn(g) for g in reveals], [turn(g) for g in exterior]
-part_opaque, part_glass, part_design = [turn(g) for g in part_opaque], [turn(g) for g in part_glass], [turn(g) for g in part_design]
+part_opaque, part_glass, part_design = (
+    [turn(g) for g in part_opaque],
+    [turn(g) for g in part_glass],
+    [turn(g) for g in part_design],
+)
 zones, context = [turn(g) for g in zones], [turn(g) for g in context]
 
 # ===== Report =====
 floor_m2 = L * D / 1e6
 lines = [
     f"{spec.get('status', os.path.basename(path))}",
-    f"room {L / 1000:.1f} x {D / 1000:.1f} m = {floor_m2:.1f} m2 | soffit {soffit:.0f} | clear_min {clear_min:.0f} | volume {floor_m2 * soffit / 1000:.0f} m3",
+    (
+        f"room {L / 1000:.1f} x {D / 1000:.1f} m = {floor_m2:.1f} m2 | soffit {soffit:.0f} | clear_min {clear_min:.0f}"
+        f" | volume {floor_m2 * soffit / 1000:.0f} m3"
+    ),
     f"floor at {z0} mm | orientation {angle:.0f} deg | context {'on' if use_context else 'off'} ({len(context)} boxes)",
-    f"windows {len(windows)} | glass {glass_area / 1e6:.1f} m2 = {glass_area / 1e4 / floor_m2:.1f} % of floor | vt {glazing}",
+    (
+        f"windows {len(windows)} | glass {glass_area / 1e6:.1f} m2 = {glass_area / 1e4 / floor_m2:.1f} % of floor | vt"
+        f" {glazing}"
+    ),
 ]
 lines += [f"  {k}: glass {v / 1e6:.1f} m2 = {v / (walls[k][2] * soffit):.1%} of wall" for k, v in wall_glass.items()]
 lines += [
